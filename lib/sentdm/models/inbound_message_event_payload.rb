@@ -27,6 +27,12 @@ module Sentdm
       #   @return [String, nil]
       optional :channel, String
 
+      # @!attribute currency
+      #   The currency of price: always USD. Sent with price and omitted without it.
+      #
+      #   @return [String, nil]
+      optional :currency, String, nil?: true
+
       # @!attribute media
       #   Attachments the contact sent, present only on channels that carry them (mms
       #   today) and omitted entirely otherwise.
@@ -54,6 +60,12 @@ module Sentdm
       #   @return [String, nil]
       optional :outbound_number, String
 
+      # @!attribute price
+      #   What receiving this message was charged, in USD. Omitted when it cost nothing.
+      #
+      #   @return [Float, nil]
+      optional :price, Float, nil?: true
+
       # @!attribute referral
       #   The ad the contact tapped to start the conversation, present only on whatsapp
       #   messages sent from a Click to WhatsApp ad and omitted entirely otherwise.
@@ -67,6 +79,13 @@ module Sentdm
       #
       #   @return [Object, nil]
       optional :referral, Sentdm::Internal::Type::Unknown, nil?: true
+
+      # @!attribute segments
+      #   The segments Price was charged for: always 1 for a received message. Omitted
+      #   with price.
+      #
+      #   @return [Integer, nil]
+      optional :segments, Integer, nil?: true
 
       # @!attribute sent_agent_id
       #   The Sent agent whose conversation this reply arrived in, when the contact is in
@@ -96,7 +115,7 @@ module Sentdm
       #   @return [String, nil]
       optional :updated_at, String
 
-      # @!method initialize(inbound_number:, received_at:, account_id: nil, channel: nil, media: nil, message_id: nil, outbound_number: nil, referral: nil, sent_agent_id: nil, sent_instance_id: nil, text: nil, updated_at: nil)
+      # @!method initialize(inbound_number:, received_at:, account_id: nil, channel: nil, currency: nil, media: nil, message_id: nil, outbound_number: nil, price: nil, referral: nil, segments: nil, sent_agent_id: nil, sent_instance_id: nil, text: nil, updated_at: nil)
       #   Some parameter documentations has been truncated, see
       #   {Sentdm::Models::InboundMessageEventPayload} for more details.
       #
@@ -111,13 +130,19 @@ module Sentdm
       #
       #   @param channel [String] The channel the message arrived on, for example sms or mms.
       #
+      #   @param currency [String, nil] The currency of price: always USD. Sent with price and omitted without it.
+      #
       #   @param media [Array<Sentdm::Models::InboundMedia>, nil] Attachments the contact sent, present only on channels that carry them (mms toda
       #
       #   @param message_id [String] The inbound message.
       #
       #   @param outbound_number [String] Your number in E.164 format, meaning the number the message was addressed to.
       #
+      #   @param price [Float, nil] What receiving this message was charged, in USD. Omitted when it cost nothing.
+      #
       #   @param referral [Object, nil] The ad the contact tapped to start the conversation, present only on whatsapp
+      #
+      #   @param segments [Integer, nil] The segments Price was charged for: always 1 for a received message. Omitted wit
       #
       #   @param sent_agent_id [String, nil] The Sent agent whose conversation this reply arrived in, when the contact is in
       #
