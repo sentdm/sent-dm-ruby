@@ -31,6 +31,10 @@ module Sentdm
       sig { params(channel: String).void }
       attr_writer :channel
 
+      # The currency of price: always USD. Sent with price and omitted without it.
+      sig { returns(T.nilable(String)) }
+      attr_accessor :currency
+
       # How long the call lasted. Only on call.completed.
       sig { returns(T.nilable(Integer)) }
       attr_accessor :duration_seconds
@@ -95,6 +99,7 @@ module Sentdm
           account_id: String,
           agent_id: T.nilable(String),
           channel: String,
+          currency: T.nilable(String),
           duration_seconds: T.nilable(Integer),
           mode: String,
           number: String,
@@ -114,6 +119,8 @@ module Sentdm
         agent_id: nil,
         # Always voice.
         channel: nil,
+        # The currency of price: always USD. Sent with price and omitted without it.
+        currency: nil,
         # How long the call lasted. Only on call.completed.
         duration_seconds: nil,
         # inapp, a call routed by the number's callback URL, or agent, a call one of the
@@ -143,6 +150,7 @@ module Sentdm
             account_id: String,
             agent_id: T.nilable(String),
             channel: String,
+            currency: T.nilable(String),
             duration_seconds: T.nilable(Integer),
             mode: String,
             number: String,

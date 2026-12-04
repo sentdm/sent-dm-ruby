@@ -12,6 +12,8 @@ module Sentdm
         min_length: Integer?,
         notes: String?,
         options: ::Array[String]?,
+        pattern: String?,
+        pattern_message: String?,
         required: bool,
         required_when: String?,
         type: String
@@ -40,6 +42,10 @@ module Sentdm
 
       attr_accessor options: ::Array[String]?
 
+      attr_accessor pattern: String?
+
+      attr_accessor pattern_message: String?
+
       attr_reader required: bool?
 
       def required=: (bool) -> bool
@@ -61,6 +67,8 @@ module Sentdm
         ?min_length: Integer?,
         ?notes: String?,
         ?options: ::Array[String]?,
+        ?pattern: String?,
+        ?pattern_message: String?,
         ?required: bool,
         ?required_when: String?,
         ?type: String
@@ -77,6 +85,8 @@ module Sentdm
         min_length: Integer?,
         notes: String?,
         options: ::Array[String]?,
+        pattern: String?,
+        pattern_message: String?,
         required: bool,
         required_when: String?,
         type: String

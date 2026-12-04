@@ -61,6 +61,16 @@ module Sentdm
       sig { returns(T.nilable(T::Array[String])) }
       attr_accessor :options
 
+      # Regular expression the value must match, where the market sets one. Matched
+      # against the trimmed value; a number is matched as written.
+      sig { returns(T.nilable(String)) }
+      attr_accessor :pattern
+
+      # What a value that does not match pattern is refused with, where the market words
+      # it.
+      sig { returns(T.nilable(String)) }
+      attr_accessor :pattern_message
+
       # Whether the market always demands this value.
       sig { returns(T.nilable(T::Boolean)) }
       attr_reader :required
@@ -94,6 +104,8 @@ module Sentdm
           min_length: T.nilable(Integer),
           notes: T.nilable(String),
           options: T.nilable(T::Array[String]),
+          pattern: T.nilable(String),
+          pattern_message: T.nilable(String),
           required: T::Boolean,
           required_when: T.nilable(String),
           type: String
@@ -130,6 +142,12 @@ module Sentdm
         notes: nil,
         # Accepted values, when the type is an enum or a constrained array.
         options: nil,
+        # Regular expression the value must match, where the market sets one. Matched
+        # against the trimmed value; a number is matched as written.
+        pattern: nil,
+        # What a value that does not match pattern is refused with, where the market words
+        # it.
+        pattern_message: nil,
         # Whether the market always demands this value.
         required: nil,
         # Condition that makes this value required, when it is only required in some cases
@@ -154,6 +172,8 @@ module Sentdm
             min_length: T.nilable(Integer),
             notes: T.nilable(String),
             options: T.nilable(T::Array[String]),
+            pattern: T.nilable(String),
+            pattern_message: T.nilable(String),
             required: T::Boolean,
             required_when: T.nilable(String),
             type: String
