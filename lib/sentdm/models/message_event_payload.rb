@@ -38,6 +38,21 @@ module Sentdm
       #   @return [String, nil]
       optional :channel, String
 
+      # @!attribute charge_id
+      #   message.charged only: the charge this event reports, stable across a redelivery
+      #   of it. A message can be charged more than once (a carrier-reported failure, then
+      #   the delivery of the attempt it was rerouted to), and each charge is its own
+      #   event with its own charge_id. Omitted on every other sub-type.
+      #
+      #   @return [String, nil]
+      optional :charge_id, String, nil?: true
+
+      # @!attribute currency
+      #   The currency of price: always USD. Sent with price and omitted without it.
+      #
+      #   @return [String, nil]
+      optional :currency, String, nil?: true
+
       # @!attribute message_id
       #   The message this event describes. Stable across every event in the message's
       #   lifecycle, so use it to correlate them.
@@ -59,6 +74,14 @@ module Sentdm
       #
       #   @return [String, nil]
       optional :parent_message_id, String, nil?: true
+
+      # @!attribute price
+      #   message.charged only: what the message was charged, in USD, channel cost plus
+      #   markup, for every segment. Omitted on every other sub-type, message.delivered
+      #   and message.failed included.
+      #
+      #   @return [Float, nil]
+      optional :price, Float, nil?: true
 
       # @!attribute reason
       #   A human-readable sentence for ReasonCode, for example "The recipient is not
@@ -98,6 +121,13 @@ module Sentdm
       #   @return [String, nil]
       optional :scheduled_at, String, nil?: true
 
+      # @!attribute segments
+      #   The SMS segments Price was charged for; 1 on every other channel. Sent with
+      #   price and omitted with it or when not known.
+      #
+      #   @return [Integer, nil]
+      optional :segments, Integer, nil?: true
+
       # @!attribute sent_agent_id
       #   The Sent agent (Sent Agents) that sent this message, when one did. Not the RCS
       #   agent_id above: that names the RCS sender agent, this names the autonomous agent
@@ -133,7 +163,7 @@ module Sentdm
       #   @return [String, nil]
       optional :updated_at, String
 
-      # @!method initialize(message_status:, account_id: nil, agent_id: nil, body: nil, channel: nil, message_id: nil, outbound_number: nil, parent_message_id: nil, reason: nil, reason_code: nil, schedule_reason: nil, scheduled_at: nil, sent_agent_id: nil, sent_instance_id: nil, template_id: nil, template_name: nil, updated_at: nil)
+      # @!method initialize(message_status:, account_id: nil, agent_id: nil, body: nil, channel: nil, charge_id: nil, currency: nil, message_id: nil, outbound_number: nil, parent_message_id: nil, price: nil, reason: nil, reason_code: nil, schedule_reason: nil, scheduled_at: nil, segments: nil, sent_agent_id: nil, sent_instance_id: nil, template_id: nil, template_name: nil, updated_at: nil)
       #   Some parameter documentations has been truncated, see
       #   {Sentdm::Models::MessageEventPayload} for more details.
       #
@@ -151,11 +181,17 @@ module Sentdm
       #
       #   @param channel [String] The channel the message went out on, for example sms or whatsapp. A message
       #
+      #   @param charge_id [String, nil] message.charged only: the charge this event reports, stable across a redelivery
+      #
+      #   @param currency [String, nil] The currency of price: always USD. Sent with price and omitted without it.
+      #
       #   @param message_id [String] The message this event describes. Stable across every event in the message's lif
       #
       #   @param outbound_number [String] The recipient's number in E.164 format.
       #
       #   @param parent_message_id [String, nil] When this message is another send of a message you sent earlier, the id of that
+      #
+      #   @param price [Float, nil] message.charged only: what the message was charged, in USD, channel cost plus ma
       #
       #   @param reason [String, nil] A human-readable sentence for ReasonCode, for example "The recipient is not regi
       #
@@ -164,6 +200,8 @@ module Sentdm
       #   @param schedule_reason [String, nil] message.scheduled only: why the message is held, either because you scheduled it
       #
       #   @param scheduled_at [String, nil] message.scheduled and message.cancelled only, in UTC (yyyy-MM-ddTHH:mm:ssZ): on
+      #
+      #   @param segments [Integer, nil] The SMS segments Price was charged for; 1 on every other channel. Sent with
       #
       #   @param sent_agent_id [String, nil] The Sent agent (Sent Agents) that sent this message, when one did. Not the RCS a
       #

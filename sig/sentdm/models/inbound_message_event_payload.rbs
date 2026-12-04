@@ -6,10 +6,13 @@ module Sentdm
         received_at: String,
         account_id: String,
         channel: String,
+        currency: String?,
         media: ::Array[Sentdm::InboundMedia]?,
         message_id: String,
         outbound_number: String,
+        price: Float?,
         referral: top?,
+        segments: Integer?,
         sent_agent_id: String?,
         sent_instance_id: String?,
         text: String?,
@@ -29,6 +32,8 @@ module Sentdm
 
       def channel=: (String) -> String
 
+      attr_accessor currency: String?
+
       attr_accessor media: ::Array[Sentdm::InboundMedia]?
 
       attr_reader message_id: String?
@@ -39,7 +44,11 @@ module Sentdm
 
       def outbound_number=: (String) -> String
 
+      attr_accessor price: Float?
+
       attr_accessor referral: top?
+
+      attr_accessor segments: Integer?
 
       attr_accessor sent_agent_id: String?
 
@@ -56,10 +65,13 @@ module Sentdm
         received_at: String,
         ?account_id: String,
         ?channel: String,
+        ?currency: String?,
         ?media: ::Array[Sentdm::InboundMedia]?,
         ?message_id: String,
         ?outbound_number: String,
+        ?price: Float?,
         ?referral: top?,
+        ?segments: Integer?,
         ?sent_agent_id: String?,
         ?sent_instance_id: String?,
         ?text: String?,
@@ -71,10 +83,13 @@ module Sentdm
         received_at: String,
         account_id: String,
         channel: String,
+        currency: String?,
         media: ::Array[Sentdm::InboundMedia]?,
         message_id: String,
         outbound_number: String,
+        price: Float?,
         referral: top?,
+        segments: Integer?,
         sent_agent_id: String?,
         sent_instance_id: String?,
         text: String?,

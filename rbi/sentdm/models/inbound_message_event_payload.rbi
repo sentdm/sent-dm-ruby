@@ -30,6 +30,10 @@ module Sentdm
       sig { params(channel: String).void }
       attr_writer :channel
 
+      # The currency of price: always USD. Sent with price and omitted without it.
+      sig { returns(T.nilable(String)) }
+      attr_accessor :currency
+
       # Attachments the contact sent, present only on channels that carry them (mms
       # today) and omitted entirely otherwise.
       #
@@ -57,6 +61,10 @@ module Sentdm
       sig { params(outbound_number: String).void }
       attr_writer :outbound_number
 
+      # What receiving this message was charged, in USD. Omitted when it cost nothing.
+      sig { returns(T.nilable(Float)) }
+      attr_accessor :price
+
       # The ad the contact tapped to start the conversation, present only on whatsapp
       # messages sent from a Click to WhatsApp ad and omitted entirely otherwise.
       #
@@ -68,6 +76,11 @@ module Sentdm
       # optional.
       sig { returns(T.nilable(T.anything)) }
       attr_accessor :referral
+
+      # The segments Price was charged for: always 1 for a received message. Omitted
+      # with price.
+      sig { returns(T.nilable(Integer)) }
+      attr_accessor :segments
 
       # The Sent agent whose conversation this reply arrived in, when the contact is in
       # one, as on the messages it sent. Absent otherwise.
@@ -100,10 +113,13 @@ module Sentdm
           received_at: String,
           account_id: String,
           channel: String,
+          currency: T.nilable(String),
           media: T.nilable(T::Array[Sentdm::InboundMedia::OrHash]),
           message_id: String,
           outbound_number: String,
+          price: T.nilable(Float),
           referral: T.nilable(T.anything),
+          segments: T.nilable(Integer),
           sent_agent_id: T.nilable(String),
           sent_instance_id: T.nilable(String),
           text: T.nilable(String),
@@ -119,6 +135,8 @@ module Sentdm
         account_id: nil,
         # The channel the message arrived on, for example sms or mms.
         channel: nil,
+        # The currency of price: always USD. Sent with price and omitted without it.
+        currency: nil,
         # Attachments the contact sent, present only on channels that carry them (mms
         # today) and omitted entirely otherwise.
         #
@@ -134,6 +152,8 @@ module Sentdm
         message_id: nil,
         # Your number in E.164 format, meaning the number the message was addressed to.
         outbound_number: nil,
+        # What receiving this message was charged, in USD. Omitted when it cost nothing.
+        price: nil,
         # The ad the contact tapped to start the conversation, present only on whatsapp
         # messages sent from a Click to WhatsApp ad and omitted entirely otherwise.
         #
@@ -144,6 +164,9 @@ module Sentdm
         # particular is not sent for ads shown in WhatsApp Status, so treat every field as
         # optional.
         referral: nil,
+        # The segments Price was charged for: always 1 for a received message. Omitted
+        # with price.
+        segments: nil,
         # The Sent agent whose conversation this reply arrived in, when the contact is in
         # one, as on the messages it sent. Absent otherwise.
         sent_agent_id: nil,
@@ -166,10 +189,13 @@ module Sentdm
             received_at: String,
             account_id: String,
             channel: String,
+            currency: T.nilable(String),
             media: T.nilable(T::Array[Sentdm::InboundMedia]),
             message_id: String,
             outbound_number: String,
+            price: T.nilable(Float),
             referral: T.nilable(T.anything),
+            segments: T.nilable(Integer),
             sent_agent_id: T.nilable(String),
             sent_instance_id: T.nilable(String),
             text: T.nilable(String),

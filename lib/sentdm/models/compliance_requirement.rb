@@ -73,6 +73,20 @@ module Sentdm
       #   @return [Array<String>, nil]
       optional :options, Sentdm::Internal::Type::ArrayOf[String], nil?: true
 
+      # @!attribute pattern
+      #   Regular expression the value must match, where the market sets one. Matched
+      #   against the trimmed value; a number is matched as written.
+      #
+      #   @return [String, nil]
+      optional :pattern, String, nil?: true
+
+      # @!attribute pattern_message
+      #   What a value that does not match pattern is refused with, where the market words
+      #   it.
+      #
+      #   @return [String, nil]
+      optional :pattern_message, String, nil?: true
+
       # @!attribute required
       #   Whether the market always demands this value.
       #
@@ -93,7 +107,7 @@ module Sentdm
       #   @return [String, nil]
       optional :type, String
 
-      # @!method initialize(format_: nil, item_fields: nil, key: nil, label: nil, max_items: nil, max_length: nil, min_items: nil, min_length: nil, notes: nil, options: nil, required: nil, required_when: nil, type: nil)
+      # @!method initialize(format_: nil, item_fields: nil, key: nil, label: nil, max_items: nil, max_length: nil, min_items: nil, min_length: nil, notes: nil, options: nil, pattern: nil, pattern_message: nil, required: nil, required_when: nil, type: nil)
       #   Some parameter documentations has been truncated, see
       #   {Sentdm::Models::ComplianceRequirement} for more details.
       #
@@ -118,6 +132,10 @@ module Sentdm
       #   @param notes [String, nil] Why the market asks for this.
       #
       #   @param options [Array<String>, nil] Accepted values, when the type is an enum or a constrained array.
+      #
+      #   @param pattern [String, nil] Regular expression the value must match, where the market sets one. Matched agai
+      #
+      #   @param pattern_message [String, nil] What a value that does not match pattern is refused with, where the market words
       #
       #   @param required [Boolean] Whether the market always demands this value.
       #
