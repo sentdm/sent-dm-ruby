@@ -28,6 +28,12 @@ module Sentdm
       #   @return [String, nil]
       optional :channel, String
 
+      # @!attribute currency
+      #   The currency of price: always USD. Sent with price and omitted without it.
+      #
+      #   @return [String, nil]
+      optional :currency, String, nil?: true
+
       # @!attribute duration_seconds
       #   How long the call lasted. Only on call.completed.
       #
@@ -75,7 +81,7 @@ module Sentdm
       #   @return [String, nil]
       optional :updated_at, String
 
-      # @!method initialize(call_id:, account_id: nil, agent_id: nil, channel: nil, duration_seconds: nil, mode: nil, number: nil, price: nil, reason: nil, recording_id: nil, updated_at: nil)
+      # @!method initialize(call_id:, account_id: nil, agent_id: nil, channel: nil, currency: nil, duration_seconds: nil, mode: nil, number: nil, price: nil, reason: nil, recording_id: nil, updated_at: nil)
       #   Some parameter documentations has been truncated, see
       #   {Sentdm::Models::CallEventPayload} for more details.
       #
@@ -103,6 +109,8 @@ module Sentdm
       #   @param agent_id [String, nil] The voice agent that answers the call, agent\_…. Only on an agent call.
       #
       #   @param channel [String] Always voice.
+      #
+      #   @param currency [String, nil] The currency of price: always USD. Sent with price and omitted without it.
       #
       #   @param duration_seconds [Integer, nil] How long the call lasted. Only on call.completed.
       #
