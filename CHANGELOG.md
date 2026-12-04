@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.50.0](https://github.com/sentdm/sent-dm-ruby/compare/v0.49.0...v0.50.0) (2026-12-04)
+
+
+### Features
+
+* **api:** sync OpenAPI spec from production ([7113923](https://github.com/sentdm/sent-dm-ruby/commit/7113923ad5d473110468dd2d9effbe3a9c928583))
+* **api:** sync OpenAPI spec from production ([87e6109](https://github.com/sentdm/sent-dm-ruby/commit/87e6109b62c1d0fb2c94eb5f64b87ec3ca956f7c))
+
 ## [0.49.0](https://github.com/sentdm/sent-dm-ruby/compare/v0.48.0...v0.49.0) (2026-11-24)
 
 
