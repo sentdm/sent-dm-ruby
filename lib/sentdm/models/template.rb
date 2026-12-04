@@ -34,6 +34,25 @@ module Sentdm
       #   @return [String, nil]
       optional :auto_reply_action, String, nil?: true
 
+      # @!attribute auto_reply_channel
+      #   Where the auto-reply applies, with auto_reply_number_type and auto_reply_sender:
+      #   the channel (sms, whatsapp, rcs), on sms narrowed to one number type or one of
+      #   the account's own numbers. All absent: the whole account. Read-only here; set in
+      #   the dashboard.
+      #
+      #   @return [String, nil]
+      optional :auto_reply_channel, String, nil?: true
+
+      # @!attribute auto_reply_number_type
+      #
+      #   @return [String, nil]
+      optional :auto_reply_number_type, String, nil?: true
+
+      # @!attribute auto_reply_sender
+      #
+      #   @return [String, nil]
+      optional :auto_reply_sender, String, nil?: true
+
       # @!attribute category
       #   Template category: MARKETING, UTILITY, AUTHENTICATION
       #
@@ -116,7 +135,7 @@ module Sentdm
       #   @return [Array<String>, nil]
       optional :variables, Sentdm::Internal::Type::ArrayOf[String], nil?: true
 
-      # @!method initialize(customer_id:, id: nil, auto_reply_action: nil, category: nil, channels: nil, created_at: nil, definition: nil, is_published: nil, language: nil, name: nil, slug: nil, status: nil, updated_at: nil, variables: nil)
+      # @!method initialize(customer_id:, id: nil, auto_reply_action: nil, auto_reply_channel: nil, auto_reply_number_type: nil, auto_reply_sender: nil, category: nil, channels: nil, created_at: nil, definition: nil, is_published: nil, language: nil, name: nil, slug: nil, status: nil, updated_at: nil, variables: nil)
       #   Some parameter documentations has been truncated, see {Sentdm::Models::Template}
       #   for more details.
       #
@@ -127,6 +146,12 @@ module Sentdm
       #   @param id [String] Unique template identifier
       #
       #   @param auto_reply_action [String, nil] Which consent keyword this template answers, when it is one of Sent's auto-repli
+      #
+      #   @param auto_reply_channel [String, nil] Where the auto-reply applies, with auto_reply_number_type and auto_reply_sender:
+      #
+      #   @param auto_reply_number_type [String, nil]
+      #
+      #   @param auto_reply_sender [String, nil]
       #
       #   @param category [String] Template category: MARKETING, UTILITY, AUTHENTICATION
       #

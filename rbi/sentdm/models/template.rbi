@@ -33,6 +33,19 @@ module Sentdm
       sig { returns(T.nilable(String)) }
       attr_accessor :auto_reply_action
 
+      # Where the auto-reply applies, with auto_reply_number_type and auto_reply_sender:
+      # the channel (sms, whatsapp, rcs), on sms narrowed to one number type or one of
+      # the account's own numbers. All absent: the whole account. Read-only here; set in
+      # the dashboard.
+      sig { returns(T.nilable(String)) }
+      attr_accessor :auto_reply_channel
+
+      sig { returns(T.nilable(String)) }
+      attr_accessor :auto_reply_number_type
+
+      sig { returns(T.nilable(String)) }
+      attr_accessor :auto_reply_sender
+
       # Template category: MARKETING, UTILITY, AUTHENTICATION
       sig { returns(T.nilable(String)) }
       attr_reader :category
@@ -122,6 +135,9 @@ module Sentdm
           customer_id: String,
           id: String,
           auto_reply_action: T.nilable(String),
+          auto_reply_channel: T.nilable(String),
+          auto_reply_number_type: T.nilable(String),
+          auto_reply_sender: T.nilable(String),
           category: String,
           channels: T.nilable(T::Array[String]),
           created_at: Time,
@@ -154,6 +170,13 @@ module Sentdm
         # Every mapping site sets it explicitly, and TemplateResponseSchemaTests pins the
         # field as optional so it cannot be reintroduced.
         auto_reply_action: nil,
+        # Where the auto-reply applies, with auto_reply_number_type and auto_reply_sender:
+        # the channel (sms, whatsapp, rcs), on sms narrowed to one number type or one of
+        # the account's own numbers. All absent: the whole account. Read-only here; set in
+        # the dashboard.
+        auto_reply_channel: nil,
+        auto_reply_number_type: nil,
+        auto_reply_sender: nil,
         # Template category: MARKETING, UTILITY, AUTHENTICATION
         category: nil,
         # The channels this template's definition can render on, in canonical order: sms,
@@ -201,6 +224,9 @@ module Sentdm
             customer_id: String,
             id: String,
             auto_reply_action: T.nilable(String),
+            auto_reply_channel: T.nilable(String),
+            auto_reply_number_type: T.nilable(String),
+            auto_reply_sender: T.nilable(String),
             category: String,
             channels: T.nilable(T::Array[String]),
             created_at: Time,

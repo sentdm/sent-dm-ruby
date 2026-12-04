@@ -49,7 +49,10 @@ module Sentdm
         # @!attribute number
         #   One of your phone numbers, in E.164 format. Leave the field out entirely to be
         #   given a new one instead; sending it empty is a refused request rather than a
-        #   request for a new number.
+        #   request for a new number. A new number carries calls only, with no SMS campaign:
+        #   to call and text from one number, get it on one of your campaigns with POST
+        #   /v3/channels/sms/US/TEN_DLC/numbers first and send it here once it has a
+        #   sender_value.
         #
         #   @return [String, nil]
         optional :number, String, nil?: true

@@ -39,6 +39,17 @@ module Sentdm
       sig { params(channel: String).void }
       attr_writer :channel
 
+      # message.charged only: the charge this event reports, stable across a redelivery
+      # of it. A message can be charged more than once (a carrier-reported failure, then
+      # the delivery of the attempt it was rerouted to), and each charge is its own
+      # event with its own charge_id. Omitted on every other sub-type.
+      sig { returns(T.nilable(String)) }
+      attr_accessor :charge_id
+
+      # The currency of price: always USD. Sent with price and omitted without it.
+      sig { returns(T.nilable(String)) }
+      attr_accessor :currency
+
       # The message this event describes. Stable across every event in the message's
       # lifecycle, so use it to correlate them.
       sig { returns(T.nilable(String)) }
@@ -60,6 +71,12 @@ module Sentdm
       # first message, however many sends lie between them.
       sig { returns(T.nilable(String)) }
       attr_accessor :parent_message_id
+
+      # message.charged only: what the message was charged, in USD, channel cost plus
+      # markup, for every segment. Omitted on every other sub-type, message.delivered
+      # and message.failed included.
+      sig { returns(T.nilable(Float)) }
+      attr_accessor :price
 
       # A human-readable sentence for ReasonCode, for example "The recipient is not
       # registered on this channel". Omitted whenever reason_code is.
@@ -90,6 +107,11 @@ module Sentdm
       # has what it needs to un-record it from the second. Omitted on every other event.
       sig { returns(T.nilable(String)) }
       attr_accessor :scheduled_at
+
+      # The SMS segments Price was charged for; 1 on every other channel. Sent with
+      # price and omitted with it or when not known.
+      sig { returns(T.nilable(Integer)) }
+      attr_accessor :segments
 
       # The Sent agent (Sent Agents) that sent this message, when one did. Not the RCS
       # agent_id above: that names the RCS sender agent, this names the autonomous agent
@@ -129,13 +151,17 @@ module Sentdm
           agent_id: T.nilable(String),
           body: T.nilable(String),
           channel: String,
+          charge_id: T.nilable(String),
+          currency: T.nilable(String),
           message_id: String,
           outbound_number: String,
           parent_message_id: T.nilable(String),
+          price: T.nilable(Float),
           reason: T.nilable(String),
           reason_code: T.nilable(String),
           schedule_reason: T.nilable(String),
           scheduled_at: T.nilable(String),
+          segments: T.nilable(Integer),
           sent_agent_id: T.nilable(String),
           sent_instance_id: T.nilable(String),
           template_id: T.nilable(String),
@@ -159,6 +185,13 @@ module Sentdm
         # The channel the message went out on, for example sms or whatsapp. A message that
         # falls back to another channel reports the channel actually used.
         channel: nil,
+        # message.charged only: the charge this event reports, stable across a redelivery
+        # of it. A message can be charged more than once (a carrier-reported failure, then
+        # the delivery of the attempt it was rerouted to), and each charge is its own
+        # event with its own charge_id. Omitted on every other sub-type.
+        charge_id: nil,
+        # The currency of price: always USD. Sent with price and omitted without it.
+        currency: nil,
         # The message this event describes. Stable across every event in the message's
         # lifecycle, so use it to correlate them.
         message_id: nil,
@@ -169,6 +202,10 @@ module Sentdm
         # message_id, so this ties its events back to the message you sent. Always the
         # first message, however many sends lie between them.
         parent_message_id: nil,
+        # message.charged only: what the message was charged, in USD, channel cost plus
+        # markup, for every segment. Omitted on every other sub-type, message.delivered
+        # and message.failed included.
+        price: nil,
         # A human-readable sentence for ReasonCode, for example "The recipient is not
         # registered on this channel". Omitted whenever reason_code is.
         reason: nil,
@@ -191,6 +228,9 @@ module Sentdm
         # before and after. A consumer that recorded a future send from the first event
         # has what it needs to un-record it from the second. Omitted on every other event.
         scheduled_at: nil,
+        # The SMS segments Price was charged for; 1 on every other channel. Sent with
+        # price and omitted with it or when not known.
+        segments: nil,
         # The Sent agent (Sent Agents) that sent this message, when one did. Not the RCS
         # agent_id above: that names the RCS sender agent, this names the autonomous agent
         # running on the account.
@@ -217,13 +257,17 @@ module Sentdm
             agent_id: T.nilable(String),
             body: T.nilable(String),
             channel: String,
+            charge_id: T.nilable(String),
+            currency: T.nilable(String),
             message_id: String,
             outbound_number: String,
             parent_message_id: T.nilable(String),
+            price: T.nilable(Float),
             reason: T.nilable(String),
             reason_code: T.nilable(String),
             schedule_reason: T.nilable(String),
             scheduled_at: T.nilable(String),
+            segments: T.nilable(Integer),
             sent_agent_id: T.nilable(String),
             sent_instance_id: T.nilable(String),
             template_id: T.nilable(String),
