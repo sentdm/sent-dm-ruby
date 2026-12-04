@@ -6,6 +6,7 @@ module Sentdm
         account_id: String,
         agent_id: String?,
         channel: String,
+        currency: String?,
         duration_seconds: Integer?,
         mode: String,
         number: String,
@@ -27,6 +28,8 @@ module Sentdm
       attr_reader channel: String?
 
       def channel=: (String) -> String
+
+      attr_accessor currency: String?
 
       attr_accessor duration_seconds: Integer?
 
@@ -53,6 +56,7 @@ module Sentdm
         ?account_id: String,
         ?agent_id: String?,
         ?channel: String,
+        ?currency: String?,
         ?duration_seconds: Integer?,
         ?mode: String,
         ?number: String,
@@ -67,6 +71,7 @@ module Sentdm
         account_id: String,
         agent_id: String?,
         channel: String,
+        currency: String?,
         duration_seconds: Integer?,
         mode: String,
         number: String,
