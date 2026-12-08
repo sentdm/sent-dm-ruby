@@ -17,15 +17,12 @@ module Sentdm
       # Some parameter documentations has been truncated, see
       # {Sentdm::Models::WebhookCreateParams} for more details.
       #
-      # Creates a new webhook endpoint for the authenticated customer. A webhook is
-      # version 2 unless the request sets webhook_version to 1: Svix delivers it, signed
-      # with the webhook-id, webhook-timestamp and webhook-signature headers, and
-      # retries it on its own schedule, so retry_count and timeout_seconds apply to
-      # version 1 only. sender_profile applies to version 1 only and is ignored on
-      # version 2; is_inheritable applies to version 2 only. A version 1 webhook's
-      # response returns its sender_profile selection, with an empty event_types when it
-      # is not cloned onto sender profiles; a version 2 webhook's response leaves
-      # sender_profile out.
+      # Creates a new webhook endpoint for the authenticated customer. Every new webhook
+      # is version 2: Svix delivers it, signed with the webhook-id, webhook-timestamp
+      # and webhook-signature headers, and retries it on its own schedule.
+      # webhook_version, sender_profile, retry_count and timeout_seconds are accepted
+      # and ignored; an organization's webhook reaches its sender profiles through
+      # is_inheritable. The response leaves sender_profile out.
       #
       # @overload create(agent_id: nil, display_name: nil, endpoint_url: nil, event_filters: nil, event_types: nil, is_inheritable: nil, retry_count: nil, sandbox: nil, sender_profile: nil, timeout_seconds: nil, webhook_version: nil, idempotency_key: nil, x_profile_id: nil, request_options: {})
       #
@@ -41,15 +38,15 @@ module Sentdm
       #
       # @param is_inheritable [Boolean] Body param: Also delivers every sender profile's events to this webhook, at the
       #
-      # @param retry_count [Integer] Body param: Delivery retries. Applies to version 1 only: Svix retries a version
+      # @param retry_count [Integer] Body param: Accepted and ignored: Svix retries a webhook on its own schedule.
       #
       # @param sandbox [Boolean] Body param: Sandbox flag - when true, the operation is simulated without side ef
       #
       # @param sender_profile [Sentdm::Models::WebhookSenderProfileConfig, nil] Body param: Request-only: the events an organization webhook's sender profile cl
       #
-      # @param timeout_seconds [Integer] Body param: Delivery timeout. Applies to version 1 only.
+      # @param timeout_seconds [Integer] Body param: Accepted and ignored: the delivery timeout is Svix's.
       #
-      # @param webhook_version [Integer, nil] Body param: Who delivers the webhook: 2, the default, is delivered by Svix and s
+      # @param webhook_version [Integer, nil] Body param: Accepted and ignored: every new webhook is version 2, delivered by S
       #
       # @param idempotency_key [String] Header param: Unique key to ensure idempotent request processing. Must be 1-255
       #
@@ -105,10 +102,11 @@ module Sentdm
       # {Sentdm::Models::WebhookUpdateParams} for more details.
       #
       # Updates an existing webhook for the authenticated customer. Its version does not
-      # change. sender_profile applies to a version 1 webhook and is_inheritable to a
-      # version 2 one; retry_count and timeout_seconds apply to version 1 only. A
-      # version 1 webhook's response returns its sender_profile selection as saved; a
-      # version 2 webhook's response leaves sender_profile out.
+      # change. sender_profile is accepted and ignored: a webhook reaches sender
+      # profiles through is_inheritable, which applies to a version 2 webhook.
+      # retry_count and timeout_seconds apply to version 1 only. A version 1 webhook's
+      # response returns the sender_profile selection it already has; a version 2
+      # webhook's response leaves sender_profile out.
       #
       # @overload update(id, display_name: nil, endpoint_url: nil, event_filters: nil, event_types: nil, is_inheritable: nil, retry_count: nil, sandbox: nil, sender_profile: nil, timeout_seconds: nil, idempotency_key: nil, x_profile_id: nil, request_options: {})
       #
