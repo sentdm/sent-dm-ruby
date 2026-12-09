@@ -14,12 +14,11 @@ module Sentdm
     # tried to deliver and what your endpoint answered — which is the first place to
     # look when something appears to be missing.
     class Webhooks
-      # Creates a new webhook endpoint for the authenticated customer. Every new webhook
-      # is version 2: Svix delivers it, signed with the webhook-id, webhook-timestamp
-      # and webhook-signature headers, and retries it on its own schedule.
-      # webhook_version, sender_profile, retry_count and timeout_seconds are accepted
-      # and ignored; an organization's webhook reaches its sender profiles through
-      # is_inheritable. The response leaves sender_profile out.
+      # Creates a new webhook endpoint for the authenticated customer. Svix delivers it,
+      # signed with the webhook-id, webhook-timestamp and webhook-signature headers, and
+      # retries it on its own schedule. sender_profile, retry_count and timeout_seconds
+      # are accepted and ignored; an organization's webhook reaches its sender profiles
+      # through is_inheritable.
       sig do
         params(
           agent_id: T.nilable(String),
@@ -32,7 +31,6 @@ module Sentdm
           sandbox: T::Boolean,
           sender_profile: T.nilable(Sentdm::WebhookSenderProfileConfig::OrHash),
           timeout_seconds: Integer,
-          webhook_version: T.nilable(Integer),
           idempotency_key: String,
           x_profile_id: String,
           request_options: Sentdm::RequestOptions::OrHash
@@ -62,17 +60,11 @@ module Sentdm
         # Body param: Sandbox flag - when true, the operation is simulated without side
         # effects Useful for testing integrations without actual execution
         sandbox: nil,
-        # Body param: Request-only: the events an organization webhook's sender profile
-        # clones receive, one clone per existing and future profile. A version 1 webhook's
-        # responses report it as WebhookSenderProfileV3Response.
+        # Body param: Request-only, accepted and ignored: the selection sender profile
+        # copies of a webhook once received.
         sender_profile: nil,
         # Body param: Accepted and ignored: the delivery timeout is Svix's.
         timeout_seconds: nil,
-        # Body param: Accepted and ignored: every new webhook is version 2, delivered by
-        # Svix and signed with the webhook-id, webhook-timestamp and webhook-signature
-        # headers. 1 was the older delivery, signed with the X-Webhook-\* headers, which
-        # is being retired.
-        webhook_version: nil,
         # Header param: Unique key to ensure idempotent request processing. Must be 1-255
         # alphanumeric characters, hyphens, or underscores. Responses are cached for 24
         # hours per key per customer.
@@ -85,8 +77,7 @@ module Sentdm
       )
       end
 
-      # Retrieves a single webhook by ID for the authenticated customer. A version 1
-      # webhook includes its sender_profile selection.
+      # Retrieves a single webhook by ID for the authenticated customer.
       sig do
         params(
           id: String,
@@ -103,12 +94,9 @@ module Sentdm
       )
       end
 
-      # Updates an existing webhook for the authenticated customer. Its version does not
-      # change. sender_profile is accepted and ignored: a webhook reaches sender
-      # profiles through is_inheritable, which applies to a version 2 webhook.
-      # retry_count and timeout_seconds apply to version 1 only. A version 1 webhook's
-      # response returns the sender_profile selection it already has; a version 2
-      # webhook's response leaves sender_profile out.
+      # Updates an existing webhook for the authenticated customer. sender_profile,
+      # retry_count and timeout_seconds are accepted and ignored: a webhook reaches
+      # sender profiles through is_inheritable, and Svix retries it on its own schedule.
       sig do
         params(
           id: String,
@@ -146,9 +134,8 @@ module Sentdm
         # Body param: Sandbox flag - when true, the operation is simulated without side
         # effects Useful for testing integrations without actual execution
         sandbox: nil,
-        # Body param: Request-only: the events an organization webhook's sender profile
-        # clones receive, one clone per existing and future profile. A version 1 webhook's
-        # responses report it as WebhookSenderProfileV3Response.
+        # Body param: Request-only, accepted and ignored: the selection sender profile
+        # copies of a webhook once received.
         sender_profile: nil,
         # Body param
         timeout_seconds: nil,
@@ -164,8 +151,7 @@ module Sentdm
       )
       end
 
-      # Retrieves a paginated list of webhooks for the authenticated customer. Each
-      # version 1 webhook includes its sender_profile selection.
+      # Retrieves a paginated list of webhooks for the authenticated customer.
       sig do
         params(
           agent_id: T.nilable(String),
@@ -229,10 +215,10 @@ module Sentdm
       end
 
       # Retrieves a paginated list of delivery events for the specified webhook, newest
-      # first. If the webhook is cloned onto your sender profiles (version 1) or
-      # inheritable by them (version 2, is_inheritable), the list includes their events;
-      # read payload.account_id to tell whose event it is. A sender profile may read its
-      # organization's inheritable webhook too, and gets the events about itself.
+      # first. If the webhook is inheritable by your sender profiles (is_inheritable),
+      # the list includes their events; read payload.account_id to tell whose event it
+      # is. A sender profile may read its organization's inheritable webhook too, and
+      # gets the events about itself.
       sig do
         params(
           id: String,
@@ -260,8 +246,7 @@ module Sentdm
       )
       end
 
-      # Generates a new signing secret for the specified webhook. A version 1 webhook's
-      # old secret stops verifying at once. A version 2 webhook's deliveries are signed
+      # Generates a new signing secret for the specified webhook. Deliveries are signed
       # with the new secret at once, and with the old one as well for the next 24 hours,
       # so a receiver can switch over without rejecting any; after that the old secret
       # no longer verifies.

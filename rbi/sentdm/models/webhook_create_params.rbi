@@ -64,9 +64,8 @@ module Sentdm
       sig { params(sandbox: T::Boolean).void }
       attr_writer :sandbox
 
-      # Request-only: the events an organization webhook's sender profile clones
-      # receive, one clone per existing and future profile. A version 1 webhook's
-      # responses report it as WebhookSenderProfileV3Response.
+      # Request-only, accepted and ignored: the selection sender profile copies of a
+      # webhook once received.
       sig { returns(T.nilable(Sentdm::WebhookSenderProfileConfig)) }
       attr_reader :sender_profile
 
@@ -83,13 +82,6 @@ module Sentdm
 
       sig { params(timeout_seconds: Integer).void }
       attr_writer :timeout_seconds
-
-      # Accepted and ignored: every new webhook is version 2, delivered by Svix and
-      # signed with the webhook-id, webhook-timestamp and webhook-signature headers. 1
-      # was the older delivery, signed with the X-Webhook-\* headers, which is being
-      # retired.
-      sig { returns(T.nilable(Integer)) }
-      attr_accessor :webhook_version
 
       sig { returns(T.nilable(String)) }
       attr_reader :idempotency_key
@@ -115,7 +107,6 @@ module Sentdm
           sandbox: T::Boolean,
           sender_profile: T.nilable(Sentdm::WebhookSenderProfileConfig::OrHash),
           timeout_seconds: Integer,
-          webhook_version: T.nilable(Integer),
           idempotency_key: String,
           x_profile_id: String,
           request_options: Sentdm::RequestOptions::OrHash
@@ -141,17 +132,11 @@ module Sentdm
         # Sandbox flag - when true, the operation is simulated without side effects Useful
         # for testing integrations without actual execution
         sandbox: nil,
-        # Request-only: the events an organization webhook's sender profile clones
-        # receive, one clone per existing and future profile. A version 1 webhook's
-        # responses report it as WebhookSenderProfileV3Response.
+        # Request-only, accepted and ignored: the selection sender profile copies of a
+        # webhook once received.
         sender_profile: nil,
         # Accepted and ignored: the delivery timeout is Svix's.
         timeout_seconds: nil,
-        # Accepted and ignored: every new webhook is version 2, delivered by Svix and
-        # signed with the webhook-id, webhook-timestamp and webhook-signature headers. 1
-        # was the older delivery, signed with the X-Webhook-\* headers, which is being
-        # retired.
-        webhook_version: nil,
         idempotency_key: nil,
         x_profile_id: nil,
         request_options: {}
@@ -171,7 +156,6 @@ module Sentdm
             sandbox: T::Boolean,
             sender_profile: T.nilable(Sentdm::WebhookSenderProfileConfig),
             timeout_seconds: Integer,
-            webhook_version: T.nilable(Integer),
             idempotency_key: String,
             x_profile_id: String,
             request_options: Sentdm::RequestOptions

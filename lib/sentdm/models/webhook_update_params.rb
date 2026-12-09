@@ -55,9 +55,8 @@ module Sentdm
       optional :sandbox, Sentdm::Internal::Type::Boolean
 
       # @!attribute sender_profile
-      #   Request-only: the events an organization webhook's sender profile clones
-      #   receive, one clone per existing and future profile. A version 1 webhook's
-      #   responses report it as WebhookSenderProfileV3Response.
+      #   Request-only, accepted and ignored: the selection sender profile copies of a
+      #   webhook once received.
       #
       #   @return [Sentdm::Models::WebhookSenderProfileConfig, nil]
       optional :sender_profile, -> { Sentdm::WebhookSenderProfileConfig }, nil?: true
@@ -97,7 +96,7 @@ module Sentdm
       #
       #   @param sandbox [Boolean] Sandbox flag - when true, the operation is simulated without side effects
       #
-      #   @param sender_profile [Sentdm::Models::WebhookSenderProfileConfig, nil] Request-only: the events an organization webhook's sender profile clones receive
+      #   @param sender_profile [Sentdm::Models::WebhookSenderProfileConfig, nil] Request-only, accepted and ignored: the selection sender profile copies of a web
       #
       #   @param timeout_seconds [Integer]
       #

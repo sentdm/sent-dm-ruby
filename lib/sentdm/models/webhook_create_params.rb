@@ -61,9 +61,8 @@ module Sentdm
       optional :sandbox, Sentdm::Internal::Type::Boolean
 
       # @!attribute sender_profile
-      #   Request-only: the events an organization webhook's sender profile clones
-      #   receive, one clone per existing and future profile. A version 1 webhook's
-      #   responses report it as WebhookSenderProfileV3Response.
+      #   Request-only, accepted and ignored: the selection sender profile copies of a
+      #   webhook once received.
       #
       #   @return [Sentdm::Models::WebhookSenderProfileConfig, nil]
       optional :sender_profile, -> { Sentdm::WebhookSenderProfileConfig }, nil?: true
@@ -73,15 +72,6 @@ module Sentdm
       #
       #   @return [Integer, nil]
       optional :timeout_seconds, Integer
-
-      # @!attribute webhook_version
-      #   Accepted and ignored: every new webhook is version 2, delivered by Svix and
-      #   signed with the webhook-id, webhook-timestamp and webhook-signature headers. 1
-      #   was the older delivery, signed with the X-Webhook-\* headers, which is being
-      #   retired.
-      #
-      #   @return [Integer, nil]
-      optional :webhook_version, Integer, nil?: true
 
       # @!attribute idempotency_key
       #
@@ -93,7 +83,7 @@ module Sentdm
       #   @return [String, nil]
       optional :x_profile_id, String
 
-      # @!method initialize(agent_id: nil, display_name: nil, endpoint_url: nil, event_filters: nil, event_types: nil, is_inheritable: nil, retry_count: nil, sandbox: nil, sender_profile: nil, timeout_seconds: nil, webhook_version: nil, idempotency_key: nil, x_profile_id: nil, request_options: {})
+      # @!method initialize(agent_id: nil, display_name: nil, endpoint_url: nil, event_filters: nil, event_types: nil, is_inheritable: nil, retry_count: nil, sandbox: nil, sender_profile: nil, timeout_seconds: nil, idempotency_key: nil, x_profile_id: nil, request_options: {})
       #   Some parameter documentations has been truncated, see
       #   {Sentdm::Models::WebhookCreateParams} for more details.
       #
@@ -113,11 +103,9 @@ module Sentdm
       #
       #   @param sandbox [Boolean] Sandbox flag - when true, the operation is simulated without side effects
       #
-      #   @param sender_profile [Sentdm::Models::WebhookSenderProfileConfig, nil] Request-only: the events an organization webhook's sender profile clones receive
+      #   @param sender_profile [Sentdm::Models::WebhookSenderProfileConfig, nil] Request-only, accepted and ignored: the selection sender profile copies of a web
       #
       #   @param timeout_seconds [Integer] Accepted and ignored: the delivery timeout is Svix's.
-      #
-      #   @param webhook_version [Integer, nil] Accepted and ignored: every new webhook is version 2, delivered by Svix and sign
       #
       #   @param idempotency_key [String]
       #
