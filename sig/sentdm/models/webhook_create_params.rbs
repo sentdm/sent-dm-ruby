@@ -12,7 +12,6 @@ module Sentdm
         sandbox: bool,
         sender_profile: Sentdm::WebhookSenderProfileConfig?,
         timeout_seconds: Integer,
-        webhook_version: Integer?,
         idempotency_key: String,
         x_profile_id: String
       }
@@ -56,8 +55,6 @@ module Sentdm
 
       def timeout_seconds=: (Integer) -> Integer
 
-      attr_accessor webhook_version: Integer?
-
       attr_reader idempotency_key: String?
 
       def idempotency_key=: (String) -> String
@@ -77,7 +74,6 @@ module Sentdm
         ?sandbox: bool,
         ?sender_profile: Sentdm::WebhookSenderProfileConfig?,
         ?timeout_seconds: Integer,
-        ?webhook_version: Integer?,
         ?idempotency_key: String,
         ?x_profile_id: String,
         ?request_options: Sentdm::request_opts
@@ -94,7 +90,6 @@ module Sentdm
         sandbox: bool,
         sender_profile: Sentdm::WebhookSenderProfileConfig?,
         timeout_seconds: Integer,
-        webhook_version: Integer?,
         idempotency_key: String,
         x_profile_id: String,
         request_options: Sentdm::RequestOptions

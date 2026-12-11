@@ -49,8 +49,7 @@ module Sentdm
       sig { params(is_inheritable: T::Boolean).void }
       attr_writer :is_inheritable
 
-      # Delivery retries. Applies to version 1 only: Svix retries a version 2 webhook on
-      # its own schedule.
+      # Accepted and ignored: Svix retries a webhook on its own schedule.
       sig { returns(T.nilable(Integer)) }
       attr_reader :retry_count
 
@@ -65,9 +64,8 @@ module Sentdm
       sig { params(sandbox: T::Boolean).void }
       attr_writer :sandbox
 
-      # Request-only: the events an organization webhook's sender profile clones
-      # receive, one clone per existing and future profile. A version 1 webhook's
-      # responses report it as WebhookSenderProfileV3Response.
+      # Request-only, accepted and ignored: the selection sender profile copies of a
+      # webhook once received.
       sig { returns(T.nilable(Sentdm::WebhookSenderProfileConfig)) }
       attr_reader :sender_profile
 
@@ -78,18 +76,12 @@ module Sentdm
       end
       attr_writer :sender_profile
 
-      # Delivery timeout. Applies to version 1 only.
+      # Accepted and ignored: the delivery timeout is Svix's.
       sig { returns(T.nilable(Integer)) }
       attr_reader :timeout_seconds
 
       sig { params(timeout_seconds: Integer).void }
       attr_writer :timeout_seconds
-
-      # Who delivers the webhook: 2, the default, is delivered by Svix and signed with
-      # the webhook-id, webhook-timestamp and webhook-signature headers; 1 is the older
-      # delivery, signed with the X-Webhook-\* headers, which will be retired.
-      sig { returns(T.nilable(Integer)) }
-      attr_accessor :webhook_version
 
       sig { returns(T.nilable(String)) }
       attr_reader :idempotency_key
@@ -115,7 +107,6 @@ module Sentdm
           sandbox: T::Boolean,
           sender_profile: T.nilable(Sentdm::WebhookSenderProfileConfig::OrHash),
           timeout_seconds: Integer,
-          webhook_version: T.nilable(Integer),
           idempotency_key: String,
           x_profile_id: String,
           request_options: Sentdm::RequestOptions::OrHash
@@ -136,22 +127,16 @@ module Sentdm
         # events about itself. Off by default: the organization's own events only. Only an
         # organization's version 2 webhook can set it.
         is_inheritable: nil,
-        # Delivery retries. Applies to version 1 only: Svix retries a version 2 webhook on
-        # its own schedule.
+        # Accepted and ignored: Svix retries a webhook on its own schedule.
         retry_count: nil,
         # Sandbox flag - when true, the operation is simulated without side effects Useful
         # for testing integrations without actual execution
         sandbox: nil,
-        # Request-only: the events an organization webhook's sender profile clones
-        # receive, one clone per existing and future profile. A version 1 webhook's
-        # responses report it as WebhookSenderProfileV3Response.
+        # Request-only, accepted and ignored: the selection sender profile copies of a
+        # webhook once received.
         sender_profile: nil,
-        # Delivery timeout. Applies to version 1 only.
+        # Accepted and ignored: the delivery timeout is Svix's.
         timeout_seconds: nil,
-        # Who delivers the webhook: 2, the default, is delivered by Svix and signed with
-        # the webhook-id, webhook-timestamp and webhook-signature headers; 1 is the older
-        # delivery, signed with the X-Webhook-\* headers, which will be retired.
-        webhook_version: nil,
         idempotency_key: nil,
         x_profile_id: nil,
         request_options: {}
@@ -171,7 +156,6 @@ module Sentdm
             sandbox: T::Boolean,
             sender_profile: T.nilable(Sentdm::WebhookSenderProfileConfig),
             timeout_seconds: Integer,
-            webhook_version: T.nilable(Integer),
             idempotency_key: String,
             x_profile_id: String,
             request_options: Sentdm::RequestOptions

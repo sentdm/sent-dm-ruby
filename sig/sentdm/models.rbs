@@ -365,8 +365,6 @@ module Sentdm
 
   class WebhookSecret = Sentdm::Models::WebhookSecret
 
-  class WebhookSenderProfile = Sentdm::Models::WebhookSenderProfile
-
   class WebhookSenderProfileConfig = Sentdm::Models::WebhookSenderProfileConfig
 
   class WebhooksList = Sentdm::Models::WebhooksList
