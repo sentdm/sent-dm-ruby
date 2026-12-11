@@ -17,11 +17,8 @@ module Sentdm
       sig { params(event_types: T::Array[String]).void }
       attr_writer :event_types
 
-      # The events a version 1 webhook's sender profile clones receive, as a response
-      # reports them.
-      #
-      # Its own type, field for field the same as the request's sender_profile. A
-      # response is not a request, whatever it carries.
+      # Deprecated: no longer returned. The events a version 1 webhook's sender profile
+      # copies received.
       sig do
         params(
           event_filters: T.nilable(T::Hash[Symbol, T::Array[String]]),

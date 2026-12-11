@@ -17,9 +17,8 @@ module Sentdm
       sig { params(event_types: T::Array[String]).void }
       attr_writer :event_types
 
-      # Request-only: the events an organization webhook's sender profile clones
-      # receive, one clone per existing and future profile. A version 1 webhook's
-      # responses report it as WebhookSenderProfileV3Response.
+      # Request-only, accepted and ignored: the selection sender profile copies of a
+      # webhook once received.
       sig do
         params(
           event_filters: T.nilable(T::Hash[Symbol, T::Array[String]]),

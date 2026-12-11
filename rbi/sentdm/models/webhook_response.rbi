@@ -19,8 +19,8 @@ module Sentdm
       sig { returns(T.nilable(String)) }
       attr_accessor :agent_id
 
-      # Failed attempts since the last success. Version 1 only: always 0 on a version 2
-      # webhook, whose deliveries are in its events (GET /v3/webhooks/{id}/events).
+      # Always 0: a webhook's deliveries are in its events (GET
+      # /v3/webhooks/{id}/events).
       sig { returns(T.nilable(Integer)) }
       attr_reader :consecutive_failures
 
@@ -69,21 +69,20 @@ module Sentdm
       attr_writer :is_active
 
       # Whether the webhook also receives its organization's sender profiles' events,
-      # and each profile sees it and reads the events about itself. Always false on a
-      # version 1 webhook.
+      # and each profile sees it and reads the events about itself.
       sig { returns(T.nilable(T::Boolean)) }
       attr_reader :is_inheritable
 
       sig { params(is_inheritable: T::Boolean).void }
       attr_writer :is_inheritable
 
-      # When the webhook was last attempted. Version 1 only: always null on a version 2
-      # webhook.
+      # Always null: a webhook's deliveries are in its events (GET
+      # /v3/webhooks/{id}/events).
       sig { returns(T.nilable(Time)) }
       attr_accessor :last_delivery_attempt_at
 
-      # When the webhook last received an event. Version 1 only: always null on a
-      # version 2 webhook.
+      # Always null: a webhook's deliveries are in its events (GET
+      # /v3/webhooks/{id}/events).
       sig { returns(T.nilable(Time)) }
       attr_accessor :last_successful_delivery_at
 
@@ -93,11 +92,8 @@ module Sentdm
       sig { params(retry_count: Integer).void }
       attr_writer :retry_count
 
-      # The events a version 1 webhook's sender profile clones receive, as a response
-      # reports them.
-      #
-      # Its own type, field for field the same as the request's sender_profile. A
-      # response is not a request, whatever it carries.
+      # Deprecated: no longer returned. The events a version 1 webhook's sender profile
+      # copies received.
       sig { returns(T.nilable(Sentdm::WebhookSenderProfile)) }
       attr_reader :sender_profile
 
@@ -120,8 +116,7 @@ module Sentdm
       sig { returns(T.nilable(Time)) }
       attr_accessor :updated_at
 
-      # Who delivers the webhook: 1 the older delivery, which will be retired, or 2
-      # Svix. A webhook is created as version 2 unless the request asks for 1.
+      # Always 2: Svix delivers the webhook.
       sig { returns(T.nilable(Integer)) }
       attr_reader :webhook_version
 
@@ -156,8 +151,8 @@ module Sentdm
         # The Sent agent whose events alone this webhook receives; absent on a webhook of
         # the whole account.
         agent_id: nil,
-        # Failed attempts since the last success. Version 1 only: always 0 on a version 2
-        # webhook, whose deliveries are in its events (GET /v3/webhooks/{id}/events).
+        # Always 0: a webhook's deliveries are in its events (GET
+        # /v3/webhooks/{id}/events).
         consecutive_failures: nil,
         created_at: nil,
         # Which customer owns this — the key's own, or the profile named in x-profile-id.
@@ -169,27 +164,22 @@ module Sentdm
         event_types: nil,
         is_active: nil,
         # Whether the webhook also receives its organization's sender profiles' events,
-        # and each profile sees it and reads the events about itself. Always false on a
-        # version 1 webhook.
+        # and each profile sees it and reads the events about itself.
         is_inheritable: nil,
-        # When the webhook was last attempted. Version 1 only: always null on a version 2
-        # webhook.
+        # Always null: a webhook's deliveries are in its events (GET
+        # /v3/webhooks/{id}/events).
         last_delivery_attempt_at: nil,
-        # When the webhook last received an event. Version 1 only: always null on a
-        # version 2 webhook.
+        # Always null: a webhook's deliveries are in its events (GET
+        # /v3/webhooks/{id}/events).
         last_successful_delivery_at: nil,
         retry_count: nil,
-        # The events a version 1 webhook's sender profile clones receive, as a response
-        # reports them.
-        #
-        # Its own type, field for field the same as the request's sender_profile. A
-        # response is not a request, whatever it carries.
+        # Deprecated: no longer returned. The events a version 1 webhook's sender profile
+        # copies received.
         sender_profile: nil,
         signing_secret: nil,
         timeout_seconds: nil,
         updated_at: nil,
-        # Who delivers the webhook: 1 the older delivery, which will be retired, or 2
-        # Svix. A webhook is created as version 2 unless the request asks for 1.
+        # Always 2: Svix delivers the webhook.
         webhook_version: nil
       )
       end
