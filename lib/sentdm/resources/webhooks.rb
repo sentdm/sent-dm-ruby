@@ -45,7 +45,7 @@ module Sentdm
       #
       # @param timeout_seconds [Integer] Body param: Accepted and ignored: the delivery timeout is Svix's.
       #
-      # @param webhook_version [Integer, nil] Body param: Deprecated and ignored: every webhook is version 2, delivered by Svi
+      # @param webhook_version [Integer, nil] Body param: Deprecated and ignored: every webhook is version 2.
       #
       # @param idempotency_key [String] Header param: Unique key to ensure idempotent request processing. Must be 1-255
       #

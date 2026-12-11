@@ -83,7 +83,7 @@ module Sentdm
       sig { params(timeout_seconds: Integer).void }
       attr_writer :timeout_seconds
 
-      # Deprecated and ignored: every webhook is version 2, delivered by Svix.
+      # Deprecated and ignored: every webhook is version 2.
       sig { returns(T.nilable(Integer)) }
       attr_accessor :webhook_version
 
@@ -142,7 +142,7 @@ module Sentdm
         sender_profile: nil,
         # Accepted and ignored: the delivery timeout is Svix's.
         timeout_seconds: nil,
-        # Deprecated and ignored: every webhook is version 2, delivered by Svix.
+        # Deprecated and ignored: every webhook is version 2.
         webhook_version: nil,
         idempotency_key: nil,
         x_profile_id: nil,

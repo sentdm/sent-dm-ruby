@@ -66,8 +66,7 @@ module Sentdm
         sender_profile: nil,
         # Body param: Accepted and ignored: the delivery timeout is Svix's.
         timeout_seconds: nil,
-        # Body param: Deprecated and ignored: every webhook is version 2, delivered by
-        # Svix.
+        # Body param: Deprecated and ignored: every webhook is version 2.
         webhook_version: nil,
         # Header param: Unique key to ensure idempotent request processing. Must be 1-255
         # alphanumeric characters, hyphens, or underscores. Responses are cached for 24
