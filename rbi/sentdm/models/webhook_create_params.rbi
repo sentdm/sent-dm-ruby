@@ -49,7 +49,7 @@ module Sentdm
       sig { params(is_inheritable: T::Boolean).void }
       attr_writer :is_inheritable
 
-      # Accepted and ignored: Svix retries a webhook on its own schedule.
+      # Accepted and ignored: a webhook is retried on a fixed schedule.
       sig { returns(T.nilable(Integer)) }
       attr_reader :retry_count
 
@@ -76,7 +76,7 @@ module Sentdm
       end
       attr_writer :sender_profile
 
-      # Accepted and ignored: the delivery timeout is Svix's.
+      # Accepted and ignored: the delivery timeout is fixed.
       sig { returns(T.nilable(Integer)) }
       attr_reader :timeout_seconds
 
@@ -132,7 +132,7 @@ module Sentdm
         # events about itself. Off by default: the organization's own events only. Only an
         # organization's version 2 webhook can set it.
         is_inheritable: nil,
-        # Accepted and ignored: Svix retries a webhook on its own schedule.
+        # Accepted and ignored: a webhook is retried on a fixed schedule.
         retry_count: nil,
         # Sandbox flag - when true, the operation is simulated without side effects Useful
         # for testing integrations without actual execution
@@ -140,7 +140,7 @@ module Sentdm
         # Request-only, accepted and ignored: the selection sender profile copies of a
         # webhook once received.
         sender_profile: nil,
-        # Accepted and ignored: the delivery timeout is Svix's.
+        # Accepted and ignored: the delivery timeout is fixed.
         timeout_seconds: nil,
         # Deprecated and ignored: every webhook is version 2.
         webhook_version: nil,

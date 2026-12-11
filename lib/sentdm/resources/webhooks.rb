@@ -17,10 +17,10 @@ module Sentdm
       # Some parameter documentations has been truncated, see
       # {Sentdm::Models::WebhookCreateParams} for more details.
       #
-      # Creates a new webhook endpoint for the authenticated customer. Svix delivers it,
-      # signed with the webhook-id, webhook-timestamp and webhook-signature headers, and
-      # retries it on its own schedule. sender_profile, retry_count and timeout_seconds
-      # are accepted and ignored; an organization's webhook reaches its sender profiles
+      # Creates a new webhook endpoint for the authenticated customer. Deliveries are
+      # signed with the webhook-id, webhook-timestamp and webhook-signature headers and
+      # retried on a fixed schedule. sender_profile, retry_count and timeout_seconds are
+      # accepted and ignored; an organization's webhook reaches its sender profiles
       # through is_inheritable.
       #
       # @overload create(agent_id: nil, display_name: nil, endpoint_url: nil, event_filters: nil, event_types: nil, is_inheritable: nil, retry_count: nil, sandbox: nil, sender_profile: nil, timeout_seconds: nil, webhook_version: nil, idempotency_key: nil, x_profile_id: nil, request_options: {})
@@ -37,13 +37,13 @@ module Sentdm
       #
       # @param is_inheritable [Boolean] Body param: Also delivers every sender profile's events to this webhook, at the
       #
-      # @param retry_count [Integer] Body param: Accepted and ignored: Svix retries a webhook on its own schedule.
+      # @param retry_count [Integer] Body param: Accepted and ignored: a webhook is retried on a fixed schedule.
       #
       # @param sandbox [Boolean] Body param: Sandbox flag - when true, the operation is simulated without side ef
       #
       # @param sender_profile [Sentdm::Models::WebhookSenderProfileConfig, nil] Body param: Request-only, accepted and ignored: the selection sender profile cop
       #
-      # @param timeout_seconds [Integer] Body param: Accepted and ignored: the delivery timeout is Svix's.
+      # @param timeout_seconds [Integer] Body param: Accepted and ignored: the delivery timeout is fixed.
       #
       # @param webhook_version [Integer, nil] Body param: Deprecated and ignored: every webhook is version 2.
       #
@@ -101,7 +101,8 @@ module Sentdm
       #
       # Updates an existing webhook for the authenticated customer. sender_profile,
       # retry_count and timeout_seconds are accepted and ignored: a webhook reaches
-      # sender profiles through is_inheritable, and Svix retries it on its own schedule.
+      # sender profiles through is_inheritable, and deliveries are retried on a fixed
+      # schedule.
       #
       # @overload update(id, display_name: nil, endpoint_url: nil, event_filters: nil, event_types: nil, is_inheritable: nil, retry_count: nil, sandbox: nil, sender_profile: nil, timeout_seconds: nil, idempotency_key: nil, x_profile_id: nil, request_options: {})
       #
@@ -320,8 +321,8 @@ module Sentdm
       #
       # Sends a test event to the specified webhook endpoint to verify connectivity. A
       # version 1 webhook is tested at once and the answer says whether it was
-      # delivered; a version 2 webhook's test is queued with Svix, which delivers it
-      # right after, and the answer says it was queued.
+      # delivered; a version 2 webhook's test is queued and delivered right after, and
+      # the answer says it was queued.
       #
       # @overload test_(id, event_type: nil, sandbox: nil, idempotency_key: nil, x_profile_id: nil, request_options: {})
       #
