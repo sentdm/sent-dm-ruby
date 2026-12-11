@@ -113,7 +113,7 @@ module Sentdm
       optional :updated_at, Time, nil?: true
 
       # @!attribute webhook_version
-      #   Always 2: Svix delivers the webhook.
+      #   Always 2.
       #
       #   @return [Integer, nil]
       optional :webhook_version, Integer
@@ -158,7 +158,7 @@ module Sentdm
       #
       #   @param updated_at [Time, nil]
       #
-      #   @param webhook_version [Integer] Always 2: Svix delivers the webhook.
+      #   @param webhook_version [Integer] Always 2.
     end
   end
 end
