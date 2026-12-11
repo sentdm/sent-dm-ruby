@@ -88,6 +88,15 @@ module Sentdm
       #   @return [Integer, nil]
       optional :retry_count, Integer
 
+      # @!attribute sender_profile
+      #   @deprecated
+      #
+      #   Deprecated: no longer returned. The events a version 1 webhook's sender profile
+      #   copies received.
+      #
+      #   @return [Sentdm::Models::WebhookSenderProfile, nil]
+      optional :sender_profile, -> { Sentdm::WebhookSenderProfile }, nil?: true
+
       # @!attribute signing_secret
       #
       #   @return [String, nil]
@@ -109,7 +118,7 @@ module Sentdm
       #   @return [Integer, nil]
       optional :webhook_version, Integer
 
-      # @!method initialize(id: nil, agent_id: nil, consecutive_failures: nil, created_at: nil, customer_id: nil, display_name: nil, endpoint_url: nil, event_filters: nil, event_types: nil, is_active: nil, is_inheritable: nil, last_delivery_attempt_at: nil, last_successful_delivery_at: nil, retry_count: nil, signing_secret: nil, timeout_seconds: nil, updated_at: nil, webhook_version: nil)
+      # @!method initialize(id: nil, agent_id: nil, consecutive_failures: nil, created_at: nil, customer_id: nil, display_name: nil, endpoint_url: nil, event_filters: nil, event_types: nil, is_active: nil, is_inheritable: nil, last_delivery_attempt_at: nil, last_successful_delivery_at: nil, retry_count: nil, sender_profile: nil, signing_secret: nil, timeout_seconds: nil, updated_at: nil, webhook_version: nil)
       #   Some parameter documentations has been truncated, see
       #   {Sentdm::Models::WebhookResponse} for more details.
       #
@@ -140,6 +149,8 @@ module Sentdm
       #   @param last_successful_delivery_at [Time, nil] Always null: a webhook's deliveries are in its events (GET /v3/webhooks/{id}/eve
       #
       #   @param retry_count [Integer]
+      #
+      #   @param sender_profile [Sentdm::Models::WebhookSenderProfile, nil] Deprecated: no longer returned. The events a version 1 webhook's sender profile
       #
       #   @param signing_secret [String, nil]
       #

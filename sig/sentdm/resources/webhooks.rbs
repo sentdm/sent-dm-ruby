@@ -12,6 +12,7 @@ module Sentdm
         ?sandbox: bool,
         ?sender_profile: Sentdm::WebhookSenderProfileConfig?,
         ?timeout_seconds: Integer,
+        ?webhook_version: Integer?,
         ?idempotency_key: String,
         ?x_profile_id: String,
         ?request_options: Sentdm::request_opts

@@ -83,6 +83,10 @@ module Sentdm
       sig { params(timeout_seconds: Integer).void }
       attr_writer :timeout_seconds
 
+      # Deprecated and ignored: every webhook is version 2, delivered by Svix.
+      sig { returns(T.nilable(Integer)) }
+      attr_accessor :webhook_version
+
       sig { returns(T.nilable(String)) }
       attr_reader :idempotency_key
 
@@ -107,6 +111,7 @@ module Sentdm
           sandbox: T::Boolean,
           sender_profile: T.nilable(Sentdm::WebhookSenderProfileConfig::OrHash),
           timeout_seconds: Integer,
+          webhook_version: T.nilable(Integer),
           idempotency_key: String,
           x_profile_id: String,
           request_options: Sentdm::RequestOptions::OrHash
@@ -137,6 +142,8 @@ module Sentdm
         sender_profile: nil,
         # Accepted and ignored: the delivery timeout is Svix's.
         timeout_seconds: nil,
+        # Deprecated and ignored: every webhook is version 2, delivered by Svix.
+        webhook_version: nil,
         idempotency_key: nil,
         x_profile_id: nil,
         request_options: {}
@@ -156,6 +163,7 @@ module Sentdm
             sandbox: T::Boolean,
             sender_profile: T.nilable(Sentdm::WebhookSenderProfileConfig),
             timeout_seconds: Integer,
+            webhook_version: T.nilable(Integer),
             idempotency_key: String,
             x_profile_id: String,
             request_options: Sentdm::RequestOptions

@@ -23,7 +23,7 @@ module Sentdm
       # are accepted and ignored; an organization's webhook reaches its sender profiles
       # through is_inheritable.
       #
-      # @overload create(agent_id: nil, display_name: nil, endpoint_url: nil, event_filters: nil, event_types: nil, is_inheritable: nil, retry_count: nil, sandbox: nil, sender_profile: nil, timeout_seconds: nil, idempotency_key: nil, x_profile_id: nil, request_options: {})
+      # @overload create(agent_id: nil, display_name: nil, endpoint_url: nil, event_filters: nil, event_types: nil, is_inheritable: nil, retry_count: nil, sandbox: nil, sender_profile: nil, timeout_seconds: nil, webhook_version: nil, idempotency_key: nil, x_profile_id: nil, request_options: {})
       #
       # @param agent_id [String, nil] Body param: One of your Sent agents: the webhook then receives only that agent's
       #
@@ -44,6 +44,8 @@ module Sentdm
       # @param sender_profile [Sentdm::Models::WebhookSenderProfileConfig, nil] Body param: Request-only, accepted and ignored: the selection sender profile cop
       #
       # @param timeout_seconds [Integer] Body param: Accepted and ignored: the delivery timeout is Svix's.
+      #
+      # @param webhook_version [Integer, nil] Body param: Deprecated and ignored: every webhook is version 2, delivered by Svi
       #
       # @param idempotency_key [String] Header param: Unique key to ensure idempotent request processing. Must be 1-255
       #

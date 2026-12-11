@@ -73,6 +73,14 @@ module Sentdm
       #   @return [Integer, nil]
       optional :timeout_seconds, Integer
 
+      # @!attribute webhook_version
+      #   @deprecated
+      #
+      #   Deprecated and ignored: every webhook is version 2, delivered by Svix.
+      #
+      #   @return [Integer, nil]
+      optional :webhook_version, Integer, nil?: true
+
       # @!attribute idempotency_key
       #
       #   @return [String, nil]
@@ -83,7 +91,7 @@ module Sentdm
       #   @return [String, nil]
       optional :x_profile_id, String
 
-      # @!method initialize(agent_id: nil, display_name: nil, endpoint_url: nil, event_filters: nil, event_types: nil, is_inheritable: nil, retry_count: nil, sandbox: nil, sender_profile: nil, timeout_seconds: nil, idempotency_key: nil, x_profile_id: nil, request_options: {})
+      # @!method initialize(agent_id: nil, display_name: nil, endpoint_url: nil, event_filters: nil, event_types: nil, is_inheritable: nil, retry_count: nil, sandbox: nil, sender_profile: nil, timeout_seconds: nil, webhook_version: nil, idempotency_key: nil, x_profile_id: nil, request_options: {})
       #   Some parameter documentations has been truncated, see
       #   {Sentdm::Models::WebhookCreateParams} for more details.
       #
@@ -106,6 +114,8 @@ module Sentdm
       #   @param sender_profile [Sentdm::Models::WebhookSenderProfileConfig, nil] Request-only, accepted and ignored: the selection sender profile copies of a web
       #
       #   @param timeout_seconds [Integer] Accepted and ignored: the delivery timeout is Svix's.
+      #
+      #   @param webhook_version [Integer, nil] Deprecated and ignored: every webhook is version 2, delivered by Svix.
       #
       #   @param idempotency_key [String]
       #

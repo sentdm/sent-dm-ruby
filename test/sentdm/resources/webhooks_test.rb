@@ -92,6 +92,7 @@ class Sentdm::Test::Resources::WebhooksTest < Sentdm::Test::ResourceTest
         last_delivery_attempt_at: Time | nil,
         last_successful_delivery_at: Time | nil,
         retry_count: Integer | nil,
+        sender_profile: Sentdm::WebhookSenderProfile | nil,
         signing_secret: String | nil,
         timeout_seconds: Integer | nil,
         updated_at: Time | nil,

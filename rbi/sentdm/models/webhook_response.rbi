@@ -92,6 +92,18 @@ module Sentdm
       sig { params(retry_count: Integer).void }
       attr_writer :retry_count
 
+      # Deprecated: no longer returned. The events a version 1 webhook's sender profile
+      # copies received.
+      sig { returns(T.nilable(Sentdm::WebhookSenderProfile)) }
+      attr_reader :sender_profile
+
+      sig do
+        params(
+          sender_profile: T.nilable(Sentdm::WebhookSenderProfile::OrHash)
+        ).void
+      end
+      attr_writer :sender_profile
+
       sig { returns(T.nilable(String)) }
       attr_accessor :signing_secret
 
@@ -127,6 +139,7 @@ module Sentdm
           last_delivery_attempt_at: T.nilable(Time),
           last_successful_delivery_at: T.nilable(Time),
           retry_count: Integer,
+          sender_profile: T.nilable(Sentdm::WebhookSenderProfile::OrHash),
           signing_secret: T.nilable(String),
           timeout_seconds: Integer,
           updated_at: T.nilable(Time),
@@ -160,6 +173,9 @@ module Sentdm
         # /v3/webhooks/{id}/events).
         last_successful_delivery_at: nil,
         retry_count: nil,
+        # Deprecated: no longer returned. The events a version 1 webhook's sender profile
+        # copies received.
+        sender_profile: nil,
         signing_secret: nil,
         timeout_seconds: nil,
         updated_at: nil,
@@ -185,6 +201,7 @@ module Sentdm
             last_delivery_attempt_at: T.nilable(Time),
             last_successful_delivery_at: T.nilable(Time),
             retry_count: Integer,
+            sender_profile: T.nilable(Sentdm::WebhookSenderProfile),
             signing_secret: T.nilable(String),
             timeout_seconds: Integer,
             updated_at: T.nilable(Time),

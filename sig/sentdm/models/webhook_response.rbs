@@ -16,6 +16,7 @@ module Sentdm
         last_delivery_attempt_at: Time?,
         last_successful_delivery_at: Time?,
         retry_count: Integer,
+        sender_profile: Sentdm::WebhookSenderProfile?,
         signing_secret: String?,
         timeout_seconds: Integer,
         updated_at: Time?,
@@ -71,6 +72,8 @@ module Sentdm
 
       def retry_count=: (Integer) -> Integer
 
+      attr_accessor sender_profile: Sentdm::WebhookSenderProfile?
+
       attr_accessor signing_secret: String?
 
       attr_reader timeout_seconds: Integer?
@@ -98,6 +101,7 @@ module Sentdm
         ?last_delivery_attempt_at: Time?,
         ?last_successful_delivery_at: Time?,
         ?retry_count: Integer,
+        ?sender_profile: Sentdm::WebhookSenderProfile?,
         ?signing_secret: String?,
         ?timeout_seconds: Integer,
         ?updated_at: Time?,
@@ -119,6 +123,7 @@ module Sentdm
         last_delivery_attempt_at: Time?,
         last_successful_delivery_at: Time?,
         retry_count: Integer,
+        sender_profile: Sentdm::WebhookSenderProfile?,
         signing_secret: String?,
         timeout_seconds: Integer,
         updated_at: Time?,

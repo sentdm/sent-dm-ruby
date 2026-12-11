@@ -381,6 +381,8 @@ module Sentdm
 
   WebhookSecret = Sentdm::Models::WebhookSecret
 
+  WebhookSenderProfile = Sentdm::Models::WebhookSenderProfile
+
   WebhookSenderProfileConfig = Sentdm::Models::WebhookSenderProfileConfig
 
   WebhooksList = Sentdm::Models::WebhooksList
