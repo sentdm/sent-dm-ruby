@@ -48,7 +48,7 @@ module Sentdm
       optional :is_inheritable, Sentdm::Internal::Type::Boolean
 
       # @!attribute retry_count
-      #   Accepted and ignored: Svix retries a webhook on its own schedule.
+      #   Accepted and ignored: a webhook is retried on a fixed schedule.
       #
       #   @return [Integer, nil]
       optional :retry_count, Integer
@@ -68,7 +68,7 @@ module Sentdm
       optional :sender_profile, -> { Sentdm::WebhookSenderProfileConfig }, nil?: true
 
       # @!attribute timeout_seconds
-      #   Accepted and ignored: the delivery timeout is Svix's.
+      #   Accepted and ignored: the delivery timeout is fixed.
       #
       #   @return [Integer, nil]
       optional :timeout_seconds, Integer
@@ -76,7 +76,7 @@ module Sentdm
       # @!attribute webhook_version
       #   @deprecated
       #
-      #   Deprecated and ignored: every webhook is version 2, delivered by Svix.
+      #   Deprecated and ignored: every webhook is version 2.
       #
       #   @return [Integer, nil]
       optional :webhook_version, Integer, nil?: true
@@ -107,15 +107,15 @@ module Sentdm
       #
       #   @param is_inheritable [Boolean] Also delivers every sender profile's events to this webhook, at the same URL and
       #
-      #   @param retry_count [Integer] Accepted and ignored: Svix retries a webhook on its own schedule.
+      #   @param retry_count [Integer] Accepted and ignored: a webhook is retried on a fixed schedule.
       #
       #   @param sandbox [Boolean] Sandbox flag - when true, the operation is simulated without side effects
       #
       #   @param sender_profile [Sentdm::Models::WebhookSenderProfileConfig, nil] Request-only, accepted and ignored: the selection sender profile copies of a web
       #
-      #   @param timeout_seconds [Integer] Accepted and ignored: the delivery timeout is Svix's.
+      #   @param timeout_seconds [Integer] Accepted and ignored: the delivery timeout is fixed.
       #
-      #   @param webhook_version [Integer, nil] Deprecated and ignored: every webhook is version 2, delivered by Svix.
+      #   @param webhook_version [Integer, nil] Deprecated and ignored: every webhook is version 2.
       #
       #   @param idempotency_key [String]
       #

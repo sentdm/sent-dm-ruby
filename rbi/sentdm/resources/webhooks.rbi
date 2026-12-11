@@ -14,10 +14,10 @@ module Sentdm
     # tried to deliver and what your endpoint answered — which is the first place to
     # look when something appears to be missing.
     class Webhooks
-      # Creates a new webhook endpoint for the authenticated customer. Svix delivers it,
-      # signed with the webhook-id, webhook-timestamp and webhook-signature headers, and
-      # retries it on its own schedule. sender_profile, retry_count and timeout_seconds
-      # are accepted and ignored; an organization's webhook reaches its sender profiles
+      # Creates a new webhook endpoint for the authenticated customer. Deliveries are
+      # signed with the webhook-id, webhook-timestamp and webhook-signature headers and
+      # retried on a fixed schedule. sender_profile, retry_count and timeout_seconds are
+      # accepted and ignored; an organization's webhook reaches its sender profiles
       # through is_inheritable.
       sig do
         params(
@@ -56,7 +56,7 @@ module Sentdm
         # and read the events about itself. Off by default: the organization's own events
         # only. Only an organization's version 2 webhook can set it.
         is_inheritable: nil,
-        # Body param: Accepted and ignored: Svix retries a webhook on its own schedule.
+        # Body param: Accepted and ignored: a webhook is retried on a fixed schedule.
         retry_count: nil,
         # Body param: Sandbox flag - when true, the operation is simulated without side
         # effects Useful for testing integrations without actual execution
@@ -64,10 +64,9 @@ module Sentdm
         # Body param: Request-only, accepted and ignored: the selection sender profile
         # copies of a webhook once received.
         sender_profile: nil,
-        # Body param: Accepted and ignored: the delivery timeout is Svix's.
+        # Body param: Accepted and ignored: the delivery timeout is fixed.
         timeout_seconds: nil,
-        # Body param: Deprecated and ignored: every webhook is version 2, delivered by
-        # Svix.
+        # Body param: Deprecated and ignored: every webhook is version 2.
         webhook_version: nil,
         # Header param: Unique key to ensure idempotent request processing. Must be 1-255
         # alphanumeric characters, hyphens, or underscores. Responses are cached for 24
@@ -100,7 +99,8 @@ module Sentdm
 
       # Updates an existing webhook for the authenticated customer. sender_profile,
       # retry_count and timeout_seconds are accepted and ignored: a webhook reaches
-      # sender profiles through is_inheritable, and Svix retries it on its own schedule.
+      # sender profiles through is_inheritable, and deliveries are retried on a fixed
+      # schedule.
       sig do
         params(
           id: String,
@@ -283,8 +283,8 @@ module Sentdm
 
       # Sends a test event to the specified webhook endpoint to verify connectivity. A
       # version 1 webhook is tested at once and the answer says whether it was
-      # delivered; a version 2 webhook's test is queued with Svix, which delivers it
-      # right after, and the answer says it was queued.
+      # delivered; a version 2 webhook's test is queued and delivered right after, and
+      # the answer says it was queued.
       sig do
         params(
           id: String,
