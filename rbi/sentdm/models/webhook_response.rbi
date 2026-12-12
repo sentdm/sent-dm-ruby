@@ -116,7 +116,7 @@ module Sentdm
       sig { returns(T.nilable(Time)) }
       attr_accessor :updated_at
 
-      # Always 2: Svix delivers the webhook.
+      # Always 2.
       sig { returns(T.nilable(Integer)) }
       attr_reader :webhook_version
 
@@ -179,7 +179,7 @@ module Sentdm
         signing_secret: nil,
         timeout_seconds: nil,
         updated_at: nil,
-        # Always 2: Svix delivers the webhook.
+        # Always 2.
         webhook_version: nil
       )
       end
