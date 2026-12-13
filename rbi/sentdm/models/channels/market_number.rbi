@@ -16,6 +16,11 @@ module Sentdm
         sig { returns(T.nilable(String)) }
         attr_accessor :campaign_id
 
+        # The sender row's UUID, usable in agent channels.sender_ids; null while still
+        # owed.
+        sig { returns(T.nilable(String)) }
+        attr_accessor :sender_id
+
         # The number, or the sender id; null until it is assigned.
         sig { returns(T.nilable(String)) }
         attr_accessor :sender_value
@@ -36,6 +41,7 @@ module Sentdm
           params(
             area_code: T.nilable(String),
             campaign_id: T.nilable(String),
+            sender_id: T.nilable(String),
             sender_value: T.nilable(String),
             status: T.nilable(String),
             type: String
@@ -45,6 +51,9 @@ module Sentdm
           area_code: nil,
           # The campaign the number belongs to (US TEN_DLC); null otherwise.
           campaign_id: nil,
+          # The sender row's UUID, usable in agent channels.sender_ids; null while still
+          # owed.
+          sender_id: nil,
           # The number, or the sender id; null until it is assigned.
           sender_value: nil,
           # ACTIVE, PROVISIONING or INACTIVE.
@@ -59,6 +68,7 @@ module Sentdm
             {
               area_code: T.nilable(String),
               campaign_id: T.nilable(String),
+              sender_id: T.nilable(String),
               sender_value: T.nilable(String),
               status: T.nilable(String),
               type: String
