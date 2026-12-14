@@ -103,9 +103,10 @@ module Sentdm
           # a party listed here.
           transfer_targets: nil,
           # Body param: Where the gateway connects to the agent for each call: an absolute
-          # wss:// URL on a public host, at most 2,048 characters. The handshake is signed
-          # with the agent's signing_secret. Leave it out and the agent dials in instead,
-          # connecting to the gateway with your API key.
+          # wss:// URL on a public host, at most 2,048 characters. The host is looked up
+          # when the agent is saved and must resolve to a public address. The handshake is
+          # signed with the agent's signing_secret. Leave it out and the agent dials in
+          # instead, connecting to the gateway with your API key.
           websocket_url: nil,
           # Header param: Unique key to ensure idempotent request processing. Must be 1-255
           # alphanumeric characters, hyphens, or underscores. Responses are cached for 24
