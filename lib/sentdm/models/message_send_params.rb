@@ -7,6 +7,20 @@ module Sentdm
       extend Sentdm::Internal::Type::RequestParameters::Converter
       include Sentdm::Internal::Type::RequestParameters
 
+      # @!attribute agent_id
+      #   Optional Sent Agent ID to hand this conversation off to. The agent must belong
+      #   to your account and must not be stopped or archived. Each recipient is enrolled
+      #   with the agent asynchronously once their message is accepted by the provider
+      #   (SENT), including when a scheduled message is released, and the agent's
+      #   configured mode governs routing and wakes. Cancelled, blocked, or failed sends
+      #   (including carrier failures received before enrollment runs) are not enrolled,
+      #   and a carrier failure arriving after enrollment ends the newly created instance
+      #   if no turn has started yet. Transactional sends with agent_id do not count
+      #   against the agent's spend cap or billing.
+      #
+      #   @return [String, nil]
+      optional :agent_id, String, nil?: true
+
       # @!attribute channel
       #   Channels to broadcast on, e.g. ["whatsapp", "sms"]. Each channel produces a
       #   separate message per recipient. "sent" = auto-detect. Defaults to ["sent"]
@@ -127,9 +141,11 @@ module Sentdm
       #   @return [String, nil]
       optional :x_profile_id, String
 
-      # @!method initialize(channel: nil, channels: nil, media_urls: nil, sandbox: nil, scheduled_at: nil, subject: nil, template: nil, text: nil, to: nil, idempotency_key: nil, x_profile_id: nil, request_options: {})
+      # @!method initialize(agent_id: nil, channel: nil, channels: nil, media_urls: nil, sandbox: nil, scheduled_at: nil, subject: nil, template: nil, text: nil, to: nil, idempotency_key: nil, x_profile_id: nil, request_options: {})
       #   Some parameter documentations has been truncated, see
       #   {Sentdm::Models::MessageSendParams} for more details.
+      #
+      #   @param agent_id [String, nil] Optional Sent Agent ID to hand this conversation off to. The agent must belong t
       #
       #   @param channel [Array<String>, nil] Channels to broadcast on, e.g. ["whatsapp", "sms"].
       #
