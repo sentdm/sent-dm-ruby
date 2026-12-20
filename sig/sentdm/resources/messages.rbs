@@ -30,6 +30,7 @@ module Sentdm
       ) -> Sentdm::APIResponseOfMessage
 
       def send_: (
+        ?agent_id: String?,
         ?channel: ::Array[String]?,
         ?channels: ::Hash[Symbol, ::Array[Sentdm::MessageChannelOptions]]?,
         ?media_urls: ::Array[String]?,
