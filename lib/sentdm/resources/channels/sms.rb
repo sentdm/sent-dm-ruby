@@ -180,7 +180,7 @@ module Sentdm
         #
         # @param compliance [Sentdm::Models::Channels::MarketCompliance] Body param: The compliance values a market registers with. `brand` and `campaign
         #
-        # @param country [String] Body param: ISO 3166-1 alpha-2 country.
+        # @param country [String] Body param: ISO 3166-1 alpha-2 country the sender operates in. Required on `POST
         #
         # @param numbers [Array<Sentdm::Models::Channels::SMSNumberRequest>, nil] Body param: The numbers to assign, one entry per area code, e.g.
         #

@@ -61,7 +61,9 @@ module Sentdm
         end
         attr_writer :compliance
 
-        # ISO 3166-1 alpha-2 country.
+        # ISO 3166-1 alpha-2 country the sender operates in. Required on
+        # `POST /v3/channels/sms`. On `POST /v3/channels/{channel}/{country}/{type}` the
+        # market is the path, and the path's country is used over this one.
         sig { returns(T.nilable(String)) }
         attr_reader :country
 
@@ -163,7 +165,9 @@ module Sentdm
           # US `TEN_DLC`; other markets use keys from their own requirements for answers.
           # Upload files separately.
           compliance: nil,
-          # ISO 3166-1 alpha-2 country.
+          # ISO 3166-1 alpha-2 country the sender operates in. Required on
+          # `POST /v3/channels/sms`. On `POST /v3/channels/{channel}/{country}/{type}` the
+          # market is the path, and the path's country is used over this one.
           country: nil,
           # The numbers to assign, one entry per area code, e.g. [{"area_code": "212",
           # "quantity": 2}, {"area_code": "415"}, {"quantity": 1}]: two numbers in 212, one

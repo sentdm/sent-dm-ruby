@@ -6,7 +6,8 @@ module Sentdm
           channel: String,
           country: String,
           type: String,
-          body: Sentdm::Channels::MarketUpdateParams::Body,
+          compliance: Sentdm::Channels::MarketCompliance,
+          sandbox: bool,
           idempotency_key: String,
           x_profile_id: String
         }
@@ -22,7 +23,15 @@ module Sentdm
 
         attr_accessor type: String
 
-        attr_accessor body: Sentdm::Channels::MarketUpdateParams::Body
+        attr_reader compliance: Sentdm::Channels::MarketCompliance?
+
+        def compliance=: (
+          Sentdm::Channels::MarketCompliance
+        ) -> Sentdm::Channels::MarketCompliance
+
+        attr_reader sandbox: bool?
+
+        def sandbox=: (bool) -> bool
 
         attr_reader idempotency_key: String?
 
@@ -36,7 +45,8 @@ module Sentdm
           channel: String,
           country: String,
           type: String,
-          body: Sentdm::Channels::MarketUpdateParams::Body,
+          ?compliance: Sentdm::Channels::MarketCompliance,
+          ?sandbox: bool,
           ?idempotency_key: String,
           ?x_profile_id: String,
           ?request_options: Sentdm::request_opts
@@ -46,36 +56,12 @@ module Sentdm
           channel: String,
           country: String,
           type: String,
-          body: Sentdm::Channels::MarketUpdateParams::Body,
+          compliance: Sentdm::Channels::MarketCompliance,
+          sandbox: bool,
           idempotency_key: String,
           x_profile_id: String,
           request_options: Sentdm::RequestOptions
         }
-
-        type body =
-          { compliance: Sentdm::Channels::MarketCompliance, sandbox: bool }
-
-        class Body < Sentdm::Internal::Type::BaseModel
-          attr_reader compliance: Sentdm::Channels::MarketCompliance?
-
-          def compliance=: (
-            Sentdm::Channels::MarketCompliance
-          ) -> Sentdm::Channels::MarketCompliance
-
-          attr_reader sandbox: bool?
-
-          def sandbox=: (bool) -> bool
-
-          def initialize: (
-            ?compliance: Sentdm::Channels::MarketCompliance,
-            ?sandbox: bool
-          ) -> void
-
-          def to_hash: -> {
-            compliance: Sentdm::Channels::MarketCompliance,
-            sandbox: bool
-          }
-        end
       end
     end
   end

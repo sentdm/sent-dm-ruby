@@ -14,7 +14,8 @@ module Sentdm
           String `type`,
           channel: String,
           country: String,
-          body: Sentdm::Channels::MarketUpdateParams::Body,
+          ?compliance: Sentdm::Channels::MarketCompliance,
+          ?sandbox: bool,
           ?idempotency_key: String,
           ?x_profile_id: String,
           ?request_options: Sentdm::request_opts

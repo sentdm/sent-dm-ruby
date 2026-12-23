@@ -23,15 +23,18 @@ module Sentdm
         #   @return [String]
         required :type, String
 
-        # @!attribute body
-        #   Base for v3 request DTOs. The API key is not bound here:
-        #   CustomerV3AuthenticationHandler reads it from the headers and endpoints read the
-        #   customer from the CustomerId claim. An endpoint that takes no input uses
-        #   FastEndpoints' EmptyRequest, because a request DTO with nothing to bind fails on
-        #   its first request.
+        # @!attribute compliance
+        #   The compliance values a market registers with. `brand` and `campaign` apply to
+        #   US `TEN_DLC`; other markets use keys from their own requirements for answers.
+        #   Upload files separately.
         #
-        #   @return [Sentdm::Models::Channels::MarketUpdateParams::Body]
-        required :body, -> { Sentdm::Channels::MarketUpdateParams::Body }
+        #   @return [Sentdm::Models::Channels::MarketCompliance, nil]
+        optional :compliance, -> { Sentdm::Channels::MarketCompliance }
+
+        # @!attribute sandbox
+        #
+        #   @return [Boolean, nil]
+        optional :sandbox, Sentdm::Internal::Type::Boolean
 
         # @!attribute idempotency_key
         #
@@ -43,7 +46,7 @@ module Sentdm
         #   @return [String, nil]
         optional :x_profile_id, String
 
-        # @!method initialize(channel:, country:, type:, body:, idempotency_key: nil, x_profile_id: nil, request_options: {})
+        # @!method initialize(channel:, country:, type:, compliance: nil, sandbox: nil, idempotency_key: nil, x_profile_id: nil, request_options: {})
         #   Some parameter documentations has been truncated, see
         #   {Sentdm::Models::Channels::MarketUpdateParams} for more details.
         #
@@ -53,42 +56,15 @@ module Sentdm
         #
         #   @param type [String]
         #
-        #   @param body [Sentdm::Models::Channels::MarketUpdateParams::Body] Base for v3 request DTOs. The API key is not bound here: CustomerV3Authenticatio
+        #   @param compliance [Sentdm::Models::Channels::MarketCompliance] The compliance values a market registers with. `brand` and `campaign` apply to U
+        #
+        #   @param sandbox [Boolean]
         #
         #   @param idempotency_key [String]
         #
         #   @param x_profile_id [String]
         #
         #   @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}]
-
-        class Body < Sentdm::Internal::Type::BaseModel
-          # @!attribute compliance
-          #   The compliance values a market registers with. `brand` and `campaign` apply to
-          #   US `TEN_DLC`; other markets use keys from their own requirements for answers.
-          #   Upload files separately.
-          #
-          #   @return [Sentdm::Models::Channels::MarketCompliance, nil]
-          optional :compliance, -> { Sentdm::Channels::MarketCompliance }
-
-          # @!attribute sandbox
-          #
-          #   @return [Boolean, nil]
-          optional :sandbox, Sentdm::Internal::Type::Boolean
-
-          # @!method initialize(compliance: nil, sandbox: nil)
-          #   Some parameter documentations has been truncated, see
-          #   {Sentdm::Models::Channels::MarketUpdateParams::Body} for more details.
-          #
-          #   Base for v3 request DTOs. The API key is not bound here:
-          #   CustomerV3AuthenticationHandler reads it from the headers and endpoints read the
-          #   customer from the CustomerId claim. An endpoint that takes no input uses
-          #   FastEndpoints' EmptyRequest, because a request DTO with nothing to bind fails on
-          #   its first request.
-          #
-          #   @param compliance [Sentdm::Models::Channels::MarketCompliance] The compliance values a market registers with. `brand` and `campaign` apply to U
-          #
-          #   @param sandbox [Boolean]
-        end
       end
     end
   end

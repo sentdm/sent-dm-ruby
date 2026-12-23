@@ -25,7 +25,7 @@ class Sentdm::Test::Resources::Channels::MarketsTest < Sentdm::Test::ResourceTes
   def test_update_required_params
     skip("Mock server tests are disabled")
 
-    response = @sent.channels.markets.update("TEN_DLC", channel: "sms", country: "US", body: {})
+    response = @sent.channels.markets.update("TEN_DLC", channel: "sms", country: "US")
 
     assert_pattern do
       response => Sentdm::Channels::APIResponseOfChannelMarket

@@ -181,7 +181,8 @@ module Sentdm
             type: String,
             channel: String,
             country: String,
-            body: Sentdm::Channels::MarketUpdateParams::Body::OrHash,
+            compliance: Sentdm::Channels::MarketCompliance::OrHash,
+            sandbox: T::Boolean,
             idempotency_key: String,
             x_profile_id: String,
             request_options: Sentdm::RequestOptions::OrHash
@@ -195,12 +196,12 @@ module Sentdm
           channel:,
           # Path param: Use a two-letter ISO 3166-1 country code.
           country:,
-          # Body param: Base for v3 request DTOs. The API key is not bound here:
-          # CustomerV3AuthenticationHandler reads it from the headers and endpoints read the
-          # customer from the CustomerId claim. An endpoint that takes no input uses
-          # FastEndpoints' EmptyRequest, because a request DTO with nothing to bind fails on
-          # its first request.
-          body:,
+          # Body param: The compliance values a market registers with. `brand` and
+          # `campaign` apply to US `TEN_DLC`; other markets use keys from their own
+          # requirements for answers. Upload files separately.
+          compliance: nil,
+          # Body param
+          sandbox: nil,
           # Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
           # hyphens or underscores (ASCII recommended; the server also accepts Unicode
           # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.

@@ -194,7 +194,7 @@ module Sentdm
         # Nothing is submitted to a regime here. Send `x-profile-id` with an organization
         # key to write one of your profiles' markets.
         #
-        # @overload update(type, channel:, country:, body:, idempotency_key: nil, x_profile_id: nil, request_options: {})
+        # @overload update(type, channel:, country:, compliance: nil, sandbox: nil, idempotency_key: nil, x_profile_id: nil, request_options: {})
         #
         # @param type [String] Path param: Sender type, case-insensitive: LOCAL, TOLL_FREE, SHORT_CODE, ALPHANU
         #
@@ -202,7 +202,9 @@ module Sentdm
         #
         # @param country [String] Path param: Use a two-letter ISO 3166-1 country code.
         #
-        # @param body [Sentdm::Models::Channels::MarketUpdateParams::Body] Body param: Base for v3 request DTOs. The API key is not bound here: CustomerV3A
+        # @param compliance [Sentdm::Models::Channels::MarketCompliance] Body param: The compliance values a market registers with. `brand` and `campaign
+        #
+        # @param sandbox [Boolean] Body param
         #
         # @param idempotency_key [String] Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
         #
@@ -223,14 +225,12 @@ module Sentdm
             parsed.delete(:country) do
               raise ArgumentError.new("missing required path argument #{_1}")
             end
+          header_params = {idempotency_key: "idempotency-key", x_profile_id: "x-profile-id"}
           @client.request(
             method: :patch,
             path: ["v3/channels/%1$s/%2$s/%3$s", channel, country, type],
-            headers: parsed.except(:body).transform_keys(
-              idempotency_key: "idempotency-key",
-              x_profile_id: "x-profile-id"
-            ),
-            body: parsed[:body],
+            headers: parsed.slice(*header_params.keys).transform_keys(header_params),
+            body: parsed.except(*header_params.keys),
             model: Sentdm::Channels::APIResponseOfChannelMarket,
             options: options
           )

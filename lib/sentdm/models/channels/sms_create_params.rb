@@ -59,7 +59,9 @@ module Sentdm
         optional :compliance, -> { Sentdm::Channels::MarketCompliance }
 
         # @!attribute country
-        #   ISO 3166-1 alpha-2 country.
+        #   ISO 3166-1 alpha-2 country the sender operates in. Required on
+        #   `POST /v3/channels/sms`. On `POST /v3/channels/{channel}/{country}/{type}` the
+        #   market is the path, and the path's country is used over this one.
         #
         #   @return [String, nil]
         optional :country, String
@@ -119,7 +121,7 @@ module Sentdm
         #
         #   @param compliance [Sentdm::Models::Channels::MarketCompliance] The compliance values a market registers with. `brand` and `campaign` apply to U
         #
-        #   @param country [String] ISO 3166-1 alpha-2 country.
+        #   @param country [String] ISO 3166-1 alpha-2 country the sender operates in. Required on `POST /v3/channel
         #
         #   @param numbers [Array<Sentdm::Models::Channels::SMSNumberRequest>, nil] The numbers to assign, one entry per area code, e.g.
         #

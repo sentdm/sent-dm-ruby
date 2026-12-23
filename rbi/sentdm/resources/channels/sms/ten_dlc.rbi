@@ -70,22 +70,73 @@ module Sentdm
           # with `202`.
           sig do
             params(
-              body:
-                Sentdm::Channels::SMS::TenDlcAddCampaignParams::Body::OrHash,
+              description: String,
+              help_keywords: String,
+              help_message: String,
+              message_flow: String,
+              opt_in_keywords: String,
+              opt_in_message: String,
+              opt_out_keywords: String,
+              opt_out_message: String,
+              privacy_policy_link: String,
+              terms_and_conditions_link: String,
+              use_cases:
+                T::Array[Sentdm::Channels::SMS::TenDlcCampaignUseCase::OrHash],
+              volume: String,
               idempotency_key: String,
+              sandbox: T::Boolean,
               x_profile_id: String,
               request_options: Sentdm::RequestOptions::OrHash
             ).returns(Sentdm::Channels::APIResponseOfChannelMarket)
           end
           def add_campaign(
-            # Body param: The campaign's fields, at the top level. Reuse an `Idempotency-Key`
-            # on identical retries to replay a stored success.
-            body:,
+            # Body param: What this programme sends. TCR description: what recipients will get
+            # and why, in a sentence. The only one of these TCR takes verbatim as a
+            # description of the programme, which is why it is asked for rather than derived
+            # from the customer's name.
+            description:,
+            # Body param: Help keywords. TCR helpKeywords, comma separated, e.g. HELP,INFO.
+            help_keywords:,
+            # Body param: Help reply. TCR helpMessage. Its presence is what sets
+            # subscriberHelp.
+            help_message:,
+            # Body param: Consent narrative. TCR messageFlow: how recipients opt in, in prose.
+            # Under 40 characters is refused, and carriers reject vague descriptions — say
+            # where opt-in happens, that the box is unchecked by default, and that consent is
+            # not a condition of purchase.
+            message_flow:,
+            # Body param: Opt-in keywords. TCR optinKeywords, comma separated, e.g. START,YES.
+            opt_in_keywords:,
+            # Body param: Opt-in confirmation. TCR optinMessage. Should state message
+            # frequency and that rates may apply. Its presence is what sets subscriberOptin.
+            opt_in_message:,
+            # Body param: Opt-out keywords. TCR optoutKeywords, comma separated. STOP, END,
+            # CANCEL, UNSUBSCRIBE and QUIT are honoured regardless of what is declared.
+            opt_out_keywords:,
+            # Body param: Opt-out confirmation. TCR optoutMessage. Its presence is what sets
+            # subscriberOptout.
+            opt_out_message:,
+            # Body param: Privacy policy URL. TCR privacyPolicyLink.
+            privacy_policy_link:,
+            # Body param: Terms and conditions URL. TCR termsAndConditionsLink.
+            terms_and_conditions_link:,
+            # Body param: Use cases. What the campaign sends, and an example of each. One to
+            # five entries; how they register is decided by volume, never declared.
+            use_cases:,
+            # Body param: Expected monthly volume. Required when submitting a campaign. Omit
+            # on a partial update to keep the stored value. A whole number of messages, e.g.
+            # 1000 or 10000. Decides how the campaign registers and which fee tier applies:
+            # below the low-volume threshold it registers as LOW_VOLUME with sub-use-cases,
+            # above it as a single use case or MIXED.
+            volume:,
             # Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
             # hyphens or underscores (ASCII recommended; the server also accepts Unicode
             # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
             # Eligible stored successes replay for 24 hours; see Idempotency.
             idempotency_key:,
+            # Body param: Set to true to simulate this change. Validation can read live data.
+            # Rate limits and replay handling still apply.
+            sandbox: nil,
             # Header param: An organization can select one of its profiles. The caller's own
             # UUID leaves scope unchanged. A profile key cannot select another account.
             x_profile_id: nil,
@@ -150,8 +201,20 @@ module Sentdm
           sig do
             params(
               campaign_id: String,
-              body:
-                Sentdm::Channels::SMS::TenDlcUpdateCampaignParams::Body::OrHash,
+              description: String,
+              help_keywords: String,
+              help_message: String,
+              message_flow: String,
+              opt_in_keywords: String,
+              opt_in_message: String,
+              opt_out_keywords: String,
+              opt_out_message: String,
+              privacy_policy_link: String,
+              sandbox: T::Boolean,
+              terms_and_conditions_link: String,
+              use_cases:
+                T::Array[Sentdm::Channels::SMS::TenDlcCampaignUseCase::OrHash],
+              volume: String,
               idempotency_key: String,
               x_profile_id: String,
               request_options: Sentdm::RequestOptions::OrHash
@@ -160,9 +223,48 @@ module Sentdm
           def update_campaign(
             # Path param: The campaign: its id in the market's compliance.campaigns.
             campaign_id,
-            # Body param: The fields to change, at the top level. Partial: a field left out
-            # keeps its value.
-            body:,
+            # Body param: What this programme sends. TCR description: what recipients will get
+            # and why, in a sentence. The only one of these TCR takes verbatim as a
+            # description of the programme, which is why it is asked for rather than derived
+            # from the customer's name.
+            description: nil,
+            # Body param: Help keywords. TCR helpKeywords, comma separated, e.g. HELP,INFO.
+            help_keywords: nil,
+            # Body param: Help reply. TCR helpMessage. Its presence is what sets
+            # subscriberHelp.
+            help_message: nil,
+            # Body param: Consent narrative. TCR messageFlow: how recipients opt in, in prose.
+            # Under 40 characters is refused, and carriers reject vague descriptions — say
+            # where opt-in happens, that the box is unchecked by default, and that consent is
+            # not a condition of purchase.
+            message_flow: nil,
+            # Body param: Opt-in keywords. TCR optinKeywords, comma separated, e.g. START,YES.
+            opt_in_keywords: nil,
+            # Body param: Opt-in confirmation. TCR optinMessage. Should state message
+            # frequency and that rates may apply. Its presence is what sets subscriberOptin.
+            opt_in_message: nil,
+            # Body param: Opt-out keywords. TCR optoutKeywords, comma separated. STOP, END,
+            # CANCEL, UNSUBSCRIBE and QUIT are honoured regardless of what is declared.
+            opt_out_keywords: nil,
+            # Body param: Opt-out confirmation. TCR optoutMessage. Its presence is what sets
+            # subscriberOptout.
+            opt_out_message: nil,
+            # Body param: Privacy policy URL. TCR privacyPolicyLink.
+            privacy_policy_link: nil,
+            # Body param: Set to true to simulate this change. Validation can read live data.
+            # Rate limits and replay handling still apply.
+            sandbox: nil,
+            # Body param: Terms and conditions URL. TCR termsAndConditionsLink.
+            terms_and_conditions_link: nil,
+            # Body param: Use cases. What the campaign sends, and an example of each. One to
+            # five entries; how they register is decided by volume, never declared.
+            use_cases: nil,
+            # Body param: Expected monthly volume. Required when submitting a campaign. Omit
+            # on a partial update to keep the stored value. A whole number of messages, e.g.
+            # 1000 or 10000. Decides how the campaign registers and which fee tier applies:
+            # below the low-volume threshold it registers as LOW_VOLUME with sub-use-cases,
+            # above it as a single use case or MIXED.
+            volume: nil,
             # Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
             # hyphens or underscores (ASCII recommended; the server also accepts Unicode
             # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
