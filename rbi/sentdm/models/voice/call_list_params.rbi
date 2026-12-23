@@ -17,10 +17,7 @@ module Sentdm
         # Optional direction filter: outbound for calls placed from your app, inbound for
         # calls to one of your numbers
         sig { returns(T.nilable(String)) }
-        attr_reader :direction
-
-        sig { params(direction: String).void }
-        attr_writer :direction
+        attr_accessor :direction
 
         # Only calls started at or after this time (ISO 8601)
         sig { returns(T.nilable(Time)) }
@@ -29,10 +26,7 @@ module Sentdm
         # Optional mode filter: inapp for calls routed by your number's callback URL,
         # agent for calls one of your voice agents answered
         sig { returns(T.nilable(String)) }
-        attr_reader :mode
-
-        sig { params(mode: String).void }
-        attr_writer :mode
+        attr_accessor :mode
 
         # Optional filter on the number that owns the call, one of your voice-enabled
         # numbers in E.164 format
@@ -56,10 +50,7 @@ module Sentdm
         # Optional status filter: initiated, ringing, answered, completed, failed,
         # no_answer or rejected
         sig { returns(T.nilable(String)) }
-        attr_reader :status
-
-        sig { params(status: String).void }
-        attr_writer :status
+        attr_accessor :status
 
         # Only calls started at or before this time (ISO 8601)
         sig { returns(T.nilable(Time)) }
@@ -74,13 +65,13 @@ module Sentdm
         sig do
           params(
             agent_id: T.nilable(String),
-            direction: String,
+            direction: T.nilable(String),
             from: T.nilable(Time),
-            mode: String,
+            mode: T.nilable(String),
             number: T.nilable(String),
             page: Integer,
             page_size: Integer,
-            status: String,
+            status: T.nilable(String),
             to: T.nilable(Time),
             x_profile_id: String,
             request_options: Sentdm::RequestOptions::OrHash
@@ -120,13 +111,13 @@ module Sentdm
             .returns(
               {
                 agent_id: T.nilable(String),
-                direction: String,
+                direction: T.nilable(String),
                 from: T.nilable(Time),
-                mode: String,
+                mode: T.nilable(String),
                 number: T.nilable(String),
                 page: Integer,
                 page_size: Integer,
-                status: String,
+                status: T.nilable(String),
                 to: T.nilable(Time),
                 x_profile_id: String,
                 request_options: Sentdm::RequestOptions

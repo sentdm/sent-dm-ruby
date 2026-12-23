@@ -107,7 +107,7 @@ module Sentdm
       #   UTC release time when the message was scheduled. Omitted for immediate sends.
       #
       #   @return [Time, nil]
-      optional :scheduled_at, Time, nil?: true
+      optional :scheduled_at, Time
 
       # @!attribute status
       #
@@ -172,7 +172,7 @@ module Sentdm
       #
       #   @param region_code [String]
       #
-      #   @param scheduled_at [Time, nil] UTC release time when the message was scheduled. Omitted for immediate sends.
+      #   @param scheduled_at [Time] UTC release time when the message was scheduled. Omitted for immediate sends.
       #
       #   @param status [String]
       #

@@ -6,7 +6,7 @@ module Sentdm
 
         def retrieve: (String id, ?x_profile_id: String, ?request_options: Sentdm::request_opts) -> Sentdm::Voice::APIResponseOfCall
 
-        def list: (?agent_id: String?, ?direction: String, ?from: Time?, ?mode: String, ?number: String?, ?page: Integer, ?page_size: Integer, ?status: String, ?to: Time?, ?x_profile_id: String, ?request_options: Sentdm::request_opts) -> Sentdm::Internal::CallsPage[Sentdm::Voice::Call]
+        def list: (?agent_id: String?, ?direction: String?, ?from: Time?, ?mode: String?, ?number: String?, ?page: Integer, ?page_size: Integer, ?status: String?, ?to: Time?, ?x_profile_id: String, ?request_options: Sentdm::request_opts) -> Sentdm::Internal::CallsPage[Sentdm::Voice::Call]
 
         def hangup: (String id, ?sandbox: bool, ?idempotency_key: String, ?x_profile_id: String, ?request_options: Sentdm::request_opts) -> nil
 

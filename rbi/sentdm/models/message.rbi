@@ -105,7 +105,10 @@ module Sentdm
 
       # UTC release time when the message was scheduled. Omitted for immediate sends.
       sig { returns(T.nilable(Time)) }
-      attr_accessor :scheduled_at
+      attr_reader :scheduled_at
+
+      sig { params(scheduled_at: Time).void }
+      attr_writer :scheduled_at
 
       sig { returns(T.nilable(String)) }
       attr_reader :status
@@ -146,7 +149,7 @@ module Sentdm
           reason: T.nilable(String),
           reason_code: T.nilable(String),
           region_code: String,
-          scheduled_at: T.nilable(Time),
+          scheduled_at: Time,
           status: String,
           template_category: T.nilable(String),
           template_id: T.nilable(String),
@@ -219,7 +222,7 @@ module Sentdm
               reason: T.nilable(String),
               reason_code: T.nilable(String),
               region_code: String,
-              scheduled_at: T.nilable(Time),
+              scheduled_at: Time,
               status: String,
               template_category: T.nilable(String),
               template_id: T.nilable(String),

@@ -92,13 +92,13 @@ module Sentdm
         sig do
           params(
             agent_id: T.nilable(String),
-            direction: String,
+            direction: T.nilable(String),
             from: T.nilable(Time),
-            mode: String,
+            mode: T.nilable(String),
             number: T.nilable(String),
             page: Integer,
             page_size: Integer,
-            status: String,
+            status: T.nilable(String),
             to: T.nilable(Time),
             x_profile_id: String,
             request_options: Sentdm::RequestOptions::OrHash
