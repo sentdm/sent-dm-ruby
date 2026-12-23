@@ -2,16 +2,16 @@ module Sentdm
   module Models
     module Voice
       type agent_create_params = ({
-        audio: Sentdm::Models::Voice::AgentCreateParams::audio?,
-        fallback: Sentdm::Models::Voice::AgentCreateParams::fallback?,
+        audio: Sentdm::Voice::VoiceAgentAudioSpec?,
+        fallback: Sentdm::Voice::VoiceAgentPartySpec?,
         greeting: String?,
-        limits: Sentdm::Models::Voice::AgentCreateParams::limits?,
-        name: String,
+        limits: Sentdm::Voice::VoiceAgentLimitsSpec?,
+        name: String?,
         sandbox: bool,
-        session_type: Sentdm::Models::Voice::AgentCreateParams::session_type,
-        speech: Sentdm::Models::Voice::AgentCreateParams::speech?,
+        session_type: String?,
+        speech: Sentdm::Voice::VoiceAgentSpeechSpec?,
         tools: ::Array[String]?,
-        transcripts: Sentdm::Models::Voice::AgentCreateParams::transcripts?,
+        transcripts: Sentdm::Voice::VoiceAgentTranscriptsSpec?,
         transfer_targets: ::Array[Sentdm::Voice::VoiceAgentPartySpec]?,
         websocket_url: String?,
         idempotency_key: String,
@@ -22,31 +22,27 @@ module Sentdm
         extend Sentdm::Internal::Type::RequestParameters::Converter
         include Sentdm::Internal::Type::RequestParameters
 
-        attr_accessor audio: Sentdm::Models::Voice::AgentCreateParams::audio?
+        attr_accessor audio: Sentdm::Voice::VoiceAgentAudioSpec?
 
-        attr_accessor fallback: Sentdm::Models::Voice::AgentCreateParams::fallback?
+        attr_accessor fallback: Sentdm::Voice::VoiceAgentPartySpec?
 
         attr_accessor greeting: String?
 
-        attr_accessor limits: Sentdm::Models::Voice::AgentCreateParams::limits?
+        attr_accessor limits: Sentdm::Voice::VoiceAgentLimitsSpec?
 
-        attr_reader name: String?
-
-        def name=: (String) -> String
+        attr_accessor name: String?
 
         attr_reader sandbox: bool?
 
         def sandbox=: (bool) -> bool
 
-        attr_reader session_type: Sentdm::Models::Voice::AgentCreateParams::session_type?
+        attr_accessor session_type: String?
 
-        def session_type=: (Sentdm::Models::Voice::AgentCreateParams::session_type) -> Sentdm::Models::Voice::AgentCreateParams::session_type
-
-        attr_accessor speech: Sentdm::Models::Voice::AgentCreateParams::speech?
+        attr_accessor speech: Sentdm::Voice::VoiceAgentSpeechSpec?
 
         attr_accessor tools: ::Array[String]?
 
-        attr_accessor transcripts: Sentdm::Models::Voice::AgentCreateParams::transcripts?
+        attr_accessor transcripts: Sentdm::Voice::VoiceAgentTranscriptsSpec?
 
         attr_accessor transfer_targets: ::Array[Sentdm::Voice::VoiceAgentPartySpec]?
 
@@ -60,76 +56,25 @@ module Sentdm
 
         def x_profile_id=: (String) -> String
 
-        def initialize: (?audio: Sentdm::Models::Voice::AgentCreateParams::audio?, ?fallback: Sentdm::Models::Voice::AgentCreateParams::fallback?, ?greeting: String?, ?limits: Sentdm::Models::Voice::AgentCreateParams::limits?, ?name: String, ?sandbox: bool, ?session_type: Sentdm::Models::Voice::AgentCreateParams::session_type, ?speech: Sentdm::Models::Voice::AgentCreateParams::speech?, ?tools: ::Array[String]?, ?transcripts: Sentdm::Models::Voice::AgentCreateParams::transcripts?, ?transfer_targets: ::Array[Sentdm::Voice::VoiceAgentPartySpec]?, ?websocket_url: String?, ?idempotency_key: String, ?x_profile_id: String, ?request_options: Sentdm::request_opts) -> void
+        def initialize: (?audio: Sentdm::Voice::VoiceAgentAudioSpec?, ?fallback: Sentdm::Voice::VoiceAgentPartySpec?, ?greeting: String?, ?limits: Sentdm::Voice::VoiceAgentLimitsSpec?, ?name: String?, ?sandbox: bool, ?session_type: String?, ?speech: Sentdm::Voice::VoiceAgentSpeechSpec?, ?tools: ::Array[String]?, ?transcripts: Sentdm::Voice::VoiceAgentTranscriptsSpec?, ?transfer_targets: ::Array[Sentdm::Voice::VoiceAgentPartySpec]?, ?websocket_url: String?, ?idempotency_key: String, ?x_profile_id: String, ?request_options: Sentdm::request_opts) -> void
 
         def to_hash: () -> {
-          audio: Sentdm::Models::Voice::AgentCreateParams::audio?,
-          fallback: Sentdm::Models::Voice::AgentCreateParams::fallback?,
+          audio: Sentdm::Voice::VoiceAgentAudioSpec?,
+          fallback: Sentdm::Voice::VoiceAgentPartySpec?,
           greeting: String?,
-          limits: Sentdm::Models::Voice::AgentCreateParams::limits?,
-          name: String,
+          limits: Sentdm::Voice::VoiceAgentLimitsSpec?,
+          name: String?,
           sandbox: bool,
-          session_type: Sentdm::Models::Voice::AgentCreateParams::session_type,
-          speech: Sentdm::Models::Voice::AgentCreateParams::speech?,
+          session_type: String?,
+          speech: Sentdm::Voice::VoiceAgentSpeechSpec?,
           tools: ::Array[String]?,
-          transcripts: Sentdm::Models::Voice::AgentCreateParams::transcripts?,
+          transcripts: Sentdm::Voice::VoiceAgentTranscriptsSpec?,
           transfer_targets: ::Array[Sentdm::Voice::VoiceAgentPartySpec]?,
           websocket_url: String?,
           idempotency_key: String,
           x_profile_id: String,
           request_options: Sentdm::RequestOptions
         }
-
-        type audio = (Sentdm::Voice::VoiceAgentAudioSpec | top)?
-
-        module Audio
-          extend Sentdm::Internal::Type::Union
-
-          def self?.variants: () -> ::Array[Sentdm::Models::Voice::AgentCreateParams::audio]
-        end
-
-        type fallback = (Sentdm::Voice::VoiceAgentPartySpec | top)?
-
-        module Fallback
-          extend Sentdm::Internal::Type::Union
-
-          def self?.variants: () -> ::Array[Sentdm::Models::Voice::AgentCreateParams::fallback]
-        end
-
-        type limits = (Sentdm::Voice::VoiceAgentLimitsSpec | top)?
-
-        module Limits
-          extend Sentdm::Internal::Type::Union
-
-          def self?.variants: () -> ::Array[Sentdm::Models::Voice::AgentCreateParams::limits]
-        end
-
-        type session_type = (:text | :audio)
-
-        module SessionType
-          extend Sentdm::Internal::Type::Enum
-
-          TEXT: :text
-          AUDIO: :audio
-
-          def self?.values: () -> ::Array[Sentdm::Models::Voice::AgentCreateParams::session_type]
-        end
-
-        type speech = (Sentdm::Voice::VoiceAgentSpeechSpec | top)?
-
-        module Speech
-          extend Sentdm::Internal::Type::Union
-
-          def self?.variants: () -> ::Array[Sentdm::Models::Voice::AgentCreateParams::speech]
-        end
-
-        type transcripts = (Sentdm::Voice::VoiceAgentTranscriptsSpec | top)?
-
-        module Transcripts
-          extend Sentdm::Internal::Type::Union
-
-          def self?.variants: () -> ::Array[Sentdm::Models::Voice::AgentCreateParams::transcripts]
-        end
       end
     end
   end

@@ -9,14 +9,6 @@ module Sentdm
       #   @return [String]
       required :country, String
 
-      # @!attribute number_type
-      #   Provisionable types: LOCAL, TEN_DLC (alias 10DLC) and ALPHANUMERIC, subject to
-      #   country availability. MOBILE, TOLL_FREE and SHORT_CODE return 422 on profile
-      #   creation.
-      #
-      #   @return [Symbol, Sentdm::Models::SenderProfileSMS::NumberType]
-      required :number_type, enum: -> { Sentdm::SenderProfileSMS::NumberType }
-
       # @!attribute area_codes
       #   The area codes to put this sender in, in your own order of preference, e.g.
       #   ["415", "628"] for the US or ["20"] for London. An empty list is treated as
@@ -47,6 +39,14 @@ module Sentdm
       #   @return [Array<String>, nil]
       optional :area_codes, Sentdm::Internal::Type::ArrayOf[String], nil?: true
 
+      # @!attribute number_type
+      #   Provisionable types: LOCAL, TEN_DLC (alias 10DLC) and ALPHANUMERIC, subject to
+      #   country availability. MOBILE, TOLL_FREE and SHORT_CODE return 422 on profile
+      #   creation.
+      #
+      #   @return [String, nil]
+      optional :number_type, String, nil?: true
+
       # @!attribute numbers
       #   The numbers to assign, one entry per area code, e.g. [{"area_code": "212",
       #   "quantity": 2}, {"area_code": "415"}, {"quantity": 1}]: two numbers in 212, one
@@ -71,7 +71,7 @@ module Sentdm
       #   @return [String, nil]
       optional :sender_value, String, nil?: true
 
-      # @!method initialize(country:, number_type:, area_codes: nil, numbers: nil, sender_value: nil)
+      # @!method initialize(country:, area_codes: nil, number_type: nil, numbers: nil, sender_value: nil)
       #   Some parameter documentations has been truncated, see
       #   {Sentdm::Models::SenderProfileSMS} for more details.
       #
@@ -92,30 +92,13 @@ module Sentdm
       #
       #   @param country [String] Two-letter country code after trimming.
       #
-      #   @param number_type [Symbol, Sentdm::Models::SenderProfileSMS::NumberType] Provisionable types: LOCAL, TEN_DLC (alias 10DLC) and ALPHANUMERIC, subject to c
-      #
       #   @param area_codes [Array<String>, nil] The area codes to put this sender in, in your own order of preference, e.g. ["41
+      #
+      #   @param number_type [String, nil] Provisionable types: LOCAL, TEN_DLC (alias 10DLC) and ALPHANUMERIC, subject to c
       #
       #   @param numbers [Array<Sentdm::Models::Channels::SMSNumberRequest>, nil] The numbers to assign, one entry per area code, e.g.
       #
       #   @param sender_value [String, nil] The sender's identity, where the caller chooses it rather than the carrier assig
-
-      # Provisionable types: LOCAL, TEN_DLC (alias 10DLC) and ALPHANUMERIC, subject to
-      # country availability. MOBILE, TOLL_FREE and SHORT_CODE return 422 on profile
-      # creation.
-      #
-      # @see Sentdm::Models::SenderProfileSMS#number_type
-      module NumberType
-        extend Sentdm::Internal::Type::Enum
-
-        TEN_DLC = :TEN_DLC
-        NUMBER_TYPE_10_DLC = :"10DLC"
-        LOCAL = :LOCAL
-        ALPHANUMERIC = :ALPHANUMERIC
-
-        # @!method self.values
-        #   @return [Array<Symbol>]
-      end
     end
   end
 end

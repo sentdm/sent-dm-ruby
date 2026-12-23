@@ -6,29 +6,46 @@ module Sentdm
       class RcsAddress < Sentdm::Internal::Type::BaseModel
         OrHash = T.type_alias { T.any(Sentdm::Channels::RcsAddress, Sentdm::Internal::AnyHash) }
 
-        sig { returns(String) }
+        sig { returns(T.nilable(String)) }
         attr_accessor :city
 
-        sig { returns(String) }
+        sig { returns(T.nilable(String)) }
         attr_accessor :country
 
-        sig { returns(String) }
+        sig { returns(T.nilable(String)) }
         attr_accessor :postal_code
 
-        sig { returns(String) }
+        sig { returns(T.nilable(String)) }
         attr_accessor :state
 
-        sig { returns(String) }
+        sig { returns(T.nilable(String)) }
         attr_accessor :street
 
         # The registered address of the company behind the agent.
         sig do
-          params(city: String, country: String, postal_code: String, state: String, street: String)
+          params(
+            city: T.nilable(String),
+            country: T.nilable(String),
+            postal_code: T.nilable(String),
+            state: T.nilable(String),
+            street: T.nilable(String)
+          )
             .returns(T.attached_class)
         end
-        def self.new(city:, country:, postal_code:, state:, street:); end
+        def self.new(city: nil, country: nil, postal_code: nil, state: nil, street: nil); end
 
-        sig { override.returns({city: String, country: String, postal_code: String, state: String, street: String}) }
+        sig do
+          override
+            .returns(
+              {
+                city: T.nilable(String),
+                country: T.nilable(String),
+                postal_code: T.nilable(String),
+                state: T.nilable(String),
+                street: T.nilable(String)
+              }
+            )
+        end
         def to_hash; end
       end
     end

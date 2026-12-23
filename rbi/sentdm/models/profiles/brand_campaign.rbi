@@ -93,7 +93,7 @@ module Sentdm
         sig { returns(T.nilable(String)) }
         attr_accessor :privacy_policy_link
 
-        sig { returns(T.nilable(Sentdm::Profiles::BrandCampaign::Status::TaggedSymbol)) }
+        sig { returns(T.nilable(Sentdm::TcrCampaignStatus::TaggedSymbol)) }
         attr_accessor :status
 
         sig { returns(T.nilable(Time)) }
@@ -162,7 +162,7 @@ module Sentdm
             optout_keywords: T.nilable(String),
             optout_message: T.nilable(String),
             privacy_policy_link: T.nilable(String),
-            status: T.nilable(Sentdm::Profiles::BrandCampaign::Status::OrSymbol),
+            status: T.nilable(Sentdm::TcrCampaignStatus::OrSymbol),
             submitted_at: T.nilable(Time),
             submitted_to_tcr: T::Boolean,
             tcr_campaign_id: T.nilable(String),
@@ -245,7 +245,7 @@ module Sentdm
                 optout_keywords: T.nilable(String),
                 optout_message: T.nilable(String),
                 privacy_policy_link: T.nilable(String),
-                status: T.nilable(Sentdm::Profiles::BrandCampaign::Status::TaggedSymbol),
+                status: T.nilable(Sentdm::TcrCampaignStatus::TaggedSymbol),
                 submitted_at: T.nilable(Time),
                 submitted_to_tcr: T::Boolean,
                 tcr_campaign_id: T.nilable(String),
@@ -259,20 +259,6 @@ module Sentdm
             )
         end
         def to_hash; end
-
-        module Status
-          extend Sentdm::Internal::Type::Enum
-
-          TaggedSymbol = T.type_alias { T.all(Symbol, Sentdm::Profiles::BrandCampaign::Status) }
-          OrSymbol = T.type_alias { T.any(Symbol, String) }
-
-          SENT_CREATED = T.let(:SENT_CREATED, Sentdm::Profiles::BrandCampaign::Status::TaggedSymbol)
-          ACTIVE = T.let(:ACTIVE, Sentdm::Profiles::BrandCampaign::Status::TaggedSymbol)
-          EXPIRED = T.let(:EXPIRED, Sentdm::Profiles::BrandCampaign::Status::TaggedSymbol)
-
-          sig { override.returns(T::Array[Sentdm::Profiles::BrandCampaign::Status::TaggedSymbol]) }
-          def self.values; end
-        end
       end
     end
   end

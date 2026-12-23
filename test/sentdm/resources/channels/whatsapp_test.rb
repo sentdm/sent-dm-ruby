@@ -14,8 +14,8 @@ class Sentdm::Test::Resources::Channels::WhatsappTest < Sentdm::Test::ResourceTe
 
     assert_pattern do
       response => {
-        data: Sentdm::Channels::APIResponseOfWhatsappChannel::Data | nil,
-        error: Sentdm::Channels::APIResponseOfWhatsappChannel::Error | nil,
+        data: Sentdm::Channels::WhatsappChannel | nil,
+        error: Sentdm::ErrorDetail | nil,
         meta: Sentdm::APIMeta | nil,
         success: Sentdm::Internal::Type::Boolean | nil
       }

@@ -5,16 +5,16 @@ module Sentdm
     module Voice
       class APIResponseOfCallsList < Sentdm::Internal::Type::BaseModel
         # @!attribute data
-        #   The response data (null if error)
+        #   Paginated list of calls
         #
-        #   @return [Sentdm::Models::Voice::CallsList, Object, nil]
-        optional :data, union: -> { Sentdm::Voice::APIResponseOfCallsList::Data }, nil?: true
+        #   @return [Sentdm::Models::Voice::CallsList, nil]
+        optional :data, -> { Sentdm::Voice::CallsList }, nil?: true
 
         # @!attribute error
-        #   Error details. Omitted on success.
+        #   Error information
         #
-        #   @return [Sentdm::Models::ErrorDetail, Object, nil]
-        optional :error, union: -> { Sentdm::Voice::APIResponseOfCallsList::Error }, nil?: true
+        #   @return [Sentdm::Models::ErrorDetail, nil]
+        optional :error, -> { Sentdm::ErrorDetail }, nil?: true
 
         # @!attribute meta
         #   Request and response metadata
@@ -31,43 +31,13 @@ module Sentdm
         # @!method initialize(data: nil, error: nil, meta: nil, success: nil)
         #   Standard API response envelope for all v3 endpoints
         #
-        #   @param data [Sentdm::Models::Voice::CallsList, Object, nil] The response data (null if error)
+        #   @param data [Sentdm::Models::Voice::CallsList, nil] Paginated list of calls
         #
-        #   @param error [Sentdm::Models::ErrorDetail, Object, nil] Error details. Omitted on success.
+        #   @param error [Sentdm::Models::ErrorDetail, nil] Error information
         #
         #   @param meta [Sentdm::Models::APIMeta] Request and response metadata
         #
         #   @param success [Boolean] Indicates whether the request was successful
-
-        # The response data (null if error)
-        #
-        # @see Sentdm::Models::Voice::APIResponseOfCallsList#data
-        module Data
-          extend Sentdm::Internal::Type::Union
-
-          # Paginated list of calls
-          variant -> { Sentdm::Voice::CallsList }
-
-          variant Sentdm::Internal::Type::Unknown
-
-          # @!method self.variants
-          #   @return [Array(Sentdm::Models::Voice::CallsList, Object)]
-        end
-
-        # Error details. Omitted on success.
-        #
-        # @see Sentdm::Models::Voice::APIResponseOfCallsList#error
-        module Error
-          extend Sentdm::Internal::Type::Union
-
-          # Error information
-          variant -> { Sentdm::ErrorDetail }
-
-          variant Sentdm::Internal::Type::Unknown
-
-          # @!method self.variants
-          #   @return [Array(Sentdm::Models::ErrorDetail, Object)]
-        end
       end
     end
   end

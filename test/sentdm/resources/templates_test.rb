@@ -14,8 +14,8 @@ class Sentdm::Test::Resources::TemplatesTest < Sentdm::Test::ResourceTest
 
     assert_pattern do
       response => {
-        data: Sentdm::APIResponseTemplate::Data | nil,
-        error: Sentdm::APIResponseTemplate::Error | nil,
+        data: Sentdm::Template | nil,
+        error: Sentdm::ErrorDetail | nil,
         meta: Sentdm::APIMeta | nil,
         success: Sentdm::Internal::Type::Boolean | nil
       }
@@ -33,8 +33,8 @@ class Sentdm::Test::Resources::TemplatesTest < Sentdm::Test::ResourceTest
 
     assert_pattern do
       response => {
-        data: Sentdm::APIResponseTemplate::Data | nil,
-        error: Sentdm::APIResponseTemplate::Error | nil,
+        data: Sentdm::Template | nil,
+        error: Sentdm::ErrorDetail | nil,
         meta: Sentdm::APIMeta | nil,
         success: Sentdm::Internal::Type::Boolean | nil
       }
@@ -52,8 +52,8 @@ class Sentdm::Test::Resources::TemplatesTest < Sentdm::Test::ResourceTest
 
     assert_pattern do
       response => {
-        data: Sentdm::APIResponseTemplate::Data | nil,
-        error: Sentdm::APIResponseTemplate::Error | nil,
+        data: Sentdm::Template | nil,
+        error: Sentdm::ErrorDetail | nil,
         meta: Sentdm::APIMeta | nil,
         success: Sentdm::Internal::Type::Boolean | nil
       }
@@ -88,7 +88,7 @@ class Sentdm::Test::Resources::TemplatesTest < Sentdm::Test::ResourceTest
         channels: ^(Sentdm::Internal::Type::ArrayOf[String]) | nil,
         content_format: String | nil,
         created_at: Time | nil,
-        definition: Sentdm::Template::Definition | nil,
+        definition: Sentdm::TemplateDefinition | nil,
         is_published: Sentdm::Internal::Type::Boolean | nil,
         language: String | nil,
         name: String | nil,

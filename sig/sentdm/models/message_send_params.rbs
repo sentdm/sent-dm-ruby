@@ -2,13 +2,13 @@ module Sentdm
   module Models
     type message_send_params = ({
       agent_id: String?,
-      channel: ::Array[Sentdm::Models::MessageSendParams::channel]?,
+      channel: ::Array[String]?,
       channels: ::Hash[Symbol, ::Array[Sentdm::MessageChannelOptions]]?,
       media_urls: ::Array[String]?,
       sandbox: bool,
       scheduled_at: Time?,
       subject: String?,
-      template: Sentdm::Models::MessageSendParams::template?,
+      template: Sentdm::TemplateRef?,
       text: String?,
       to: ::Array[String],
       idempotency_key: String,
@@ -21,7 +21,7 @@ module Sentdm
 
       attr_accessor agent_id: String?
 
-      attr_accessor channel: ::Array[Sentdm::Models::MessageSendParams::channel]?
+      attr_accessor channel: ::Array[String]?
 
       attr_accessor channels: ::Hash[Symbol, ::Array[Sentdm::MessageChannelOptions]]?
 
@@ -35,7 +35,7 @@ module Sentdm
 
       attr_accessor subject: String?
 
-      attr_accessor template: Sentdm::Models::MessageSendParams::template?
+      attr_accessor template: Sentdm::TemplateRef?
 
       attr_accessor text: String?
 
@@ -51,45 +51,23 @@ module Sentdm
 
       def x_profile_id=: (String) -> String
 
-      def initialize: (?agent_id: String?, ?channel: ::Array[Sentdm::Models::MessageSendParams::channel]?, ?channels: ::Hash[Symbol, ::Array[Sentdm::MessageChannelOptions]]?, ?media_urls: ::Array[String]?, ?sandbox: bool, ?scheduled_at: Time?, ?subject: String?, ?template: Sentdm::Models::MessageSendParams::template?, ?text: String?, ?to: ::Array[String], ?idempotency_key: String, ?x_profile_id: String, ?request_options: Sentdm::request_opts) -> void
+      def initialize: (?agent_id: String?, ?channel: ::Array[String]?, ?channels: ::Hash[Symbol, ::Array[Sentdm::MessageChannelOptions]]?, ?media_urls: ::Array[String]?, ?sandbox: bool, ?scheduled_at: Time?, ?subject: String?, ?template: Sentdm::TemplateRef?, ?text: String?, ?to: ::Array[String], ?idempotency_key: String, ?x_profile_id: String, ?request_options: Sentdm::request_opts) -> void
 
       def to_hash: () -> {
         agent_id: String?,
-        channel: ::Array[Sentdm::Models::MessageSendParams::channel]?,
+        channel: ::Array[String]?,
         channels: ::Hash[Symbol, ::Array[Sentdm::MessageChannelOptions]]?,
         media_urls: ::Array[String]?,
         sandbox: bool,
         scheduled_at: Time?,
         subject: String?,
-        template: Sentdm::Models::MessageSendParams::template?,
+        template: Sentdm::TemplateRef?,
         text: String?,
         to: ::Array[String],
         idempotency_key: String,
         x_profile_id: String,
         request_options: Sentdm::RequestOptions
       }
-
-      type channel = (:sent | :sms | :whatsapp | :rcs | :mms)
-
-      module Channel
-        extend Sentdm::Internal::Type::Enum
-
-        SENT: :sent
-        SMS: :sms
-        WHATSAPP: :whatsapp
-        RCS: :rcs
-        MMS: :mms
-
-        def self?.values: () -> ::Array[Sentdm::Models::MessageSendParams::channel]
-      end
-
-      type template = (Sentdm::TemplateRef | top)?
-
-      module Template
-        extend Sentdm::Internal::Type::Union
-
-        def self?.variants: () -> ::Array[Sentdm::Models::MessageSendParams::template]
-      end
     end
   end
 end

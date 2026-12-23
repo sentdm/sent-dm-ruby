@@ -1,7 +1,7 @@
 module Sentdm
   module Models
     type pagination_meta = {
-      cursors: Sentdm::Models::PaginationMeta::cursors?,
+      cursors: Sentdm::PaginationCursors?,
       has_more: bool,
       page: Integer,
       page_size: Integer,
@@ -10,7 +10,7 @@ module Sentdm
     }
 
     class PaginationMeta < Sentdm::Internal::Type::BaseModel
-      attr_accessor cursors: Sentdm::Models::PaginationMeta::cursors?
+      attr_accessor cursors: Sentdm::PaginationCursors?
 
       attr_reader has_more: bool?
 
@@ -32,24 +32,16 @@ module Sentdm
 
       def total_pages=: (Integer) -> Integer
 
-      def initialize: (?cursors: Sentdm::Models::PaginationMeta::cursors?, ?has_more: bool, ?page: Integer, ?page_size: Integer, ?total_count: Integer, ?total_pages: Integer) -> void
+      def initialize: (?cursors: Sentdm::PaginationCursors?, ?has_more: bool, ?page: Integer, ?page_size: Integer, ?total_count: Integer, ?total_pages: Integer) -> void
 
       def to_hash: () -> {
-        cursors: Sentdm::Models::PaginationMeta::cursors?,
+        cursors: Sentdm::PaginationCursors?,
         has_more: bool,
         page: Integer,
         page_size: Integer,
         total_count: Integer,
         total_pages: Integer
       }
-
-      type cursors = (Sentdm::PaginationCursors | top)?
-
-      module Cursors
-        extend Sentdm::Internal::Type::Union
-
-        def self?.variants: () -> ::Array[Sentdm::Models::PaginationMeta::cursors]
-      end
     end
   end
 end

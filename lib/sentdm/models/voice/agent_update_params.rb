@@ -16,14 +16,14 @@ module Sentdm
         # @!attribute audio
         #   Audio sessions: { sample_rate }; null restores the default.
         #
-        #   @return [Sentdm::Models::Voice::VoiceAgentAudioSpec, Object, nil]
-        optional :audio, union: -> { Sentdm::Voice::AgentUpdateParams::Audio }, nil?: true
+        #   @return [Sentdm::Models::Voice::VoiceAgentAudioSpec, nil]
+        optional :audio, -> { Sentdm::Voice::VoiceAgentAudioSpec }, nil?: true
 
         # @!attribute fallback
         #   A new fallback party, or null for none.
         #
-        #   @return [Sentdm::Models::Voice::VoiceAgentPartySpec, Object, nil]
-        optional :fallback, union: -> { Sentdm::Voice::AgentUpdateParams::Fallback }, nil?: true
+        #   @return [Sentdm::Models::Voice::VoiceAgentPartySpec, nil]
+        optional :fallback, -> { Sentdm::Voice::VoiceAgentPartySpec }, nil?: true
 
         # @!attribute greeting
         #   A new greeting, or null for none.
@@ -34,8 +34,8 @@ module Sentdm
         # @!attribute limits
         #   The whole limits object; null restores the defaults.
         #
-        #   @return [Sentdm::Models::Voice::VoiceAgentLimitsSpec, Object, nil]
-        optional :limits, union: -> { Sentdm::Voice::AgentUpdateParams::Limits }, nil?: true
+        #   @return [Sentdm::Models::Voice::VoiceAgentLimitsSpec, nil]
+        optional :limits, -> { Sentdm::Voice::VoiceAgentLimitsSpec }, nil?: true
 
         # @!attribute name
         #   A new name, 1 to 100 characters.
@@ -54,15 +54,15 @@ module Sentdm
         #   text or audio. Changing it drops the settings the other type cannot have
         #   (speech, audio, greeting) unless the body sends them.
         #
-        #   @return [Symbol, Sentdm::Models::Voice::AgentUpdateParams::SessionType, nil]
-        optional :session_type, enum: -> { Sentdm::Voice::AgentUpdateParams::SessionType }
+        #   @return [String, nil]
+        optional :session_type, String
 
         # @!attribute speech
         #   Text sessions: { setting, voice, language }, replaced whole; null restores the
         #   defaults.
         #
-        #   @return [Sentdm::Models::Voice::VoiceAgentSpeechSpec, Object, nil]
-        optional :speech, union: -> { Sentdm::Voice::AgentUpdateParams::Speech }, nil?: true
+        #   @return [Sentdm::Models::Voice::VoiceAgentSpeechSpec, nil]
+        optional :speech, -> { Sentdm::Voice::VoiceAgentSpeechSpec }, nil?: true
 
         # @!attribute tools
         #   The whole list of tools; null restores the default.
@@ -73,8 +73,8 @@ module Sentdm
         # @!attribute transcripts
         #   The whole transcripts object; null restores the defaults.
         #
-        #   @return [Sentdm::Models::Voice::VoiceAgentTranscriptsSpec, Object, nil]
-        optional :transcripts, union: -> { Sentdm::Voice::AgentUpdateParams::Transcripts }, nil?: true
+        #   @return [Sentdm::Models::Voice::VoiceAgentTranscriptsSpec, nil]
+        optional :transcripts, -> { Sentdm::Voice::VoiceAgentTranscriptsSpec }, nil?: true
 
         # @!attribute transfer_targets
         #   The whole list of parties; null clears it.
@@ -106,25 +106,25 @@ module Sentdm
         #
         #   @param id [String]
         #
-        #   @param audio [Sentdm::Models::Voice::VoiceAgentAudioSpec, Object, nil] Audio sessions: { sample_rate }; null restores the default.
+        #   @param audio [Sentdm::Models::Voice::VoiceAgentAudioSpec, nil] Audio sessions: { sample_rate }; null restores the default.
         #
-        #   @param fallback [Sentdm::Models::Voice::VoiceAgentPartySpec, Object, nil] A new fallback party, or null for none.
+        #   @param fallback [Sentdm::Models::Voice::VoiceAgentPartySpec, nil] A new fallback party, or null for none.
         #
         #   @param greeting [String, nil] A new greeting, or null for none.
         #
-        #   @param limits [Sentdm::Models::Voice::VoiceAgentLimitsSpec, Object, nil] The whole limits object; null restores the defaults.
+        #   @param limits [Sentdm::Models::Voice::VoiceAgentLimitsSpec, nil] The whole limits object; null restores the defaults.
         #
         #   @param name [String] A new name, 1 to 100 characters.
         #
         #   @param sandbox [Boolean] Set to true to simulate this change. Validation can read live data. Rate limits
         #
-        #   @param session_type [Symbol, Sentdm::Models::Voice::AgentUpdateParams::SessionType] text or audio. Changing it drops the settings the other type cannot have (speech
+        #   @param session_type [String] text or audio. Changing it drops the settings the other type cannot have (speech
         #
-        #   @param speech [Sentdm::Models::Voice::VoiceAgentSpeechSpec, Object, nil] Text sessions: { setting, voice, language }, replaced whole; null restores the d
+        #   @param speech [Sentdm::Models::Voice::VoiceAgentSpeechSpec, nil] Text sessions: { setting, voice, language }, replaced whole; null restores the d
         #
         #   @param tools [Array<String>, nil] The whole list of tools; null restores the default.
         #
-        #   @param transcripts [Sentdm::Models::Voice::VoiceAgentTranscriptsSpec, Object, nil] The whole transcripts object; null restores the defaults.
+        #   @param transcripts [Sentdm::Models::Voice::VoiceAgentTranscriptsSpec, nil] The whole transcripts object; null restores the defaults.
         #
         #   @param transfer_targets [Array<Sentdm::Models::Voice::VoiceAgentPartySpec>, nil] The whole list of parties; null clears it.
         #
@@ -135,79 +135,6 @@ module Sentdm
         #   @param x_profile_id [String]
         #
         #   @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}]
-
-        # Audio sessions: { sample_rate }; null restores the default.
-        module Audio
-          extend Sentdm::Internal::Type::Union
-
-          variant -> { Sentdm::Voice::VoiceAgentAudioSpec }
-
-          variant Sentdm::Internal::Type::Unknown
-
-          # @!method self.variants
-          #   @return [Array(Sentdm::Models::Voice::VoiceAgentAudioSpec, Object)]
-        end
-
-        # A new fallback party, or null for none.
-        module Fallback
-          extend Sentdm::Internal::Type::Union
-
-          variant -> { Sentdm::Voice::VoiceAgentPartySpec }
-
-          variant Sentdm::Internal::Type::Unknown
-
-          # @!method self.variants
-          #   @return [Array(Sentdm::Models::Voice::VoiceAgentPartySpec, Object)]
-        end
-
-        # The whole limits object; null restores the defaults.
-        module Limits
-          extend Sentdm::Internal::Type::Union
-
-          variant -> { Sentdm::Voice::VoiceAgentLimitsSpec }
-
-          variant Sentdm::Internal::Type::Unknown
-
-          # @!method self.variants
-          #   @return [Array(Sentdm::Models::Voice::VoiceAgentLimitsSpec, Object)]
-        end
-
-        # text or audio. Changing it drops the settings the other type cannot have
-        # (speech, audio, greeting) unless the body sends them.
-        module SessionType
-          extend Sentdm::Internal::Type::Enum
-
-          TEXT = :text
-          AUDIO = :audio
-
-          # @!method self.values
-          #   @return [Array<Symbol>]
-        end
-
-        # Text sessions: { setting, voice, language }, replaced whole; null restores the
-        # defaults.
-        module Speech
-          extend Sentdm::Internal::Type::Union
-
-          variant -> { Sentdm::Voice::VoiceAgentSpeechSpec }
-
-          variant Sentdm::Internal::Type::Unknown
-
-          # @!method self.variants
-          #   @return [Array(Sentdm::Models::Voice::VoiceAgentSpeechSpec, Object)]
-        end
-
-        # The whole transcripts object; null restores the defaults.
-        module Transcripts
-          extend Sentdm::Internal::Type::Union
-
-          variant -> { Sentdm::Voice::VoiceAgentTranscriptsSpec }
-
-          variant Sentdm::Internal::Type::Unknown
-
-          # @!method self.variants
-          #   @return [Array(Sentdm::Models::Voice::VoiceAgentTranscriptsSpec, Object)]
-        end
       end
     end
   end

@@ -19,10 +19,11 @@ module Sentdm
       optional :field, String
 
       # @!attribute payload
-      #   The event-specific body.
+      #   Outbound lifecycle event or message charge. A positive inbound charge also
+      #   generates message.charged with status RECEIVED.
       #
-      #   @return [Sentdm::Models::MessageEventPayload, Object, nil]
-      optional :payload, union: -> { Sentdm::MessageEvent::Payload }, nil?: true
+      #   @return [Sentdm::Models::MessageEventPayload, nil]
+      optional :payload, -> { Sentdm::MessageEventPayload }, nil?: true
 
       # @!attribute request_id
       #   Groups every delivery that came from one action, so a subscriber can batch
@@ -51,27 +52,11 @@ module Sentdm
       #
       #   @param field [String] The event family, for example message, templates or contact. Route on
       #
-      #   @param payload [Sentdm::Models::MessageEventPayload, Object, nil] The event-specific body.
+      #   @param payload [Sentdm::Models::MessageEventPayload, nil] Outbound lifecycle event or message charge. A positive inbound charge also gener
       #
       #   @param request_id [String, nil] Groups every delivery that came from one action, so a subscriber can batch witho
       #
       #   @param timestamp [String] When Sent emitted the event, in UTC (yyyy-MM-ddTHH:mm:ssZ). This is the emission
-
-      # The event-specific body.
-      #
-      # @see Sentdm::Models::MessageEvent#payload
-      module Payload
-        extend Sentdm::Internal::Type::Union
-
-        # Outbound lifecycle event or message charge. A positive inbound charge also generates
-        # message.charged with status RECEIVED.
-        variant -> { Sentdm::MessageEventPayload }
-
-        variant Sentdm::Internal::Type::Unknown
-
-        # @!method self.variants
-        #   @return [Array(Sentdm::Models::MessageEventPayload, Object)]
-      end
     end
   end
 end

@@ -2,16 +2,16 @@ module Sentdm
   module Models
     module Channels
       module SMS
-        type ten_dlc_campaign_use_case = {sample_messages: ::Array[String], use_case: Sentdm::Models::Channels::SMS::TenDlcCampaignUseCase::use_case}
+        type ten_dlc_campaign_use_case = {sample_messages: ::Array[top], use_case: Sentdm::Models::Channels::SMS::TenDlcCampaignUseCase::use_case}
 
         class TenDlcCampaignUseCase < Sentdm::Internal::Type::BaseModel
-          attr_accessor sample_messages: ::Array[String]
+          attr_accessor sample_messages: ::Array[top]
 
           attr_accessor use_case: Sentdm::Models::Channels::SMS::TenDlcCampaignUseCase::use_case
 
-          def initialize: (sample_messages: ::Array[String], use_case: Sentdm::Models::Channels::SMS::TenDlcCampaignUseCase::use_case) -> void
+          def initialize: (sample_messages: ::Array[top], use_case: Sentdm::Models::Channels::SMS::TenDlcCampaignUseCase::use_case) -> void
 
-          def to_hash: () -> {sample_messages: ::Array[String], use_case: Sentdm::Models::Channels::SMS::TenDlcCampaignUseCase::use_case}
+          def to_hash: () -> {sample_messages: ::Array[top], use_case: Sentdm::Models::Channels::SMS::TenDlcCampaignUseCase::use_case}
 
           type use_case = (:MARKETING | :ACCOUNT_NOTIFICATION | :CUSTOMER_CARE | :FRAUD_ALERT | :"2FA" | :DELIVERY_NOTIFICATION | :SECURITY_ALERT | :M2M | :HIGHER_EDUCATION | :POLLING_VOTING | :PUBLIC_SERVICE_ANNOUNCEMENT)
 

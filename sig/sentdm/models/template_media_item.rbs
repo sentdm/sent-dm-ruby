@@ -1,28 +1,17 @@
 module Sentdm
   module Models
-    type template_media_item = {url: String, media_type: Sentdm::Models::TemplateMediaItem::media_type?}
+    type template_media_item = {media_type: String?, url: String}
 
     class TemplateMediaItem < Sentdm::Internal::Type::BaseModel
-      attr_accessor url: String
+      attr_accessor media_type: String?
 
-      attr_accessor media_type: Sentdm::Models::TemplateMediaItem::media_type?
+      attr_reader url: String?
 
-      def initialize: (url: String, ?media_type: Sentdm::Models::TemplateMediaItem::media_type?) -> void
+      def url=: (String) -> String
 
-      def to_hash: () -> {url: String, media_type: Sentdm::Models::TemplateMediaItem::media_type?}
+      def initialize: (?media_type: String?, ?url: String) -> void
 
-      type media_type = (:image | :video | :document | :contact)
-
-      module MediaType
-        extend Sentdm::Internal::Type::Enum
-
-        IMAGE: :image
-        VIDEO: :video
-        DOCUMENT: :document
-        CONTACT: :contact
-
-        def self?.values: () -> ::Array[Sentdm::Models::TemplateMediaItem::media_type]
-      end
+      def to_hash: () -> {media_type: String?, url: String}
     end
   end
 end

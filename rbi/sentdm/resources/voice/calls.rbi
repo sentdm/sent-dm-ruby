@@ -92,13 +92,13 @@ module Sentdm
         sig do
           params(
             agent_id: T.nilable(String),
-            direction: Sentdm::Voice::CallListParams::Direction::OrSymbol,
+            direction: String,
             from: T.nilable(Time),
-            mode: Sentdm::Voice::CallListParams::Mode::OrSymbol,
+            mode: String,
             number: T.nilable(String),
             page: Integer,
             page_size: Integer,
-            status: Sentdm::Voice::CallListParams::Status::OrSymbol,
+            status: String,
             to: T.nilable(Time),
             x_profile_id: String,
             request_options: Sentdm::RequestOptions::OrHash
@@ -197,7 +197,7 @@ module Sentdm
         sig do
           params(
             id: String,
-            action: Sentdm::Voice::CallRecordParams::Action::OrSymbol,
+            action: String,
             sandbox: T::Boolean,
             idempotency_key: String,
             x_profile_id: String,

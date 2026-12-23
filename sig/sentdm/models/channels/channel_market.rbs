@@ -4,7 +4,7 @@ module Sentdm
 
     module Channels
       type channel_market = {
-        compliance: Sentdm::Models::Channels::ChannelMarket::compliance?,
+        compliance: Sentdm::Channels::SuppliedCompliance?,
         country: String?,
         number_type: String?,
         numbers: ::Array[Sentdm::Channels::SMSNumber],
@@ -14,7 +14,7 @@ module Sentdm
       }
 
       class ChannelMarket < Sentdm::Internal::Type::BaseModel
-        attr_accessor compliance: Sentdm::Models::Channels::ChannelMarket::compliance?
+        attr_accessor compliance: Sentdm::Channels::SuppliedCompliance?
 
         attr_accessor country: String?
 
@@ -30,10 +30,10 @@ module Sentdm
 
         attr_accessor status: Sentdm::Models::Channels::ChannelMarket::status?
 
-        def initialize: (?compliance: Sentdm::Models::Channels::ChannelMarket::compliance?, ?country: String?, ?number_type: String?, ?numbers: ::Array[Sentdm::Channels::SMSNumber], ?reason: String?, ?reason_code: String?, ?status: Sentdm::Models::Channels::ChannelMarket::status?) -> void
+        def initialize: (?compliance: Sentdm::Channels::SuppliedCompliance?, ?country: String?, ?number_type: String?, ?numbers: ::Array[Sentdm::Channels::SMSNumber], ?reason: String?, ?reason_code: String?, ?status: Sentdm::Models::Channels::ChannelMarket::status?) -> void
 
         def to_hash: () -> {
-          compliance: Sentdm::Models::Channels::ChannelMarket::compliance?,
+          compliance: Sentdm::Channels::SuppliedCompliance?,
           country: String?,
           number_type: String?,
           numbers: ::Array[Sentdm::Channels::SMSNumber],
@@ -41,14 +41,6 @@ module Sentdm
           reason_code: String?,
           status: Sentdm::Models::Channels::ChannelMarket::status?
         }
-
-        type compliance = (Sentdm::Channels::SuppliedCompliance | top)?
-
-        module Compliance
-          extend Sentdm::Internal::Type::Union
-
-          def self?.variants: () -> ::Array[Sentdm::Models::Channels::ChannelMarket::compliance]
-        end
 
         type status = (:PROVISIONING | :ACTION_NEEDED | :PENDING_REVIEW | :ACTIVE | :INACTIVE)
 

@@ -5,12 +5,26 @@ module Sentdm
     module Channels
       class ChannelMarket < Sentdm::Internal::Type::BaseModel
         # @!attribute compliance
-        #   Channel reads, including lists, can include this market's identity and
-        #   documents. Sender profile responses put compliance at the profile root and leave
-        #   this field unset.
+        #   What a market has been given: the identity it registers under, its programme,
+        #   and any documents attached.
         #
-        #   @return [Sentdm::Models::Channels::SuppliedCompliance, Object, nil]
-        optional :compliance, union: -> { Sentdm::Channels::ChannelMarket::Compliance }, nil?: true
+        #   What it does not carry is what the market asks for. That is the subject of GET
+        #   /v3/compliance/requirements, and it is the same answer for every caller — a
+        #   description of what a compliance regime wants, not a record of one customer's
+        #   progress through it. It was reported here as well for a while, which put the
+        #   same array in six response shapes and left a caller deciding which of two
+        #   sources to believe.
+        #
+        #   Present on a list read for markets that register (carrying brand and campaign),
+        #   but with documents absent — documents are not fetched for a list, because a
+        #   catalog lookup and a document read per market would multiply across a page.
+        #   Absent documents is distinct from an empty list: absent says they were not
+        #   fetched; empty says the market has been given none. The parent object is null
+        #   only when the market registers with nobody and compliance was not computed —
+        #   nothing to show at all.
+        #
+        #   @return [Sentdm::Models::Channels::SuppliedCompliance, nil]
+        optional :compliance, -> { Sentdm::Channels::SuppliedCompliance }, nil?: true
 
         # @!attribute country
         #
@@ -80,7 +94,7 @@ module Sentdm
         #   another — and each carries what it still owes, rather than that being reported
         #   in a separate array a caller has to join on.
         #
-        #   @param compliance [Sentdm::Models::Channels::SuppliedCompliance, Object, nil] Channel reads, including lists, can include this market's identity and documents
+        #   @param compliance [Sentdm::Models::Channels::SuppliedCompliance, nil] What a market has been given: the identity it registers under, its programme, an
         #
         #   @param country [String, nil]
         #
@@ -93,35 +107,6 @@ module Sentdm
         #   @param reason_code [String, nil] Why the market is not ACTIVE, as a stable code: an ErrorCodes CHANNEL_xxx value
         #
         #   @param status [Symbol, Sentdm::Models::Channels::ChannelMarket::Status, nil] Where this market's sender stands, in terms of who is holding it up — PROVISIONI
-
-        # Channel reads, including lists, can include this market's identity and
-        # documents. Sender profile responses put compliance at the profile root and leave
-        # this field unset.
-        #
-        # @see Sentdm::Models::Channels::ChannelMarket#compliance
-        module Compliance
-          extend Sentdm::Internal::Type::Union
-
-          # What a market has been given: the identity it registers under, its programme, and any documents attached.
-          #             
-          # What it does not carry is what the market asks for. That is the subject of
-          # GET /v3/compliance/requirements, and it is the same answer for every caller — a description of what
-          # a compliance regime wants, not a record of one customer's progress through it. It was reported here as
-          # well for a while, which put the same array in six response shapes and left a caller deciding which of two
-          # sources to believe.
-          #             
-          # Present on a list read for markets that register (carrying brand and campaign), but with
-          # documents absent — documents are not fetched for a list, because a catalog lookup and a document
-          # read per market would multiply across a page. Absent documents is distinct from an empty list:
-          # absent says they were not fetched; empty says the market has been given none. The parent object is null
-          # only when the market registers with nobody and compliance was not computed — nothing to show at all.
-          variant -> { Sentdm::Channels::SuppliedCompliance }
-
-          variant Sentdm::Internal::Type::Unknown
-
-          # @!method self.variants
-          #   @return [Array(Sentdm::Models::Channels::SuppliedCompliance, Object)]
-        end
 
         # Where this market's sender stands, in terms of who is holding it up —
         # PROVISIONING, ACTION_NEEDED, PENDING_REVIEW, ACTIVE or INACTIVE. Read-only.

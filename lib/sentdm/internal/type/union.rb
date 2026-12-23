@@ -4,19 +4,6 @@ module Sentdm
   module Internal
     module Type
       # @api private
-      #
-      # @example
-      #   # `template_button` is a `Sentdm::TemplateButton`
-      #   case template_button
-      #   when Sentdm::TemplateButton::UnionMember0
-      #     puts(template_button.props)
-      #   when Sentdm::TemplateButton::UnionMember1
-      #     puts(template_button.type)
-      #   when Sentdm::TemplateButton::UnionMember2
-      #     puts(template_button.id)
-      #   else
-      #     puts(template_button)
-      #   end
       module Union
         include Sentdm::Internal::Type::Converter
         include Sentdm::Internal::Util::SorbetRuntimeSupport

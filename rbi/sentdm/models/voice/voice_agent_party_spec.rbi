@@ -9,22 +9,22 @@ module Sentdm
         OrHash = T.type_alias { T.any(Sentdm::Voice::VoiceAgentPartySpec, Sentdm::Internal::AnyHash) }
 
         # number, user or agent.
-        sig { returns(String) }
+        sig { returns(T.nilable(String)) }
         attr_accessor :kind
 
         # The E.164 number, the app user's identity, or the agent id (agent\_…).
-        sig { returns(String) }
+        sig { returns(T.nilable(String)) }
         attr_accessor :value
 
-        sig { params(kind: String, value: String).returns(T.attached_class) }
+        sig { params(kind: T.nilable(String), value: T.nilable(String)).returns(T.attached_class) }
         def self.new(
           # number, user or agent.
-        kind:,
+        kind: nil,
           # The E.164 number, the app user's identity, or the agent id (agent\_…).
-        value:
+        value: nil
         ); end
 
-        sig { override.returns({kind: String, value: String}) }
+        sig { override.returns({kind: T.nilable(String), value: T.nilable(String)}) }
         def to_hash; end
       end
     end

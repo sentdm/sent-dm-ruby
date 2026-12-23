@@ -14,8 +14,8 @@ class Sentdm::Test::Resources::NumbersTest < Sentdm::Test::ResourceTest
 
     assert_pattern do
       response => {
-        data: Sentdm::APIResponseOfNumberLookupResult::Data | nil,
-        error: Sentdm::APIResponseOfNumberLookupResult::Error | nil,
+        data: Sentdm::NumberLookupResult | nil,
+        error: Sentdm::ErrorDetail | nil,
         meta: Sentdm::APIMeta | nil,
         success: Sentdm::Internal::Type::Boolean | nil
       }

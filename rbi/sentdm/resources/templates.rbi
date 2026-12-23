@@ -18,7 +18,7 @@ module Sentdm
       sig do
         params(
           auto_create_for_sp: T::Boolean,
-          category: T.nilable(Sentdm::TemplateCreateParams::Category::OrSymbol),
+          category: T.nilable(String),
           creation_source: T.nilable(String),
           definition: Sentdm::TemplateDefinition::OrHash,
           language: T.nilable(String),
@@ -112,8 +112,8 @@ module Sentdm
       sig do
         params(
           id: String,
-          category: T.nilable(Sentdm::TemplateUpdateParams::Category::OrSymbol),
-          definition: T.nilable(T.any(Sentdm::TemplateDefinition::OrHash, T.anything)),
+          category: T.nilable(String),
+          definition: T.nilable(Sentdm::TemplateDefinition::OrHash),
           language: T.nilable(String),
           name: T.nilable(String),
           sandbox: T::Boolean,
@@ -129,7 +129,8 @@ module Sentdm
       id,
         # Body param: Template category: MARKETING, UTILITY, AUTHENTICATION
       category: nil,
-        # Body param: Template definition including header, body, footer, and buttons
+        # Body param: Complete definition of a message template including header, body,
+      # footer, and buttons
       definition: nil,
         # Body param: Template language code (e.g., en_US)
       language: nil,

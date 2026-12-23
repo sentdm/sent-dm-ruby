@@ -33,7 +33,7 @@ module Sentdm
       #
       # @param event_filters [Hash{Symbol=>Array<String>}, nil] Body param: Keys must be recognized customer event parents. Values are subtype l
       #
-      # @param event_types [Array<Symbol, Sentdm::Models::WebhookCreateParams::EventType>] Body param
+      # @param event_types [Array<String>] Body param
       #
       # @param is_inheritable [Boolean] Body param: Also delivers every sender profile's events to this webhook, at the
       #
@@ -41,7 +41,7 @@ module Sentdm
       #
       # @param sandbox [Boolean] Body param: Set to true to simulate this change. Validation can read live data.
       #
-      # @param sender_profile [Sentdm::Models::WebhookSenderProfileConfig, Object, nil] Body param: Legacy selection. Event types and filters are validated. Use is_inhe
+      # @param sender_profile [Sentdm::Models::WebhookSenderProfileConfig, nil] Body param: Request-only, accepted and ignored: the selection sender profile cop
       #
       # @param timeout_seconds [Integer] Body param: Accepted and ignored: the delivery timeout is fixed.
       #
@@ -114,7 +114,7 @@ module Sentdm
       #
       # @param event_filters [Hash{Symbol=>Array<String>}, nil] Body param: Keys must be recognized customer event parents. Values are subtype l
       #
-      # @param event_types [Array<Symbol, Sentdm::Models::WebhookUpdateParams::EventType>] Body param
+      # @param event_types [Array<String>] Body param
       #
       # @param is_inheritable [Boolean, nil] Body param: Makes this webhook inheritable by the organization's sender profiles
       #
@@ -122,7 +122,7 @@ module Sentdm
       #
       # @param sandbox [Boolean] Body param: Set to true to simulate this change. Validation can read live data.
       #
-      # @param sender_profile [Sentdm::Models::WebhookSenderProfileConfig, Object, nil] Body param: Accepted and ignored. A version 1 webhook keeps the sender profile s
+      # @param sender_profile [Sentdm::Models::WebhookSenderProfileConfig, nil] Body param: Request-only, accepted and ignored: the selection sender profile cop
       #
       # @param timeout_seconds [Integer] Body param
       #

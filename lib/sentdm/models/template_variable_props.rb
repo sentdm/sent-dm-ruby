@@ -41,8 +41,8 @@ module Sentdm
 
       # @!attribute variable_type
       #
-      #   @return [Symbol, Sentdm::Models::TemplateVariableProps::VariableType, nil]
-      optional :variable_type, enum: -> { Sentdm::TemplateVariableProps::VariableType }, api_name: :variableType
+      #   @return [String, nil]
+      optional :variable_type, String, api_name: :variableType
 
       # @!method initialize(alt: nil, media_type: nil, regex: nil, sample: nil, short_url: nil, url: nil, variable_type: nil)
       #   Some parameter documentations has been truncated, see
@@ -60,20 +60,7 @@ module Sentdm
       #
       #   @param url [String]
       #
-      #   @param variable_type [Symbol, Sentdm::Models::TemplateVariableProps::VariableType]
-
-      # @see Sentdm::Models::TemplateVariableProps#variable_type
-      module VariableType
-        extend Sentdm::Internal::Type::Enum
-
-        TEXT = :text
-        LINK = :link
-        IMAGE = :image
-        FILE = :file
-
-        # @!method self.values
-        #   @return [Array<Symbol>]
-      end
+      #   @param variable_type [String]
     end
   end
 end

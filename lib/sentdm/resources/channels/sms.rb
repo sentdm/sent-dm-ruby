@@ -172,15 +172,15 @@ module Sentdm
         # Send `x-profile-id` with an organization key to add a market to one of your
         # profiles.
         #
-        # @overload create(country:, number_type:, area_codes: nil, compliance: nil, numbers: nil, sandbox: nil, sender_value: nil, idempotency_key: nil, x_profile_id: nil, request_options: {})
-        #
-        # @param country [String] Body param: ISO 3166-1 alpha-2 country.
+        # @overload create(number_type:, area_codes: nil, compliance: nil, country: nil, numbers: nil, sandbox: nil, sender_value: nil, idempotency_key: nil, x_profile_id: nil, request_options: {})
         #
         # @param number_type [Symbol, Sentdm::Models::Channels::SMSCreateParams::NumberType] Body param: Sender type. Decides the provisioning flow and what compliance is as
         #
         # @param area_codes [Array<String>, nil] Body param: The area codes to put this sender in, in your own order of preferenc
         #
         # @param compliance [Sentdm::Models::Channels::MarketCompliance] Body param: The compliance values a market registers with. `brand` and `campaign
+        #
+        # @param country [String] Body param: ISO 3166-1 alpha-2 country.
         #
         # @param numbers [Array<Sentdm::Models::Channels::SMSNumberRequest>, nil] Body param: The numbers to assign, one entry per area code, e.g.
         #

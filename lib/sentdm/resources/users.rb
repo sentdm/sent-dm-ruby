@@ -82,7 +82,7 @@ module Sentdm
       #
       # @param name [String] Body param: User full name (required)
       #
-      # @param role [Symbol, Sentdm::Models::UserInviteParams::Role] Body param: User role: admin, billing, or developer (required)
+      # @param role [String] Body param: User role: admin, billing, or developer (required)
       #
       # @param sandbox [Boolean] Body param: Set to true to simulate this change. Validation can read live data.
       #
@@ -152,7 +152,7 @@ module Sentdm
       #
       # @param user_id [String] Path param: User ID from route parameter
       #
-      # @param role [Symbol, Sentdm::Models::UserUpdateRoleParams::Role] Body param: User role: admin, billing, or developer (required)
+      # @param role [String] Body param: User role: admin, billing, or developer (required)
       #
       # @param sandbox [Boolean] Body param: Set to true to simulate this change. Validation can read live data.
       #

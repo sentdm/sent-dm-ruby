@@ -38,10 +38,10 @@ module Sentdm
       sig { params(phone_number: String).void }
       attr_writer :phone_number
 
-      sig { returns(T.nilable(Sentdm::TemplateButtonProps::QuickReplyType::OrSymbol)) }
+      sig { returns(T.nilable(String)) }
       attr_reader :quick_reply_type
 
-      sig { params(quick_reply_type: Sentdm::TemplateButtonProps::QuickReplyType::OrSymbol).void }
+      sig { params(quick_reply_type: String).void }
       attr_writer :quick_reply_type
 
       sig { returns(T.nilable(String)) }
@@ -72,42 +72,19 @@ module Sentdm
       sig { params(url: String).void }
       attr_writer :url
 
-      sig { returns(T.nilable(Sentdm::TemplateButtonProps::URLType::OrSymbol)) }
+      sig { returns(T.nilable(String)) }
       attr_reader :url_type
 
-      sig { params(url_type: Sentdm::TemplateButtonProps::URLType::OrSymbol).void }
+      sig { params(url_type: String).void }
       attr_writer :url_type
 
       # Variables embedded in a dynamic URL button (only when UrlType = dynamic). Count
       # is capped by TemplateContentLimits.MaxUrlButtonVariables; the placeholder must
       # appear at the end of Url (validated in TemplateDefinitionValidator).
-      sig do
-        returns(
-          T.nilable(
-            T::Array[
-              T.any(
-                Sentdm::TemplateVariable::UnionMember0,
-                Sentdm::TemplateVariable::UnionMember1,
-                Sentdm::TemplateVariable::UnionMember2
-              )
-            ]
-          )
-        )
-      end
+      sig { returns(T.nilable(T::Array[Sentdm::TemplateVariable])) }
       attr_reader :variables
 
-      sig do
-        params(
-          variables: T::Array[
-            T.any(
-              Sentdm::TemplateVariable::UnionMember0::OrHash,
-              Sentdm::TemplateVariable::UnionMember1::OrHash,
-              Sentdm::TemplateVariable::UnionMember2::OrHash
-            )
-          ]
-        )
-          .void
-      end
+      sig { params(variables: T::Array[Sentdm::TemplateVariable::OrHash]).void }
       attr_writer :variables
 
       sig do
@@ -119,18 +96,12 @@ module Sentdm
           otp_type: T.nilable(String),
           package_name: T.nilable(String),
           phone_number: String,
-          quick_reply_type: Sentdm::TemplateButtonProps::QuickReplyType::OrSymbol,
+          quick_reply_type: String,
           signature_hash: T.nilable(String),
           text: String,
           url: String,
-          url_type: Sentdm::TemplateButtonProps::URLType::OrSymbol,
-          variables: T::Array[
-            T.any(
-              Sentdm::TemplateVariable::UnionMember0::OrHash,
-              Sentdm::TemplateVariable::UnionMember1::OrHash,
-              Sentdm::TemplateVariable::UnionMember2::OrHash
-            )
-          ]
+          url_type: String,
+          variables: T::Array[Sentdm::TemplateVariable::OrHash]
         )
           .returns(T.attached_class)
       end
@@ -177,48 +148,16 @@ module Sentdm
               otp_type: T.nilable(String),
               package_name: T.nilable(String),
               phone_number: String,
-              quick_reply_type: Sentdm::TemplateButtonProps::QuickReplyType::OrSymbol,
+              quick_reply_type: String,
               signature_hash: T.nilable(String),
               text: String,
               url: String,
-              url_type: Sentdm::TemplateButtonProps::URLType::OrSymbol,
-              variables: T::Array[
-                T.any(
-                  Sentdm::TemplateVariable::UnionMember0,
-                  Sentdm::TemplateVariable::UnionMember1,
-                  Sentdm::TemplateVariable::UnionMember2
-                )
-              ]
+              url_type: String,
+              variables: T::Array[Sentdm::TemplateVariable]
             }
           )
       end
       def to_hash; end
-
-      module QuickReplyType
-        extend Sentdm::Internal::Type::Enum
-
-        TaggedSymbol = T.type_alias { T.all(Symbol, Sentdm::TemplateButtonProps::QuickReplyType) }
-        OrSymbol = T.type_alias { T.any(Symbol, String) }
-
-        CUSTOM = T.let(:custom, Sentdm::TemplateButtonProps::QuickReplyType::TaggedSymbol)
-        PRE_CONFIGURED = T.let(:"pre-configured", Sentdm::TemplateButtonProps::QuickReplyType::TaggedSymbol)
-
-        sig { override.returns(T::Array[Sentdm::TemplateButtonProps::QuickReplyType::TaggedSymbol]) }
-        def self.values; end
-      end
-
-      module URLType
-        extend Sentdm::Internal::Type::Enum
-
-        TaggedSymbol = T.type_alias { T.all(Symbol, Sentdm::TemplateButtonProps::URLType) }
-        OrSymbol = T.type_alias { T.any(Symbol, String) }
-
-        STATIC = T.let(:static, Sentdm::TemplateButtonProps::URLType::TaggedSymbol)
-        DYNAMIC = T.let(:dynamic, Sentdm::TemplateButtonProps::URLType::TaggedSymbol)
-
-        sig { override.returns(T::Array[Sentdm::TemplateButtonProps::URLType::TaggedSymbol]) }
-        def self.values; end
-      end
     end
   end
 end

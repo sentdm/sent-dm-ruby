@@ -132,7 +132,7 @@ module Sentdm
           #
           # @param sandbox [Boolean] Body param: Set to true to simulate this change. Validation can read live data.
           #
-          # @param to [Sentdm::Models::Voice::Calls::CallParticipantTarget::UnionMember0, Sentdm::Models::Voice::Calls::CallParticipantTarget::UnionMember1] Body param: A participant to add to a call
+          # @param to [Sentdm::Models::Voice::Calls::CallParticipantTarget] Body param: A participant to add to a call
           #
           # @param idempotency_key [String] Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
           #

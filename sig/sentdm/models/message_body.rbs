@@ -8,7 +8,7 @@ module Sentdm
       flow_response: Sentdm::Models::MessageBody::flow_response?,
       footer: String?,
       header: String?,
-      header_media: Sentdm::Models::MessageBody::header_media?,
+      header_media: Sentdm::MessageHeaderMedia?,
       media: ::Array[Sentdm::MessageMedia]?,
       subject: String?
     }
@@ -30,13 +30,13 @@ module Sentdm
 
       attr_accessor header: String?
 
-      attr_accessor header_media: Sentdm::Models::MessageBody::header_media?
+      attr_accessor header_media: Sentdm::MessageHeaderMedia?
 
       attr_accessor media: ::Array[Sentdm::MessageMedia]?
 
       attr_accessor subject: String?
 
-      def initialize: (?buttons: ::Array[Sentdm::MessageButton]?, ?card_count: Integer?, ?card_media: ::Array[Sentdm::MessageMedia]?, ?content: String, ?flow_response: Sentdm::Models::MessageBody::flow_response?, ?footer: String?, ?header: String?, ?header_media: Sentdm::Models::MessageBody::header_media?, ?media: ::Array[Sentdm::MessageMedia]?, ?subject: String?) -> void
+      def initialize: (?buttons: ::Array[Sentdm::MessageButton]?, ?card_count: Integer?, ?card_media: ::Array[Sentdm::MessageMedia]?, ?content: String, ?flow_response: Sentdm::Models::MessageBody::flow_response?, ?footer: String?, ?header: String?, ?header_media: Sentdm::MessageHeaderMedia?, ?media: ::Array[Sentdm::MessageMedia]?, ?subject: String?) -> void
 
       def to_hash: () -> {
         buttons: ::Array[Sentdm::MessageButton]?,
@@ -46,7 +46,7 @@ module Sentdm
         flow_response: Sentdm::Models::MessageBody::flow_response?,
         footer: String?,
         header: String?,
-        header_media: Sentdm::Models::MessageBody::header_media?,
+        header_media: Sentdm::MessageHeaderMedia?,
         media: ::Array[Sentdm::MessageMedia]?,
         subject: String?
       }
@@ -75,14 +75,6 @@ module Sentdm
         end
 
         def self?.variants: () -> ::Array[Sentdm::Models::MessageBody::flow_response]
-      end
-
-      type header_media = (Sentdm::MessageHeaderMedia | top)?
-
-      module HeaderMedia
-        extend Sentdm::Internal::Type::Union
-
-        def self?.variants: () -> ::Array[Sentdm::Models::MessageBody::header_media]
       end
     end
   end

@@ -78,8 +78,8 @@ module Sentdm
         # markets.
         sig do
           params(
-            type: Sentdm::Channels::MarketRetrieveParams::Type::OrSymbol,
-            channel: Sentdm::Channels::MarketRetrieveParams::Channel::OrSymbol,
+            type: String,
+            channel: String,
             country: String,
             x_profile_id: String,
             request_options: Sentdm::RequestOptions::OrHash
@@ -178,8 +178,8 @@ module Sentdm
         # key to write one of your profiles' markets.
         sig do
           params(
-            type: Sentdm::Channels::MarketUpdateParams::Type::OrSymbol,
-            channel: Sentdm::Channels::MarketUpdateParams::Channel::OrSymbol,
+            type: String,
+            channel: String,
             country: String,
             compliance: Sentdm::Channels::MarketCompliance::OrHash,
             sandbox: T::Boolean,
@@ -224,11 +224,7 @@ module Sentdm
         # Send `x-profile-id` with an organization key to list one of your profiles'
         # markets.
         sig do
-          params(
-            channel: Sentdm::Channels::MarketListParams::Channel::OrSymbol,
-            x_profile_id: String,
-            request_options: Sentdm::RequestOptions::OrHash
-          )
+          params(channel: String, x_profile_id: String, request_options: Sentdm::RequestOptions::OrHash)
             .returns(Sentdm::Channels::APIResponseOfListOfChannelMarket)
         end
         def list(
@@ -271,8 +267,8 @@ module Sentdm
         # `GET /v3/channels/sms/{country}/{type}` returns, with `202`.
         sig do
           params(
-            type: Sentdm::Channels::MarketAddNumbersParams::Type::OrSymbol,
-            channel: Sentdm::Channels::MarketAddNumbersParams::Channel::OrSymbol,
+            type: String,
+            channel: String,
             country: String,
             numbers: T::Array[Sentdm::Channels::SMSNumberRequest::OrHash],
             idempotency_key: String,
@@ -326,8 +322,8 @@ module Sentdm
         # A market you do not hold is `404`. Add numbers with `POST` on the same path.
         sig do
           params(
-            type: Sentdm::Channels::MarketListNumbersParams::Type::OrSymbol,
-            channel: Sentdm::Channels::MarketListNumbersParams::Channel::OrSymbol,
+            type: String,
+            channel: String,
             country: String,
             campaign_id: T.nilable(String),
             x_profile_id: String,
@@ -382,8 +378,8 @@ module Sentdm
         # `GET /v3/channels/sms/{country}/{type}` returns.
         sig do
           params(
-            type: Sentdm::Channels::MarketReplaceNumbersParams::Type::OrSymbol,
-            channel: Sentdm::Channels::MarketReplaceNumbersParams::Channel::OrSymbol,
+            type: String,
+            channel: String,
             country: String,
             numbers: T::Array[Sentdm::Channels::SMSNumberRequest::OrHash],
             campaign_id: T.nilable(String),

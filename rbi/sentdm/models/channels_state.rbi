@@ -40,8 +40,11 @@ module Sentdm
       # three things only we can answer: the record's id, its status, and the number it
       # sends from. So a read after a write shows the form as stored rather than as
       # echoed.
-      sig { returns(T.nilable(Sentdm::ChannelsState::Rcs::Variants)) }
-      attr_accessor :rcs
+      sig { returns(T.nilable(Sentdm::Channels::RcsAgent)) }
+      attr_reader :rcs
+
+      sig { params(rcs: T.nilable(Sentdm::Channels::RcsAgent::OrHash)).void }
+      attr_writer :rcs
 
       sig { returns(T.nilable(T::Array[Sentdm::Channels::ChannelMarket])) }
       attr_reader :sms
@@ -61,8 +64,11 @@ module Sentdm
 
       # Local WhatsApp status. An active row is ACTIVE. Otherwise, a missing account or
       # phone number ID means ACTION_NEEDED, and having both means PROVISIONING.
-      sig { returns(T.nilable(Sentdm::ChannelsState::Whatsapp::Variants)) }
-      attr_accessor :whatsapp
+      sig { returns(T.nilable(Sentdm::Channels::WhatsappChannel)) }
+      attr_reader :whatsapp
+
+      sig { params(whatsapp: T.nilable(Sentdm::Channels::WhatsappChannel::OrHash)).void }
+      attr_writer :whatsapp
 
       # The channels a profile sends on. SMS is a list because a profile can send in
       # several markets; WhatsApp and RCS are single, because a profile has one business
@@ -71,10 +77,10 @@ module Sentdm
         params(
           customer_id: T.nilable(String),
           mms: T::Array[Sentdm::MmsMarket::OrHash],
-          rcs: T.nilable(T.any(Sentdm::Channels::RcsAgent::OrHash, T.anything)),
+          rcs: T.nilable(Sentdm::Channels::RcsAgent::OrHash),
           sms: T::Array[Sentdm::Channels::ChannelMarket::OrHash],
           voice: T::Array[Sentdm::Channels::VoiceNumber::OrHash],
-          whatsapp: T.nilable(T.any(Sentdm::Channels::WhatsappChannel::OrHash, T.anything))
+          whatsapp: T.nilable(Sentdm::Channels::WhatsappChannel::OrHash)
         )
           .returns(T.attached_class)
       end
@@ -125,47 +131,14 @@ module Sentdm
             {
               customer_id: T.nilable(String),
               mms: T::Array[Sentdm::MmsMarket],
-              rcs: T.nilable(Sentdm::ChannelsState::Rcs::Variants),
+              rcs: T.nilable(Sentdm::Channels::RcsAgent),
               sms: T::Array[Sentdm::Channels::ChannelMarket],
               voice: T::Array[Sentdm::Channels::VoiceNumber],
-              whatsapp: T.nilable(Sentdm::ChannelsState::Whatsapp::Variants)
+              whatsapp: T.nilable(Sentdm::Channels::WhatsappChannel)
             }
           )
       end
       def to_hash; end
-
-      # An RCS agent as its owner sees it: the order form back, plus where the
-      # submission stands.
-      #
-      # Not RcsSenderResponse. That one is the admin projection and carries the pipeline
-      # we track about a customer's request — internalStatus, statusReason, isLaunched —
-      # and the S3 keys behind the assets. None of that is the customer's to read: an
-      # internal status is a note to ourselves, and an S3 key is a storage detail that
-      # would become a contract the moment it was published.
-      #
-      # What is here is what the caller sent, in the names it sent them under, plus the
-      # three things only we can answer: the record's id, its status, and the number it
-      # sends from. So a read after a write shows the form as stored rather than as
-      # echoed.
-      module Rcs
-        extend Sentdm::Internal::Type::Union
-
-        Variants = T.type_alias { T.nilable(T.any(Sentdm::Channels::RcsAgent, T.anything)) }
-
-        sig { override.returns(T::Array[Sentdm::ChannelsState::Rcs::Variants]) }
-        def self.variants; end
-      end
-
-      # Local WhatsApp status. An active row is ACTIVE. Otherwise, a missing account or
-      # phone number ID means ACTION_NEEDED, and having both means PROVISIONING.
-      module Whatsapp
-        extend Sentdm::Internal::Type::Union
-
-        Variants = T.type_alias { T.nilable(T.any(Sentdm::Channels::WhatsappChannel, T.anything)) }
-
-        sig { override.returns(T::Array[Sentdm::ChannelsState::Whatsapp::Variants]) }
-        def self.variants; end
-      end
     end
   end
 end

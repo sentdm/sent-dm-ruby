@@ -19,9 +19,13 @@ module Sentdm
       sig { params(field: String).void }
       attr_writer :field
 
-      # The event-specific body.
-      sig { returns(T.nilable(Sentdm::InboundMessageEvent::Payload::Variants)) }
-      attr_accessor :payload
+      # Body of a message.received event. Delivered when a contact messages one of your
+      # numbers.
+      sig { returns(T.nilable(Sentdm::InboundMessageEventPayload)) }
+      attr_reader :payload
+
+      sig { params(payload: T.nilable(Sentdm::InboundMessageEventPayload::OrHash)).void }
+      attr_writer :payload
 
       # Groups every delivery that came from one action, so a subscriber can batch
       # without the feed having to send an aggregate event that averages several states.
@@ -44,7 +48,7 @@ module Sentdm
         params(
           event: T.nilable(String),
           field: String,
-          payload: T.nilable(T.any(Sentdm::InboundMessageEventPayload::OrHash, T.anything)),
+          payload: T.nilable(Sentdm::InboundMessageEventPayload::OrHash),
           request_id: T.nilable(String),
           timestamp: String
         )
@@ -58,7 +62,8 @@ module Sentdm
         # The event family, for example message, templates or contact. Route on this
       # first, then on event for the specific change.
       field: nil,
-        # The event-specific body.
+        # Body of a message.received event. Delivered when a contact messages one of your
+      # numbers.
       payload: nil,
         # Groups every delivery that came from one action, so a subscriber can batch
       # without the feed having to send an aggregate event that averages several states.
@@ -76,23 +81,13 @@ module Sentdm
             {
               event: T.nilable(String),
               field: String,
-              payload: T.nilable(Sentdm::InboundMessageEvent::Payload::Variants),
+              payload: T.nilable(Sentdm::InboundMessageEventPayload),
               request_id: T.nilable(String),
               timestamp: String
             }
           )
       end
       def to_hash; end
-
-      # The event-specific body.
-      module Payload
-        extend Sentdm::Internal::Type::Union
-
-        Variants = T.type_alias { T.nilable(T.any(Sentdm::InboundMessageEventPayload, T.anything)) }
-
-        sig { override.returns(T::Array[Sentdm::InboundMessageEvent::Payload::Variants]) }
-        def self.variants; end
-      end
     end
   end
 end

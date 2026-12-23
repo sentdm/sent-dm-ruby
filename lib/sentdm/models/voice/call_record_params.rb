@@ -16,8 +16,8 @@ module Sentdm
         # @!attribute action
         #   start or stop, trimmed and matched ignoring case.
         #
-        #   @return [Symbol, Sentdm::Models::Voice::CallRecordParams::Action, nil]
-        optional :action, enum: -> { Sentdm::Voice::CallRecordParams::Action }
+        #   @return [String, nil]
+        optional :action, String
 
         # @!attribute sandbox
         #   Set to true to simulate this change. Validation can read live data. Rate limits
@@ -42,7 +42,7 @@ module Sentdm
         #
         #   @param id [String]
         #
-        #   @param action [Symbol, Sentdm::Models::Voice::CallRecordParams::Action] start or stop, trimmed and matched ignoring case.
+        #   @param action [String] start or stop, trimmed and matched ignoring case.
         #
         #   @param sandbox [Boolean] Set to true to simulate this change. Validation can read live data. Rate limits
         #
@@ -51,17 +51,6 @@ module Sentdm
         #   @param x_profile_id [String]
         #
         #   @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}]
-
-        # start or stop, trimmed and matched ignoring case.
-        module Action
-          extend Sentdm::Internal::Type::Enum
-
-          START = :start
-          STOP = :stop
-
-          # @!method self.values
-          #   @return [Array<Symbol>]
-        end
       end
     end
   end

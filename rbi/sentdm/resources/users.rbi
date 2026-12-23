@@ -50,7 +50,7 @@ module Sentdm
         params(
           email: String,
           name: String,
-          role: Sentdm::UserInviteParams::Role::OrSymbol,
+          role: String,
           sandbox: T::Boolean,
           idempotency_key: String,
           x_profile_id: String,
@@ -109,7 +109,7 @@ module Sentdm
       sig do
         params(
           user_id: String,
-          role: Sentdm::UserUpdateRoleParams::Role::OrSymbol,
+          role: String,
           sandbox: T::Boolean,
           idempotency_key: String,
           x_profile_id: String,

@@ -32,9 +32,8 @@ module Sentdm
 
       # @!attribute event_types
       #
-      #   @return [Array<Symbol, Sentdm::Models::WebhookUpdateParams::EventType>, nil]
-      optional :event_types,
-               -> { Sentdm::Internal::Type::ArrayOf[enum: Sentdm::WebhookUpdateParams::EventType] }
+      #   @return [Array<String>, nil]
+      optional :event_types, Sentdm::Internal::Type::ArrayOf[String]
 
       # @!attribute is_inheritable
       #   Makes this webhook inheritable by the organization's sender profiles (see
@@ -57,12 +56,11 @@ module Sentdm
       optional :sandbox, Sentdm::Internal::Type::Boolean
 
       # @!attribute sender_profile
-      #   Accepted and ignored. A version 1 webhook keeps the sender profile selection and
-      #   the copies it already has, and other changes to it are still copied onto them.
-      #   To reach sender profiles, set is_inheritable.
+      #   Request-only, accepted and ignored: the selection sender profile copies of a
+      #   webhook once received.
       #
-      #   @return [Sentdm::Models::WebhookSenderProfileConfig, Object, nil]
-      optional :sender_profile, union: -> { Sentdm::WebhookUpdateParams::SenderProfile }, nil?: true
+      #   @return [Sentdm::Models::WebhookSenderProfileConfig, nil]
+      optional :sender_profile, -> { Sentdm::WebhookSenderProfileConfig }, nil?: true
 
       # @!attribute timeout_seconds
       #
@@ -91,7 +89,7 @@ module Sentdm
       #
       #   @param event_filters [Hash{Symbol=>Array<String>}, nil] Keys must be recognized customer event parents. Values are subtype lists.
       #
-      #   @param event_types [Array<Symbol, Sentdm::Models::WebhookUpdateParams::EventType>]
+      #   @param event_types [Array<String>]
       #
       #   @param is_inheritable [Boolean, nil] Makes this webhook inheritable by the organization's sender profiles (see create
       #
@@ -99,7 +97,7 @@ module Sentdm
       #
       #   @param sandbox [Boolean] Set to true to simulate this change. Validation can read live data. Rate limits
       #
-      #   @param sender_profile [Sentdm::Models::WebhookSenderProfileConfig, Object, nil] Accepted and ignored. A version 1 webhook keeps the sender profile selection and
+      #   @param sender_profile [Sentdm::Models::WebhookSenderProfileConfig, nil] Request-only, accepted and ignored: the selection sender profile copies of a web
       #
       #   @param timeout_seconds [Integer]
       #
@@ -108,36 +106,6 @@ module Sentdm
       #   @param x_profile_id [String]
       #
       #   @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}]
-
-      module EventType
-        extend Sentdm::Internal::Type::Enum
-
-        AGENT = :agent
-        CALL = :call
-        CHANNEL = :channel
-        CONTACT = :contact
-        LINK = :link
-        MESSAGE = :message
-        TEMPLATES = :templates
-
-        # @!method self.values
-        #   @return [Array<Symbol>]
-      end
-
-      # Accepted and ignored. A version 1 webhook keeps the sender profile selection and
-      # the copies it already has, and other changes to it are still copied onto them.
-      # To reach sender profiles, set is_inheritable.
-      module SenderProfile
-        extend Sentdm::Internal::Type::Union
-
-        # Request-only, accepted and ignored: the selection sender profile copies of a webhook once received.
-        variant -> { Sentdm::WebhookSenderProfileConfig }
-
-        variant Sentdm::Internal::Type::Unknown
-
-        # @!method self.variants
-        #   @return [Array(Sentdm::Models::WebhookSenderProfileConfig, Object)]
-      end
     end
   end
 end

@@ -23,7 +23,7 @@ module Sentdm
       #
       # @param auto_create_for_sp [Boolean] Body param: Create this template automatically on every sender profile of the or
       #
-      # @param category [Symbol, Sentdm::Models::TemplateCreateParams::Category, nil] Body param: Template category: MARKETING, UTILITY, AUTHENTICATION (optional, aut
+      # @param category [String, nil] Body param: Template category: MARKETING, UTILITY, AUTHENTICATION (optional, aut
       #
       # @param creation_source [String, nil] Body param: Reserved after trimming, ignoring case: from-org-template, from-inhe
       #
@@ -119,9 +119,9 @@ module Sentdm
       #
       # @param id [String] Path param: Template ID from route parameter
       #
-      # @param category [Symbol, Sentdm::Models::TemplateUpdateParams::Category, nil] Body param: Template category: MARKETING, UTILITY, AUTHENTICATION
+      # @param category [String, nil] Body param: Template category: MARKETING, UTILITY, AUTHENTICATION
       #
-      # @param definition [Sentdm::Models::TemplateDefinition, Object, nil] Body param: Template definition including header, body, footer, and buttons
+      # @param definition [Sentdm::Models::TemplateDefinition, nil] Body param: Complete definition of a message template including header, body, fo
       #
       # @param language [String, nil] Body param: Template language code (e.g., en_US)
       #

@@ -12,12 +12,16 @@ module Sentdm
       attr_accessor :id
 
       # Template category: MARKETING, UTILITY, AUTHENTICATION
-      sig { returns(T.nilable(Sentdm::TemplateUpdateParams::Category::OrSymbol)) }
+      sig { returns(T.nilable(String)) }
       attr_accessor :category
 
-      # Template definition including header, body, footer, and buttons
-      sig { returns(T.nilable(T.any(Sentdm::TemplateDefinition, T.anything))) }
-      attr_accessor :definition
+      # Complete definition of a message template including header, body, footer, and
+      # buttons
+      sig { returns(T.nilable(Sentdm::TemplateDefinition)) }
+      attr_reader :definition
+
+      sig { params(definition: T.nilable(Sentdm::TemplateDefinition::OrHash)).void }
+      attr_writer :definition
 
       # Template language code (e.g., en_US)
       sig { returns(T.nilable(String)) }
@@ -58,8 +62,8 @@ module Sentdm
       sig do
         params(
           id: String,
-          category: T.nilable(Sentdm::TemplateUpdateParams::Category::OrSymbol),
-          definition: T.nilable(T.any(Sentdm::TemplateDefinition::OrHash, T.anything)),
+          category: T.nilable(String),
+          definition: T.nilable(Sentdm::TemplateDefinition::OrHash),
           language: T.nilable(String),
           name: T.nilable(String),
           sandbox: T::Boolean,
@@ -74,7 +78,8 @@ module Sentdm
         id:,
         # Template category: MARKETING, UTILITY, AUTHENTICATION
       category: nil,
-        # Template definition including header, body, footer, and buttons
+        # Complete definition of a message template including header, body, footer, and
+      # buttons
       definition: nil,
         # Template language code (e.g., en_US)
       language: nil,
@@ -96,8 +101,8 @@ module Sentdm
           .returns(
             {
               id: String,
-              category: T.nilable(Sentdm::TemplateUpdateParams::Category::OrSymbol),
-              definition: T.nilable(T.any(Sentdm::TemplateDefinition, T.anything)),
+              category: T.nilable(String),
+              definition: T.nilable(Sentdm::TemplateDefinition),
               language: T.nilable(String),
               name: T.nilable(String),
               sandbox: T::Boolean,
@@ -109,31 +114,6 @@ module Sentdm
           )
       end
       def to_hash; end
-
-      # Template category: MARKETING, UTILITY, AUTHENTICATION
-      module Category
-        extend Sentdm::Internal::Type::Enum
-
-        TaggedSymbol = T.type_alias { T.all(Symbol, Sentdm::TemplateUpdateParams::Category) }
-        OrSymbol = T.type_alias { T.any(Symbol, String) }
-
-        MARKETING = T.let(:MARKETING, Sentdm::TemplateUpdateParams::Category::TaggedSymbol)
-        UTILITY = T.let(:UTILITY, Sentdm::TemplateUpdateParams::Category::TaggedSymbol)
-        AUTHENTICATION = T.let(:AUTHENTICATION, Sentdm::TemplateUpdateParams::Category::TaggedSymbol)
-
-        sig { override.returns(T::Array[Sentdm::TemplateUpdateParams::Category::TaggedSymbol]) }
-        def self.values; end
-      end
-
-      # Template definition including header, body, footer, and buttons
-      module Definition
-        extend Sentdm::Internal::Type::Union
-
-        Variants = T.type_alias { T.nilable(T.any(Sentdm::TemplateDefinition, T.anything)) }
-
-        sig { override.returns(T::Array[Sentdm::TemplateUpdateParams::Definition::Variants]) }
-        def self.variants; end
-      end
     end
   end
 end

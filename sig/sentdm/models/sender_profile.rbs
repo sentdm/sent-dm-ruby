@@ -5,9 +5,9 @@ module Sentdm
       agent_error: String?,
       agent_id: String?,
       api_key: String?,
-      billing: Sentdm::Models::SenderProfile::billing?,
-      channels: Sentdm::Models::SenderProfile::channels?,
-      compliance: Sentdm::Models::SenderProfile::compliance?,
+      billing: Sentdm::SenderProfileBilling?,
+      channels: Sentdm::ChannelsState?,
+      compliance: Sentdm::Channels::SuppliedCompliance?,
       created_at: Time,
       description: String?,
       name: String,
@@ -27,11 +27,11 @@ module Sentdm
 
       attr_accessor api_key: String?
 
-      attr_accessor billing: Sentdm::Models::SenderProfile::billing?
+      attr_accessor billing: Sentdm::SenderProfileBilling?
 
-      attr_accessor channels: Sentdm::Models::SenderProfile::channels?
+      attr_accessor channels: Sentdm::ChannelsState?
 
-      attr_accessor compliance: Sentdm::Models::SenderProfile::compliance?
+      attr_accessor compliance: Sentdm::Channels::SuppliedCompliance?
 
       attr_reader created_at: Time?
 
@@ -49,16 +49,16 @@ module Sentdm
 
       attr_accessor short_name: String?
 
-      def initialize: (?id: String, ?agent_error: String?, ?agent_id: String?, ?api_key: String?, ?billing: Sentdm::Models::SenderProfile::billing?, ?channels: Sentdm::Models::SenderProfile::channels?, ?compliance: Sentdm::Models::SenderProfile::compliance?, ?created_at: Time, ?description: String?, ?name: String, ?notifications: String?, ?organization_id: String?, ?short_name: String?) -> void
+      def initialize: (?id: String, ?agent_error: String?, ?agent_id: String?, ?api_key: String?, ?billing: Sentdm::SenderProfileBilling?, ?channels: Sentdm::ChannelsState?, ?compliance: Sentdm::Channels::SuppliedCompliance?, ?created_at: Time, ?description: String?, ?name: String, ?notifications: String?, ?organization_id: String?, ?short_name: String?) -> void
 
       def to_hash: () -> {
         id: String,
         agent_error: String?,
         agent_id: String?,
         api_key: String?,
-        billing: Sentdm::Models::SenderProfile::billing?,
-        channels: Sentdm::Models::SenderProfile::channels?,
-        compliance: Sentdm::Models::SenderProfile::compliance?,
+        billing: Sentdm::SenderProfileBilling?,
+        channels: Sentdm::ChannelsState?,
+        compliance: Sentdm::Channels::SuppliedCompliance?,
         created_at: Time,
         description: String?,
         name: String,
@@ -66,30 +66,6 @@ module Sentdm
         organization_id: String?,
         short_name: String?
       }
-
-      type billing = (Sentdm::SenderProfileBilling | top)?
-
-      module Billing
-        extend Sentdm::Internal::Type::Union
-
-        def self?.variants: () -> ::Array[Sentdm::Models::SenderProfile::billing]
-      end
-
-      type channels = (Sentdm::ChannelsState | top)?
-
-      module Channels
-        extend Sentdm::Internal::Type::Union
-
-        def self?.variants: () -> ::Array[Sentdm::Models::SenderProfile::channels]
-      end
-
-      type compliance = (Sentdm::Channels::SuppliedCompliance | top)?
-
-      module Compliance
-        extend Sentdm::Internal::Type::Union
-
-        def self?.variants: () -> ::Array[Sentdm::Models::SenderProfile::compliance]
-      end
     end
   end
 end

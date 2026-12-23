@@ -19,8 +19,8 @@ module Sentdm
       #   Template category: MARKETING, UTILITY, AUTHENTICATION (optional, auto-detected
       #   if not provided)
       #
-      #   @return [Symbol, Sentdm::Models::TemplateCreateParams::Category, nil]
-      optional :category, enum: -> { Sentdm::TemplateCreateParams::Category }, nil?: true
+      #   @return [String, nil]
+      optional :category, String, nil?: true
 
       # @!attribute creation_source
       #   Reserved after trimming, ignoring case: from-org-template,
@@ -79,7 +79,7 @@ module Sentdm
       #
       #   @param auto_create_for_sp [Boolean] Create this template automatically on every sender profile of the organization,
       #
-      #   @param category [Symbol, Sentdm::Models::TemplateCreateParams::Category, nil] Template category: MARKETING, UTILITY, AUTHENTICATION (optional, auto-detected i
+      #   @param category [String, nil] Template category: MARKETING, UTILITY, AUTHENTICATION (optional, auto-detected i
       #
       #   @param creation_source [String, nil] Reserved after trimming, ignoring case: from-org-template, from-inherited-templa
       #
@@ -98,19 +98,6 @@ module Sentdm
       #   @param x_profile_id [String]
       #
       #   @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}]
-
-      # Template category: MARKETING, UTILITY, AUTHENTICATION (optional, auto-detected
-      # if not provided)
-      module Category
-        extend Sentdm::Internal::Type::Enum
-
-        MARKETING = :MARKETING
-        UTILITY = :UTILITY
-        AUTHENTICATION = :AUTHENTICATION
-
-        # @!method self.values
-        #   @return [Array<Symbol>]
-      end
     end
   end
 end

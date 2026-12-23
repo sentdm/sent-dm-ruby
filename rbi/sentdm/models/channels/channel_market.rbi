@@ -8,11 +8,28 @@ module Sentdm
       class ChannelMarket < Sentdm::Internal::Type::BaseModel
         OrHash = T.type_alias { T.any(Sentdm::Channels::ChannelMarket, Sentdm::Internal::AnyHash) }
 
-        # Channel reads, including lists, can include this market's identity and
-        # documents. Sender profile responses put compliance at the profile root and leave
-        # this field unset.
-        sig { returns(T.nilable(Sentdm::Channels::ChannelMarket::Compliance::Variants)) }
-        attr_accessor :compliance
+        # What a market has been given: the identity it registers under, its programme,
+        # and any documents attached.
+        #
+        # What it does not carry is what the market asks for. That is the subject of GET
+        # /v3/compliance/requirements, and it is the same answer for every caller — a
+        # description of what a compliance regime wants, not a record of one customer's
+        # progress through it. It was reported here as well for a while, which put the
+        # same array in six response shapes and left a caller deciding which of two
+        # sources to believe.
+        #
+        # Present on a list read for markets that register (carrying brand and campaign),
+        # but with documents absent — documents are not fetched for a list, because a
+        # catalog lookup and a document read per market would multiply across a page.
+        # Absent documents is distinct from an empty list: absent says they were not
+        # fetched; empty says the market has been given none. The parent object is null
+        # only when the market registers with nobody and compliance was not computed —
+        # nothing to show at all.
+        sig { returns(T.nilable(Sentdm::Channels::SuppliedCompliance)) }
+        attr_reader :compliance
+
+        sig { params(compliance: T.nilable(Sentdm::Channels::SuppliedCompliance::OrHash)).void }
+        attr_writer :compliance
 
         sig { returns(T.nilable(String)) }
         attr_accessor :country
@@ -70,7 +87,7 @@ module Sentdm
         # in a separate array a caller has to join on.
         sig do
           params(
-            compliance: T.nilable(T.any(Sentdm::Channels::SuppliedCompliance::OrHash, T.anything)),
+            compliance: T.nilable(Sentdm::Channels::SuppliedCompliance::OrHash),
             country: T.nilable(String),
             number_type: T.nilable(String),
             numbers: T::Array[Sentdm::Channels::SMSNumber::OrHash],
@@ -81,9 +98,23 @@ module Sentdm
             .returns(T.attached_class)
         end
         def self.new(
-          # Channel reads, including lists, can include this market's identity and
-        # documents. Sender profile responses put compliance at the profile root and leave
-        # this field unset.
+          # What a market has been given: the identity it registers under, its programme,
+        # and any documents attached.
+        #
+        # What it does not carry is what the market asks for. That is the subject of GET
+        # /v3/compliance/requirements, and it is the same answer for every caller — a
+        # description of what a compliance regime wants, not a record of one customer's
+        # progress through it. It was reported here as well for a while, which put the
+        # same array in six response shapes and left a caller deciding which of two
+        # sources to believe.
+        #
+        # Present on a list read for markets that register (carrying brand and campaign),
+        # but with documents absent — documents are not fetched for a list, because a
+        # catalog lookup and a document read per market would multiply across a page.
+        # Absent documents is distinct from an empty list: absent says they were not
+        # fetched; empty says the market has been given none. The parent object is null
+        # only when the market registers with nobody and compliance was not computed —
+        # nothing to show at all.
         compliance: nil,
           country: nil,
           number_type: nil,
@@ -121,7 +152,7 @@ module Sentdm
           override
             .returns(
               {
-                compliance: T.nilable(Sentdm::Channels::ChannelMarket::Compliance::Variants),
+                compliance: T.nilable(Sentdm::Channels::SuppliedCompliance),
                 country: T.nilable(String),
                 number_type: T.nilable(String),
                 numbers: T::Array[Sentdm::Channels::SMSNumber],
@@ -132,18 +163,6 @@ module Sentdm
             )
         end
         def to_hash; end
-
-        # Channel reads, including lists, can include this market's identity and
-        # documents. Sender profile responses put compliance at the profile root and leave
-        # this field unset.
-        module Compliance
-          extend Sentdm::Internal::Type::Union
-
-          Variants = T.type_alias { T.nilable(T.any(Sentdm::Channels::SuppliedCompliance, T.anything)) }
-
-          sig { override.returns(T::Array[Sentdm::Channels::ChannelMarket::Compliance::Variants]) }
-          def self.variants; end
-        end
 
         # Where this market's sender stands, in terms of who is holding it up —
         # PROVISIONING, ACTION_NEEDED, PENDING_REVIEW, ACTIVE or INACTIVE. Read-only.

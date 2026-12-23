@@ -11,7 +11,7 @@ module Sentdm
       message_id: String,
       outbound_number: String,
       price: Float?,
-      referral: Sentdm::Models::InboundMessageEventPayload::referral?,
+      referral: top?,
       segments: Integer?,
       sent_agent_id: String?,
       sent_instance_id: String?,
@@ -48,7 +48,7 @@ module Sentdm
 
       attr_accessor price: Float?
 
-      attr_accessor referral: Sentdm::Models::InboundMessageEventPayload::referral?
+      attr_accessor referral: top?
 
       attr_accessor segments: Integer?
 
@@ -62,7 +62,7 @@ module Sentdm
 
       def updated_at=: (String) -> String
 
-      def initialize: (inbound_number: String, received_at: String, ?account_id: String, ?channel: String, ?currency: String?, ?flow_response: Sentdm::Models::InboundMessageEventPayload::flow_response?, ?media: ::Array[Sentdm::InboundMedia]?, ?message_id: String, ?outbound_number: String, ?price: Float?, ?referral: Sentdm::Models::InboundMessageEventPayload::referral?, ?segments: Integer?, ?sent_agent_id: String?, ?sent_instance_id: String?, ?text: String?, ?updated_at: String) -> void
+      def initialize: (inbound_number: String, received_at: String, ?account_id: String, ?channel: String, ?currency: String?, ?flow_response: Sentdm::Models::InboundMessageEventPayload::flow_response?, ?media: ::Array[Sentdm::InboundMedia]?, ?message_id: String, ?outbound_number: String, ?price: Float?, ?referral: top?, ?segments: Integer?, ?sent_agent_id: String?, ?sent_instance_id: String?, ?text: String?, ?updated_at: String) -> void
 
       def to_hash: () -> {
         inbound_number: String,
@@ -75,7 +75,7 @@ module Sentdm
         message_id: String,
         outbound_number: String,
         price: Float?,
-        referral: Sentdm::Models::InboundMessageEventPayload::referral?,
+        referral: top?,
         segments: Integer?,
         sent_agent_id: String?,
         sent_instance_id: String?,
@@ -107,14 +107,6 @@ module Sentdm
         end
 
         def self?.variants: () -> ::Array[Sentdm::Models::InboundMessageEventPayload::flow_response]
-      end
-
-      type referral = top
-
-      module Referral
-        extend Sentdm::Internal::Type::Union
-
-        def self?.variants: () -> ::Array[Sentdm::Models::InboundMessageEventPayload::referral]
       end
     end
   end

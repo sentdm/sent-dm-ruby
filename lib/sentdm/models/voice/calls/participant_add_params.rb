@@ -31,8 +31,8 @@ module Sentdm
           # @!attribute to
           #   A participant to add to a call
           #
-          #   @return [Sentdm::Models::Voice::Calls::CallParticipantTarget::UnionMember0, Sentdm::Models::Voice::Calls::CallParticipantTarget::UnionMember1, nil]
-          optional :to, union: -> { Sentdm::Voice::Calls::CallParticipantTarget }
+          #   @return [Sentdm::Models::Voice::Calls::CallParticipantTarget, nil]
+          optional :to, -> { Sentdm::Voice::Calls::CallParticipantTarget }
 
           # @!attribute idempotency_key
           #
@@ -54,7 +54,7 @@ module Sentdm
           #
           #   @param sandbox [Boolean] Set to true to simulate this change. Validation can read live data. Rate limits
           #
-          #   @param to [Sentdm::Models::Voice::Calls::CallParticipantTarget::UnionMember0, Sentdm::Models::Voice::Calls::CallParticipantTarget::UnionMember1] A participant to add to a call
+          #   @param to [Sentdm::Models::Voice::Calls::CallParticipantTarget] A participant to add to a call
           #
           #   @param idempotency_key [String]
           #

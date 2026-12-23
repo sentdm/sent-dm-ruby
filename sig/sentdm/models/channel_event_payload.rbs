@@ -4,7 +4,7 @@ module Sentdm
       country: String,
       account_id: String,
       channel: String,
-      compliance: Sentdm::Models::ChannelEventPayload::compliance?,
+      compliance: Sentdm::Channels::SuppliedCompliance?,
       number_type: String?,
       reason: String?,
       reason_code: String?,
@@ -24,7 +24,7 @@ module Sentdm
 
       def channel=: (String) -> String
 
-      attr_accessor compliance: Sentdm::Models::ChannelEventPayload::compliance?
+      attr_accessor compliance: Sentdm::Channels::SuppliedCompliance?
 
       attr_accessor number_type: String?
 
@@ -42,13 +42,13 @@ module Sentdm
 
       def updated_at=: (String) -> String
 
-      def initialize: (country: String, ?account_id: String, ?channel: String, ?compliance: Sentdm::Models::ChannelEventPayload::compliance?, ?number_type: String?, ?reason: String?, ?reason_code: String?, ?sender_value: String?, ?status: String, ?updated_at: String) -> void
+      def initialize: (country: String, ?account_id: String, ?channel: String, ?compliance: Sentdm::Channels::SuppliedCompliance?, ?number_type: String?, ?reason: String?, ?reason_code: String?, ?sender_value: String?, ?status: String, ?updated_at: String) -> void
 
       def to_hash: () -> {
         country: String,
         account_id: String,
         channel: String,
-        compliance: Sentdm::Models::ChannelEventPayload::compliance?,
+        compliance: Sentdm::Channels::SuppliedCompliance?,
         number_type: String?,
         reason: String?,
         reason_code: String?,
@@ -56,14 +56,6 @@ module Sentdm
         status: String,
         updated_at: String
       }
-
-      type compliance = (Sentdm::Channels::SuppliedCompliance | top)?
-
-      module Compliance
-        extend Sentdm::Internal::Type::Union
-
-        def self?.variants: () -> ::Array[Sentdm::Models::ChannelEventPayload::compliance]
-      end
     end
   end
 end

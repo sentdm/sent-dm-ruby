@@ -4,7 +4,7 @@ module Sentdm
       class SMS
         attr_reader ten_dlc: Sentdm::Resources::Channels::SMS::TenDlc
 
-        def create: (country: String, number_type: Sentdm::Models::Channels::SMSCreateParams::number_type, ?area_codes: ::Array[String]?, ?compliance: Sentdm::Channels::MarketCompliance, ?numbers: ::Array[Sentdm::Channels::SMSNumberRequest]?, ?sandbox: bool, ?sender_value: String?, ?idempotency_key: String, ?x_profile_id: String, ?request_options: Sentdm::request_opts) -> Sentdm::Channels::APIResponseOfChannelMarket
+        def create: (number_type: Sentdm::Models::Channels::SMSCreateParams::number_type, ?area_codes: ::Array[String]?, ?compliance: Sentdm::Channels::MarketCompliance, ?country: String, ?numbers: ::Array[Sentdm::Channels::SMSNumberRequest]?, ?sandbox: bool, ?sender_value: String?, ?idempotency_key: String, ?x_profile_id: String, ?request_options: Sentdm::request_opts) -> Sentdm::Channels::APIResponseOfChannelMarket
 
         def initialize: (client: Sentdm::Client) -> void
       end

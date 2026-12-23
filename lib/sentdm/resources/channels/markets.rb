@@ -82,9 +82,9 @@ module Sentdm
         #
         # @overload retrieve(type, channel:, country:, x_profile_id: nil, request_options: {})
         #
-        # @param type [Symbol, Sentdm::Models::Channels::MarketRetrieveParams::Type] Path param: Sender type: local, mobile, 10dlc (or ten_dlc), toll_free, short_cod
+        # @param type [String] Path param: Sender type: local, mobile, 10dlc (or ten_dlc), toll_free, short_cod
         #
-        # @param channel [Symbol, Sentdm::Models::Channels::MarketRetrieveParams::Channel] Path param: The channel: `sms`. Other channels are `501` until they have markets
+        # @param channel [String] Path param: The channel: `sms`. Other channels are `501` until they have markets
         #
         # @param country [String] Path param: ISO 3166-1 alpha-2 country code, e.g. us
         #
@@ -196,9 +196,9 @@ module Sentdm
         #
         # @overload update(type, channel:, country:, compliance: nil, sandbox: nil, idempotency_key: nil, x_profile_id: nil, request_options: {})
         #
-        # @param type [Symbol, Sentdm::Models::Channels::MarketUpdateParams::Type] Path param: Sender type, e.g. 10dlc (or ten_dlc), local or alphanumeric. Only 10
+        # @param type [String] Path param: Sender type, e.g. 10dlc (or ten_dlc), local or alphanumeric. Only 10
         #
-        # @param channel [Symbol, Sentdm::Models::Channels::MarketUpdateParams::Channel] Path param: The channel: `sms`. Other channels are `501` until they have markets
+        # @param channel [String] Path param: The channel: `sms`. Other channels are `501` until they have markets
         #
         # @param country [String] Path param: ISO 3166-1 alpha-2 country code, e.g. us
         #
@@ -251,7 +251,7 @@ module Sentdm
         #
         # @overload list(channel, x_profile_id: nil, request_options: {})
         #
-        # @param channel [Symbol, Sentdm::Models::Channels::MarketListParams::Channel] The channel: `sms`. Other channels are `501` until they have markets
+        # @param channel [String] The channel: `sms`. Other channels are `501` until they have markets
         #
         # @param x_profile_id [String] An organization can select one of its profiles. The caller's own UUID leaves sco
         #
@@ -306,9 +306,9 @@ module Sentdm
         #
         # @overload add_numbers(type, channel:, country:, numbers:, idempotency_key:, campaign_id: nil, sandbox: nil, x_profile_id: nil, request_options: {})
         #
-        # @param type [Symbol, Sentdm::Models::Channels::MarketAddNumbersParams::Type] Path param: Sender type: `ten_dlc` (or `10dlc`) or `local`
+        # @param type [String] Path param: Sender type: `ten_dlc` (or `10dlc`) or `local`
         #
-        # @param channel [Symbol, Sentdm::Models::Channels::MarketAddNumbersParams::Channel] Path param: The channel: `sms`. Other channels are `501` until their numbers are
+        # @param channel [String] Path param: The channel: `sms`. Other channels are `501` until their numbers are
         #
         # @param country [String] Path param: ISO 3166-1 alpha-2 country code, e.g. `US`
         #
@@ -361,9 +361,9 @@ module Sentdm
         #
         # @overload list_numbers(type, channel:, country:, campaign_id: nil, x_profile_id: nil, request_options: {})
         #
-        # @param type [Symbol, Sentdm::Models::Channels::MarketListNumbersParams::Type] Path param: Sender type: `ten_dlc` (or `10dlc`), `local`, `mobile`, `toll_free`,
+        # @param type [String] Path param: Sender type: `ten_dlc` (or `10dlc`), `local`, `mobile`, `toll_free`,
         #
-        # @param channel [Symbol, Sentdm::Models::Channels::MarketListNumbersParams::Channel] Path param: The channel: `sms`. Other channels are `501` until their numbers are
+        # @param channel [String] Path param: The channel: `sms`. Other channels are `501` until their numbers are
         #
         # @param country [String] Path param: ISO 3166-1 country code, e.g. `US`
         #
@@ -431,9 +431,9 @@ module Sentdm
         #
         # @overload replace_numbers(type, channel:, country:, numbers:, campaign_id: nil, sandbox: nil, idempotency_key: nil, x_profile_id: nil, request_options: {})
         #
-        # @param type [Symbol, Sentdm::Models::Channels::MarketReplaceNumbersParams::Type] Path param: Sender type: `ten_dlc` (or `10dlc`) or `local`
+        # @param type [String] Path param: Sender type: `ten_dlc` (or `10dlc`) or `local`
         #
-        # @param channel [Symbol, Sentdm::Models::Channels::MarketReplaceNumbersParams::Channel] Path param: The channel: `sms`. Other channels are `501` until their numbers are
+        # @param channel [String] Path param: The channel: `sms`. Other channels are `501` until their numbers are
         #
         # @param country [String] Path param: ISO 3166-1 alpha-2 country code, e.g. `US`
         #

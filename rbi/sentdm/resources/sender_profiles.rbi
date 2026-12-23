@@ -239,12 +239,12 @@ module Sentdm
       sig do
         params(
           agent_template_id: T.nilable(String),
-          billing: T.nilable(T.any(Sentdm::SenderProfileBillingRequest::OrHash, T.anything)),
-          channels: T.nilable(T.any(Sentdm::SenderProfileChannels::OrHash, T.anything)),
+          billing: T.nilable(Sentdm::SenderProfileBillingRequest::OrHash),
+          channels: T.nilable(Sentdm::SenderProfileChannels::OrHash),
           compliance: Sentdm::Channels::MarketCompliance::OrHash,
           description: T.nilable(String),
           name: String,
-          notifications: T.nilable(Sentdm::SenderProfileCreateParams::Notifications::OrSymbol),
+          notifications: T.nilable(String),
           sandbox: T::Boolean,
           short_name: String,
           idempotency_key: String,
@@ -260,11 +260,22 @@ module Sentdm
       # x-profile-id. Agents must be enabled for the organization. A sender profile's
       # own template cannot be used: it is that profile's alone.
       agent_template_id: nil,
-        # Body param: Who pays for what this profile sends. { "inherit": true } bills the
-      # organization; { "inherit": false } (or an empty block) bills the profile only.
-      # Omitting the block bills the profile first, with the organization covering what
-      # the profile's balance cannot. Reads report that default as { "inherit": false };
-      # GET /v3/me reports it in settings.billing_model.
+        # Body param: Who pays for what a sender profile sends.
+      #
+      # Ownership reads the same way as BrandRequest and CampaignRequest: inherit: true
+      # is the organization paying; inherit: false (or an empty block) is the profile
+      # paying for itself.
+      #
+      # An absent block is the one place billing differs from brand and campaign: a
+      # profile still has to be paid for, so omitting billing stores
+      # ProfileAndOrganizationBilling — the profile pays first and its organization
+      # covers what the profile's balance cannot (see ResolveStored). { "name": "..." }
+      # stays a complete request.
+      #
+      # Billing carries no fields of its own yet, so a profile paying for itself is {
+      # "inherit": false } — or an empty block, which means the same. That is thinner
+      # than brand and campaign, where supplying data is the act of owning; it becomes
+      # ordinary the moment billing gains a contact or a payment method to carry.
       billing: nil,
         # Body param: The channels the profile sends on. Each is independently the
       # profile's own or absent — none can be inherited, so none carries a mode and
@@ -363,7 +374,11 @@ module Sentdm
       sig do
         params(
           id: String,
-          body: Sentdm::SenderProfileUpdateParams::Body::OrHash,
+          description: T.nilable(String),
+          name: String,
+          notifications: T.nilable(String),
+          sandbox: T::Boolean,
+          short_name: T.nilable(String),
           idempotency_key: String,
           request_options: Sentdm::RequestOptions::OrHash
         )
@@ -372,17 +387,19 @@ module Sentdm
       def update(
         # Path param
       id,
-        # Body param: Changes a sender profile's own attributes.
-      #
-      # Only the profile's own attributes. Its identity, its markets and its compliance
-      # each get a sub-resource of their own; accepting them here as well would give
-      # every one of those fields two writers with different validation, and no way to
-      # say which won.
-      #
-      # Supply at least one change. Omitted fields keep their values. Only description
-      # can be cleared with null. Name, short_name and notifications must have a value
-      # when supplied.
-      body:,
+        # Body param
+      description: nil,
+        # Body param
+      name: nil,
+        # Body param: Who is notified about this profile's events: ORGANIZATION,
+      # SENDER_PROFILE, or ORGANIZATION_AND_SENDER_PROFILE. Cannot be cleared — a
+      # supplied value must be one of those.
+      notifications: nil,
+        # Body param: Set to true to simulate this change. Validation can read live data.
+      # Rate limits and replay handling still apply.
+      sandbox: nil,
+        # Body param
+      short_name: nil,
         # Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
       # hyphens or underscores (ASCII recommended; the server also accepts Unicode
       # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.

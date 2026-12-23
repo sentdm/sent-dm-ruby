@@ -40,10 +40,8 @@ module Sentdm
 
       # @!attribute quick_reply_type
       #
-      #   @return [Symbol, Sentdm::Models::TemplateButtonProps::QuickReplyType, nil]
-      optional :quick_reply_type,
-               enum: -> { Sentdm::TemplateButtonProps::QuickReplyType },
-               api_name: :quickReplyType
+      #   @return [String, nil]
+      optional :quick_reply_type, String, api_name: :quickReplyType
 
       # @!attribute signature_hash
       #
@@ -75,16 +73,16 @@ module Sentdm
 
       # @!attribute url_type
       #
-      #   @return [Symbol, Sentdm::Models::TemplateButtonProps::URLType, nil]
-      optional :url_type, enum: -> { Sentdm::TemplateButtonProps::URLType }, api_name: :urlType
+      #   @return [String, nil]
+      optional :url_type, String, api_name: :urlType
 
       # @!attribute variables
       #   Variables embedded in a dynamic URL button (only when UrlType = dynamic). Count
       #   is capped by TemplateContentLimits.MaxUrlButtonVariables; the placeholder must
       #   appear at the end of Url (validated in TemplateDefinitionValidator).
       #
-      #   @return [Array<Sentdm::Models::TemplateVariable::UnionMember0, Sentdm::Models::TemplateVariable::UnionMember1, Sentdm::Models::TemplateVariable::UnionMember2>, nil]
-      optional :variables, -> { Sentdm::Internal::Type::ArrayOf[union: Sentdm::TemplateVariable] }
+      #   @return [Array<Sentdm::Models::TemplateVariable>, nil]
+      optional :variables, -> { Sentdm::Internal::Type::ArrayOf[Sentdm::TemplateVariable] }
 
       # @!method initialize(active_for: nil, autofill_text: nil, country_code: nil, offer_code: nil, otp_type: nil, package_name: nil, phone_number: nil, quick_reply_type: nil, signature_hash: nil, text: nil, url: nil, url_type: nil, variables: nil)
       #   Some parameter documentations has been truncated, see
@@ -104,7 +102,7 @@ module Sentdm
       #
       #   @param phone_number [String]
       #
-      #   @param quick_reply_type [Symbol, Sentdm::Models::TemplateButtonProps::QuickReplyType]
+      #   @param quick_reply_type [String]
       #
       #   @param signature_hash [String, nil]
       #
@@ -112,31 +110,9 @@ module Sentdm
       #
       #   @param url [String] Static URLs have no variables. A dynamic URL ends in its single variable placeho
       #
-      #   @param url_type [Symbol, Sentdm::Models::TemplateButtonProps::URLType]
+      #   @param url_type [String]
       #
-      #   @param variables [Array<Sentdm::Models::TemplateVariable::UnionMember0, Sentdm::Models::TemplateVariable::UnionMember1, Sentdm::Models::TemplateVariable::UnionMember2>] Variables embedded in a dynamic URL button (only when UrlType = dynamic).
-
-      # @see Sentdm::Models::TemplateButtonProps#quick_reply_type
-      module QuickReplyType
-        extend Sentdm::Internal::Type::Enum
-
-        CUSTOM = :custom
-        PRE_CONFIGURED = :"pre-configured"
-
-        # @!method self.values
-        #   @return [Array<Symbol>]
-      end
-
-      # @see Sentdm::Models::TemplateButtonProps#url_type
-      module URLType
-        extend Sentdm::Internal::Type::Enum
-
-        STATIC = :static
-        DYNAMIC = :dynamic
-
-        # @!method self.values
-        #   @return [Array<Symbol>]
-      end
+      #   @param variables [Array<Sentdm::Models::TemplateVariable>] Variables embedded in a dynamic URL button (only when UrlType = dynamic).
     end
   end
 end

@@ -23,10 +23,10 @@ module Sentdm
       attr_writer :name
 
       # User role: admin, billing, or developer (required)
-      sig { returns(T.nilable(Sentdm::UserInviteParams::Role::OrSymbol)) }
+      sig { returns(T.nilable(String)) }
       attr_reader :role
 
-      sig { params(role: Sentdm::UserInviteParams::Role::OrSymbol).void }
+      sig { params(role: String).void }
       attr_writer :role
 
       # Set to true to simulate this change. Validation can read live data. Rate limits
@@ -53,7 +53,7 @@ module Sentdm
         params(
           email: String,
           name: String,
-          role: Sentdm::UserInviteParams::Role::OrSymbol,
+          role: String,
           sandbox: T::Boolean,
           idempotency_key: String,
           x_profile_id: String,
@@ -82,7 +82,7 @@ module Sentdm
             {
               email: String,
               name: String,
-              role: Sentdm::UserInviteParams::Role::OrSymbol,
+              role: String,
               sandbox: T::Boolean,
               idempotency_key: String,
               x_profile_id: String,
@@ -91,21 +91,6 @@ module Sentdm
           )
       end
       def to_hash; end
-
-      # User role: admin, billing, or developer (required)
-      module Role
-        extend Sentdm::Internal::Type::Enum
-
-        TaggedSymbol = T.type_alias { T.all(Symbol, Sentdm::UserInviteParams::Role) }
-        OrSymbol = T.type_alias { T.any(Symbol, String) }
-
-        ADMIN = T.let(:admin, Sentdm::UserInviteParams::Role::TaggedSymbol)
-        BILLING = T.let(:billing, Sentdm::UserInviteParams::Role::TaggedSymbol)
-        DEVELOPER = T.let(:developer, Sentdm::UserInviteParams::Role::TaggedSymbol)
-
-        sig { override.returns(T::Array[Sentdm::UserInviteParams::Role::TaggedSymbol]) }
-        def self.values; end
-      end
     end
   end
 end

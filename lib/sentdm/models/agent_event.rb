@@ -19,10 +19,12 @@ module Sentdm
       optional :field, String
 
       # @!attribute payload
-      #   The event-specific body.
+      #   Body of an agent.\* webhook (Sent Agents). The event is the agent service's own
+      #   record, forwarded without renaming: EventId is its id, so a subscriber can
+      #   dedupe a redelivery.
       #
-      #   @return [Sentdm::Models::AgentEventPayload, Object, nil]
-      optional :payload, union: -> { Sentdm::AgentEvent::Payload }, nil?: true
+      #   @return [Sentdm::Models::AgentEventPayload, nil]
+      optional :payload, -> { Sentdm::AgentEventPayload }, nil?: true
 
       # @!attribute request_id
       #   Groups every delivery that came from one action, so a subscriber can batch
@@ -51,27 +53,12 @@ module Sentdm
       #
       #   @param field [String] The event family, for example message, templates or contact. Route on
       #
-      #   @param payload [Sentdm::Models::AgentEventPayload, Object, nil] The event-specific body.
+      #   @param payload [Sentdm::Models::AgentEventPayload, nil] Body of an agent.\* webhook (Sent Agents). The event is the agent service's own
+      #   r
       #
       #   @param request_id [String, nil] Groups every delivery that came from one action, so a subscriber can batch witho
       #
       #   @param timestamp [String] When Sent emitted the event, in UTC (yyyy-MM-ddTHH:mm:ssZ). This is the emission
-
-      # The event-specific body.
-      #
-      # @see Sentdm::Models::AgentEvent#payload
-      module Payload
-        extend Sentdm::Internal::Type::Union
-
-        # Body of an agent.* webhook (Sent Agents). The event is the agent service's own record,
-        # forwarded without renaming: EventId is its id, so a subscriber can dedupe a redelivery.
-        variant -> { Sentdm::AgentEventPayload }
-
-        variant Sentdm::Internal::Type::Unknown
-
-        # @!method self.variants
-        #   @return [Array(Sentdm::Models::AgentEventPayload, Object)]
-      end
     end
   end
 end

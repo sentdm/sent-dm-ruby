@@ -27,27 +27,10 @@ module Sentdm
           attr_writer :sandbox
 
           # A participant to add to a call
-          sig do
-            returns(
-              T.nilable(
-                T.any(
-                  Sentdm::Voice::Calls::CallParticipantTarget::UnionMember0,
-                  Sentdm::Voice::Calls::CallParticipantTarget::UnionMember1
-                )
-              )
-            )
-          end
+          sig { returns(T.nilable(Sentdm::Voice::Calls::CallParticipantTarget)) }
           attr_reader :to
 
-          sig do
-            params(
-              to: T.any(
-                Sentdm::Voice::Calls::CallParticipantTarget::UnionMember0::OrHash,
-                Sentdm::Voice::Calls::CallParticipantTarget::UnionMember1::OrHash
-              )
-            )
-              .void
-          end
+          sig { params(to: Sentdm::Voice::Calls::CallParticipantTarget::OrHash).void }
           attr_writer :to
 
           sig { returns(T.nilable(String)) }
@@ -67,10 +50,7 @@ module Sentdm
               id: String,
               caller_id: T.nilable(String),
               sandbox: T::Boolean,
-              to: T.any(
-                Sentdm::Voice::Calls::CallParticipantTarget::UnionMember0::OrHash,
-                Sentdm::Voice::Calls::CallParticipantTarget::UnionMember1::OrHash
-              ),
+              to: Sentdm::Voice::Calls::CallParticipantTarget::OrHash,
               idempotency_key: String,
               x_profile_id: String,
               request_options: Sentdm::RequestOptions::OrHash
@@ -99,10 +79,7 @@ module Sentdm
                   id: String,
                   caller_id: T.nilable(String),
                   sandbox: T::Boolean,
-                  to: T.any(
-                    Sentdm::Voice::Calls::CallParticipantTarget::UnionMember0,
-                    Sentdm::Voice::Calls::CallParticipantTarget::UnionMember1
-                  ),
+                  to: Sentdm::Voice::Calls::CallParticipantTarget,
                   idempotency_key: String,
                   x_profile_id: String,
                   request_options: Sentdm::RequestOptions

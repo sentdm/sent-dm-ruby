@@ -23,7 +23,7 @@ module Sentdm
       # Channels to broadcast on, e.g. ["whatsapp", "sms"]. Each channel produces a
       # separate message per recipient. "sent" = auto-detect. Defaults to ["sent"]
       # (auto-detect) if omitted.
-      sig { returns(T.nilable(T::Array[Sentdm::MessageSendParams::Channel::OrSymbol])) }
+      sig { returns(T.nilable(T::Array[String])) }
       attr_accessor :channel
 
       # Which of your own numbers to send from, keyed by channel, each channel holding a
@@ -98,10 +98,13 @@ module Sentdm
       sig { returns(T.nilable(String)) }
       attr_accessor :subject
 
-      # Supply exactly one of template and text. Identify a template by exactly one of
-      # id, slug or name.
-      sig { returns(T.nilable(T.any(Sentdm::TemplateRef, T.anything))) }
-      attr_accessor :template
+      # SDK-style template reference: resolve by id, by slug or by name (exactly one),
+      # with optional parameters.
+      sig { returns(T.nilable(Sentdm::TemplateRef)) }
+      attr_reader :template
+
+      sig { params(template: T.nilable(Sentdm::TemplateRef::OrHash)).void }
+      attr_writer :template
 
       # Plain-text (free-form) message body. Provide either Template or this.
       sig { returns(T.nilable(String)) }
@@ -130,13 +133,13 @@ module Sentdm
       sig do
         params(
           agent_id: T.nilable(String),
-          channel: T.nilable(T::Array[Sentdm::MessageSendParams::Channel::OrSymbol]),
+          channel: T.nilable(T::Array[String]),
           channels: T.nilable(T::Hash[Symbol, T::Array[Sentdm::MessageChannelOptions::OrHash]]),
           media_urls: T.nilable(T::Array[String]),
           sandbox: T::Boolean,
           scheduled_at: T.nilable(Time),
           subject: T.nilable(String),
-          template: T.nilable(T.any(Sentdm::TemplateRef::OrHash, T.anything)),
+          template: T.nilable(Sentdm::TemplateRef::OrHash),
           text: T.nilable(String),
           to: T::Array[String],
           idempotency_key: String,
@@ -219,8 +222,8 @@ module Sentdm
       # every other channel. Most handsets render it above the body, some ignore it
       # entirely.
       subject: nil,
-        # Supply exactly one of template and text. Identify a template by exactly one of
-      # id, slug or name.
+        # SDK-style template reference: resolve by id, by slug or by name (exactly one),
+      # with optional parameters.
       template: nil,
         # Plain-text (free-form) message body. Provide either Template or this.
       text: nil,
@@ -237,13 +240,13 @@ module Sentdm
           .returns(
             {
               agent_id: T.nilable(String),
-              channel: T.nilable(T::Array[Sentdm::MessageSendParams::Channel::OrSymbol]),
+              channel: T.nilable(T::Array[String]),
               channels: T.nilable(T::Hash[Symbol, T::Array[Sentdm::MessageChannelOptions]]),
               media_urls: T.nilable(T::Array[String]),
               sandbox: T::Boolean,
               scheduled_at: T.nilable(Time),
               subject: T.nilable(String),
-              template: T.nilable(T.any(Sentdm::TemplateRef, T.anything)),
+              template: T.nilable(Sentdm::TemplateRef),
               text: T.nilable(String),
               to: T::Array[String],
               idempotency_key: String,
@@ -253,33 +256,6 @@ module Sentdm
           )
       end
       def to_hash; end
-
-      module Channel
-        extend Sentdm::Internal::Type::Enum
-
-        TaggedSymbol = T.type_alias { T.all(Symbol, Sentdm::MessageSendParams::Channel) }
-        OrSymbol = T.type_alias { T.any(Symbol, String) }
-
-        SENT = T.let(:sent, Sentdm::MessageSendParams::Channel::TaggedSymbol)
-        SMS = T.let(:sms, Sentdm::MessageSendParams::Channel::TaggedSymbol)
-        WHATSAPP = T.let(:whatsapp, Sentdm::MessageSendParams::Channel::TaggedSymbol)
-        RCS = T.let(:rcs, Sentdm::MessageSendParams::Channel::TaggedSymbol)
-        MMS = T.let(:mms, Sentdm::MessageSendParams::Channel::TaggedSymbol)
-
-        sig { override.returns(T::Array[Sentdm::MessageSendParams::Channel::TaggedSymbol]) }
-        def self.values; end
-      end
-
-      # Supply exactly one of template and text. Identify a template by exactly one of
-      # id, slug or name.
-      module Template
-        extend Sentdm::Internal::Type::Union
-
-        Variants = T.type_alias { T.nilable(T.any(Sentdm::TemplateRef, T.anything)) }
-
-        sig { override.returns(T::Array[Sentdm::MessageSendParams::Template::Variants]) }
-        def self.variants; end
-      end
     end
   end
 end

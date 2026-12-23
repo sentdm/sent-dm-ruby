@@ -83,10 +83,13 @@ module Sentdm
       sig { params(created_at: Time).void }
       attr_writer :created_at
 
-      # The template's content per channel, in the shape a create or an update takes, so
-      # a caller can read what the template says before it sends it.
-      sig { returns(T.nilable(Sentdm::Template::Definition::Variants)) }
-      attr_accessor :definition
+      # Complete definition of a message template including header, body, footer, and
+      # buttons
+      sig { returns(T.nilable(Sentdm::TemplateDefinition)) }
+      attr_reader :definition
+
+      sig { params(definition: T.nilable(Sentdm::TemplateDefinition::OrHash)).void }
+      attr_writer :definition
 
       # Whether the template is published and active
       sig { returns(T.nilable(T::Boolean)) }
@@ -155,7 +158,7 @@ module Sentdm
           channels: T.nilable(T::Array[String]),
           content_format: String,
           created_at: Time,
-          definition: T.nilable(T.any(Sentdm::TemplateDefinition::OrHash, T.anything)),
+          definition: T.nilable(Sentdm::TemplateDefinition::OrHash),
           is_published: T::Boolean,
           language: String,
           name: String,
@@ -219,8 +222,8 @@ module Sentdm
       content_format: nil,
         # When the template was created
       created_at: nil,
-        # The template's content per channel, in the shape a create or an update takes, so
-      # a caller can read what the template says before it sends it.
+        # Complete definition of a message template including header, body, footer, and
+      # buttons
       definition: nil,
         # Whether the template is published and active
       is_published: nil,
@@ -264,7 +267,7 @@ module Sentdm
               channels: T.nilable(T::Array[String]),
               content_format: String,
               created_at: Time,
-              definition: T.nilable(Sentdm::Template::Definition::Variants),
+              definition: T.nilable(Sentdm::TemplateDefinition),
               is_published: T::Boolean,
               language: String,
               name: String,
@@ -277,17 +280,6 @@ module Sentdm
           )
       end
       def to_hash; end
-
-      # The template's content per channel, in the shape a create or an update takes, so
-      # a caller can read what the template says before it sends it.
-      module Definition
-        extend Sentdm::Internal::Type::Union
-
-        Variants = T.type_alias { T.nilable(T.any(Sentdm::TemplateDefinition, T.anything)) }
-
-        sig { override.returns(T::Array[Sentdm::Template::Definition::Variants]) }
-        def self.variants; end
-      end
 
       # List and detail reads can return a newer version awaiting review (PENDING) or
       # rejected (REJECTED). Null otherwise, including on creation and update.

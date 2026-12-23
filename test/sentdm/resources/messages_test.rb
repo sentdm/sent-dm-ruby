@@ -14,8 +14,8 @@ class Sentdm::Test::Resources::MessagesTest < Sentdm::Test::ResourceTest
 
     assert_pattern do
       response => {
-        data: Sentdm::APIResponseOfCancelledMessage::Data | nil,
-        error: Sentdm::APIResponseOfCancelledMessage::Error | nil,
+        data: Sentdm::CancelledMessage | nil,
+        error: Sentdm::ErrorDetail | nil,
         meta: Sentdm::APIMeta | nil,
         success: Sentdm::Internal::Type::Boolean | nil
       }
@@ -33,8 +33,8 @@ class Sentdm::Test::Resources::MessagesTest < Sentdm::Test::ResourceTest
 
     assert_pattern do
       response => {
-        data: Sentdm::MessageSendResponse::Data | nil,
-        error: Sentdm::MessageSendResponse::Error | nil,
+        data: Sentdm::MessageSendResult | nil,
+        error: Sentdm::ErrorDetail | nil,
         meta: Sentdm::APIMeta | nil,
         success: Sentdm::Internal::Type::Boolean | nil
       }
@@ -52,8 +52,8 @@ class Sentdm::Test::Resources::MessagesTest < Sentdm::Test::ResourceTest
 
     assert_pattern do
       response => {
-        data: Sentdm::APIResponseOfMessageActivities::Data | nil,
-        error: Sentdm::APIResponseOfMessageActivities::Error | nil,
+        data: Sentdm::MessageActivities | nil,
+        error: Sentdm::ErrorDetail | nil,
         meta: Sentdm::APIMeta | nil,
         success: Sentdm::Internal::Type::Boolean | nil
       }
@@ -71,8 +71,8 @@ class Sentdm::Test::Resources::MessagesTest < Sentdm::Test::ResourceTest
 
     assert_pattern do
       response => {
-        data: Sentdm::APIResponseOfMessage::Data | nil,
-        error: Sentdm::APIResponseOfMessage::Error | nil,
+        data: Sentdm::Message | nil,
+        error: Sentdm::ErrorDetail | nil,
         meta: Sentdm::APIMeta | nil,
         success: Sentdm::Internal::Type::Boolean | nil
       }
@@ -90,8 +90,8 @@ class Sentdm::Test::Resources::MessagesTest < Sentdm::Test::ResourceTest
 
     assert_pattern do
       response => {
-        data: Sentdm::MessageSendResponse::Data | nil,
-        error: Sentdm::MessageSendResponse::Error | nil,
+        data: Sentdm::MessageSendResult | nil,
+        error: Sentdm::ErrorDetail | nil,
         meta: Sentdm::APIMeta | nil,
         success: Sentdm::Internal::Type::Boolean | nil
       }

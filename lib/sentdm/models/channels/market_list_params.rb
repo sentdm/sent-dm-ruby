@@ -10,8 +10,8 @@ module Sentdm
 
         # @!attribute channel
         #
-        #   @return [Symbol, Sentdm::Models::Channels::MarketListParams::Channel]
-        required :channel, enum: -> { Sentdm::Channels::MarketListParams::Channel }
+        #   @return [String]
+        required :channel, String
 
         # @!attribute x_profile_id
         #
@@ -19,18 +19,9 @@ module Sentdm
         optional :x_profile_id, String
 
         # @!method initialize(channel:, x_profile_id: nil, request_options: {})
-        #   @param channel [Symbol, Sentdm::Models::Channels::MarketListParams::Channel]
+        #   @param channel [String]
         #   @param x_profile_id [String]
         #   @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}]
-
-        module Channel
-          extend Sentdm::Internal::Type::Enum
-
-          SMS = :sms
-
-          # @!method self.values
-          #   @return [Array<Symbol>]
-        end
       end
     end
   end

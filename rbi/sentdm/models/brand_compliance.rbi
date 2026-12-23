@@ -5,8 +5,7 @@ module Sentdm
     class BrandCompliance < Sentdm::Internal::Type::BaseModel
       OrHash = T.type_alias { T.any(Sentdm::BrandCompliance, Sentdm::Internal::AnyHash) }
 
-      # Brand relationship level with TCR
-      sig { returns(T.nilable(Sentdm::BrandCompliance::BrandRelationship::TaggedSymbol)) }
+      sig { returns(T.nilable(Sentdm::TcrBrandRelationship::TaggedSymbol)) }
       attr_accessor :brand_relationship
 
       # List of destination countries for messaging
@@ -43,25 +42,23 @@ module Sentdm
       sig { returns(T.nilable(String)) }
       attr_accessor :primary_use_case
 
-      # Business vertical/industry category
-      sig { returns(T.nilable(Sentdm::BrandCompliance::Vertical::TaggedSymbol)) }
+      sig { returns(T.nilable(Sentdm::TcrVertical::TaggedSymbol)) }
       attr_accessor :vertical
 
       sig do
         params(
-          brand_relationship: T.nilable(Sentdm::BrandCompliance::BrandRelationship::OrSymbol),
+          brand_relationship: T.nilable(Sentdm::TcrBrandRelationship::OrSymbol),
           destination_countries: T::Array[Sentdm::DestinationCountry::OrHash],
           is_tcr_application: T::Boolean,
           notes: T.nilable(String),
           phone_number_prefix: T.nilable(String),
           primary_use_case: T.nilable(String),
-          vertical: T.nilable(Sentdm::BrandCompliance::Vertical::OrSymbol)
+          vertical: T.nilable(Sentdm::TcrVertical::OrSymbol)
         )
           .returns(T.attached_class)
       end
       def self.new(
-        # Brand relationship level with TCR
-      brand_relationship: nil,
+        brand_relationship: nil,
         # List of destination countries for messaging
       destination_countries: nil,
         # Whether this is a TCR (Campaign Registry) application
@@ -80,77 +77,24 @@ module Sentdm
       # value to report here — the field is present and empty rather than present and
       # wrong.
       primary_use_case: nil,
-        # Business vertical/industry category
-      vertical: nil
+        vertical: nil
       ); end
 
       sig do
         override
           .returns(
             {
-              brand_relationship: T.nilable(Sentdm::BrandCompliance::BrandRelationship::TaggedSymbol),
+              brand_relationship: T.nilable(Sentdm::TcrBrandRelationship::TaggedSymbol),
               destination_countries: T::Array[Sentdm::DestinationCountry],
               is_tcr_application: T::Boolean,
               notes: T.nilable(String),
               phone_number_prefix: T.nilable(String),
               primary_use_case: T.nilable(String),
-              vertical: T.nilable(Sentdm::BrandCompliance::Vertical::TaggedSymbol)
+              vertical: T.nilable(Sentdm::TcrVertical::TaggedSymbol)
             }
           )
       end
       def to_hash; end
-
-      # Brand relationship level with TCR
-      module BrandRelationship
-        extend Sentdm::Internal::Type::Enum
-
-        TaggedSymbol = T.type_alias { T.all(Symbol, Sentdm::BrandCompliance::BrandRelationship) }
-        OrSymbol = T.type_alias { T.any(Symbol, String) }
-
-        BASIC_ACCOUNT = T.let(:BASIC_ACCOUNT, Sentdm::BrandCompliance::BrandRelationship::TaggedSymbol)
-        MEDIUM_ACCOUNT = T.let(:MEDIUM_ACCOUNT, Sentdm::BrandCompliance::BrandRelationship::TaggedSymbol)
-        LARGE_ACCOUNT = T.let(:LARGE_ACCOUNT, Sentdm::BrandCompliance::BrandRelationship::TaggedSymbol)
-        SMALL_ACCOUNT = T.let(:SMALL_ACCOUNT, Sentdm::BrandCompliance::BrandRelationship::TaggedSymbol)
-        KEY_ACCOUNT = T.let(:KEY_ACCOUNT, Sentdm::BrandCompliance::BrandRelationship::TaggedSymbol)
-
-        sig { override.returns(T::Array[Sentdm::BrandCompliance::BrandRelationship::TaggedSymbol]) }
-        def self.values; end
-      end
-
-      # Business vertical/industry category
-      module Vertical
-        extend Sentdm::Internal::Type::Enum
-
-        TaggedSymbol = T.type_alias { T.all(Symbol, Sentdm::BrandCompliance::Vertical) }
-        OrSymbol = T.type_alias { T.any(Symbol, String) }
-
-        PROFESSIONAL = T.let(:PROFESSIONAL, Sentdm::BrandCompliance::Vertical::TaggedSymbol)
-        REAL_ESTATE = T.let(:REAL_ESTATE, Sentdm::BrandCompliance::Vertical::TaggedSymbol)
-        HEALTHCARE = T.let(:HEALTHCARE, Sentdm::BrandCompliance::Vertical::TaggedSymbol)
-        HUMAN_RESOURCES = T.let(:HUMAN_RESOURCES, Sentdm::BrandCompliance::Vertical::TaggedSymbol)
-        ENERGY = T.let(:ENERGY, Sentdm::BrandCompliance::Vertical::TaggedSymbol)
-        ENTERTAINMENT = T.let(:ENTERTAINMENT, Sentdm::BrandCompliance::Vertical::TaggedSymbol)
-        RETAIL = T.let(:RETAIL, Sentdm::BrandCompliance::Vertical::TaggedSymbol)
-        TRANSPORTATION = T.let(:TRANSPORTATION, Sentdm::BrandCompliance::Vertical::TaggedSymbol)
-        AGRICULTURE = T.let(:AGRICULTURE, Sentdm::BrandCompliance::Vertical::TaggedSymbol)
-        INSURANCE = T.let(:INSURANCE, Sentdm::BrandCompliance::Vertical::TaggedSymbol)
-        POSTAL = T.let(:POSTAL, Sentdm::BrandCompliance::Vertical::TaggedSymbol)
-        EDUCATION = T.let(:EDUCATION, Sentdm::BrandCompliance::Vertical::TaggedSymbol)
-        HOSPITALITY = T.let(:HOSPITALITY, Sentdm::BrandCompliance::Vertical::TaggedSymbol)
-        FINANCIAL = T.let(:FINANCIAL, Sentdm::BrandCompliance::Vertical::TaggedSymbol)
-        POLITICAL = T.let(:POLITICAL, Sentdm::BrandCompliance::Vertical::TaggedSymbol)
-        GAMBLING = T.let(:GAMBLING, Sentdm::BrandCompliance::Vertical::TaggedSymbol)
-        LEGAL = T.let(:LEGAL, Sentdm::BrandCompliance::Vertical::TaggedSymbol)
-        CONSTRUCTION = T.let(:CONSTRUCTION, Sentdm::BrandCompliance::Vertical::TaggedSymbol)
-        NGO = T.let(:NGO, Sentdm::BrandCompliance::Vertical::TaggedSymbol)
-        MANUFACTURING = T.let(:MANUFACTURING, Sentdm::BrandCompliance::Vertical::TaggedSymbol)
-        GOVERNMENT = T.let(:GOVERNMENT, Sentdm::BrandCompliance::Vertical::TaggedSymbol)
-        TECHNOLOGY = T.let(:TECHNOLOGY, Sentdm::BrandCompliance::Vertical::TaggedSymbol)
-        COMMUNICATION = T.let(:COMMUNICATION, Sentdm::BrandCompliance::Vertical::TaggedSymbol)
-
-        sig { override.returns(T::Array[Sentdm::BrandCompliance::Vertical::TaggedSymbol]) }
-        def self.values; end
-      end
     end
   end
 end

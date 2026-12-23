@@ -14,8 +14,8 @@ class Sentdm::Test::Resources::ComplianceTest < Sentdm::Test::ResourceTest
 
     assert_pattern do
       response => {
-        data: Sentdm::APIResponseOfComplianceRequirements::Data | nil,
-        error: Sentdm::APIResponseOfComplianceRequirements::Error | nil,
+        data: Sentdm::ComplianceRequirements | nil,
+        error: Sentdm::ErrorDetail | nil,
         meta: Sentdm::APIMeta | nil,
         success: Sentdm::Internal::Type::Boolean | nil
       }

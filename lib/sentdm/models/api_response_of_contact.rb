@@ -5,16 +5,16 @@ module Sentdm
     # @see Sentdm::Resources::Contacts#create
     class APIResponseOfContact < Sentdm::Internal::Type::BaseModel
       # @!attribute data
-      #   The response data (null if error)
+      #   Contact response for v3 API Uses snake_case for JSON property names
       #
-      #   @return [Sentdm::Models::ContactResponse, Object, nil]
-      optional :data, union: -> { Sentdm::APIResponseOfContact::Data }, nil?: true
+      #   @return [Sentdm::Models::ContactResponse, nil]
+      optional :data, -> { Sentdm::ContactResponse }, nil?: true
 
       # @!attribute error
-      #   Error details. Omitted on success.
+      #   Error information
       #
-      #   @return [Sentdm::Models::ErrorDetail, Object, nil]
-      optional :error, union: -> { Sentdm::APIResponseOfContact::Error }, nil?: true
+      #   @return [Sentdm::Models::ErrorDetail, nil]
+      optional :error, -> { Sentdm::ErrorDetail }, nil?: true
 
       # @!attribute meta
       #   Request and response metadata
@@ -29,46 +29,18 @@ module Sentdm
       optional :success, Sentdm::Internal::Type::Boolean
 
       # @!method initialize(data: nil, error: nil, meta: nil, success: nil)
+      #   Some parameter documentations has been truncated, see
+      #   {Sentdm::Models::APIResponseOfContact} for more details.
+      #
       #   Standard API response envelope for all v3 endpoints
       #
-      #   @param data [Sentdm::Models::ContactResponse, Object, nil] The response data (null if error)
+      #   @param data [Sentdm::Models::ContactResponse, nil] Contact response for v3 API
       #
-      #   @param error [Sentdm::Models::ErrorDetail, Object, nil] Error details. Omitted on success.
+      #   @param error [Sentdm::Models::ErrorDetail, nil] Error information
       #
       #   @param meta [Sentdm::Models::APIMeta] Request and response metadata
       #
       #   @param success [Boolean] Indicates whether the request was successful
-
-      # The response data (null if error)
-      #
-      # @see Sentdm::Models::APIResponseOfContact#data
-      module Data
-        extend Sentdm::Internal::Type::Union
-
-        # Contact response for v3 API
-        # Uses snake_case for JSON property names
-        variant -> { Sentdm::ContactResponse }
-
-        variant Sentdm::Internal::Type::Unknown
-
-        # @!method self.variants
-        #   @return [Array(Sentdm::Models::ContactResponse, Object)]
-      end
-
-      # Error details. Omitted on success.
-      #
-      # @see Sentdm::Models::APIResponseOfContact#error
-      module Error
-        extend Sentdm::Internal::Type::Union
-
-        # Error information
-        variant -> { Sentdm::ErrorDetail }
-
-        variant Sentdm::Internal::Type::Unknown
-
-        # @!method self.variants
-        #   @return [Array(Sentdm::Models::ErrorDetail, Object)]
-      end
     end
   end
 end

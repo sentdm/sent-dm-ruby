@@ -19,7 +19,7 @@ module Sentdm
 
       # Template category: MARKETING, UTILITY, AUTHENTICATION (optional, auto-detected
       # if not provided)
-      sig { returns(T.nilable(Sentdm::TemplateCreateParams::Category::OrSymbol)) }
+      sig { returns(T.nilable(String)) }
       attr_accessor :category
 
       # Reserved after trimming, ignoring case: from-org-template,
@@ -75,7 +75,7 @@ module Sentdm
       sig do
         params(
           auto_create_for_sp: T::Boolean,
-          category: T.nilable(Sentdm::TemplateCreateParams::Category::OrSymbol),
+          category: T.nilable(String),
           creation_source: T.nilable(String),
           definition: Sentdm::TemplateDefinition::OrHash,
           language: T.nilable(String),
@@ -123,7 +123,7 @@ module Sentdm
           .returns(
             {
               auto_create_for_sp: T::Boolean,
-              category: T.nilable(Sentdm::TemplateCreateParams::Category::OrSymbol),
+              category: T.nilable(String),
               creation_source: T.nilable(String),
               definition: Sentdm::TemplateDefinition,
               language: T.nilable(String),
@@ -137,22 +137,6 @@ module Sentdm
           )
       end
       def to_hash; end
-
-      # Template category: MARKETING, UTILITY, AUTHENTICATION (optional, auto-detected
-      # if not provided)
-      module Category
-        extend Sentdm::Internal::Type::Enum
-
-        TaggedSymbol = T.type_alias { T.all(Symbol, Sentdm::TemplateCreateParams::Category) }
-        OrSymbol = T.type_alias { T.any(Symbol, String) }
-
-        MARKETING = T.let(:MARKETING, Sentdm::TemplateCreateParams::Category::TaggedSymbol)
-        UTILITY = T.let(:UTILITY, Sentdm::TemplateCreateParams::Category::TaggedSymbol)
-        AUTHENTICATION = T.let(:AUTHENTICATION, Sentdm::TemplateCreateParams::Category::TaggedSymbol)
-
-        sig { override.returns(T::Array[Sentdm::TemplateCreateParams::Category::TaggedSymbol]) }
-        def self.values; end
-      end
     end
   end
 end

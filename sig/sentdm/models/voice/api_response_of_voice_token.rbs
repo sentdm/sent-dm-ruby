@@ -1,17 +1,12 @@
 module Sentdm
   module Models
     module Voice
-      type api_response_of_voice_token = {
-        data: Sentdm::Models::Voice::APIResponseOfVoiceToken::data?,
-        error: Sentdm::Models::Voice::APIResponseOfVoiceToken::error?,
-        meta: Sentdm::APIMeta,
-        success: bool
-      }
+      type api_response_of_voice_token = {data: Sentdm::Voice::VoiceToken?, error: Sentdm::ErrorDetail?, meta: Sentdm::APIMeta, success: bool}
 
       class APIResponseOfVoiceToken < Sentdm::Internal::Type::BaseModel
-        attr_accessor data: Sentdm::Models::Voice::APIResponseOfVoiceToken::data?
+        attr_accessor data: Sentdm::Voice::VoiceToken?
 
-        attr_accessor error: Sentdm::Models::Voice::APIResponseOfVoiceToken::error?
+        attr_accessor error: Sentdm::ErrorDetail?
 
         attr_reader meta: Sentdm::APIMeta?
 
@@ -21,30 +16,9 @@ module Sentdm
 
         def success=: (bool) -> bool
 
-        def initialize: (?data: Sentdm::Models::Voice::APIResponseOfVoiceToken::data?, ?error: Sentdm::Models::Voice::APIResponseOfVoiceToken::error?, ?meta: Sentdm::APIMeta, ?success: bool) -> void
+        def initialize: (?data: Sentdm::Voice::VoiceToken?, ?error: Sentdm::ErrorDetail?, ?meta: Sentdm::APIMeta, ?success: bool) -> void
 
-        def to_hash: () -> {
-          data: Sentdm::Models::Voice::APIResponseOfVoiceToken::data?,
-          error: Sentdm::Models::Voice::APIResponseOfVoiceToken::error?,
-          meta: Sentdm::APIMeta,
-          success: bool
-        }
-
-        type data = (Sentdm::Voice::VoiceToken | top)?
-
-        module Data
-          extend Sentdm::Internal::Type::Union
-
-          def self?.variants: () -> ::Array[Sentdm::Models::Voice::APIResponseOfVoiceToken::data]
-        end
-
-        type error = (Sentdm::ErrorDetail | top)?
-
-        module Error
-          extend Sentdm::Internal::Type::Union
-
-          def self?.variants: () -> ::Array[Sentdm::Models::Voice::APIResponseOfVoiceToken::error]
-        end
+        def to_hash: () -> {data: Sentdm::Voice::VoiceToken?, error: Sentdm::ErrorDetail?, meta: Sentdm::APIMeta, success: bool}
       end
     end
   end

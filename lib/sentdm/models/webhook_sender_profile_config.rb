@@ -13,9 +13,8 @@ module Sentdm
 
       # @!attribute event_types
       #
-      #   @return [Array<Symbol, Sentdm::Models::WebhookSenderProfileConfig::EventType>, nil]
-      optional :event_types,
-               -> { Sentdm::Internal::Type::ArrayOf[enum: Sentdm::WebhookSenderProfileConfig::EventType] }
+      #   @return [Array<String>, nil]
+      optional :event_types, Sentdm::Internal::Type::ArrayOf[String]
 
       # @!method initialize(event_filters: nil, event_types: nil)
       #   Request-only, accepted and ignored: the selection sender profile copies of a
@@ -23,22 +22,7 @@ module Sentdm
       #
       #   @param event_filters [Hash{Symbol=>Array<String>}, nil] Keys must be recognized customer event parents. Values are subtype lists.
       #
-      #   @param event_types [Array<Symbol, Sentdm::Models::WebhookSenderProfileConfig::EventType>]
-
-      module EventType
-        extend Sentdm::Internal::Type::Enum
-
-        AGENT = :agent
-        CALL = :call
-        CHANNEL = :channel
-        CONTACT = :contact
-        LINK = :link
-        MESSAGE = :message
-        TEMPLATES = :templates
-
-        # @!method self.values
-        #   @return [Array<Symbol>]
-      end
+      #   @param event_types [Array<String>]
     end
   end
 end

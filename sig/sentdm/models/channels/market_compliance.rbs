@@ -224,19 +224,19 @@ module Sentdm
           }
 
           type use_case = {
-            sample_messages: ::Array[String],
+            sample_messages: ::Array[top],
             use_case: Sentdm::Models::Channels::MarketCompliance::Campaign::UseCase::use_case
           }
 
           class UseCase < Sentdm::Internal::Type::BaseModel
-            attr_accessor sample_messages: ::Array[String]
+            attr_accessor sample_messages: ::Array[top]
 
             attr_accessor use_case: Sentdm::Models::Channels::MarketCompliance::Campaign::UseCase::use_case
 
-            def initialize: (sample_messages: ::Array[String], use_case: Sentdm::Models::Channels::MarketCompliance::Campaign::UseCase::use_case) -> void
+            def initialize: (sample_messages: ::Array[top], use_case: Sentdm::Models::Channels::MarketCompliance::Campaign::UseCase::use_case) -> void
 
             def to_hash: () -> {
-              sample_messages: ::Array[String],
+              sample_messages: ::Array[top],
               use_case: Sentdm::Models::Channels::MarketCompliance::Campaign::UseCase::use_case
             }
 

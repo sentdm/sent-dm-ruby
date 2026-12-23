@@ -25,11 +25,11 @@ module Sentdm
           display_name: String,
           endpoint_url: String,
           event_filters: T.nilable(T::Hash[Symbol, T::Array[String]]),
-          event_types: T::Array[Sentdm::WebhookCreateParams::EventType::OrSymbol],
+          event_types: T::Array[String],
           is_inheritable: T::Boolean,
           retry_count: Integer,
           sandbox: T::Boolean,
-          sender_profile: T.nilable(T.any(Sentdm::WebhookSenderProfileConfig::OrHash, T.anything)),
+          sender_profile: T.nilable(Sentdm::WebhookSenderProfileConfig::OrHash),
           timeout_seconds: Integer,
           webhook_version: T.nilable(Integer),
           idempotency_key: String,
@@ -63,8 +63,8 @@ module Sentdm
         # Body param: Set to true to simulate this change. Validation can read live data.
       # Rate limits and replay handling still apply.
       sandbox: nil,
-        # Body param: Legacy selection. Event types and filters are validated. Use
-      # is_inheritable to include sender profiles.
+        # Body param: Request-only, accepted and ignored: the selection sender profile
+      # copies of a webhook once received.
       sender_profile: nil,
         # Body param: Accepted and ignored: the delivery timeout is fixed.
       timeout_seconds: nil,
@@ -104,11 +104,11 @@ module Sentdm
           display_name: String,
           endpoint_url: String,
           event_filters: T.nilable(T::Hash[Symbol, T::Array[String]]),
-          event_types: T::Array[Sentdm::WebhookUpdateParams::EventType::OrSymbol],
+          event_types: T::Array[String],
           is_inheritable: T.nilable(T::Boolean),
           retry_count: Integer,
           sandbox: T::Boolean,
-          sender_profile: T.nilable(T.any(Sentdm::WebhookSenderProfileConfig::OrHash, T.anything)),
+          sender_profile: T.nilable(Sentdm::WebhookSenderProfileConfig::OrHash),
           timeout_seconds: Integer,
           idempotency_key: String,
           x_profile_id: String,
@@ -137,9 +137,8 @@ module Sentdm
         # Body param: Set to true to simulate this change. Validation can read live data.
       # Rate limits and replay handling still apply.
       sandbox: nil,
-        # Body param: Accepted and ignored. A version 1 webhook keeps the sender profile
-      # selection and the copies it already has, and other changes to it are still
-      # copied onto them. To reach sender profiles, set is_inheritable.
+        # Body param: Request-only, accepted and ignored: the selection sender profile
+      # copies of a webhook once received.
       sender_profile: nil,
         # Body param
       timeout_seconds: nil,

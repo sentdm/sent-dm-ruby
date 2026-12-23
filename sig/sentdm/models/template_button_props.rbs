@@ -8,12 +8,12 @@ module Sentdm
       otp_type: String?,
       package_name: String?,
       phone_number: String,
-      quick_reply_type: Sentdm::Models::TemplateButtonProps::quick_reply_type,
+      quick_reply_type: String,
       signature_hash: String?,
       text: String,
       url: String,
-      url_type: Sentdm::Models::TemplateButtonProps::url_type,
-      variables: ::Array[Sentdm::Models::template_variable]
+      url_type: String,
+      variables: ::Array[Sentdm::TemplateVariable]
     }
 
     class TemplateButtonProps < Sentdm::Internal::Type::BaseModel
@@ -39,9 +39,9 @@ module Sentdm
 
       def phone_number=: (String) -> String
 
-      attr_reader quick_reply_type: Sentdm::Models::TemplateButtonProps::quick_reply_type?
+      attr_reader quick_reply_type: String?
 
-      def quick_reply_type=: (Sentdm::Models::TemplateButtonProps::quick_reply_type) -> Sentdm::Models::TemplateButtonProps::quick_reply_type
+      def quick_reply_type=: (String) -> String
 
       attr_accessor signature_hash: String?
 
@@ -53,15 +53,15 @@ module Sentdm
 
       def url=: (String) -> String
 
-      attr_reader url_type: Sentdm::Models::TemplateButtonProps::url_type?
+      attr_reader url_type: String?
 
-      def url_type=: (Sentdm::Models::TemplateButtonProps::url_type) -> Sentdm::Models::TemplateButtonProps::url_type
+      def url_type=: (String) -> String
 
-      attr_reader variables: ::Array[Sentdm::Models::template_variable]?
+      attr_reader variables: ::Array[Sentdm::TemplateVariable]?
 
-      def variables=: (::Array[Sentdm::Models::template_variable]) -> ::Array[Sentdm::Models::template_variable]
+      def variables=: (::Array[Sentdm::TemplateVariable]) -> ::Array[Sentdm::TemplateVariable]
 
-      def initialize: (?active_for: Integer, ?autofill_text: String?, ?country_code: String, ?offer_code: String, ?otp_type: String?, ?package_name: String?, ?phone_number: String, ?quick_reply_type: Sentdm::Models::TemplateButtonProps::quick_reply_type, ?signature_hash: String?, ?text: String, ?url: String, ?url_type: Sentdm::Models::TemplateButtonProps::url_type, ?variables: ::Array[Sentdm::Models::template_variable]) -> void
+      def initialize: (?active_for: Integer, ?autofill_text: String?, ?country_code: String, ?offer_code: String, ?otp_type: String?, ?package_name: String?, ?phone_number: String, ?quick_reply_type: String, ?signature_hash: String?, ?text: String, ?url: String, ?url_type: String, ?variables: ::Array[Sentdm::TemplateVariable]) -> void
 
       def to_hash: () -> {
         active_for: Integer,
@@ -71,35 +71,13 @@ module Sentdm
         otp_type: String?,
         package_name: String?,
         phone_number: String,
-        quick_reply_type: Sentdm::Models::TemplateButtonProps::quick_reply_type,
+        quick_reply_type: String,
         signature_hash: String?,
         text: String,
         url: String,
-        url_type: Sentdm::Models::TemplateButtonProps::url_type,
-        variables: ::Array[Sentdm::Models::template_variable]
+        url_type: String,
+        variables: ::Array[Sentdm::TemplateVariable]
       }
-
-      type quick_reply_type = (:custom | :"pre-configured")
-
-      module QuickReplyType
-        extend Sentdm::Internal::Type::Enum
-
-        CUSTOM: :custom
-        PRE_CONFIGURED: :"pre-configured"
-
-        def self?.values: () -> ::Array[Sentdm::Models::TemplateButtonProps::quick_reply_type]
-      end
-
-      type url_type = (:static | :dynamic)
-
-      module URLType
-        extend Sentdm::Internal::Type::Enum
-
-        STATIC: :static
-        DYNAMIC: :dynamic
-
-        def self?.values: () -> ::Array[Sentdm::Models::TemplateButtonProps::url_type]
-      end
     end
   end
 end

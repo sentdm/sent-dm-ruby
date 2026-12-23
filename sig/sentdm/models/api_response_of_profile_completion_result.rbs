@@ -1,16 +1,11 @@
 module Sentdm
   module Models
-    type api_response_of_profile_completion_result = {
-      data: Sentdm::Models::APIResponseOfProfileCompletionResult::data?,
-      error: Sentdm::Models::APIResponseOfProfileCompletionResult::error?,
-      meta: Sentdm::APIMeta,
-      success: bool
-    }
+    type api_response_of_profile_completion_result = {data: Sentdm::ProfileCompletionResult?, error: Sentdm::ErrorDetail?, meta: Sentdm::APIMeta, success: bool}
 
     class APIResponseOfProfileCompletionResult < Sentdm::Internal::Type::BaseModel
-      attr_accessor data: Sentdm::Models::APIResponseOfProfileCompletionResult::data?
+      attr_accessor data: Sentdm::ProfileCompletionResult?
 
-      attr_accessor error: Sentdm::Models::APIResponseOfProfileCompletionResult::error?
+      attr_accessor error: Sentdm::ErrorDetail?
 
       attr_reader meta: Sentdm::APIMeta?
 
@@ -20,30 +15,9 @@ module Sentdm
 
       def success=: (bool) -> bool
 
-      def initialize: (?data: Sentdm::Models::APIResponseOfProfileCompletionResult::data?, ?error: Sentdm::Models::APIResponseOfProfileCompletionResult::error?, ?meta: Sentdm::APIMeta, ?success: bool) -> void
+      def initialize: (?data: Sentdm::ProfileCompletionResult?, ?error: Sentdm::ErrorDetail?, ?meta: Sentdm::APIMeta, ?success: bool) -> void
 
-      def to_hash: () -> {
-        data: Sentdm::Models::APIResponseOfProfileCompletionResult::data?,
-        error: Sentdm::Models::APIResponseOfProfileCompletionResult::error?,
-        meta: Sentdm::APIMeta,
-        success: bool
-      }
-
-      type data = (Sentdm::ProfileCompletionResult | top)?
-
-      module Data
-        extend Sentdm::Internal::Type::Union
-
-        def self?.variants: () -> ::Array[Sentdm::Models::APIResponseOfProfileCompletionResult::data]
-      end
-
-      type error = (Sentdm::ErrorDetail | top)?
-
-      module Error
-        extend Sentdm::Internal::Type::Union
-
-        def self?.variants: () -> ::Array[Sentdm::Models::APIResponseOfProfileCompletionResult::error]
-      end
+      def to_hash: () -> {data: Sentdm::ProfileCompletionResult?, error: Sentdm::ErrorDetail?, meta: Sentdm::APIMeta, success: bool}
     end
   end
 end

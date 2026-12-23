@@ -101,10 +101,10 @@ module Sentdm
       optional :sending_phone_number_profile_id, String, nil?: true
 
       # @!attribute settings
-      #   Profile settings (only for profile type)
+      #   Profile configuration settings
       #
-      #   @return [Sentdm::Models::ProfileSettings, Object, nil]
-      optional :settings, union: -> { Sentdm::Account::Settings }, nil?: true
+      #   @return [Sentdm::Models::ProfileSettings, nil]
+      optional :settings, -> { Sentdm::ProfileSettings }, nil?: true
 
       # @!attribute short_name
       #   Short name / abbreviation (only for profile type)
@@ -158,28 +158,13 @@ module Sentdm
       #
       #   @param sending_phone_number_profile_id [String, nil] The account that holds sending_phone_number in number inventory: normally this a
       #
-      #   @param settings [Sentdm::Models::ProfileSettings, Object, nil] Profile settings (only for profile type)
+      #   @param settings [Sentdm::Models::ProfileSettings, nil] Profile configuration settings
       #
       #   @param short_name [String, nil] Short name / abbreviation (only for profile type)
       #
       #   @param status [String, nil] Profile status (only for profile type): incomplete, pending_review, approved, et
       #
       #   @param type [String] Account type: "organization" (has profiles), "user" (no profiles), or "profile"
-
-      # Profile settings (only for profile type)
-      #
-      # @see Sentdm::Models::Account#settings
-      module Settings
-        extend Sentdm::Internal::Type::Union
-
-        # Profile configuration settings
-        variant -> { Sentdm::ProfileSettings }
-
-        variant Sentdm::Internal::Type::Unknown
-
-        # @!method self.variants
-        #   @return [Array(Sentdm::Models::ProfileSettings, Object)]
-      end
     end
   end
 end

@@ -38,10 +38,10 @@ module Sentdm
       sig { params(url: String).void }
       attr_writer :url
 
-      sig { returns(T.nilable(Sentdm::TemplateVariableProps::VariableType::OrSymbol)) }
+      sig { returns(T.nilable(String)) }
       attr_reader :variable_type
 
-      sig { params(variable_type: Sentdm::TemplateVariableProps::VariableType::OrSymbol).void }
+      sig { params(variable_type: String).void }
       attr_writer :variable_type
 
       sig do
@@ -52,7 +52,7 @@ module Sentdm
           sample: String,
           short_url: T.nilable(String),
           url: String,
-          variable_type: Sentdm::TemplateVariableProps::VariableType::OrSymbol
+          variable_type: String
         )
           .returns(T.attached_class)
       end
@@ -82,26 +82,11 @@ module Sentdm
               sample: String,
               short_url: T.nilable(String),
               url: String,
-              variable_type: Sentdm::TemplateVariableProps::VariableType::OrSymbol
+              variable_type: String
             }
           )
       end
       def to_hash; end
-
-      module VariableType
-        extend Sentdm::Internal::Type::Enum
-
-        TaggedSymbol = T.type_alias { T.all(Symbol, Sentdm::TemplateVariableProps::VariableType) }
-        OrSymbol = T.type_alias { T.any(Symbol, String) }
-
-        TEXT = T.let(:text, Sentdm::TemplateVariableProps::VariableType::TaggedSymbol)
-        LINK = T.let(:link, Sentdm::TemplateVariableProps::VariableType::TaggedSymbol)
-        IMAGE = T.let(:image, Sentdm::TemplateVariableProps::VariableType::TaggedSymbol)
-        FILE = T.let(:file, Sentdm::TemplateVariableProps::VariableType::TaggedSymbol)
-
-        sig { override.returns(T::Array[Sentdm::TemplateVariableProps::VariableType::TaggedSymbol]) }
-        def self.values; end
-      end
     end
   end
 end

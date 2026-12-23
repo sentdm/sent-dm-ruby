@@ -1,16 +1,11 @@
 module Sentdm
   module Models
-    type api_response_template = {
-      data: Sentdm::Models::APIResponseTemplate::data?,
-      error: Sentdm::Models::APIResponseTemplate::error?,
-      meta: Sentdm::APIMeta,
-      success: bool
-    }
+    type api_response_template = {data: Sentdm::Template?, error: Sentdm::ErrorDetail?, meta: Sentdm::APIMeta, success: bool}
 
     class APIResponseTemplate < Sentdm::Internal::Type::BaseModel
-      attr_accessor data: Sentdm::Models::APIResponseTemplate::data?
+      attr_accessor data: Sentdm::Template?
 
-      attr_accessor error: Sentdm::Models::APIResponseTemplate::error?
+      attr_accessor error: Sentdm::ErrorDetail?
 
       attr_reader meta: Sentdm::APIMeta?
 
@@ -20,30 +15,9 @@ module Sentdm
 
       def success=: (bool) -> bool
 
-      def initialize: (?data: Sentdm::Models::APIResponseTemplate::data?, ?error: Sentdm::Models::APIResponseTemplate::error?, ?meta: Sentdm::APIMeta, ?success: bool) -> void
+      def initialize: (?data: Sentdm::Template?, ?error: Sentdm::ErrorDetail?, ?meta: Sentdm::APIMeta, ?success: bool) -> void
 
-      def to_hash: () -> {
-        data: Sentdm::Models::APIResponseTemplate::data?,
-        error: Sentdm::Models::APIResponseTemplate::error?,
-        meta: Sentdm::APIMeta,
-        success: bool
-      }
-
-      type data = (Sentdm::Template | top)?
-
-      module Data
-        extend Sentdm::Internal::Type::Union
-
-        def self?.variants: () -> ::Array[Sentdm::Models::APIResponseTemplate::data]
-      end
-
-      type error = (Sentdm::ErrorDetail | top)?
-
-      module Error
-        extend Sentdm::Internal::Type::Union
-
-        def self?.variants: () -> ::Array[Sentdm::Models::APIResponseTemplate::error]
-      end
+      def to_hash: () -> {data: Sentdm::Template?, error: Sentdm::ErrorDetail?, meta: Sentdm::APIMeta, success: bool}
     end
   end
 end

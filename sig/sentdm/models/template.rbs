@@ -11,7 +11,7 @@ module Sentdm
       channels: ::Array[String]?,
       content_format: String,
       created_at: Time,
-      definition: Sentdm::Models::Template::definition?,
+      definition: Sentdm::TemplateDefinition?,
       is_published: bool,
       language: String,
       name: String,
@@ -51,7 +51,7 @@ module Sentdm
 
       def created_at=: (Time) -> Time
 
-      attr_accessor definition: Sentdm::Models::Template::definition?
+      attr_accessor definition: Sentdm::TemplateDefinition?
 
       attr_reader is_published: bool?
 
@@ -77,7 +77,7 @@ module Sentdm
 
       attr_accessor variables: ::Array[String]?
 
-      def initialize: (customer_id: String, ?id: String, ?auto_reply_action: String?, ?auto_reply_channel: String?, ?auto_reply_number_type: String?, ?auto_reply_sender: String?, ?category: String, ?channels: ::Array[String]?, ?content_format: String, ?created_at: Time, ?definition: Sentdm::Models::Template::definition?, ?is_published: bool, ?language: String, ?name: String, ?pending: Sentdm::Models::Template::pending?, ?slug: String?, ?status: String, ?updated_at: Time?, ?variables: ::Array[String]?) -> void
+      def initialize: (customer_id: String, ?id: String, ?auto_reply_action: String?, ?auto_reply_channel: String?, ?auto_reply_number_type: String?, ?auto_reply_sender: String?, ?category: String, ?channels: ::Array[String]?, ?content_format: String, ?created_at: Time, ?definition: Sentdm::TemplateDefinition?, ?is_published: bool, ?language: String, ?name: String, ?pending: Sentdm::Models::Template::pending?, ?slug: String?, ?status: String, ?updated_at: Time?, ?variables: ::Array[String]?) -> void
 
       def to_hash: () -> {
         customer_id: String,
@@ -90,7 +90,7 @@ module Sentdm
         channels: ::Array[String]?,
         content_format: String,
         created_at: Time,
-        definition: Sentdm::Models::Template::definition?,
+        definition: Sentdm::TemplateDefinition?,
         is_published: bool,
         language: String,
         name: String,
@@ -100,14 +100,6 @@ module Sentdm
         updated_at: Time?,
         variables: ::Array[String]?
       }
-
-      type definition = (Sentdm::TemplateDefinition | top)?
-
-      module Definition
-        extend Sentdm::Internal::Type::Union
-
-        def self?.variants: () -> ::Array[Sentdm::Models::Template::definition]
-      end
 
       type pending = (Sentdm::Template::Pending::SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse | top)?
 

@@ -11,7 +11,7 @@ module Sentdm
           # 1024 characters and carrying the brand name and an opt-out instruction. At most
           # five across the campaign, and at least two when a high-volume campaign has a
           # single use case.
-          sig { returns(T::Array[String]) }
+          sig { returns(T::Array[T.anything]) }
           attr_accessor :sample_messages
 
           # Use case. What this entry sends. MIXED and LOW_VOLUME are refused — volume
@@ -21,7 +21,7 @@ module Sentdm
 
           sig do
             params(
-              sample_messages: T::Array[String],
+              sample_messages: T::Array[T.anything],
               use_case: Sentdm::Channels::SMS::TenDlcCampaignUseCase::UseCase::OrSymbol
             )
               .returns(T.attached_class)
@@ -40,7 +40,10 @@ module Sentdm
           sig do
             override
               .returns(
-                {sample_messages: T::Array[String], use_case: Sentdm::Channels::SMS::TenDlcCampaignUseCase::UseCase::OrSymbol}
+                {
+                  sample_messages: T::Array[T.anything],
+                  use_case: Sentdm::Channels::SMS::TenDlcCampaignUseCase::UseCase::OrSymbol
+                }
               )
           end
           def to_hash; end

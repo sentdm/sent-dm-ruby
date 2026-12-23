@@ -2,8 +2,8 @@ module Sentdm
   module Models
     type template_update_params = ({
       id: String,
-      category: Sentdm::Models::TemplateUpdateParams::category?,
-      definition: Sentdm::Models::TemplateUpdateParams::definition?,
+      category: String?,
+      definition: Sentdm::TemplateDefinition?,
       language: String?,
       name: String?,
       sandbox: bool,
@@ -18,9 +18,9 @@ module Sentdm
 
       attr_accessor id: String
 
-      attr_accessor category: Sentdm::Models::TemplateUpdateParams::category?
+      attr_accessor category: String?
 
-      attr_accessor definition: Sentdm::Models::TemplateUpdateParams::definition?
+      attr_accessor definition: Sentdm::TemplateDefinition?
 
       attr_accessor language: String?
 
@@ -42,12 +42,12 @@ module Sentdm
 
       def x_profile_id=: (String) -> String
 
-      def initialize: (id: String, ?category: Sentdm::Models::TemplateUpdateParams::category?, ?definition: Sentdm::Models::TemplateUpdateParams::definition?, ?language: String?, ?name: String?, ?sandbox: bool, ?submit_for_review: bool, ?idempotency_key: String, ?x_profile_id: String, ?request_options: Sentdm::request_opts) -> void
+      def initialize: (id: String, ?category: String?, ?definition: Sentdm::TemplateDefinition?, ?language: String?, ?name: String?, ?sandbox: bool, ?submit_for_review: bool, ?idempotency_key: String, ?x_profile_id: String, ?request_options: Sentdm::request_opts) -> void
 
       def to_hash: () -> {
         id: String,
-        category: Sentdm::Models::TemplateUpdateParams::category?,
-        definition: Sentdm::Models::TemplateUpdateParams::definition?,
+        category: String?,
+        definition: Sentdm::TemplateDefinition?,
         language: String?,
         name: String?,
         sandbox: bool,
@@ -56,26 +56,6 @@ module Sentdm
         x_profile_id: String,
         request_options: Sentdm::RequestOptions
       }
-
-      type category = (:MARKETING | :UTILITY | :AUTHENTICATION)
-
-      module Category
-        extend Sentdm::Internal::Type::Enum
-
-        MARKETING: :MARKETING
-        UTILITY: :UTILITY
-        AUTHENTICATION: :AUTHENTICATION
-
-        def self?.values: () -> ::Array[Sentdm::Models::TemplateUpdateParams::category]
-      end
-
-      type definition = (Sentdm::TemplateDefinition | top)?
-
-      module Definition
-        extend Sentdm::Internal::Type::Union
-
-        def self?.variants: () -> ::Array[Sentdm::Models::TemplateUpdateParams::definition]
-      end
     end
   end
 end

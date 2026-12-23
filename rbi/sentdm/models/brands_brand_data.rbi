@@ -19,16 +19,19 @@ module Sentdm
       sig { params(contact: Sentdm::BrandContactInfo::OrHash).void }
       attr_writer :contact
 
-      # Business details and address information
-      sig { returns(T.nilable(T.any(Sentdm::BrandBusinessInfo, T.anything))) }
-      attr_accessor :business
+      # Business details and address for brand KYC
+      sig { returns(T.nilable(Sentdm::BrandBusinessInfo)) }
+      attr_reader :business
+
+      sig { params(business: T.nilable(Sentdm::BrandBusinessInfo::OrHash)).void }
+      attr_writer :business
 
       # Brand and KYC data grouped into contact, business, and compliance sections
       sig do
         params(
           compliance: Sentdm::BrandComplianceInfo::OrHash,
           contact: Sentdm::BrandContactInfo::OrHash,
-          business: T.nilable(T.any(Sentdm::BrandBusinessInfo::OrHash, T.anything))
+          business: T.nilable(Sentdm::BrandBusinessInfo::OrHash)
         )
           .returns(T.attached_class)
       end
@@ -37,7 +40,7 @@ module Sentdm
       compliance:,
         # Contact information for brand KYC
       contact:,
-        # Business details and address information
+        # Business details and address for brand KYC
       business: nil
       ); end
 
@@ -47,21 +50,11 @@ module Sentdm
             {
               compliance: Sentdm::BrandComplianceInfo,
               contact: Sentdm::BrandContactInfo,
-              business: T.nilable(T.any(Sentdm::BrandBusinessInfo, T.anything))
+              business: T.nilable(Sentdm::BrandBusinessInfo)
             }
           )
       end
       def to_hash; end
-
-      # Business details and address information
-      module Business
-        extend Sentdm::Internal::Type::Union
-
-        Variants = T.type_alias { T.nilable(T.any(Sentdm::BrandBusinessInfo, T.anything)) }
-
-        sig { override.returns(T::Array[Sentdm::BrandsBrandData::Business::Variants]) }
-        def self.variants; end
-      end
     end
   end
 end

@@ -5,9 +5,9 @@ module Sentdm
       allow_contact_sharing: bool?,
       allow_number_change_during_onboarding: bool?,
       allow_template_sharing: bool?,
-      billing_contact: Sentdm::Models::ProfileUpdateParams::billing_contact?,
-      billing_model: Sentdm::Models::ProfileUpdateParams::billing_model?,
-      brand: Sentdm::Models::ProfileUpdateParams::brand?,
+      billing_contact: Sentdm::BillingContactInfo?,
+      billing_model: String?,
+      brand: Sentdm::BrandsBrandData?,
       description: String?,
       icon: String?,
       inherit_contacts: bool?,
@@ -15,7 +15,7 @@ module Sentdm
       inherit_tcr_campaign: bool?,
       inherit_templates: bool?,
       name: String?,
-      payment_details: Sentdm::Models::ProfileUpdateParams::payment_details?,
+      payment_details: Sentdm::PaymentDetails?,
       sandbox: bool,
       sending_phone_number: String?,
       sending_phone_number_profile_id: String?,
@@ -38,11 +38,11 @@ module Sentdm
 
       attr_accessor allow_template_sharing: bool?
 
-      attr_accessor billing_contact: Sentdm::Models::ProfileUpdateParams::billing_contact?
+      attr_accessor billing_contact: Sentdm::BillingContactInfo?
 
-      attr_accessor billing_model: Sentdm::Models::ProfileUpdateParams::billing_model?
+      attr_accessor billing_model: String?
 
-      attr_accessor brand: Sentdm::Models::ProfileUpdateParams::brand?
+      attr_accessor brand: Sentdm::BrandsBrandData?
 
       attr_accessor description: String?
 
@@ -58,7 +58,7 @@ module Sentdm
 
       attr_accessor name: String?
 
-      attr_accessor payment_details: Sentdm::Models::ProfileUpdateParams::payment_details?
+      attr_accessor payment_details: Sentdm::PaymentDetails?
 
       attr_reader sandbox: bool?
 
@@ -82,16 +82,16 @@ module Sentdm
 
       def x_profile_id=: (String) -> String
 
-      def initialize: (profile_id: String, ?allow_contact_sharing: bool?, ?allow_number_change_during_onboarding: bool?, ?allow_template_sharing: bool?, ?billing_contact: Sentdm::Models::ProfileUpdateParams::billing_contact?, ?billing_model: Sentdm::Models::ProfileUpdateParams::billing_model?, ?brand: Sentdm::Models::ProfileUpdateParams::brand?, ?description: String?, ?icon: String?, ?inherit_contacts: bool?, ?inherit_tcr_brand: bool?, ?inherit_tcr_campaign: bool?, ?inherit_templates: bool?, ?name: String?, ?payment_details: Sentdm::Models::ProfileUpdateParams::payment_details?, ?sandbox: bool, ?sending_phone_number: String?, ?sending_phone_number_profile_id: String?, ?sending_whatsapp_number_profile_id: String?, ?short_name: String?, ?whatsapp_phone_number: String?, ?idempotency_key: String, ?x_profile_id: String, ?request_options: Sentdm::request_opts) -> void
+      def initialize: (profile_id: String, ?allow_contact_sharing: bool?, ?allow_number_change_during_onboarding: bool?, ?allow_template_sharing: bool?, ?billing_contact: Sentdm::BillingContactInfo?, ?billing_model: String?, ?brand: Sentdm::BrandsBrandData?, ?description: String?, ?icon: String?, ?inherit_contacts: bool?, ?inherit_tcr_brand: bool?, ?inherit_tcr_campaign: bool?, ?inherit_templates: bool?, ?name: String?, ?payment_details: Sentdm::PaymentDetails?, ?sandbox: bool, ?sending_phone_number: String?, ?sending_phone_number_profile_id: String?, ?sending_whatsapp_number_profile_id: String?, ?short_name: String?, ?whatsapp_phone_number: String?, ?idempotency_key: String, ?x_profile_id: String, ?request_options: Sentdm::request_opts) -> void
 
       def to_hash: () -> {
         profile_id: String,
         allow_contact_sharing: bool?,
         allow_number_change_during_onboarding: bool?,
         allow_template_sharing: bool?,
-        billing_contact: Sentdm::Models::ProfileUpdateParams::billing_contact?,
-        billing_model: Sentdm::Models::ProfileUpdateParams::billing_model?,
-        brand: Sentdm::Models::ProfileUpdateParams::brand?,
+        billing_contact: Sentdm::BillingContactInfo?,
+        billing_model: String?,
+        brand: Sentdm::BrandsBrandData?,
         description: String?,
         icon: String?,
         inherit_contacts: bool?,
@@ -99,7 +99,7 @@ module Sentdm
         inherit_tcr_campaign: bool?,
         inherit_templates: bool?,
         name: String?,
-        payment_details: Sentdm::Models::ProfileUpdateParams::payment_details?,
+        payment_details: Sentdm::PaymentDetails?,
         sandbox: bool,
         sending_phone_number: String?,
         sending_phone_number_profile_id: String?,
@@ -110,42 +110,6 @@ module Sentdm
         x_profile_id: String,
         request_options: Sentdm::RequestOptions
       }
-
-      type billing_contact = (Sentdm::BillingContactInfo | top)?
-
-      module BillingContact
-        extend Sentdm::Internal::Type::Union
-
-        def self?.variants: () -> ::Array[Sentdm::Models::ProfileUpdateParams::billing_contact]
-      end
-
-      type billing_model = (:profile | :organization | :profile_and_organization)
-
-      module BillingModel
-        extend Sentdm::Internal::Type::Enum
-
-        PROFILE: :profile
-        ORGANIZATION: :organization
-        PROFILE_AND_ORGANIZATION: :profile_and_organization
-
-        def self?.values: () -> ::Array[Sentdm::Models::ProfileUpdateParams::billing_model]
-      end
-
-      type brand = (Sentdm::BrandsBrandData | top)?
-
-      module Brand
-        extend Sentdm::Internal::Type::Union
-
-        def self?.variants: () -> ::Array[Sentdm::Models::ProfileUpdateParams::brand]
-      end
-
-      type payment_details = (Sentdm::PaymentDetails | top)?
-
-      module PaymentDetails
-        extend Sentdm::Internal::Type::Union
-
-        def self?.variants: () -> ::Array[Sentdm::Models::ProfileUpdateParams::payment_details]
-      end
     end
   end
 end

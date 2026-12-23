@@ -5,16 +5,21 @@ module Sentdm
     # @see Sentdm::Resources::Messages#retrieve_status
     class APIResponseOfMessage < Sentdm::Internal::Type::BaseModel
       # @!attribute data
-      #   The response data (null if error)
+      #   Message response for v3 API — same shape as v2 with snake_case JSON conventions.
       #
-      #   @return [Sentdm::Models::Message, Object, nil]
-      optional :data, union: -> { Sentdm::APIResponseOfMessage::Data }, nil?: true
+      #   The shape of a message that was sent immediately: it never has a scheduled_at
+      #   key. A message that is or was held for a later instant is a
+      #   ScheduledMessageResponse, and the endpoint decides which of the two to answer
+      #   with. From always returns this type.
+      #
+      #   @return [Sentdm::Models::Message, nil]
+      optional :data, -> { Sentdm::Message }, nil?: true
 
       # @!attribute error
-      #   Error details. Omitted on success.
+      #   Error information
       #
-      #   @return [Sentdm::Models::ErrorDetail, Object, nil]
-      optional :error, union: -> { Sentdm::APIResponseOfMessage::Error }, nil?: true
+      #   @return [Sentdm::Models::ErrorDetail, nil]
+      optional :error, -> { Sentdm::ErrorDetail }, nil?: true
 
       # @!attribute meta
       #   Request and response metadata
@@ -29,50 +34,18 @@ module Sentdm
       optional :success, Sentdm::Internal::Type::Boolean
 
       # @!method initialize(data: nil, error: nil, meta: nil, success: nil)
+      #   Some parameter documentations has been truncated, see
+      #   {Sentdm::Models::APIResponseOfMessage} for more details.
+      #
       #   Standard API response envelope for all v3 endpoints
       #
-      #   @param data [Sentdm::Models::Message, Object, nil] The response data (null if error)
+      #   @param data [Sentdm::Models::Message, nil] Message response for v3 API — same shape as v2 with snake_case JSON conventions.
       #
-      #   @param error [Sentdm::Models::ErrorDetail, Object, nil] Error details. Omitted on success.
+      #   @param error [Sentdm::Models::ErrorDetail, nil] Error information
       #
       #   @param meta [Sentdm::Models::APIMeta] Request and response metadata
       #
       #   @param success [Boolean] Indicates whether the request was successful
-
-      # The response data (null if error)
-      #
-      # @see Sentdm::Models::APIResponseOfMessage#data
-      module Data
-        extend Sentdm::Internal::Type::Union
-
-        # Message response for v3 API — same shape as v2 with snake_case JSON conventions.
-        #             
-        # The shape of a message that was sent immediately: it never has a scheduled_at key. A message that is
-        # or was held for a later instant is a ScheduledMessageResponse, and the endpoint decides which of
-        # the two to answer with. From
-        # always returns this type.
-        variant -> { Sentdm::Message }
-
-        variant Sentdm::Internal::Type::Unknown
-
-        # @!method self.variants
-        #   @return [Array(Sentdm::Models::Message, Object)]
-      end
-
-      # Error details. Omitted on success.
-      #
-      # @see Sentdm::Models::APIResponseOfMessage#error
-      module Error
-        extend Sentdm::Internal::Type::Union
-
-        # Error information
-        variant -> { Sentdm::ErrorDetail }
-
-        variant Sentdm::Internal::Type::Unknown
-
-        # @!method self.variants
-        #   @return [Array(Sentdm::Models::ErrorDetail, Object)]
-      end
     end
   end
 end

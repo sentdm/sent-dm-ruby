@@ -44,15 +44,12 @@ module Sentdm
       sig { returns(T.nilable(String)) }
       attr_accessor :header
 
-      # The asset delivered on a media header, when the template has one.
-      #
-      # Deliberately a separate field rather than part of Header: that is rendered
-      # _text_ which RcsChannelOrchestrator prepends as a line of the body, so putting a
-      # URL there would leak a raw link into RCS and SMS transcripts. Keeping the asset
-      # out of the text means display surfaces can show the image while every text path
-      # stays clean.
-      sig { returns(T.nilable(Sentdm::MessageBody::HeaderMedia::Variants)) }
-      attr_accessor :header_media
+      # The media asset that rode a message's header, recorded as sent.
+      sig { returns(T.nilable(Sentdm::MessageHeaderMedia)) }
+      attr_reader :header_media
+
+      sig { params(header_media: T.nilable(Sentdm::MessageHeaderMedia::OrHash)).void }
+      attr_writer :header_media
 
       # Media recorded with the message, including MMS attachments, RCS files and
       # template media, and captured inbound attachments.
@@ -91,7 +88,7 @@ module Sentdm
           ),
           footer: T.nilable(String),
           header: T.nilable(String),
-          header_media: T.nilable(T.any(Sentdm::MessageHeaderMedia::OrHash, T.anything)),
+          header_media: T.nilable(Sentdm::MessageHeaderMedia::OrHash),
           media: T.nilable(T::Array[Sentdm::MessageMedia::OrHash]),
           subject: T.nilable(String)
         )
@@ -120,13 +117,7 @@ module Sentdm
       flow_response: nil,
         footer: nil,
         header: nil,
-        # The asset delivered on a media header, when the template has one.
-      #
-      # Deliberately a separate field rather than part of Header: that is rendered
-      # _text_ which RcsChannelOrchestrator prepends as a line of the body, so putting a
-      # URL there would leak a raw link into RCS and SMS transcripts. Keeping the asset
-      # out of the text means display surfaces can show the image while every text path
-      # stays clean.
+        # The media asset that rode a message's header, recorded as sent.
       header_media: nil,
         # Media recorded with the message, including MMS attachments, RCS files and
       # template media, and captured inbound attachments.
@@ -151,7 +142,7 @@ module Sentdm
               flow_response: T.nilable(Sentdm::MessageBody::FlowResponse::Variants),
               footer: T.nilable(String),
               header: T.nilable(String),
-              header_media: T.nilable(Sentdm::MessageBody::HeaderMedia::Variants),
+              header_media: T.nilable(Sentdm::MessageHeaderMedia),
               media: T.nilable(T::Array[Sentdm::MessageMedia]),
               subject: T.nilable(String)
             }
@@ -233,22 +224,6 @@ module Sentdm
         end
 
         sig { override.returns(T::Array[Sentdm::MessageBody::FlowResponse::Variants]) }
-        def self.variants; end
-      end
-
-      # The asset delivered on a media header, when the template has one.
-      #
-      # Deliberately a separate field rather than part of Header: that is rendered
-      # _text_ which RcsChannelOrchestrator prepends as a line of the body, so putting a
-      # URL there would leak a raw link into RCS and SMS transcripts. Keeping the asset
-      # out of the text means display surfaces can show the image while every text path
-      # stays clean.
-      module HeaderMedia
-        extend Sentdm::Internal::Type::Union
-
-        Variants = T.type_alias { T.nilable(T.any(Sentdm::MessageHeaderMedia, T.anything)) }
-
-        sig { override.returns(T::Array[Sentdm::MessageBody::HeaderMedia::Variants]) }
         def self.variants; end
       end
     end

@@ -15,14 +15,15 @@ module Sentdm
       # @!attribute category
       #   Template category: MARKETING, UTILITY, AUTHENTICATION
       #
-      #   @return [Symbol, Sentdm::Models::TemplateUpdateParams::Category, nil]
-      optional :category, enum: -> { Sentdm::TemplateUpdateParams::Category }, nil?: true
+      #   @return [String, nil]
+      optional :category, String, nil?: true
 
       # @!attribute definition
-      #   Template definition including header, body, footer, and buttons
+      #   Complete definition of a message template including header, body, footer, and
+      #   buttons
       #
-      #   @return [Sentdm::Models::TemplateDefinition, Object, nil]
-      optional :definition, union: -> { Sentdm::TemplateUpdateParams::Definition }, nil?: true
+      #   @return [Sentdm::Models::TemplateDefinition, nil]
+      optional :definition, -> { Sentdm::TemplateDefinition }, nil?: true
 
       # @!attribute language
       #   Template language code (e.g., en_US)
@@ -66,9 +67,9 @@ module Sentdm
       #
       #   @param id [String]
       #
-      #   @param category [Symbol, Sentdm::Models::TemplateUpdateParams::Category, nil] Template category: MARKETING, UTILITY, AUTHENTICATION
+      #   @param category [String, nil] Template category: MARKETING, UTILITY, AUTHENTICATION
       #
-      #   @param definition [Sentdm::Models::TemplateDefinition, Object, nil] Template definition including header, body, footer, and buttons
+      #   @param definition [Sentdm::Models::TemplateDefinition, nil] Complete definition of a message template including header, body, footer, and bu
       #
       #   @param language [String, nil] Template language code (e.g., en_US)
       #
@@ -84,31 +85,6 @@ module Sentdm
       #   @param x_profile_id [String]
       #
       #   @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}]
-
-      # Template category: MARKETING, UTILITY, AUTHENTICATION
-      module Category
-        extend Sentdm::Internal::Type::Enum
-
-        MARKETING = :MARKETING
-        UTILITY = :UTILITY
-        AUTHENTICATION = :AUTHENTICATION
-
-        # @!method self.values
-        #   @return [Array<Symbol>]
-      end
-
-      # Template definition including header, body, footer, and buttons
-      module Definition
-        extend Sentdm::Internal::Type::Union
-
-        # Complete definition of a message template including header, body, footer, and buttons
-        variant -> { Sentdm::TemplateDefinition }
-
-        variant Sentdm::Internal::Type::Unknown
-
-        # @!method self.variants
-        #   @return [Array(Sentdm::Models::TemplateDefinition, Object)]
-      end
     end
   end
 end

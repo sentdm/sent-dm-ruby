@@ -36,10 +36,10 @@ module Sentdm
       optional :allow_template_sharing, Sentdm::Internal::Type::Boolean, nil?: true
 
       # @!attribute billing_contact
-      #   Legacy field. Live profile responses leave it unset for every billing model.
+      #   Billing contact info returned in profile responses
       #
-      #   @return [Sentdm::Models::BillingContact, Object, nil]
-      optional :billing_contact, union: -> { Sentdm::ProfileDetail::BillingContact }, nil?: true
+      #   @return [Sentdm::Models::BillingContact, nil]
+      optional :billing_contact, -> { Sentdm::BillingContact }, nil?: true
 
       # @!attribute billing_model
       #   Billing model: profile, organization, or profile_and_organization
@@ -48,11 +48,11 @@ module Sentdm
       optional :billing_model, String
 
       # @!attribute brand
-      #   Brand associated with this profile. Null if no brand has been configured yet.
-      #   Includes KYC information and TCR registration status.
+      #   Brand response with nested contact, business, and compliance sections — mirrors
+      #   the request structure.
       #
-      #   @return [Sentdm::Models::BrandWithKYC, Object, nil]
-      optional :brand, union: -> { Sentdm::ProfileDetail::Brand }, nil?: true
+      #   @return [Sentdm::Models::BrandWithKYC, nil]
+      optional :brand, -> { Sentdm::BrandWithKYC }, nil?: true
 
       # @!attribute created_at
       #   When the profile was created
@@ -166,8 +166,8 @@ module Sentdm
       # @!attribute status
       #   Profile setup status: incomplete, processing, pending_review or approved.
       #
-      #   @return [Symbol, Sentdm::Models::ProfileDetail::Status, nil]
-      optional :status, enum: -> { Sentdm::ProfileDetail::Status }
+      #   @return [String, nil]
+      optional :status, String
 
       # @!attribute updated_at
       #   When the profile was last updated
@@ -203,11 +203,11 @@ module Sentdm
       #
       #   @param allow_template_sharing [Boolean, nil] Always false. A profile no longer shares templates with sibling profiles. Retain
       #
-      #   @param billing_contact [Sentdm::Models::BillingContact, Object, nil] Legacy field. Live profile responses leave it unset for every billing model.
+      #   @param billing_contact [Sentdm::Models::BillingContact, nil] Billing contact info returned in profile responses
       #
       #   @param billing_model [String] Billing model: profile, organization, or profile_and_organization
       #
-      #   @param brand [Sentdm::Models::BrandWithKYC, Object, nil] Brand associated with this profile. Null if no brand has been configured yet.
+      #   @param brand [Sentdm::Models::BrandWithKYC, nil] Brand response with nested contact, business, and compliance sections — mirrors
       #
       #   @param created_at [Time] When the profile was created
       #
@@ -237,59 +237,13 @@ module Sentdm
       #
       #   @param short_name [String, nil] Profile short name/abbreviation. 3–11 characters: letters, numbers, and spaces o
       #
-      #   @param status [Symbol, Sentdm::Models::ProfileDetail::Status] Profile setup status: incomplete, processing, pending_review or approved.
+      #   @param status [String] Profile setup status: incomplete, processing, pending_review or approved.
       #
       #   @param updated_at [Time, nil] When the profile was last updated
       #
       #   @param waba_id [String, nil] WhatsApp Business Account ID on live creation with supplied credentials. Unset o
       #
       #   @param whatsapp_phone_number [String, nil] WhatsApp number when available on create or update. Unset on list and detail rea
-
-      # Legacy field. Live profile responses leave it unset for every billing model.
-      #
-      # @see Sentdm::Models::ProfileDetail#billing_contact
-      module BillingContact
-        extend Sentdm::Internal::Type::Union
-
-        # Billing contact info returned in profile responses
-        variant -> { Sentdm::BillingContact }
-
-        variant Sentdm::Internal::Type::Unknown
-
-        # @!method self.variants
-        #   @return [Array(Sentdm::Models::BillingContact, Object)]
-      end
-
-      # Brand associated with this profile. Null if no brand has been configured yet.
-      # Includes KYC information and TCR registration status.
-      #
-      # @see Sentdm::Models::ProfileDetail#brand
-      module Brand
-        extend Sentdm::Internal::Type::Union
-
-        # Brand response with nested contact, business, and compliance sections — mirrors the request structure.
-        variant -> { Sentdm::BrandWithKYC }
-
-        variant Sentdm::Internal::Type::Unknown
-
-        # @!method self.variants
-        #   @return [Array(Sentdm::Models::BrandWithKYC, Object)]
-      end
-
-      # Profile setup status: incomplete, processing, pending_review or approved.
-      #
-      # @see Sentdm::Models::ProfileDetail#status
-      module Status
-        extend Sentdm::Internal::Type::Enum
-
-        INCOMPLETE = :incomplete
-        PROCESSING = :processing
-        PENDING_REVIEW = :pending_review
-        APPROVED = :approved
-
-        # @!method self.values
-        #   @return [Array<Symbol>]
-      end
     end
   end
 end

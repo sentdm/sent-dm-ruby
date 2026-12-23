@@ -56,8 +56,11 @@ module Sentdm
       # object field by field — the four IMessageBodyStrategy implementations and
       # MessageUtils.BuildSegmentBody — has to carry every member, or that member is
       # silently dropped on whichever path forgot it.
-      sig { returns(T.nilable(Sentdm::Message::MessageBody::Variants)) }
-      attr_accessor :message_body
+      sig { returns(T.nilable(Sentdm::MessageBody)) }
+      attr_reader :message_body
+
+      sig { params(message_body: T.nilable(Sentdm::MessageBody::OrHash)).void }
+      attr_writer :message_body
 
       # When this message is another send of a message you sent earlier, the id of that
       # original message; null for every other message. Always the first message,
@@ -138,7 +141,7 @@ module Sentdm
           customer_id: String,
           direction: String,
           events: T.nilable(T::Array[Sentdm::MessageStatusEvent::OrHash]),
-          message_body: T.nilable(T.any(Sentdm::MessageBody::OrHash, T.anything)),
+          message_body: T.nilable(Sentdm::MessageBody::OrHash),
           parent_message_id: T.nilable(String),
           phone: String,
           phone_international: String,
@@ -211,7 +214,7 @@ module Sentdm
               customer_id: String,
               direction: String,
               events: T.nilable(T::Array[Sentdm::MessageStatusEvent]),
-              message_body: T.nilable(Sentdm::Message::MessageBody::Variants),
+              message_body: T.nilable(Sentdm::MessageBody),
               parent_message_id: T.nilable(String),
               phone: String,
               phone_international: String,
@@ -228,24 +231,6 @@ module Sentdm
           )
       end
       def to_hash; end
-
-      # Structured message body format for database storage. Preserves channel-specific
-      # components (header, header media, body, footer, buttons, MMS subject and media).
-      #
-      # Persisted as the messageBody jsonb column on Messages. Every write path goes
-      # through MessageUtils.MessageBodyJsonOptions, which writes nulls, so the envelope
-      # shape is stable regardless of channel or status. Anything that rebuilds this
-      # object field by field — the four IMessageBodyStrategy implementations and
-      # MessageUtils.BuildSegmentBody — has to carry every member, or that member is
-      # silently dropped on whichever path forgot it.
-      module MessageBody
-        extend Sentdm::Internal::Type::Union
-
-        Variants = T.type_alias { T.nilable(T.any(Sentdm::MessageBody, T.anything)) }
-
-        sig { override.returns(T::Array[Sentdm::Message::MessageBody::Variants]) }
-        def self.variants; end
-      end
     end
   end
 end

@@ -6,16 +6,17 @@ module Sentdm
       # @see Sentdm::Resources::Channels::Markets#list_numbers
       class APIResponseOfMarketNumbers < Sentdm::Internal::Type::BaseModel
         # @!attribute data
-        #   The response data (null if error)
+        #   The numbers a customer holds in one market: GET
+        #   /v3/channels/{channel}/{country}/{type}/numbers.
         #
-        #   @return [Sentdm::Models::Channels::MarketNumbers, Object, nil]
-        optional :data, union: -> { Sentdm::Channels::APIResponseOfMarketNumbers::Data }, nil?: true
+        #   @return [Sentdm::Models::Channels::MarketNumbers, nil]
+        optional :data, -> { Sentdm::Channels::MarketNumbers }, nil?: true
 
         # @!attribute error
-        #   Error details. Omitted on success.
+        #   Error information
         #
-        #   @return [Sentdm::Models::ErrorDetail, Object, nil]
-        optional :error, union: -> { Sentdm::Channels::APIResponseOfMarketNumbers::Error }, nil?: true
+        #   @return [Sentdm::Models::ErrorDetail, nil]
+        optional :error, -> { Sentdm::ErrorDetail }, nil?: true
 
         # @!attribute meta
         #   Request and response metadata
@@ -30,45 +31,18 @@ module Sentdm
         optional :success, Sentdm::Internal::Type::Boolean
 
         # @!method initialize(data: nil, error: nil, meta: nil, success: nil)
+        #   Some parameter documentations has been truncated, see
+        #   {Sentdm::Models::Channels::APIResponseOfMarketNumbers} for more details.
+        #
         #   Standard API response envelope for all v3 endpoints
         #
-        #   @param data [Sentdm::Models::Channels::MarketNumbers, Object, nil] The response data (null if error)
+        #   @param data [Sentdm::Models::Channels::MarketNumbers, nil] The numbers a customer holds in one market: GET /v3/channels/{channel}/{country}
         #
-        #   @param error [Sentdm::Models::ErrorDetail, Object, nil] Error details. Omitted on success.
+        #   @param error [Sentdm::Models::ErrorDetail, nil] Error information
         #
         #   @param meta [Sentdm::Models::APIMeta] Request and response metadata
         #
         #   @param success [Boolean] Indicates whether the request was successful
-
-        # The response data (null if error)
-        #
-        # @see Sentdm::Models::Channels::APIResponseOfMarketNumbers#data
-        module Data
-          extend Sentdm::Internal::Type::Union
-
-          # The numbers a customer holds in one market: GET /v3/channels/{channel}/{country}/{type}/numbers.
-          variant -> { Sentdm::Channels::MarketNumbers }
-
-          variant Sentdm::Internal::Type::Unknown
-
-          # @!method self.variants
-          #   @return [Array(Sentdm::Models::Channels::MarketNumbers, Object)]
-        end
-
-        # Error details. Omitted on success.
-        #
-        # @see Sentdm::Models::Channels::APIResponseOfMarketNumbers#error
-        module Error
-          extend Sentdm::Internal::Type::Union
-
-          # Error information
-          variant -> { Sentdm::ErrorDetail }
-
-          variant Sentdm::Internal::Type::Unknown
-
-          # @!method self.variants
-          #   @return [Array(Sentdm::Models::ErrorDetail, Object)]
-        end
       end
     end
   end

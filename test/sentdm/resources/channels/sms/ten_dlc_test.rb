@@ -34,8 +34,8 @@ class Sentdm::Test::Resources::Channels::SMS::TenDlcTest < Sentdm::Test::Resourc
 
     assert_pattern do
       response => {
-        data: Sentdm::Channels::APIResponseOfChannelMarket::Data | nil,
-        error: Sentdm::Channels::APIResponseOfChannelMarket::Error | nil,
+        data: Sentdm::Channels::ChannelMarket | nil,
+        error: Sentdm::ErrorDetail | nil,
         meta: Sentdm::APIMeta | nil,
         success: Sentdm::Internal::Type::Boolean | nil
       }
@@ -54,7 +54,7 @@ class Sentdm::Test::Resources::Channels::SMS::TenDlcTest < Sentdm::Test::Resourc
     assert_pattern do
       response => {
         data: ^(Sentdm::Internal::Type::ArrayOf[Sentdm::Internal::Type::HashOf[Sentdm::Internal::Type::Unknown]]) | nil,
-        error: Sentdm::Models::Channels::SMS::TenDlcListCampaignsResponse::Error | nil,
+        error: Sentdm::ErrorDetail | nil,
         meta: Sentdm::APIMeta | nil,
         success: Sentdm::Internal::Type::Boolean | nil
       }
@@ -72,8 +72,8 @@ class Sentdm::Test::Resources::Channels::SMS::TenDlcTest < Sentdm::Test::Resourc
 
     assert_pattern do
       response => {
-        data: Sentdm::Channels::APIResponseOfChannelMarket::Data | nil,
-        error: Sentdm::Channels::APIResponseOfChannelMarket::Error | nil,
+        data: Sentdm::Channels::ChannelMarket | nil,
+        error: Sentdm::ErrorDetail | nil,
         meta: Sentdm::APIMeta | nil,
         success: Sentdm::Internal::Type::Boolean | nil
       }

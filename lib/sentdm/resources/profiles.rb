@@ -65,11 +65,11 @@ module Sentdm
       #
       # @param allow_template_sharing [Boolean, nil] Body param
       #
-      # @param billing_contact [Sentdm::Models::BillingContactInfo, Object, nil] Body param: Required for validation when explicitly selecting profile or profile
+      # @param billing_contact [Sentdm::Models::BillingContactInfo, nil] Body param: Legacy contact validated on explicit profile billing selections at c
       #
-      # @param billing_model [Symbol, Sentdm::Models::ProfileCreateParams::BillingModel, nil] Body param: Billing model: profile, organization, or profile_and_organization (d
+      # @param billing_model [String, nil] Body param: Billing model: profile, organization, or profile_and_organization (d
       #
-      # @param brand [Sentdm::Models::BrandsBrandData, Object, nil] Body param: Brand and KYC information for this profile (optional).
+      # @param brand [Sentdm::Models::BrandsBrandData, nil] Body param: Brand and KYC data grouped into contact, business, and compliance se
       #
       # @param description [String, nil] Body param: Profile description (optional)
       #
@@ -85,13 +85,13 @@ module Sentdm
       #
       # @param name [String] Body param: Profile name (required)
       #
-      # @param payment_details [Sentdm::Models::PaymentDetails, Object, nil] Body param: Deprecated. Omit this field. No card is registered or forwarded to a
+      # @param payment_details [Sentdm::Models::PaymentDetails, nil] Body param: Deprecated. Omit this field. No card is registered or forwarded to a
       #
       # @param sandbox [Boolean] Body param: Set to true to simulate this change. Validation can read live data.
       #
       # @param short_name [String, nil] Body param: Profile short name/abbreviation (optional). Must be 3–11 characters,
       #
-      # @param whatsapp_business_account [Sentdm::Models::ProfileCreateParams::WhatsappBusinessAccount::SentDmServicesEndpointsCustomerApIv3ProfilesRequestsWhatsappBusinessAccountCredentials, Object, nil] Body param: Direct WhatsApp Business Account credentials for this profile.
+      # @param whatsapp_business_account [Sentdm::Models::ProfileCreateParams::WhatsappBusinessAccount, nil] Body param: Direct WhatsApp Business Account credentials for a profile.
       #
       # @param idempotency_key [String] Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
       #
@@ -211,11 +211,11 @@ module Sentdm
       #
       # @param allow_template_sharing [Boolean, nil] Body param
       #
-      # @param billing_contact [Sentdm::Models::BillingContactInfo, Object, nil] Body param: Required when switching to profile or profile_and_organization. Vali
+      # @param billing_contact [Sentdm::Models::BillingContactInfo, nil] Body param: Legacy contact validated on explicit profile billing selections at c
       #
-      # @param billing_model [Symbol, Sentdm::Models::ProfileUpdateParams::BillingModel, nil] Body param: Billing model: profile, organization, or profile_and_organization (o
+      # @param billing_model [String, nil] Body param: Billing model: profile, organization, or profile_and_organization (o
       #
-      # @param brand [Sentdm::Models::BrandsBrandData, Object, nil] Body param: Brand and KYC information for this profile (optional).
+      # @param brand [Sentdm::Models::BrandsBrandData, nil] Body param: Brand and KYC data grouped into contact, business, and compliance se
       #
       # @param description [String, nil] Body param: Profile description (optional)
       #
@@ -231,7 +231,7 @@ module Sentdm
       #
       # @param name [String, nil] Body param: Profile name (optional)
       #
-      # @param payment_details [Sentdm::Models::PaymentDetails, Object, nil] Body param: Deprecated. Omit this field. No card is registered or forwarded to a
+      # @param payment_details [Sentdm::Models::PaymentDetails, nil] Body param: Deprecated. Omit this field. No card is registered or forwarded to a
       #
       # @param sandbox [Boolean] Body param: Set to true to simulate this change. Validation can read live data.
       #

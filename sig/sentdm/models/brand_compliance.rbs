@@ -1,17 +1,17 @@
 module Sentdm
   module Models
     type brand_compliance = {
-      brand_relationship: Sentdm::Models::BrandCompliance::brand_relationship?,
+      brand_relationship: Sentdm::Models::tcr_brand_relationship?,
       destination_countries: ::Array[Sentdm::DestinationCountry],
       is_tcr_application: bool,
       notes: String?,
       phone_number_prefix: String?,
       primary_use_case: String?,
-      vertical: Sentdm::Models::BrandCompliance::vertical?
+      vertical: Sentdm::Models::tcr_vertical?
     }
 
     class BrandCompliance < Sentdm::Internal::Type::BaseModel
-      attr_accessor brand_relationship: Sentdm::Models::BrandCompliance::brand_relationship?
+      attr_accessor brand_relationship: Sentdm::Models::tcr_brand_relationship?
 
       attr_reader destination_countries: ::Array[Sentdm::DestinationCountry]?
 
@@ -27,65 +27,19 @@ module Sentdm
 
       attr_accessor primary_use_case: String?
 
-      attr_accessor vertical: Sentdm::Models::BrandCompliance::vertical?
+      attr_accessor vertical: Sentdm::Models::tcr_vertical?
 
-      def initialize: (?brand_relationship: Sentdm::Models::BrandCompliance::brand_relationship?, ?destination_countries: ::Array[Sentdm::DestinationCountry], ?is_tcr_application: bool, ?notes: String?, ?phone_number_prefix: String?, ?primary_use_case: String?, ?vertical: Sentdm::Models::BrandCompliance::vertical?) -> void
+      def initialize: (?brand_relationship: Sentdm::Models::tcr_brand_relationship?, ?destination_countries: ::Array[Sentdm::DestinationCountry], ?is_tcr_application: bool, ?notes: String?, ?phone_number_prefix: String?, ?primary_use_case: String?, ?vertical: Sentdm::Models::tcr_vertical?) -> void
 
       def to_hash: () -> {
-        brand_relationship: Sentdm::Models::BrandCompliance::brand_relationship?,
+        brand_relationship: Sentdm::Models::tcr_brand_relationship?,
         destination_countries: ::Array[Sentdm::DestinationCountry],
         is_tcr_application: bool,
         notes: String?,
         phone_number_prefix: String?,
         primary_use_case: String?,
-        vertical: Sentdm::Models::BrandCompliance::vertical?
+        vertical: Sentdm::Models::tcr_vertical?
       }
-
-      type brand_relationship = (:BASIC_ACCOUNT | :MEDIUM_ACCOUNT | :LARGE_ACCOUNT | :SMALL_ACCOUNT | :KEY_ACCOUNT)
-
-      module BrandRelationship
-        extend Sentdm::Internal::Type::Enum
-
-        BASIC_ACCOUNT: :BASIC_ACCOUNT
-        MEDIUM_ACCOUNT: :MEDIUM_ACCOUNT
-        LARGE_ACCOUNT: :LARGE_ACCOUNT
-        SMALL_ACCOUNT: :SMALL_ACCOUNT
-        KEY_ACCOUNT: :KEY_ACCOUNT
-
-        def self?.values: () -> ::Array[Sentdm::Models::BrandCompliance::brand_relationship]
-      end
-
-      type vertical = (:PROFESSIONAL | :REAL_ESTATE | :HEALTHCARE | :HUMAN_RESOURCES | :ENERGY | :ENTERTAINMENT | :RETAIL | :TRANSPORTATION | :AGRICULTURE | :INSURANCE | :POSTAL | :EDUCATION | :HOSPITALITY | :FINANCIAL | :POLITICAL | :GAMBLING | :LEGAL | :CONSTRUCTION | :NGO | :MANUFACTURING | :GOVERNMENT | :TECHNOLOGY | :COMMUNICATION)
-
-      module Vertical
-        extend Sentdm::Internal::Type::Enum
-
-        PROFESSIONAL: :PROFESSIONAL
-        REAL_ESTATE: :REAL_ESTATE
-        HEALTHCARE: :HEALTHCARE
-        HUMAN_RESOURCES: :HUMAN_RESOURCES
-        ENERGY: :ENERGY
-        ENTERTAINMENT: :ENTERTAINMENT
-        RETAIL: :RETAIL
-        TRANSPORTATION: :TRANSPORTATION
-        AGRICULTURE: :AGRICULTURE
-        INSURANCE: :INSURANCE
-        POSTAL: :POSTAL
-        EDUCATION: :EDUCATION
-        HOSPITALITY: :HOSPITALITY
-        FINANCIAL: :FINANCIAL
-        POLITICAL: :POLITICAL
-        GAMBLING: :GAMBLING
-        LEGAL: :LEGAL
-        CONSTRUCTION: :CONSTRUCTION
-        NGO: :NGO
-        MANUFACTURING: :MANUFACTURING
-        GOVERNMENT: :GOVERNMENT
-        TECHNOLOGY: :TECHNOLOGY
-        COMMUNICATION: :COMMUNICATION
-
-        def self?.values: () -> ::Array[Sentdm::Models::BrandCompliance::vertical]
-      end
     end
   end
 end

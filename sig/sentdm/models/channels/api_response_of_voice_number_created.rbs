@@ -1,17 +1,12 @@
 module Sentdm
   module Models
     module Channels
-      type api_response_of_voice_number_created = {
-        data: Sentdm::Models::Channels::APIResponseOfVoiceNumberCreated::data?,
-        error: Sentdm::Models::Channels::APIResponseOfVoiceNumberCreated::error?,
-        meta: Sentdm::APIMeta,
-        success: bool
-      }
+      type api_response_of_voice_number_created = {data: Sentdm::Channels::VoiceNumberCreated?, error: Sentdm::ErrorDetail?, meta: Sentdm::APIMeta, success: bool}
 
       class APIResponseOfVoiceNumberCreated < Sentdm::Internal::Type::BaseModel
-        attr_accessor data: Sentdm::Models::Channels::APIResponseOfVoiceNumberCreated::data?
+        attr_accessor data: Sentdm::Channels::VoiceNumberCreated?
 
-        attr_accessor error: Sentdm::Models::Channels::APIResponseOfVoiceNumberCreated::error?
+        attr_accessor error: Sentdm::ErrorDetail?
 
         attr_reader meta: Sentdm::APIMeta?
 
@@ -21,30 +16,9 @@ module Sentdm
 
         def success=: (bool) -> bool
 
-        def initialize: (?data: Sentdm::Models::Channels::APIResponseOfVoiceNumberCreated::data?, ?error: Sentdm::Models::Channels::APIResponseOfVoiceNumberCreated::error?, ?meta: Sentdm::APIMeta, ?success: bool) -> void
+        def initialize: (?data: Sentdm::Channels::VoiceNumberCreated?, ?error: Sentdm::ErrorDetail?, ?meta: Sentdm::APIMeta, ?success: bool) -> void
 
-        def to_hash: () -> {
-          data: Sentdm::Models::Channels::APIResponseOfVoiceNumberCreated::data?,
-          error: Sentdm::Models::Channels::APIResponseOfVoiceNumberCreated::error?,
-          meta: Sentdm::APIMeta,
-          success: bool
-        }
-
-        type data = (Sentdm::Channels::VoiceNumberCreated | top)?
-
-        module Data
-          extend Sentdm::Internal::Type::Union
-
-          def self?.variants: () -> ::Array[Sentdm::Models::Channels::APIResponseOfVoiceNumberCreated::data]
-        end
-
-        type error = (Sentdm::ErrorDetail | top)?
-
-        module Error
-          extend Sentdm::Internal::Type::Union
-
-          def self?.variants: () -> ::Array[Sentdm::Models::Channels::APIResponseOfVoiceNumberCreated::error]
-        end
+        def to_hash: () -> {data: Sentdm::Channels::VoiceNumberCreated?, error: Sentdm::ErrorDetail?, meta: Sentdm::APIMeta, success: bool}
       end
     end
   end

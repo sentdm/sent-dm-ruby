@@ -9,12 +9,6 @@ module Sentdm
       sig { returns(String) }
       attr_accessor :country
 
-      # Provisionable types: LOCAL, TEN_DLC (alias 10DLC) and ALPHANUMERIC, subject to
-      # country availability. MOBILE, TOLL_FREE and SHORT_CODE return 422 on profile
-      # creation.
-      sig { returns(Sentdm::SenderProfileSMS::NumberType::OrSymbol) }
-      attr_accessor :number_type
-
       # The area codes to put this sender in, in your own order of preference, e.g.
       # ["415", "628"] for the US or ["20"] for London. An empty list is treated as
       # absent. Blank entries are dropped.
@@ -42,6 +36,12 @@ module Sentdm
       # can delay or prevent the fill.
       sig { returns(T.nilable(T::Array[String])) }
       attr_accessor :area_codes
+
+      # Provisionable types: LOCAL, TEN_DLC (alias 10DLC) and ALPHANUMERIC, subject to
+      # country availability. MOBILE, TOLL_FREE and SHORT_CODE return 422 on profile
+      # creation.
+      sig { returns(T.nilable(String)) }
+      attr_accessor :number_type
 
       # The numbers to assign, one entry per area code, e.g. [{"area_code": "212",
       # "quantity": 2}, {"area_code": "415"}, {"quantity": 1}]: two numbers in 212, one
@@ -80,8 +80,8 @@ module Sentdm
       sig do
         params(
           country: String,
-          number_type: Sentdm::SenderProfileSMS::NumberType::OrSymbol,
           area_codes: T.nilable(T::Array[String]),
+          number_type: T.nilable(String),
           numbers: T.nilable(T::Array[Sentdm::Channels::SMSNumberRequest::OrHash]),
           sender_value: T.nilable(String)
         )
@@ -90,10 +90,6 @@ module Sentdm
       def self.new(
         # Two-letter country code after trimming.
       country:,
-        # Provisionable types: LOCAL, TEN_DLC (alias 10DLC) and ALPHANUMERIC, subject to
-      # country availability. MOBILE, TOLL_FREE and SHORT_CODE return 422 on profile
-      # creation.
-      number_type:,
         # The area codes to put this sender in, in your own order of preference, e.g.
       # ["415", "628"] for the US or ["20"] for London. An empty list is treated as
       # absent. Blank entries are dropped.
@@ -120,6 +116,10 @@ module Sentdm
       # require address or business documents before a local number can be bought, which
       # can delay or prevent the fill.
       area_codes: nil,
+        # Provisionable types: LOCAL, TEN_DLC (alias 10DLC) and ALPHANUMERIC, subject to
+      # country availability. MOBILE, TOLL_FREE and SHORT_CODE return 422 on profile
+      # creation.
+      number_type: nil,
         # The numbers to assign, one entry per area code, e.g. [{"area_code": "212",
       # "quantity": 2}, {"area_code": "415"}, {"quantity": 1}]: two numbers in 212, one
       # in 415 and one in any area code. quantity defaults to 1, and an entry without
@@ -143,32 +143,14 @@ module Sentdm
           .returns(
             {
               country: String,
-              number_type: Sentdm::SenderProfileSMS::NumberType::OrSymbol,
               area_codes: T.nilable(T::Array[String]),
+              number_type: T.nilable(String),
               numbers: T.nilable(T::Array[Sentdm::Channels::SMSNumberRequest]),
               sender_value: T.nilable(String)
             }
           )
       end
       def to_hash; end
-
-      # Provisionable types: LOCAL, TEN_DLC (alias 10DLC) and ALPHANUMERIC, subject to
-      # country availability. MOBILE, TOLL_FREE and SHORT_CODE return 422 on profile
-      # creation.
-      module NumberType
-        extend Sentdm::Internal::Type::Enum
-
-        TaggedSymbol = T.type_alias { T.all(Symbol, Sentdm::SenderProfileSMS::NumberType) }
-        OrSymbol = T.type_alias { T.any(Symbol, String) }
-
-        TEN_DLC = T.let(:TEN_DLC, Sentdm::SenderProfileSMS::NumberType::TaggedSymbol)
-        NUMBER_TYPE_10_DLC = T.let(:"10DLC", Sentdm::SenderProfileSMS::NumberType::TaggedSymbol)
-        LOCAL = T.let(:LOCAL, Sentdm::SenderProfileSMS::NumberType::TaggedSymbol)
-        ALPHANUMERIC = T.let(:ALPHANUMERIC, Sentdm::SenderProfileSMS::NumberType::TaggedSymbol)
-
-        sig { override.returns(T::Array[Sentdm::SenderProfileSMS::NumberType::TaggedSymbol]) }
-        def self.values; end
-      end
     end
   end
 end

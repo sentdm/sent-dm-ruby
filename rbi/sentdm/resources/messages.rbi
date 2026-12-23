@@ -228,13 +228,13 @@ module Sentdm
       sig do
         params(
           agent_id: T.nilable(String),
-          channel: T.nilable(T::Array[Sentdm::MessageSendParams::Channel::OrSymbol]),
+          channel: T.nilable(T::Array[String]),
           channels: T.nilable(T::Hash[Symbol, T::Array[Sentdm::MessageChannelOptions::OrHash]]),
           media_urls: T.nilable(T::Array[String]),
           sandbox: T::Boolean,
           scheduled_at: T.nilable(Time),
           subject: T.nilable(String),
-          template: T.nilable(T.any(Sentdm::TemplateRef::OrHash, T.anything)),
+          template: T.nilable(Sentdm::TemplateRef::OrHash),
           text: T.nilable(String),
           to: T::Array[String],
           idempotency_key: String,
@@ -317,8 +317,8 @@ module Sentdm
       # ignored on every other channel. Most handsets render it above the body, some
       # ignore it entirely.
       subject: nil,
-        # Body param: Supply exactly one of template and text. Identify a template by
-      # exactly one of id, slug or name.
+        # Body param: SDK-style template reference: resolve by id, by slug or by name
+      # (exactly one), with optional parameters.
       template: nil,
         # Body param: Plain-text (free-form) message body. Provide either Template or
       # this.

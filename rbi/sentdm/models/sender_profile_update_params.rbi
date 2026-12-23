@@ -11,21 +11,31 @@ module Sentdm
       sig { returns(String) }
       attr_accessor :id
 
-      # Changes a sender profile's own attributes.
-      #
-      # Only the profile's own attributes. Its identity, its markets and its compliance
-      # each get a sub-resource of their own; accepting them here as well would give
-      # every one of those fields two writers with different validation, and no way to
-      # say which won.
-      #
-      # Supply at least one change. Omitted fields keep their values. Only description
-      # can be cleared with null. Name, short_name and notifications must have a value
-      # when supplied.
-      sig { returns(Sentdm::SenderProfileUpdateParams::Body) }
-      attr_reader :body
+      sig { returns(T.nilable(String)) }
+      attr_accessor :description
 
-      sig { params(body: Sentdm::SenderProfileUpdateParams::Body::OrHash).void }
-      attr_writer :body
+      sig { returns(T.nilable(String)) }
+      attr_reader :name
+
+      sig { params(name: String).void }
+      attr_writer :name
+
+      # Who is notified about this profile's events: ORGANIZATION, SENDER_PROFILE, or
+      # ORGANIZATION_AND_SENDER_PROFILE. Cannot be cleared — a supplied value must be
+      # one of those.
+      sig { returns(T.nilable(String)) }
+      attr_accessor :notifications
+
+      # Set to true to simulate this change. Validation can read live data. Rate limits
+      # and replay handling still apply.
+      sig { returns(T.nilable(T::Boolean)) }
+      attr_reader :sandbox
+
+      sig { params(sandbox: T::Boolean).void }
+      attr_writer :sandbox
+
+      sig { returns(T.nilable(String)) }
+      attr_accessor :short_name
 
       sig { returns(T.nilable(String)) }
       attr_reader :idempotency_key
@@ -36,7 +46,11 @@ module Sentdm
       sig do
         params(
           id: String,
-          body: Sentdm::SenderProfileUpdateParams::Body::OrHash,
+          description: T.nilable(String),
+          name: String,
+          notifications: T.nilable(String),
+          sandbox: T::Boolean,
+          short_name: T.nilable(String),
           idempotency_key: String,
           request_options: Sentdm::RequestOptions::OrHash
         )
@@ -44,17 +58,16 @@ module Sentdm
       end
       def self.new(
         id:,
-        # Changes a sender profile's own attributes.
-      #
-      # Only the profile's own attributes. Its identity, its markets and its compliance
-      # each get a sub-resource of their own; accepting them here as well would give
-      # every one of those fields two writers with different validation, and no way to
-      # say which won.
-      #
-      # Supply at least one change. Omitted fields keep their values. Only description
-      # can be cleared with null. Name, short_name and notifications must have a value
-      # when supplied.
-      body:,
+        description: nil,
+        name: nil,
+        # Who is notified about this profile's events: ORGANIZATION, SENDER_PROFILE, or
+      # ORGANIZATION_AND_SENDER_PROFILE. Cannot be cleared — a supplied value must be
+      # one of those.
+      notifications: nil,
+        # Set to true to simulate this change. Validation can read live data. Rate limits
+      # and replay handling still apply.
+      sandbox: nil,
+        short_name: nil,
         idempotency_key: nil,
         request_options: {}
       ); end
@@ -64,33 +77,17 @@ module Sentdm
           .returns(
             {
               id: String,
-              body: Sentdm::SenderProfileUpdateParams::Body,
+              description: T.nilable(String),
+              name: String,
+              notifications: T.nilable(String),
+              sandbox: T::Boolean,
+              short_name: T.nilable(String),
               idempotency_key: String,
               request_options: Sentdm::RequestOptions
             }
           )
       end
       def to_hash; end
-
-      class Body < Sentdm::Models::MutationRequest
-        OrHash = T.type_alias { T.any(Sentdm::SenderProfileUpdateParams::Body, Sentdm::Internal::AnyHash) }
-
-        # Changes a sender profile's own attributes.
-        #
-        # Only the profile's own attributes. Its identity, its markets and its compliance
-        # each get a sub-resource of their own; accepting them here as well would give
-        # every one of those fields two writers with different validation, and no way to
-        # say which won.
-        #
-        # Supply at least one change. Omitted fields keep their values. Only description
-        # can be cleared with null. Name, short_name and notifications must have a value
-        # when supplied.
-        sig { returns(T.attached_class) }
-        def self.new; end
-
-        sig { override.returns({}) }
-        def to_hash; end
-      end
     end
   end
 end

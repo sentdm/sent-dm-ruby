@@ -42,11 +42,12 @@ module Sentdm
       optional :allow_template_sharing, Sentdm::Internal::Type::Boolean, nil?: true
 
       # @!attribute billing_contact
-      #   Required when switching to profile or profile_and_organization. Validated but
-      #   never saved. A request with only this field returns 400, including in sandbox.
+      #   Legacy contact validated on explicit profile billing selections at creation and
+      #   on switches to profile billing. Supplying a contact does not update invoice
+      #   delivery.
       #
-      #   @return [Sentdm::Models::BillingContactInfo, Object, nil]
-      optional :billing_contact, union: -> { Sentdm::ProfileUpdateParams::BillingContact }, nil?: true
+      #   @return [Sentdm::Models::BillingContactInfo, nil]
+      optional :billing_contact, -> { Sentdm::BillingContactInfo }, nil?: true
 
       # @!attribute billing_model
       #   Billing model: profile, organization, or profile_and_organization (optional).
@@ -58,17 +59,14 @@ module Sentdm
       #   - "profile_and_organization": the profile is billed first with the organization
       #     as fallback.
       #
-      #   @return [Symbol, Sentdm::Models::ProfileUpdateParams::BillingModel, nil]
-      optional :billing_model, enum: -> { Sentdm::ProfileUpdateParams::BillingModel }, nil?: true
+      #   @return [String, nil]
+      optional :billing_model, String, nil?: true
 
       # @!attribute brand
-      #   Brand and KYC information for this profile (optional). When provided, creates or
-      #   updates the brand associated with this profile. Cannot be set when
-      #   inherit_tcr_brand is true. Once a brand has been submitted to TCR it cannot be
-      #   modified.
+      #   Brand and KYC data grouped into contact, business, and compliance sections
       #
-      #   @return [Sentdm::Models::BrandsBrandData, Object, nil]
-      optional :brand, union: -> { Sentdm::ProfileUpdateParams::Brand }, nil?: true
+      #   @return [Sentdm::Models::BrandsBrandData, nil]
+      optional :brand, -> { Sentdm::BrandsBrandData }, nil?: true
 
       # @!attribute description
       #   Profile description (optional)
@@ -118,8 +116,8 @@ module Sentdm
       #   Deprecated. Omit this field. No card is registered or forwarded to a payment
       #   processor.
       #
-      #   @return [Sentdm::Models::PaymentDetails, Object, nil]
-      optional :payment_details, union: -> { Sentdm::ProfileUpdateParams::PaymentDetails }, nil?: true
+      #   @return [Sentdm::Models::PaymentDetails, nil]
+      optional :payment_details, -> { Sentdm::PaymentDetails }, nil?: true
 
       # @!attribute sandbox
       #   Set to true to simulate this change. Validation can read live data. Rate limits
@@ -191,11 +189,11 @@ module Sentdm
       #
       #   @param allow_template_sharing [Boolean, nil]
       #
-      #   @param billing_contact [Sentdm::Models::BillingContactInfo, Object, nil] Required when switching to profile or profile_and_organization. Validated but ne
+      #   @param billing_contact [Sentdm::Models::BillingContactInfo, nil] Legacy contact validated on explicit profile billing selections at creation and
       #
-      #   @param billing_model [Symbol, Sentdm::Models::ProfileUpdateParams::BillingModel, nil] Billing model: profile, organization, or profile_and_organization (optional).
+      #   @param billing_model [String, nil] Billing model: profile, organization, or profile_and_organization (optional).
       #
-      #   @param brand [Sentdm::Models::BrandsBrandData, Object, nil] Brand and KYC information for this profile (optional).
+      #   @param brand [Sentdm::Models::BrandsBrandData, nil] Brand and KYC data grouped into contact, business, and compliance sections
       #
       #   @param description [String, nil] Profile description (optional)
       #
@@ -211,7 +209,7 @@ module Sentdm
       #
       #   @param name [String, nil] Profile name (optional)
       #
-      #   @param payment_details [Sentdm::Models::PaymentDetails, Object, nil] Deprecated. Omit this field. No card is registered or forwarded to a payment pro
+      #   @param payment_details [Sentdm::Models::PaymentDetails, nil] Deprecated. Omit this field. No card is registered or forwarded to a payment pro
       #
       #   @param sandbox [Boolean] Set to true to simulate this change. Validation can read live data. Rate limits
       #
@@ -230,71 +228,6 @@ module Sentdm
       #   @param x_profile_id [String]
       #
       #   @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}]
-
-      # Required when switching to profile or profile_and_organization. Validated but
-      # never saved. A request with only this field returns 400, including in sandbox.
-      module BillingContact
-        extend Sentdm::Internal::Type::Union
-
-        # Legacy contact validated on explicit profile billing selections at creation and on
-        # switches to profile billing. Supplying a contact does not update invoice delivery.
-        variant -> { Sentdm::BillingContactInfo }
-
-        variant Sentdm::Internal::Type::Unknown
-
-        # @!method self.variants
-        #   @return [Array(Sentdm::Models::BillingContactInfo, Object)]
-      end
-
-      # Billing model: profile, organization, or profile_and_organization (optional).
-      # Switching to either profile billing model requires billing_contact.
-      #
-      # - "organization": the organization's billing details are used; no profile-level
-      #   billing info needed.
-      # - "profile": the profile is billed independently.
-      # - "profile_and_organization": the profile is billed first with the organization
-      #   as fallback.
-      module BillingModel
-        extend Sentdm::Internal::Type::Enum
-
-        PROFILE = :profile
-        ORGANIZATION = :organization
-        PROFILE_AND_ORGANIZATION = :profile_and_organization
-
-        # @!method self.values
-        #   @return [Array<Symbol>]
-      end
-
-      # Brand and KYC information for this profile (optional). When provided, creates or
-      # updates the brand associated with this profile. Cannot be set when
-      # inherit_tcr_brand is true. Once a brand has been submitted to TCR it cannot be
-      # modified.
-      module Brand
-        extend Sentdm::Internal::Type::Union
-
-        # Brand and KYC data grouped into contact, business, and compliance sections
-        variant -> { Sentdm::BrandsBrandData }
-
-        variant Sentdm::Internal::Type::Unknown
-
-        # @!method self.variants
-        #   @return [Array(Sentdm::Models::BrandsBrandData, Object)]
-      end
-
-      # @deprecated
-      #
-      # Deprecated. Omit this field. No card is registered or forwarded to a payment
-      # processor.
-      module PaymentDetails
-        extend Sentdm::Internal::Type::Union
-
-        variant -> { Sentdm::PaymentDetails }
-
-        variant Sentdm::Internal::Type::Unknown
-
-        # @!method self.variants
-        #   @return [Array(Sentdm::Models::PaymentDetails, Object)]
-      end
     end
   end
 end

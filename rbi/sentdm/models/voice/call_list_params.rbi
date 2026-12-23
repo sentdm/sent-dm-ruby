@@ -16,10 +16,10 @@ module Sentdm
 
         # Optional direction filter: outbound for calls placed from your app, inbound for
         # calls to one of your numbers
-        sig { returns(T.nilable(Sentdm::Voice::CallListParams::Direction::OrSymbol)) }
+        sig { returns(T.nilable(String)) }
         attr_reader :direction
 
-        sig { params(direction: Sentdm::Voice::CallListParams::Direction::OrSymbol).void }
+        sig { params(direction: String).void }
         attr_writer :direction
 
         # Only calls started at or after this time (ISO 8601)
@@ -28,10 +28,10 @@ module Sentdm
 
         # Optional mode filter: inapp for calls routed by your number's callback URL,
         # agent for calls one of your voice agents answered
-        sig { returns(T.nilable(Sentdm::Voice::CallListParams::Mode::OrSymbol)) }
+        sig { returns(T.nilable(String)) }
         attr_reader :mode
 
-        sig { params(mode: Sentdm::Voice::CallListParams::Mode::OrSymbol).void }
+        sig { params(mode: String).void }
         attr_writer :mode
 
         # Optional filter on the number that owns the call, one of your voice-enabled
@@ -55,10 +55,10 @@ module Sentdm
 
         # Optional status filter: initiated, ringing, answered, completed, failed,
         # no_answer or rejected
-        sig { returns(T.nilable(Sentdm::Voice::CallListParams::Status::OrSymbol)) }
+        sig { returns(T.nilable(String)) }
         attr_reader :status
 
-        sig { params(status: Sentdm::Voice::CallListParams::Status::OrSymbol).void }
+        sig { params(status: String).void }
         attr_writer :status
 
         # Only calls started at or before this time (ISO 8601)
@@ -74,13 +74,13 @@ module Sentdm
         sig do
           params(
             agent_id: T.nilable(String),
-            direction: Sentdm::Voice::CallListParams::Direction::OrSymbol,
+            direction: String,
             from: T.nilable(Time),
-            mode: Sentdm::Voice::CallListParams::Mode::OrSymbol,
+            mode: String,
             number: T.nilable(String),
             page: Integer,
             page_size: Integer,
-            status: Sentdm::Voice::CallListParams::Status::OrSymbol,
+            status: String,
             to: T.nilable(Time),
             x_profile_id: String,
             request_options: Sentdm::RequestOptions::OrHash
@@ -120,13 +120,13 @@ module Sentdm
             .returns(
               {
                 agent_id: T.nilable(String),
-                direction: Sentdm::Voice::CallListParams::Direction::OrSymbol,
+                direction: String,
                 from: T.nilable(Time),
-                mode: Sentdm::Voice::CallListParams::Mode::OrSymbol,
+                mode: String,
                 number: T.nilable(String),
                 page: Integer,
                 page_size: Integer,
-                status: Sentdm::Voice::CallListParams::Status::OrSymbol,
+                status: String,
                 to: T.nilable(Time),
                 x_profile_id: String,
                 request_options: Sentdm::RequestOptions
@@ -134,56 +134,6 @@ module Sentdm
             )
         end
         def to_hash; end
-
-        # Optional direction filter: outbound for calls placed from your app, inbound for
-        # calls to one of your numbers
-        module Direction
-          extend Sentdm::Internal::Type::Enum
-
-          TaggedSymbol = T.type_alias { T.all(Symbol, Sentdm::Voice::CallListParams::Direction) }
-          OrSymbol = T.type_alias { T.any(Symbol, String) }
-
-          OUTBOUND = T.let(:outbound, Sentdm::Voice::CallListParams::Direction::TaggedSymbol)
-          INBOUND = T.let(:inbound, Sentdm::Voice::CallListParams::Direction::TaggedSymbol)
-
-          sig { override.returns(T::Array[Sentdm::Voice::CallListParams::Direction::TaggedSymbol]) }
-          def self.values; end
-        end
-
-        # Optional mode filter: inapp for calls routed by your number's callback URL,
-        # agent for calls one of your voice agents answered
-        module Mode
-          extend Sentdm::Internal::Type::Enum
-
-          TaggedSymbol = T.type_alias { T.all(Symbol, Sentdm::Voice::CallListParams::Mode) }
-          OrSymbol = T.type_alias { T.any(Symbol, String) }
-
-          INAPP = T.let(:inapp, Sentdm::Voice::CallListParams::Mode::TaggedSymbol)
-          AGENT = T.let(:agent, Sentdm::Voice::CallListParams::Mode::TaggedSymbol)
-
-          sig { override.returns(T::Array[Sentdm::Voice::CallListParams::Mode::TaggedSymbol]) }
-          def self.values; end
-        end
-
-        # Optional status filter: initiated, ringing, answered, completed, failed,
-        # no_answer or rejected
-        module Status
-          extend Sentdm::Internal::Type::Enum
-
-          TaggedSymbol = T.type_alias { T.all(Symbol, Sentdm::Voice::CallListParams::Status) }
-          OrSymbol = T.type_alias { T.any(Symbol, String) }
-
-          INITIATED = T.let(:INITIATED, Sentdm::Voice::CallListParams::Status::TaggedSymbol)
-          RINGING = T.let(:RINGING, Sentdm::Voice::CallListParams::Status::TaggedSymbol)
-          ANSWERED = T.let(:ANSWERED, Sentdm::Voice::CallListParams::Status::TaggedSymbol)
-          COMPLETED = T.let(:COMPLETED, Sentdm::Voice::CallListParams::Status::TaggedSymbol)
-          FAILED = T.let(:FAILED, Sentdm::Voice::CallListParams::Status::TaggedSymbol)
-          NO_ANSWER = T.let(:NO_ANSWER, Sentdm::Voice::CallListParams::Status::TaggedSymbol)
-          REJECTED = T.let(:REJECTED, Sentdm::Voice::CallListParams::Status::TaggedSymbol)
-
-          sig { override.returns(T::Array[Sentdm::Voice::CallListParams::Status::TaggedSymbol]) }
-          def self.values; end
-        end
       end
     end
   end

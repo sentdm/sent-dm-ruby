@@ -11,9 +11,12 @@ module Sentdm
         sig { returns(T.nilable(T::Array[Sentdm::Channels::VoiceNumber])) }
         attr_accessor :data
 
-        # Error details. Omitted on success.
-        sig { returns(T.nilable(Sentdm::Channels::APIResponseOfListOfVoiceNumber::Error::Variants)) }
-        attr_accessor :error
+        # Error information
+        sig { returns(T.nilable(Sentdm::ErrorDetail)) }
+        attr_reader :error
+
+        sig { params(error: T.nilable(Sentdm::ErrorDetail::OrHash)).void }
+        attr_writer :error
 
         # Request and response metadata
         sig { returns(T.nilable(Sentdm::APIMeta)) }
@@ -33,7 +36,7 @@ module Sentdm
         sig do
           params(
             data: T.nilable(T::Array[Sentdm::Channels::VoiceNumber::OrHash]),
-            error: T.nilable(T.any(Sentdm::ErrorDetail::OrHash, T.anything)),
+            error: T.nilable(Sentdm::ErrorDetail::OrHash),
             meta: Sentdm::APIMeta::OrHash,
             success: T::Boolean
           )
@@ -42,7 +45,7 @@ module Sentdm
         def self.new(
           # The response data (null if error)
         data: nil,
-          # Error details. Omitted on success.
+          # Error information
         error: nil,
           # Request and response metadata
         meta: nil,
@@ -55,23 +58,13 @@ module Sentdm
             .returns(
               {
                 data: T.nilable(T::Array[Sentdm::Channels::VoiceNumber]),
-                error: T.nilable(Sentdm::Channels::APIResponseOfListOfVoiceNumber::Error::Variants),
+                error: T.nilable(Sentdm::ErrorDetail),
                 meta: Sentdm::APIMeta,
                 success: T::Boolean
               }
             )
         end
         def to_hash; end
-
-        # Error details. Omitted on success.
-        module Error
-          extend Sentdm::Internal::Type::Union
-
-          Variants = T.type_alias { T.nilable(T.any(Sentdm::ErrorDetail, T.anything)) }
-
-          sig { override.returns(T::Array[Sentdm::Channels::APIResponseOfListOfVoiceNumber::Error::Variants]) }
-          def self.variants; end
-        end
       end
     end
   end

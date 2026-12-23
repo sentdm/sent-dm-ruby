@@ -15,8 +15,8 @@ module Sentdm
       # @!attribute role
       #   User role: admin, billing, or developer (required)
       #
-      #   @return [Symbol, Sentdm::Models::UserUpdateRoleParams::Role, nil]
-      optional :role, enum: -> { Sentdm::UserUpdateRoleParams::Role }
+      #   @return [String, nil]
+      optional :role, String
 
       # @!attribute sandbox
       #   Set to true to simulate this change. Validation can read live data. Rate limits
@@ -41,7 +41,7 @@ module Sentdm
       #
       #   @param user_id [String]
       #
-      #   @param role [Symbol, Sentdm::Models::UserUpdateRoleParams::Role] User role: admin, billing, or developer (required)
+      #   @param role [String] User role: admin, billing, or developer (required)
       #
       #   @param sandbox [Boolean] Set to true to simulate this change. Validation can read live data. Rate limits
       #
@@ -50,18 +50,6 @@ module Sentdm
       #   @param x_profile_id [String]
       #
       #   @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}]
-
-      # User role: admin, billing, or developer (required)
-      module Role
-        extend Sentdm::Internal::Type::Enum
-
-        ADMIN = :admin
-        BILLING = :billing
-        DEVELOPER = :developer
-
-        # @!method self.values
-        #   @return [Array<Symbol>]
-      end
     end
   end
 end

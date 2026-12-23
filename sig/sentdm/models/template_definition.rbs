@@ -2,60 +2,36 @@ module Sentdm
   module Models
     type template_definition = {
       body: Sentdm::TemplateBody,
-      authentication_config: Sentdm::Models::TemplateDefinition::authentication_config?,
-      buttons: ::Array[Sentdm::Models::template_button]?,
+      authentication_config: Sentdm::AuthenticationConfig?,
+      buttons: ::Array[Sentdm::TemplateButton]?,
       definition_version: String?,
-      footer: Sentdm::Models::TemplateDefinition::footer?,
-      header: Sentdm::Models::TemplateDefinition::header?
+      footer: Sentdm::TemplateFooter?,
+      header: Sentdm::TemplateHeader?
     }
 
     class TemplateDefinition < Sentdm::Internal::Type::BaseModel
       attr_accessor body: Sentdm::TemplateBody
 
-      attr_accessor authentication_config: Sentdm::Models::TemplateDefinition::authentication_config?
+      attr_accessor authentication_config: Sentdm::AuthenticationConfig?
 
-      attr_accessor buttons: ::Array[Sentdm::Models::template_button]?
+      attr_accessor buttons: ::Array[Sentdm::TemplateButton]?
 
       attr_accessor definition_version: String?
 
-      attr_accessor footer: Sentdm::Models::TemplateDefinition::footer?
+      attr_accessor footer: Sentdm::TemplateFooter?
 
-      attr_accessor header: Sentdm::Models::TemplateDefinition::header?
+      attr_accessor header: Sentdm::TemplateHeader?
 
-      def initialize: (body: Sentdm::TemplateBody, ?authentication_config: Sentdm::Models::TemplateDefinition::authentication_config?, ?buttons: ::Array[Sentdm::Models::template_button]?, ?definition_version: String?, ?footer: Sentdm::Models::TemplateDefinition::footer?, ?header: Sentdm::Models::TemplateDefinition::header?) -> void
+      def initialize: (body: Sentdm::TemplateBody, ?authentication_config: Sentdm::AuthenticationConfig?, ?buttons: ::Array[Sentdm::TemplateButton]?, ?definition_version: String?, ?footer: Sentdm::TemplateFooter?, ?header: Sentdm::TemplateHeader?) -> void
 
       def to_hash: () -> {
         body: Sentdm::TemplateBody,
-        authentication_config: Sentdm::Models::TemplateDefinition::authentication_config?,
-        buttons: ::Array[Sentdm::Models::template_button]?,
+        authentication_config: Sentdm::AuthenticationConfig?,
+        buttons: ::Array[Sentdm::TemplateButton]?,
         definition_version: String?,
-        footer: Sentdm::Models::TemplateDefinition::footer?,
-        header: Sentdm::Models::TemplateDefinition::header?
+        footer: Sentdm::TemplateFooter?,
+        header: Sentdm::TemplateHeader?
       }
-
-      type authentication_config = (Sentdm::AuthenticationConfig | top)?
-
-      module AuthenticationConfig
-        extend Sentdm::Internal::Type::Union
-
-        def self?.variants: () -> ::Array[Sentdm::Models::TemplateDefinition::authentication_config]
-      end
-
-      type footer = (Sentdm::TemplateFooter | top)?
-
-      module Footer
-        extend Sentdm::Internal::Type::Union
-
-        def self?.variants: () -> ::Array[Sentdm::Models::TemplateDefinition::footer]
-      end
-
-      type header = (Sentdm::TemplateHeader | top)?
-
-      module Header
-        extend Sentdm::Internal::Type::Union
-
-        def self?.variants: () -> ::Array[Sentdm::Models::TemplateDefinition::header]
-      end
     end
   end
 end

@@ -86,7 +86,7 @@ module Sentdm
       #   optional.
       #
       #   @return [Object, nil]
-      optional :referral, union: -> { Sentdm::InboundMessageEventPayload::Referral }, nil?: true
+      optional :referral, Sentdm::Internal::Type::Unknown, nil?: true
 
       # @!attribute segments
       #   The segments Price was charged for: always 1 for a received message. Omitted
@@ -216,26 +216,6 @@ module Sentdm
 
         # @!method self.variants
         #   @return [Array(Sentdm::Models::InboundMessageEventPayload::FlowResponse::SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload, Object)]
-      end
-
-      # The ad the contact tapped to start the conversation, present only on whatsapp
-      # messages sent from a Click to WhatsApp ad and omitted entirely otherwise.
-      #
-      # This is Meta's referral object passed through unchanged, with Meta's field names
-      # and nesting: source_url, source_id, source_type, headline, body, media_type,
-      # image_url (image ads), video_url and thumbnail_url (video ads), ctwa_clid and
-      # welcome_message.text. Which fields appear is Meta's decision: ctwa_clid in
-      # particular is not sent for ads shown in WhatsApp Status, so treat every field as
-      # optional.
-      #
-      # @see Sentdm::Models::InboundMessageEventPayload#referral
-      module Referral
-        extend Sentdm::Internal::Type::Union
-
-        variant Sentdm::Internal::Type::Unknown
-
-        # @!method self.variants
-        #   @return [Array(Object)]
       end
     end
   end

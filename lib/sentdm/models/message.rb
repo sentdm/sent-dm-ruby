@@ -54,8 +54,8 @@ module Sentdm
       #   MessageUtils.BuildSegmentBody — has to carry every member, or that member is
       #   silently dropped on whichever path forgot it.
       #
-      #   @return [Sentdm::Models::MessageBody, Object, nil]
-      optional :message_body, union: -> { Sentdm::Message::MessageBody }, nil?: true
+      #   @return [Sentdm::Models::MessageBody, nil]
+      optional :message_body, -> { Sentdm::MessageBody }, nil?: true
 
       # @!attribute parent_message_id
       #   When this message is another send of a message you sent earlier, the id of that
@@ -156,7 +156,7 @@ module Sentdm
       #
       #   @param events [Array<Sentdm::Models::MessageStatusEvent>, nil]
       #
-      #   @param message_body [Sentdm::Models::MessageBody, Object, nil] Structured message body format for database storage.
+      #   @param message_body [Sentdm::Models::MessageBody, nil] Structured message body format for database storage.
       #
       #   @param parent_message_id [String, nil] When this message is another send of a message you sent earlier, the id of that
       #
@@ -181,37 +181,6 @@ module Sentdm
       #   @param template_id [String, nil]
       #
       #   @param template_name [String, nil]
-
-      # Structured message body format for database storage. Preserves channel-specific
-      # components (header, header media, body, footer, buttons, MMS subject and media).
-      #
-      # Persisted as the messageBody jsonb column on Messages. Every write path goes
-      # through MessageUtils.MessageBodyJsonOptions, which writes nulls, so the envelope
-      # shape is stable regardless of channel or status. Anything that rebuilds this
-      # object field by field — the four IMessageBodyStrategy implementations and
-      # MessageUtils.BuildSegmentBody — has to carry every member, or that member is
-      # silently dropped on whichever path forgot it.
-      #
-      # @see Sentdm::Models::Message#message_body
-      module MessageBody
-        extend Sentdm::Internal::Type::Union
-
-        # Structured message body format for database storage.
-        # Preserves channel-specific components (header, header media, body, footer, buttons, MMS subject
-        # and media).
-        #             
-        # Persisted as the messageBody jsonb column on Messages. Every write path goes
-        # through MessageUtils.MessageBodyJsonOptions, which writes nulls, so the envelope shape is
-        # stable regardless of channel or status. Anything that rebuilds this object field by field — the
-        # four IMessageBodyStrategy implementations and MessageUtils.BuildSegmentBody — has to
-        # carry every member, or that member is silently dropped on whichever path forgot it.
-        variant -> { Sentdm::MessageBody }
-
-        variant Sentdm::Internal::Type::Unknown
-
-        # @!method self.variants
-        #   @return [Array(Sentdm::Models::MessageBody, Object)]
-      end
     end
   end
 end

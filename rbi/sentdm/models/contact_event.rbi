@@ -19,9 +19,30 @@ module Sentdm
       sig { params(field: String).void }
       attr_writer :field
 
-      # The event-specific body.
-      sig { returns(T.nilable(Sentdm::ContactEvent::Payload::Variants)) }
-      attr_accessor :payload
+      # Body of a contact.opt_in, contact.opt_out, contact.help or
+      # contact.custom_keyword event. Delivered when a contact signals a consent change,
+      # asks for help, or sends one of your own auto-reply keywords.
+      #
+      # These events state the signal outright, so you do not have to recognise keywords
+      # in the text of a message.received event. They also cover cases that produce no
+      # inbound message at all, such as a network handling an opt-out on your behalf.
+      #
+      # Two of the four change consent and two do not: contact.help and
+      # contact.custom_keyword report the state the contact already had. Read opt_out
+      # for the state and the envelope's event for what happened, rather than inferring
+      # one from the other.
+      #
+      # Fields are ordered identity → resulting state → provenance → join keys. The two
+      # parties are from and to. Note that the message family has not moved to those
+      # names yet — message.received still calls the same two parties inbound_number and
+      # outbound_number. Nothing here restates the envelope: which signal occurred is
+      # the envelope's event, and when it was emitted is its timestamp. Retries carry
+      # the same X-Webhook-Event-ID header, which is what to deduplicate on.
+      sig { returns(T.nilable(Sentdm::ContactEventPayload)) }
+      attr_reader :payload
+
+      sig { params(payload: T.nilable(Sentdm::ContactEventPayload::OrHash)).void }
+      attr_writer :payload
 
       # Groups every delivery that came from one action, so a subscriber can batch
       # without the feed having to send an aggregate event that averages several states.
@@ -44,7 +65,7 @@ module Sentdm
         params(
           event: T.nilable(String),
           field: String,
-          payload: T.nilable(T.any(Sentdm::ContactEventPayload::OrHash, T.anything)),
+          payload: T.nilable(Sentdm::ContactEventPayload::OrHash),
           request_id: T.nilable(String),
           timestamp: String
         )
@@ -58,7 +79,25 @@ module Sentdm
         # The event family, for example message, templates or contact. Route on this
       # first, then on event for the specific change.
       field: nil,
-        # The event-specific body.
+        # Body of a contact.opt_in, contact.opt_out, contact.help or
+      # contact.custom_keyword event. Delivered when a contact signals a consent change,
+      # asks for help, or sends one of your own auto-reply keywords.
+      #
+      # These events state the signal outright, so you do not have to recognise keywords
+      # in the text of a message.received event. They also cover cases that produce no
+      # inbound message at all, such as a network handling an opt-out on your behalf.
+      #
+      # Two of the four change consent and two do not: contact.help and
+      # contact.custom_keyword report the state the contact already had. Read opt_out
+      # for the state and the envelope's event for what happened, rather than inferring
+      # one from the other.
+      #
+      # Fields are ordered identity → resulting state → provenance → join keys. The two
+      # parties are from and to. Note that the message family has not moved to those
+      # names yet — message.received still calls the same two parties inbound_number and
+      # outbound_number. Nothing here restates the envelope: which signal occurred is
+      # the envelope's event, and when it was emitted is its timestamp. Retries carry
+      # the same X-Webhook-Event-ID header, which is what to deduplicate on.
       payload: nil,
         # Groups every delivery that came from one action, so a subscriber can batch
       # without the feed having to send an aggregate event that averages several states.
@@ -76,23 +115,13 @@ module Sentdm
             {
               event: T.nilable(String),
               field: String,
-              payload: T.nilable(Sentdm::ContactEvent::Payload::Variants),
+              payload: T.nilable(Sentdm::ContactEventPayload),
               request_id: T.nilable(String),
               timestamp: String
             }
           )
       end
       def to_hash; end
-
-      # The event-specific body.
-      module Payload
-        extend Sentdm::Internal::Type::Union
-
-        Variants = T.type_alias { T.nilable(T.any(Sentdm::ContactEventPayload, T.anything)) }
-
-        sig { override.returns(T::Array[Sentdm::ContactEvent::Payload::Variants]) }
-        def self.variants; end
-      end
     end
   end
 end

@@ -14,8 +14,8 @@ class Sentdm::Test::Resources::Voice::TokensTest < Sentdm::Test::ResourceTest
 
     assert_pattern do
       response => {
-        data: Sentdm::Voice::APIResponseOfVoiceToken::Data | nil,
-        error: Sentdm::Voice::APIResponseOfVoiceToken::Error | nil,
+        data: Sentdm::Voice::VoiceToken | nil,
+        error: Sentdm::ErrorDetail | nil,
         meta: Sentdm::APIMeta | nil,
         success: Sentdm::Internal::Type::Boolean | nil
       }

@@ -5,9 +5,9 @@ module Sentdm
       allow_contact_sharing: bool?,
       allow_number_change_during_onboarding: bool?,
       allow_template_sharing: bool?,
-      billing_contact: Sentdm::Models::ProfileDetail::billing_contact?,
+      billing_contact: Sentdm::BillingContact?,
       billing_model: String,
-      brand: Sentdm::Models::ProfileDetail::brand?,
+      brand: Sentdm::BrandWithKYC?,
       created_at: Time,
       description: String?,
       email: String?,
@@ -22,7 +22,7 @@ module Sentdm
       sending_phone_number_profile_id: String?,
       sending_whatsapp_number_profile_id: String?,
       short_name: String?,
-      status: Sentdm::Models::ProfileDetail::status,
+      status: String,
       updated_at: Time?,
       waba_id: String?,
       whatsapp_phone_number: String?
@@ -39,13 +39,13 @@ module Sentdm
 
       attr_accessor allow_template_sharing: bool?
 
-      attr_accessor billing_contact: Sentdm::Models::ProfileDetail::billing_contact?
+      attr_accessor billing_contact: Sentdm::BillingContact?
 
       attr_reader billing_model: String?
 
       def billing_model=: (String) -> String
 
-      attr_accessor brand: Sentdm::Models::ProfileDetail::brand?
+      attr_accessor brand: Sentdm::BrandWithKYC?
 
       attr_reader created_at: Time?
 
@@ -83,9 +83,9 @@ module Sentdm
 
       attr_accessor short_name: String?
 
-      attr_reader status: Sentdm::Models::ProfileDetail::status?
+      attr_reader status: String?
 
-      def status=: (Sentdm::Models::ProfileDetail::status) -> Sentdm::Models::ProfileDetail::status
+      def status=: (String) -> String
 
       attr_accessor updated_at: Time?
 
@@ -93,16 +93,16 @@ module Sentdm
 
       attr_accessor whatsapp_phone_number: String?
 
-      def initialize: (?id: String, ?allow_contact_sharing: bool?, ?allow_number_change_during_onboarding: bool?, ?allow_template_sharing: bool?, ?billing_contact: Sentdm::Models::ProfileDetail::billing_contact?, ?billing_model: String, ?brand: Sentdm::Models::ProfileDetail::brand?, ?created_at: Time, ?description: String?, ?email: String?, ?icon: String?, ?inherit_contacts: bool?, ?inherit_tcr_brand: bool, ?inherit_tcr_campaign: bool, ?inherit_templates: bool?, ?name: String, ?organization_id: String?, ?sending_phone_number: String?, ?sending_phone_number_profile_id: String?, ?sending_whatsapp_number_profile_id: String?, ?short_name: String?, ?status: Sentdm::Models::ProfileDetail::status, ?updated_at: Time?, ?waba_id: String?, ?whatsapp_phone_number: String?) -> void
+      def initialize: (?id: String, ?allow_contact_sharing: bool?, ?allow_number_change_during_onboarding: bool?, ?allow_template_sharing: bool?, ?billing_contact: Sentdm::BillingContact?, ?billing_model: String, ?brand: Sentdm::BrandWithKYC?, ?created_at: Time, ?description: String?, ?email: String?, ?icon: String?, ?inherit_contacts: bool?, ?inherit_tcr_brand: bool, ?inherit_tcr_campaign: bool, ?inherit_templates: bool?, ?name: String, ?organization_id: String?, ?sending_phone_number: String?, ?sending_phone_number_profile_id: String?, ?sending_whatsapp_number_profile_id: String?, ?short_name: String?, ?status: String, ?updated_at: Time?, ?waba_id: String?, ?whatsapp_phone_number: String?) -> void
 
       def to_hash: () -> {
         id: String,
         allow_contact_sharing: bool?,
         allow_number_change_during_onboarding: bool?,
         allow_template_sharing: bool?,
-        billing_contact: Sentdm::Models::ProfileDetail::billing_contact?,
+        billing_contact: Sentdm::BillingContact?,
         billing_model: String,
-        brand: Sentdm::Models::ProfileDetail::brand?,
+        brand: Sentdm::BrandWithKYC?,
         created_at: Time,
         description: String?,
         email: String?,
@@ -117,40 +117,11 @@ module Sentdm
         sending_phone_number_profile_id: String?,
         sending_whatsapp_number_profile_id: String?,
         short_name: String?,
-        status: Sentdm::Models::ProfileDetail::status,
+        status: String,
         updated_at: Time?,
         waba_id: String?,
         whatsapp_phone_number: String?
       }
-
-      type billing_contact = (Sentdm::BillingContact | top)?
-
-      module BillingContact
-        extend Sentdm::Internal::Type::Union
-
-        def self?.variants: () -> ::Array[Sentdm::Models::ProfileDetail::billing_contact]
-      end
-
-      type brand = (Sentdm::BrandWithKYC | top)?
-
-      module Brand
-        extend Sentdm::Internal::Type::Union
-
-        def self?.variants: () -> ::Array[Sentdm::Models::ProfileDetail::brand]
-      end
-
-      type status = (:incomplete | :processing | :pending_review | :approved)
-
-      module Status
-        extend Sentdm::Internal::Type::Enum
-
-        INCOMPLETE: :incomplete
-        PROCESSING: :processing
-        PENDING_REVIEW: :pending_review
-        APPROVED: :approved
-
-        def self?.values: () -> ::Array[Sentdm::Models::ProfileDetail::status]
-      end
     end
   end
 end

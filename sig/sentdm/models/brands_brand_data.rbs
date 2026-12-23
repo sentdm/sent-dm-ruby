@@ -3,7 +3,7 @@ module Sentdm
     type brands_brand_data = {
       compliance: Sentdm::BrandComplianceInfo,
       contact: Sentdm::BrandContactInfo,
-      business: Sentdm::Models::BrandsBrandData::business?
+      business: Sentdm::BrandBusinessInfo?
     }
 
     class BrandsBrandData < Sentdm::Internal::Type::BaseModel
@@ -11,23 +11,15 @@ module Sentdm
 
       attr_accessor contact: Sentdm::BrandContactInfo
 
-      attr_accessor business: Sentdm::Models::BrandsBrandData::business?
+      attr_accessor business: Sentdm::BrandBusinessInfo?
 
-      def initialize: (compliance: Sentdm::BrandComplianceInfo, contact: Sentdm::BrandContactInfo, ?business: Sentdm::Models::BrandsBrandData::business?) -> void
+      def initialize: (compliance: Sentdm::BrandComplianceInfo, contact: Sentdm::BrandContactInfo, ?business: Sentdm::BrandBusinessInfo?) -> void
 
       def to_hash: () -> {
         compliance: Sentdm::BrandComplianceInfo,
         contact: Sentdm::BrandContactInfo,
-        business: Sentdm::Models::BrandsBrandData::business?
+        business: Sentdm::BrandBusinessInfo?
       }
-
-      type business = (Sentdm::BrandBusinessInfo | top)?
-
-      module Business
-        extend Sentdm::Internal::Type::Union
-
-        def self?.variants: () -> ::Array[Sentdm::Models::BrandsBrandData::business]
-      end
     end
   end
 end

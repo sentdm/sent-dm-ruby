@@ -14,8 +14,8 @@ class Sentdm::Test::Resources::Channels::VoiceTest < Sentdm::Test::ResourceTest
 
     assert_pattern do
       response => {
-        data: Sentdm::Channels::APIResponseOfVoiceNumberCreated::Data | nil,
-        error: Sentdm::Channels::APIResponseOfVoiceNumberCreated::Error | nil,
+        data: Sentdm::Channels::VoiceNumberCreated | nil,
+        error: Sentdm::ErrorDetail | nil,
         meta: Sentdm::APIMeta | nil,
         success: Sentdm::Internal::Type::Boolean | nil
       }
@@ -33,8 +33,8 @@ class Sentdm::Test::Resources::Channels::VoiceTest < Sentdm::Test::ResourceTest
 
     assert_pattern do
       response => {
-        data: Sentdm::Channels::APIResponseOfVoiceNumber::Data | nil,
-        error: Sentdm::Channels::APIResponseOfVoiceNumber::Error | nil,
+        data: Sentdm::Channels::VoiceNumber | nil,
+        error: Sentdm::ErrorDetail | nil,
         meta: Sentdm::APIMeta | nil,
         success: Sentdm::Internal::Type::Boolean | nil
       }
@@ -52,8 +52,8 @@ class Sentdm::Test::Resources::Channels::VoiceTest < Sentdm::Test::ResourceTest
 
     assert_pattern do
       response => {
-        data: Sentdm::Channels::APIResponseOfVoiceNumber::Data | nil,
-        error: Sentdm::Channels::APIResponseOfVoiceNumber::Error | nil,
+        data: Sentdm::Channels::VoiceNumber | nil,
+        error: Sentdm::ErrorDetail | nil,
         meta: Sentdm::APIMeta | nil,
         success: Sentdm::Internal::Type::Boolean | nil
       }
@@ -72,7 +72,7 @@ class Sentdm::Test::Resources::Channels::VoiceTest < Sentdm::Test::ResourceTest
     assert_pattern do
       response => {
         data: ^(Sentdm::Internal::Type::ArrayOf[Sentdm::Channels::VoiceNumber]) | nil,
-        error: Sentdm::Channels::APIResponseOfListOfVoiceNumber::Error | nil,
+        error: Sentdm::ErrorDetail | nil,
         meta: Sentdm::APIMeta | nil,
         success: Sentdm::Internal::Type::Boolean | nil
       }
@@ -90,8 +90,8 @@ class Sentdm::Test::Resources::Channels::VoiceTest < Sentdm::Test::ResourceTest
 
     assert_pattern do
       response => {
-        data: Sentdm::Channels::APIResponseOfVoiceSecret::Data | nil,
-        error: Sentdm::Channels::APIResponseOfVoiceSecret::Error | nil,
+        data: Sentdm::Channels::VoiceSecret | nil,
+        error: Sentdm::ErrorDetail | nil,
         meta: Sentdm::APIMeta | nil,
         success: Sentdm::Internal::Type::Boolean | nil
       }
@@ -109,8 +109,8 @@ class Sentdm::Test::Resources::Channels::VoiceTest < Sentdm::Test::ResourceTest
 
     assert_pattern do
       response => {
-        data: Sentdm::Channels::APIResponseOfVoiceCallbackTest::Data | nil,
-        error: Sentdm::Channels::APIResponseOfVoiceCallbackTest::Error | nil,
+        data: Sentdm::Channels::VoiceCallbackTest | nil,
+        error: Sentdm::ErrorDetail | nil,
         meta: Sentdm::APIMeta | nil,
         success: Sentdm::Internal::Type::Boolean | nil
       }

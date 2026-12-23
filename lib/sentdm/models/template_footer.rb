@@ -18,8 +18,8 @@ module Sentdm
       # @!attribute variables
       #   Omit or pass an empty list. Footers do not support variables.
       #
-      #   @return [Array<Sentdm::Models::TemplateVariable::UnionMember0, Sentdm::Models::TemplateVariable::UnionMember1, Sentdm::Models::TemplateVariable::UnionMember2>, nil]
-      optional :variables, -> { Sentdm::Internal::Type::ArrayOf[union: Sentdm::TemplateVariable] }, nil?: true
+      #   @return [Array<Sentdm::Models::TemplateVariable>, nil]
+      optional :variables, -> { Sentdm::Internal::Type::ArrayOf[Sentdm::TemplateVariable] }, nil?: true
 
       # @!method initialize(template:, type: nil, variables: nil)
       #   Footer section of a message template
@@ -28,7 +28,7 @@ module Sentdm
       #
       #   @param type [String, nil] The type of footer (typically "text")
       #
-      #   @param variables [Array<Sentdm::Models::TemplateVariable::UnionMember0, Sentdm::Models::TemplateVariable::UnionMember1, Sentdm::Models::TemplateVariable::UnionMember2>, nil] Omit or pass an empty list. Footers do not support variables.
+      #   @param variables [Array<Sentdm::Models::TemplateVariable>, nil] Omit or pass an empty list. Footers do not support variables.
     end
   end
 end

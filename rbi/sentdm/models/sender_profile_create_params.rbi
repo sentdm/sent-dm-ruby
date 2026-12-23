@@ -17,13 +17,27 @@ module Sentdm
       sig { returns(T.nilable(String)) }
       attr_accessor :agent_template_id
 
-      # Who pays for what this profile sends. { "inherit": true } bills the
-      # organization; { "inherit": false } (or an empty block) bills the profile only.
-      # Omitting the block bills the profile first, with the organization covering what
-      # the profile's balance cannot. Reads report that default as { "inherit": false };
-      # GET /v3/me reports it in settings.billing_model.
-      sig { returns(T.nilable(T.any(Sentdm::SenderProfileBillingRequest, T.anything))) }
-      attr_accessor :billing
+      # Who pays for what a sender profile sends.
+      #
+      # Ownership reads the same way as BrandRequest and CampaignRequest: inherit: true
+      # is the organization paying; inherit: false (or an empty block) is the profile
+      # paying for itself.
+      #
+      # An absent block is the one place billing differs from brand and campaign: a
+      # profile still has to be paid for, so omitting billing stores
+      # ProfileAndOrganizationBilling — the profile pays first and its organization
+      # covers what the profile's balance cannot (see ResolveStored). { "name": "..." }
+      # stays a complete request.
+      #
+      # Billing carries no fields of its own yet, so a profile paying for itself is {
+      # "inherit": false } — or an empty block, which means the same. That is thinner
+      # than brand and campaign, where supplying data is the act of owning; it becomes
+      # ordinary the moment billing gains a contact or a payment method to carry.
+      sig { returns(T.nilable(Sentdm::SenderProfileBillingRequest)) }
+      attr_reader :billing
+
+      sig { params(billing: T.nilable(Sentdm::SenderProfileBillingRequest::OrHash)).void }
+      attr_writer :billing
 
       # The channels the profile sends on. Each is independently the profile's own or
       # absent — none can be inherited, so none carries a mode and presence is the whole
@@ -34,8 +48,11 @@ module Sentdm
       # x-profile-id, and a read returns them all as a list. Create stays singular
       # permanently rather than being a list that accepts one entry: the constraint is
       # in the type, and there is no later widening to break the contract.
-      sig { returns(T.nilable(T.any(Sentdm::SenderProfileChannels, T.anything))) }
-      attr_accessor :channels
+      sig { returns(T.nilable(Sentdm::SenderProfileChannels)) }
+      attr_reader :channels
+
+      sig { params(channels: T.nilable(Sentdm::SenderProfileChannels::OrHash)).void }
+      attr_writer :channels
 
       # The compliance values a market registers with. `brand` and `campaign` apply to
       # US `TEN_DLC`; other markets use keys from their own requirements for answers.
@@ -59,7 +76,7 @@ module Sentdm
       # Who is notified about this profile's events: ORGANIZATION, SENDER_PROFILE, or
       # ORGANIZATION_AND_SENDER_PROFILE. Omitting it leaves the profile on the
       # Organization default.
-      sig { returns(T.nilable(Sentdm::SenderProfileCreateParams::Notifications::OrSymbol)) }
+      sig { returns(T.nilable(String)) }
       attr_accessor :notifications
 
       # Set to true to simulate this change. Validation can read live data. Rate limits
@@ -87,12 +104,12 @@ module Sentdm
       sig do
         params(
           agent_template_id: T.nilable(String),
-          billing: T.nilable(T.any(Sentdm::SenderProfileBillingRequest::OrHash, T.anything)),
-          channels: T.nilable(T.any(Sentdm::SenderProfileChannels::OrHash, T.anything)),
+          billing: T.nilable(Sentdm::SenderProfileBillingRequest::OrHash),
+          channels: T.nilable(Sentdm::SenderProfileChannels::OrHash),
           compliance: Sentdm::Channels::MarketCompliance::OrHash,
           description: T.nilable(String),
           name: String,
-          notifications: T.nilable(Sentdm::SenderProfileCreateParams::Notifications::OrSymbol),
+          notifications: T.nilable(String),
           sandbox: T::Boolean,
           short_name: String,
           idempotency_key: String,
@@ -108,11 +125,22 @@ module Sentdm
       # x-profile-id. Agents must be enabled for the organization. A sender profile's
       # own template cannot be used: it is that profile's alone.
       agent_template_id: nil,
-        # Who pays for what this profile sends. { "inherit": true } bills the
-      # organization; { "inherit": false } (or an empty block) bills the profile only.
-      # Omitting the block bills the profile first, with the organization covering what
-      # the profile's balance cannot. Reads report that default as { "inherit": false };
-      # GET /v3/me reports it in settings.billing_model.
+        # Who pays for what a sender profile sends.
+      #
+      # Ownership reads the same way as BrandRequest and CampaignRequest: inherit: true
+      # is the organization paying; inherit: false (or an empty block) is the profile
+      # paying for itself.
+      #
+      # An absent block is the one place billing differs from brand and campaign: a
+      # profile still has to be paid for, so omitting billing stores
+      # ProfileAndOrganizationBilling — the profile pays first and its organization
+      # covers what the profile's balance cannot (see ResolveStored). { "name": "..." }
+      # stays a complete request.
+      #
+      # Billing carries no fields of its own yet, so a profile paying for itself is {
+      # "inherit": false } — or an empty block, which means the same. That is thinner
+      # than brand and campaign, where supplying data is the act of owning; it becomes
+      # ordinary the moment billing gains a contact or a payment method to carry.
       billing: nil,
         # The channels the profile sends on. Each is independently the profile's own or
       # absent — none can be inherited, so none carries a mode and presence is the whole
@@ -150,12 +178,12 @@ module Sentdm
           .returns(
             {
               agent_template_id: T.nilable(String),
-              billing: T.nilable(T.any(Sentdm::SenderProfileBillingRequest, T.anything)),
-              channels: T.nilable(T.any(Sentdm::SenderProfileChannels, T.anything)),
+              billing: T.nilable(Sentdm::SenderProfileBillingRequest),
+              channels: T.nilable(Sentdm::SenderProfileChannels),
               compliance: Sentdm::Channels::MarketCompliance,
               description: T.nilable(String),
               name: String,
-              notifications: T.nilable(Sentdm::SenderProfileCreateParams::Notifications::OrSymbol),
+              notifications: T.nilable(String),
               sandbox: T::Boolean,
               short_name: String,
               idempotency_key: String,
@@ -164,56 +192,6 @@ module Sentdm
           )
       end
       def to_hash; end
-
-      # Who pays for what this profile sends. { "inherit": true } bills the
-      # organization; { "inherit": false } (or an empty block) bills the profile only.
-      # Omitting the block bills the profile first, with the organization covering what
-      # the profile's balance cannot. Reads report that default as { "inherit": false };
-      # GET /v3/me reports it in settings.billing_model.
-      module Billing
-        extend Sentdm::Internal::Type::Union
-
-        Variants = T.type_alias { T.nilable(T.any(Sentdm::SenderProfileBillingRequest, T.anything)) }
-
-        sig { override.returns(T::Array[Sentdm::SenderProfileCreateParams::Billing::Variants]) }
-        def self.variants; end
-      end
-
-      # The channels the profile sends on. Each is independently the profile's own or
-      # absent — none can be inherited, so none carries a mode and presence is the whole
-      # of the request.
-      #
-      # A profile can send SMS in several markets, but create takes one — the market it
-      # starts in. Further markets are added through POST /v3/channels/sms with
-      # x-profile-id, and a read returns them all as a list. Create stays singular
-      # permanently rather than being a list that accepts one entry: the constraint is
-      # in the type, and there is no later widening to break the contract.
-      module Channels
-        extend Sentdm::Internal::Type::Union
-
-        Variants = T.type_alias { T.nilable(T.any(Sentdm::SenderProfileChannels, T.anything)) }
-
-        sig { override.returns(T::Array[Sentdm::SenderProfileCreateParams::Channels::Variants]) }
-        def self.variants; end
-      end
-
-      # Who is notified about this profile's events: ORGANIZATION, SENDER_PROFILE, or
-      # ORGANIZATION_AND_SENDER_PROFILE. Omitting it leaves the profile on the
-      # Organization default.
-      module Notifications
-        extend Sentdm::Internal::Type::Enum
-
-        TaggedSymbol = T.type_alias { T.all(Symbol, Sentdm::SenderProfileCreateParams::Notifications) }
-        OrSymbol = T.type_alias { T.any(Symbol, String) }
-
-        ORGANIZATION = T.let(:ORGANIZATION, Sentdm::SenderProfileCreateParams::Notifications::TaggedSymbol)
-        SENDER_PROFILE = T.let(:SENDER_PROFILE, Sentdm::SenderProfileCreateParams::Notifications::TaggedSymbol)
-        ORGANIZATION_AND_SENDER_PROFILE =
-          T.let(:ORGANIZATION_AND_SENDER_PROFILE, Sentdm::SenderProfileCreateParams::Notifications::TaggedSymbol)
-
-        sig { override.returns(T::Array[Sentdm::SenderProfileCreateParams::Notifications::TaggedSymbol]) }
-        def self.values; end
-      end
     end
   end
 end

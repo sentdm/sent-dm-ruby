@@ -77,7 +77,7 @@ module Sentdm
       # welcome_message.text. Which fields appear is Meta's decision: ctwa_clid in
       # particular is not sent for ads shown in WhatsApp Status, so treat every field as
       # optional.
-      sig { returns(T.nilable(Sentdm::InboundMessageEventPayload::Referral::Variants)) }
+      sig { returns(T.nilable(T.anything)) }
       attr_accessor :referral
 
       # The segments Price was charged for: always 1 for a received message. Omitted
@@ -127,7 +127,7 @@ module Sentdm
           message_id: String,
           outbound_number: String,
           price: T.nilable(Float),
-          referral: T.nilable(Sentdm::InboundMessageEventPayload::Referral::Variants),
+          referral: T.nilable(T.anything),
           segments: T.nilable(Integer),
           sent_agent_id: T.nilable(String),
           sent_instance_id: T.nilable(String),
@@ -209,7 +209,7 @@ module Sentdm
               message_id: String,
               outbound_number: String,
               price: T.nilable(Float),
-              referral: T.nilable(Sentdm::InboundMessageEventPayload::Referral::Variants),
+              referral: T.nilable(T.anything),
               segments: T.nilable(Integer),
               sent_agent_id: T.nilable(String),
               sent_instance_id: T.nilable(String),
@@ -292,24 +292,6 @@ module Sentdm
         end
 
         sig { override.returns(T::Array[Sentdm::InboundMessageEventPayload::FlowResponse::Variants]) }
-        def self.variants; end
-      end
-
-      # The ad the contact tapped to start the conversation, present only on whatsapp
-      # messages sent from a Click to WhatsApp ad and omitted entirely otherwise.
-      #
-      # This is Meta's referral object passed through unchanged, with Meta's field names
-      # and nesting: source_url, source_id, source_type, headline, body, media_type,
-      # image_url (image ads), video_url and thumbnail_url (video ads), ctwa_clid and
-      # welcome_message.text. Which fields appear is Meta's decision: ctwa_clid in
-      # particular is not sent for ads shown in WhatsApp Status, so treat every field as
-      # optional.
-      module Referral
-        extend Sentdm::Internal::Type::Union
-
-        Variants = T.type_alias { T.anything }
-
-        sig { override.returns(T::Array[Sentdm::InboundMessageEventPayload::Referral::Variants]) }
         def self.variants; end
       end
     end

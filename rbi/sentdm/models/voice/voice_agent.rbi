@@ -17,8 +17,11 @@ module Sentdm
         attr_writer :id
 
         # Audio sessions: the sample rate in use.
-        sig { returns(T.nilable(Sentdm::Voice::VoiceAgent::Audio::Variants)) }
-        attr_accessor :audio
+        sig { returns(T.nilable(Sentdm::Voice::VoiceAgentAudio)) }
+        attr_reader :audio
+
+        sig { params(audio: T.nilable(Sentdm::Voice::VoiceAgentAudio::OrHash)).void }
+        attr_writer :audio
 
         sig { returns(T.nilable(Time)) }
         attr_reader :created_at
@@ -26,8 +29,11 @@ module Sentdm
         sig { params(created_at: Time).void }
         attr_writer :created_at
 
-        sig { returns(T.nilable(Sentdm::Voice::VoiceAgent::Fallback::Variants)) }
-        attr_accessor :fallback
+        sig { returns(T.nilable(Sentdm::Voice::VoiceAgentParty)) }
+        attr_reader :fallback
+
+        sig { params(fallback: T.nilable(Sentdm::Voice::VoiceAgentParty::OrHash)).void }
+        attr_writer :fallback
 
         sig { returns(T.nilable(String)) }
         attr_accessor :greeting
@@ -58,8 +64,11 @@ module Sentdm
         attr_accessor :signing_secret
 
         # Text sessions: the speech setting, voice and language in use.
-        sig { returns(T.nilable(Sentdm::Voice::VoiceAgent::Speech::Variants)) }
-        attr_accessor :speech
+        sig { returns(T.nilable(Sentdm::Voice::VoiceAgentSpeech)) }
+        attr_reader :speech
+
+        sig { params(speech: T.nilable(Sentdm::Voice::VoiceAgentSpeech::OrHash)).void }
+        attr_writer :speech
 
         sig { returns(T.nilable(T::Array[String])) }
         attr_reader :tools
@@ -93,15 +102,15 @@ module Sentdm
         sig do
           params(
             id: String,
-            audio: T.nilable(T.any(Sentdm::Voice::VoiceAgentAudio::OrHash, T.anything)),
+            audio: T.nilable(Sentdm::Voice::VoiceAgentAudio::OrHash),
             created_at: Time,
-            fallback: T.nilable(T.any(Sentdm::Voice::VoiceAgentParty::OrHash, T.anything)),
+            fallback: T.nilable(Sentdm::Voice::VoiceAgentParty::OrHash),
             greeting: T.nilable(String),
             limits: Sentdm::Voice::VoiceAgentLimits::OrHash,
             name: String,
             session_type: String,
             signing_secret: T.nilable(String),
-            speech: T.nilable(T.any(Sentdm::Voice::VoiceAgentSpeech::OrHash, T.anything)),
+            speech: T.nilable(Sentdm::Voice::VoiceAgentSpeech::OrHash),
             tools: T::Array[String],
             transcripts: Sentdm::Voice::VoiceAgentTranscripts::OrHash,
             transfer_targets: T::Array[Sentdm::Voice::VoiceAgentParty::OrHash],
@@ -143,15 +152,15 @@ module Sentdm
             .returns(
               {
                 id: String,
-                audio: T.nilable(Sentdm::Voice::VoiceAgent::Audio::Variants),
+                audio: T.nilable(Sentdm::Voice::VoiceAgentAudio),
                 created_at: Time,
-                fallback: T.nilable(Sentdm::Voice::VoiceAgent::Fallback::Variants),
+                fallback: T.nilable(Sentdm::Voice::VoiceAgentParty),
                 greeting: T.nilable(String),
                 limits: Sentdm::Voice::VoiceAgentLimits,
                 name: String,
                 session_type: String,
                 signing_secret: T.nilable(String),
-                speech: T.nilable(Sentdm::Voice::VoiceAgent::Speech::Variants),
+                speech: T.nilable(Sentdm::Voice::VoiceAgentSpeech),
                 tools: T::Array[String],
                 transcripts: Sentdm::Voice::VoiceAgentTranscripts,
                 transfer_targets: T::Array[Sentdm::Voice::VoiceAgentParty],
@@ -161,35 +170,6 @@ module Sentdm
             )
         end
         def to_hash; end
-
-        # Audio sessions: the sample rate in use.
-        module Audio
-          extend Sentdm::Internal::Type::Union
-
-          Variants = T.type_alias { T.nilable(T.any(Sentdm::Voice::VoiceAgentAudio, T.anything)) }
-
-          sig { override.returns(T::Array[Sentdm::Voice::VoiceAgent::Audio::Variants]) }
-          def self.variants; end
-        end
-
-        module Fallback
-          extend Sentdm::Internal::Type::Union
-
-          Variants = T.type_alias { T.nilable(T.any(Sentdm::Voice::VoiceAgentParty, T.anything)) }
-
-          sig { override.returns(T::Array[Sentdm::Voice::VoiceAgent::Fallback::Variants]) }
-          def self.variants; end
-        end
-
-        # Text sessions: the speech setting, voice and language in use.
-        module Speech
-          extend Sentdm::Internal::Type::Union
-
-          Variants = T.type_alias { T.nilable(T.any(Sentdm::Voice::VoiceAgentSpeech, T.anything)) }
-
-          sig { override.returns(T::Array[Sentdm::Voice::VoiceAgent::Speech::Variants]) }
-          def self.variants; end
-        end
       end
     end
   end

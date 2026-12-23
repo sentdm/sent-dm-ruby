@@ -96,9 +96,12 @@ module Sentdm
       sig { returns(T.nilable(String)) }
       attr_accessor :sending_phone_number_profile_id
 
-      # Profile settings (only for profile type)
-      sig { returns(T.nilable(Sentdm::Account::Settings::Variants)) }
-      attr_accessor :settings
+      # Profile configuration settings
+      sig { returns(T.nilable(Sentdm::ProfileSettings)) }
+      attr_reader :settings
+
+      sig { params(settings: T.nilable(Sentdm::ProfileSettings::OrHash)).void }
+      attr_writer :settings
 
       # Short name / abbreviation (only for profile type)
       sig { returns(T.nilable(String)) }
@@ -134,7 +137,7 @@ module Sentdm
           profiles: T::Array[Sentdm::AccountProfile::OrHash],
           sending_phone_number: T.nilable(String),
           sending_phone_number_profile_id: T.nilable(String),
-          settings: T.nilable(T.any(Sentdm::ProfileSettings::OrHash, T.anything)),
+          settings: T.nilable(Sentdm::ProfileSettings::OrHash),
           short_name: T.nilable(String),
           status: T.nilable(String),
           type: String
@@ -191,7 +194,7 @@ module Sentdm
       # when there is no US sender, or when the sender is not a number drawn from
       # inventory — an alphanumeric sender ID or a short code.
       sending_phone_number_profile_id: nil,
-        # Profile settings (only for profile type)
+        # Profile configuration settings
       settings: nil,
         # Short name / abbreviation (only for profile type)
       short_name: nil,
@@ -219,7 +222,7 @@ module Sentdm
               profiles: T::Array[Sentdm::AccountProfile],
               sending_phone_number: T.nilable(String),
               sending_phone_number_profile_id: T.nilable(String),
-              settings: T.nilable(Sentdm::Account::Settings::Variants),
+              settings: T.nilable(Sentdm::ProfileSettings),
               short_name: T.nilable(String),
               status: T.nilable(String),
               type: String
@@ -227,16 +230,6 @@ module Sentdm
           )
       end
       def to_hash; end
-
-      # Profile settings (only for profile type)
-      module Settings
-        extend Sentdm::Internal::Type::Union
-
-        Variants = T.type_alias { T.nilable(T.any(Sentdm::ProfileSettings, T.anything)) }
-
-        sig { override.returns(T::Array[Sentdm::Account::Settings::Variants]) }
-        def self.variants; end
-      end
     end
   end
 end

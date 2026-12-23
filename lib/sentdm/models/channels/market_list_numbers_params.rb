@@ -10,8 +10,8 @@ module Sentdm
 
         # @!attribute channel
         #
-        #   @return [Symbol, Sentdm::Models::Channels::MarketListNumbersParams::Channel]
-        required :channel, enum: -> { Sentdm::Channels::MarketListNumbersParams::Channel }
+        #   @return [String]
+        required :channel, String
 
         # @!attribute country
         #
@@ -20,8 +20,8 @@ module Sentdm
 
         # @!attribute type
         #
-        #   @return [Symbol, Sentdm::Models::Channels::MarketListNumbersParams::Type]
-        required :type, enum: -> { Sentdm::Channels::MarketListNumbersParams::Type }
+        #   @return [String]
+        required :type, String
 
         # @!attribute campaign_id
         #   Only the numbers of this campaign (US TEN_DLC); all of the market's when absent.
@@ -38,41 +38,17 @@ module Sentdm
         #   Some parameter documentations has been truncated, see
         #   {Sentdm::Models::Channels::MarketListNumbersParams} for more details.
         #
-        #   @param channel [Symbol, Sentdm::Models::Channels::MarketListNumbersParams::Channel]
+        #   @param channel [String]
         #
         #   @param country [String]
         #
-        #   @param type [Symbol, Sentdm::Models::Channels::MarketListNumbersParams::Type]
+        #   @param type [String]
         #
         #   @param campaign_id [String, nil] Only the numbers of this campaign (US TEN_DLC); all of the market's when absent.
         #
         #   @param x_profile_id [String]
         #
         #   @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}]
-
-        module Type
-          extend Sentdm::Internal::Type::Enum
-
-          LOCAL = :LOCAL
-          TOLL_FREE = :TOLL_FREE
-          SHORT_CODE = :SHORT_CODE
-          ALPHANUMERIC = :ALPHANUMERIC
-          TEN_DLC = :TEN_DLC
-          MOBILE = :MOBILE
-          TYPE_10_DLC = :"10DLC"
-
-          # @!method self.values
-          #   @return [Array<Symbol>]
-        end
-
-        module Channel
-          extend Sentdm::Internal::Type::Enum
-
-          SMS = :sms
-
-          # @!method self.values
-          #   @return [Array<Symbol>]
-        end
       end
     end
   end

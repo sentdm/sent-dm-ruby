@@ -14,8 +14,8 @@ class Sentdm::Test::Resources::WebhooksTest < Sentdm::Test::ResourceTest
 
     assert_pattern do
       response => {
-        data: Sentdm::APIResponseWebhook::Data | nil,
-        error: Sentdm::APIResponseWebhook::Error | nil,
+        data: Sentdm::WebhookResponse | nil,
+        error: Sentdm::ErrorDetail | nil,
         meta: Sentdm::APIMeta | nil,
         success: Sentdm::Internal::Type::Boolean | nil
       }
@@ -33,8 +33,8 @@ class Sentdm::Test::Resources::WebhooksTest < Sentdm::Test::ResourceTest
 
     assert_pattern do
       response => {
-        data: Sentdm::APIResponseWebhook::Data | nil,
-        error: Sentdm::APIResponseWebhook::Error | nil,
+        data: Sentdm::WebhookResponse | nil,
+        error: Sentdm::ErrorDetail | nil,
         meta: Sentdm::APIMeta | nil,
         success: Sentdm::Internal::Type::Boolean | nil
       }
@@ -52,8 +52,8 @@ class Sentdm::Test::Resources::WebhooksTest < Sentdm::Test::ResourceTest
 
     assert_pattern do
       response => {
-        data: Sentdm::APIResponseWebhook::Data | nil,
-        error: Sentdm::APIResponseWebhook::Error | nil,
+        data: Sentdm::WebhookResponse | nil,
+        error: Sentdm::ErrorDetail | nil,
         meta: Sentdm::APIMeta | nil,
         success: Sentdm::Internal::Type::Boolean | nil
       }
@@ -122,8 +122,8 @@ class Sentdm::Test::Resources::WebhooksTest < Sentdm::Test::ResourceTest
 
     assert_pattern do
       response => {
-        data: Sentdm::APIResponseOfWebhookEventTypesList::Data | nil,
-        error: Sentdm::APIResponseOfWebhookEventTypesList::Error | nil,
+        data: Sentdm::WebhookEventTypesList | nil,
+        error: Sentdm::ErrorDetail | nil,
         meta: Sentdm::APIMeta | nil,
         success: Sentdm::Internal::Type::Boolean | nil
       }
@@ -174,8 +174,8 @@ class Sentdm::Test::Resources::WebhooksTest < Sentdm::Test::ResourceTest
 
     assert_pattern do
       response => {
-        data: Sentdm::APIResponseOfWebhookSecret::Data | nil,
-        error: Sentdm::APIResponseOfWebhookSecret::Error | nil,
+        data: Sentdm::WebhookSecret | nil,
+        error: Sentdm::ErrorDetail | nil,
         meta: Sentdm::APIMeta | nil,
         success: Sentdm::Internal::Type::Boolean | nil
       }
@@ -193,8 +193,8 @@ class Sentdm::Test::Resources::WebhooksTest < Sentdm::Test::ResourceTest
 
     assert_pattern do
       response => {
-        data: Sentdm::APIResponseOfWebhookTest::Data | nil,
-        error: Sentdm::APIResponseOfWebhookTest::Error | nil,
+        data: Sentdm::WebhookTest | nil,
+        error: Sentdm::ErrorDetail | nil,
         meta: Sentdm::APIMeta | nil,
         success: Sentdm::Internal::Type::Boolean | nil
       }
@@ -212,8 +212,8 @@ class Sentdm::Test::Resources::WebhooksTest < Sentdm::Test::ResourceTest
 
     assert_pattern do
       response => {
-        data: Sentdm::APIResponseWebhook::Data | nil,
-        error: Sentdm::APIResponseWebhook::Error | nil,
+        data: Sentdm::WebhookResponse | nil,
+        error: Sentdm::ErrorDetail | nil,
         meta: Sentdm::APIMeta | nil,
         success: Sentdm::Internal::Type::Boolean | nil
       }

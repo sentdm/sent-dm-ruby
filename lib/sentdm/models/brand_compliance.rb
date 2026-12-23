@@ -4,10 +4,9 @@ module Sentdm
   module Models
     class BrandCompliance < Sentdm::Internal::Type::BaseModel
       # @!attribute brand_relationship
-      #   Brand relationship level with TCR
       #
-      #   @return [Symbol, Sentdm::Models::BrandCompliance::BrandRelationship, nil]
-      optional :brand_relationship, enum: -> { Sentdm::BrandCompliance::BrandRelationship }, nil?: true
+      #   @return [Symbol, Sentdm::Models::TcrBrandRelationship, nil]
+      optional :brand_relationship, enum: -> { Sentdm::TcrBrandRelationship }, nil?: true
 
       # @!attribute destination_countries
       #   List of destination countries for messaging
@@ -50,16 +49,15 @@ module Sentdm
       optional :primary_use_case, String, nil?: true
 
       # @!attribute vertical
-      #   Business vertical/industry category
       #
-      #   @return [Symbol, Sentdm::Models::BrandCompliance::Vertical, nil]
-      optional :vertical, enum: -> { Sentdm::BrandCompliance::Vertical }, nil?: true
+      #   @return [Symbol, Sentdm::Models::TcrVertical, nil]
+      optional :vertical, enum: -> { Sentdm::TcrVertical }, nil?: true
 
       # @!method initialize(brand_relationship: nil, destination_countries: nil, is_tcr_application: nil, notes: nil, phone_number_prefix: nil, primary_use_case: nil, vertical: nil)
       #   Some parameter documentations has been truncated, see
       #   {Sentdm::Models::BrandCompliance} for more details.
       #
-      #   @param brand_relationship [Symbol, Sentdm::Models::BrandCompliance::BrandRelationship, nil] Brand relationship level with TCR
+      #   @param brand_relationship [Symbol, Sentdm::Models::TcrBrandRelationship, nil]
       #
       #   @param destination_countries [Array<Sentdm::Models::DestinationCountry>] List of destination countries for messaging
       #
@@ -71,57 +69,7 @@ module Sentdm
       #
       #   @param primary_use_case [String, nil] Always null. The brand's free-text primary use case is no longer stored: it reac
       #
-      #   @param vertical [Symbol, Sentdm::Models::BrandCompliance::Vertical, nil] Business vertical/industry category
-
-      # Brand relationship level with TCR
-      #
-      # @see Sentdm::Models::BrandCompliance#brand_relationship
-      module BrandRelationship
-        extend Sentdm::Internal::Type::Enum
-
-        BASIC_ACCOUNT = :BASIC_ACCOUNT
-        MEDIUM_ACCOUNT = :MEDIUM_ACCOUNT
-        LARGE_ACCOUNT = :LARGE_ACCOUNT
-        SMALL_ACCOUNT = :SMALL_ACCOUNT
-        KEY_ACCOUNT = :KEY_ACCOUNT
-
-        # @!method self.values
-        #   @return [Array<Symbol>]
-      end
-
-      # Business vertical/industry category
-      #
-      # @see Sentdm::Models::BrandCompliance#vertical
-      module Vertical
-        extend Sentdm::Internal::Type::Enum
-
-        PROFESSIONAL = :PROFESSIONAL
-        REAL_ESTATE = :REAL_ESTATE
-        HEALTHCARE = :HEALTHCARE
-        HUMAN_RESOURCES = :HUMAN_RESOURCES
-        ENERGY = :ENERGY
-        ENTERTAINMENT = :ENTERTAINMENT
-        RETAIL = :RETAIL
-        TRANSPORTATION = :TRANSPORTATION
-        AGRICULTURE = :AGRICULTURE
-        INSURANCE = :INSURANCE
-        POSTAL = :POSTAL
-        EDUCATION = :EDUCATION
-        HOSPITALITY = :HOSPITALITY
-        FINANCIAL = :FINANCIAL
-        POLITICAL = :POLITICAL
-        GAMBLING = :GAMBLING
-        LEGAL = :LEGAL
-        CONSTRUCTION = :CONSTRUCTION
-        NGO = :NGO
-        MANUFACTURING = :MANUFACTURING
-        GOVERNMENT = :GOVERNMENT
-        TECHNOLOGY = :TECHNOLOGY
-        COMMUNICATION = :COMMUNICATION
-
-        # @!method self.values
-        #   @return [Array<Symbol>]
-      end
+      #   @param vertical [Symbol, Sentdm::Models::TcrVertical, nil]
     end
   end
 end

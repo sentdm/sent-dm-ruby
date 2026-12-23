@@ -10,8 +10,8 @@ module Sentdm
 
         # @!attribute channel
         #
-        #   @return [Symbol, Sentdm::Models::Channels::MarketRetrieveParams::Channel]
-        required :channel, enum: -> { Sentdm::Channels::MarketRetrieveParams::Channel }
+        #   @return [String]
+        required :channel, String
 
         # @!attribute country
         #
@@ -20,8 +20,8 @@ module Sentdm
 
         # @!attribute type
         #
-        #   @return [Symbol, Sentdm::Models::Channels::MarketRetrieveParams::Type]
-        required :type, enum: -> { Sentdm::Channels::MarketRetrieveParams::Type }
+        #   @return [String]
+        required :type, String
 
         # @!attribute x_profile_id
         #
@@ -29,35 +29,11 @@ module Sentdm
         optional :x_profile_id, String
 
         # @!method initialize(channel:, country:, type:, x_profile_id: nil, request_options: {})
-        #   @param channel [Symbol, Sentdm::Models::Channels::MarketRetrieveParams::Channel]
+        #   @param channel [String]
         #   @param country [String]
-        #   @param type [Symbol, Sentdm::Models::Channels::MarketRetrieveParams::Type]
+        #   @param type [String]
         #   @param x_profile_id [String]
         #   @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}]
-
-        module Type
-          extend Sentdm::Internal::Type::Enum
-
-          LOCAL = :LOCAL
-          TOLL_FREE = :TOLL_FREE
-          SHORT_CODE = :SHORT_CODE
-          ALPHANUMERIC = :ALPHANUMERIC
-          TEN_DLC = :TEN_DLC
-          MOBILE = :MOBILE
-          TYPE_10_DLC = :"10DLC"
-
-          # @!method self.values
-          #   @return [Array<Symbol>]
-        end
-
-        module Channel
-          extend Sentdm::Internal::Type::Enum
-
-          SMS = :sms
-
-          # @!method self.values
-          #   @return [Array<Symbol>]
-        end
       end
     end
   end

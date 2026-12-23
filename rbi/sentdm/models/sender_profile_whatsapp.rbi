@@ -5,12 +5,6 @@ module Sentdm
     class SenderProfileWhatsapp < Sentdm::Internal::Type::BaseModel
       OrHash = T.type_alias { T.any(Sentdm::SenderProfileWhatsapp, Sentdm::Internal::AnyHash) }
 
-      # WhatsApp Business Account id — one of the accounts shared into your
-      # organization. Required: the organization holds one per client, and nothing but
-      # the caller says which belongs to this profile.
-      sig { returns(String) }
-      attr_accessor :waba_id
-
       # The Meta phone-number id this profile sends from. Must already be registered
       # under WabaId.
       #
@@ -20,6 +14,12 @@ module Sentdm
       # organization's account. Nothing picks one on your behalf.
       sig { returns(T.nilable(String)) }
       attr_accessor :phone_number_id
+
+      # WhatsApp Business Account id — one of the accounts shared into your
+      # organization. Required: the organization holds one per client, and nothing but
+      # the caller says which belongs to this profile.
+      sig { returns(T.nilable(String)) }
+      attr_accessor :waba_id
 
       # The profile's own WhatsApp Business Account, named by the two identifiers the
       # organization cannot answer for you.
@@ -46,12 +46,8 @@ module Sentdm
       # Business Manager is skilled work in a console they were never meant to see, and
       # it would say nothing about which solution the account came from or when it is
       # revoked.
-      sig { params(waba_id: String, phone_number_id: T.nilable(String)).returns(T.attached_class) }
+      sig { params(phone_number_id: T.nilable(String), waba_id: T.nilable(String)).returns(T.attached_class) }
       def self.new(
-        # WhatsApp Business Account id — one of the accounts shared into your
-      # organization. Required: the organization holds one per client, and nothing but
-      # the caller says which belongs to this profile.
-      waba_id:,
         # The Meta phone-number id this profile sends from. Must already be registered
       # under WabaId.
       #
@@ -59,10 +55,14 @@ module Sentdm
       # channel reads as ACTION_NEEDED with CHANNEL_007, and the profile's WhatsApp
       # messages fail until a number is named. They do not fall back to the
       # organization's account. Nothing picks one on your behalf.
-      phone_number_id: nil
+      phone_number_id: nil,
+        # WhatsApp Business Account id — one of the accounts shared into your
+      # organization. Required: the organization holds one per client, and nothing but
+      # the caller says which belongs to this profile.
+      waba_id: nil
       ); end
 
-      sig { override.returns({waba_id: String, phone_number_id: T.nilable(String)}) }
+      sig { override.returns({phone_number_id: T.nilable(String), waba_id: T.nilable(String)}) }
       def to_hash; end
     end
   end

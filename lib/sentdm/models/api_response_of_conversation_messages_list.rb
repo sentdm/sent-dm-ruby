@@ -4,16 +4,16 @@ module Sentdm
   module Models
     class APIResponseOfConversationMessagesList < Sentdm::Internal::Type::BaseModel
       # @!attribute data
-      #   The response data (null if error)
+      #   A paginated list of messages — used by both conversation read endpoints.
       #
-      #   @return [Sentdm::Models::ConversationMessagesList, Object, nil]
-      optional :data, union: -> { Sentdm::APIResponseOfConversationMessagesList::Data }, nil?: true
+      #   @return [Sentdm::Models::ConversationMessagesList, nil]
+      optional :data, -> { Sentdm::ConversationMessagesList }, nil?: true
 
       # @!attribute error
-      #   Error details. Omitted on success.
+      #   Error information
       #
-      #   @return [Sentdm::Models::ErrorDetail, Object, nil]
-      optional :error, union: -> { Sentdm::APIResponseOfConversationMessagesList::Error }, nil?: true
+      #   @return [Sentdm::Models::ErrorDetail, nil]
+      optional :error, -> { Sentdm::ErrorDetail }, nil?: true
 
       # @!attribute meta
       #   Request and response metadata
@@ -30,43 +30,13 @@ module Sentdm
       # @!method initialize(data: nil, error: nil, meta: nil, success: nil)
       #   Standard API response envelope for all v3 endpoints
       #
-      #   @param data [Sentdm::Models::ConversationMessagesList, Object, nil] The response data (null if error)
+      #   @param data [Sentdm::Models::ConversationMessagesList, nil] A paginated list of messages — used by both conversation read endpoints.
       #
-      #   @param error [Sentdm::Models::ErrorDetail, Object, nil] Error details. Omitted on success.
+      #   @param error [Sentdm::Models::ErrorDetail, nil] Error information
       #
       #   @param meta [Sentdm::Models::APIMeta] Request and response metadata
       #
       #   @param success [Boolean] Indicates whether the request was successful
-
-      # The response data (null if error)
-      #
-      # @see Sentdm::Models::APIResponseOfConversationMessagesList#data
-      module Data
-        extend Sentdm::Internal::Type::Union
-
-        # A paginated list of messages — used by both conversation read endpoints.
-        variant -> { Sentdm::ConversationMessagesList }
-
-        variant Sentdm::Internal::Type::Unknown
-
-        # @!method self.variants
-        #   @return [Array(Sentdm::Models::ConversationMessagesList, Object)]
-      end
-
-      # Error details. Omitted on success.
-      #
-      # @see Sentdm::Models::APIResponseOfConversationMessagesList#error
-      module Error
-        extend Sentdm::Internal::Type::Union
-
-        # Error information
-        variant -> { Sentdm::ErrorDetail }
-
-        variant Sentdm::Internal::Type::Unknown
-
-        # @!method self.variants
-        #   @return [Array(Sentdm::Models::ErrorDetail, Object)]
-      end
     end
   end
 end

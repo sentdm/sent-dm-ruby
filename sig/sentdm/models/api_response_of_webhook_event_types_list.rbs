@@ -1,16 +1,11 @@
 module Sentdm
   module Models
-    type api_response_of_webhook_event_types_list = {
-      data: Sentdm::Models::APIResponseOfWebhookEventTypesList::data?,
-      error: Sentdm::Models::APIResponseOfWebhookEventTypesList::error?,
-      meta: Sentdm::APIMeta,
-      success: bool
-    }
+    type api_response_of_webhook_event_types_list = {data: Sentdm::WebhookEventTypesList?, error: Sentdm::ErrorDetail?, meta: Sentdm::APIMeta, success: bool}
 
     class APIResponseOfWebhookEventTypesList < Sentdm::Internal::Type::BaseModel
-      attr_accessor data: Sentdm::Models::APIResponseOfWebhookEventTypesList::data?
+      attr_accessor data: Sentdm::WebhookEventTypesList?
 
-      attr_accessor error: Sentdm::Models::APIResponseOfWebhookEventTypesList::error?
+      attr_accessor error: Sentdm::ErrorDetail?
 
       attr_reader meta: Sentdm::APIMeta?
 
@@ -20,30 +15,9 @@ module Sentdm
 
       def success=: (bool) -> bool
 
-      def initialize: (?data: Sentdm::Models::APIResponseOfWebhookEventTypesList::data?, ?error: Sentdm::Models::APIResponseOfWebhookEventTypesList::error?, ?meta: Sentdm::APIMeta, ?success: bool) -> void
+      def initialize: (?data: Sentdm::WebhookEventTypesList?, ?error: Sentdm::ErrorDetail?, ?meta: Sentdm::APIMeta, ?success: bool) -> void
 
-      def to_hash: () -> {
-        data: Sentdm::Models::APIResponseOfWebhookEventTypesList::data?,
-        error: Sentdm::Models::APIResponseOfWebhookEventTypesList::error?,
-        meta: Sentdm::APIMeta,
-        success: bool
-      }
-
-      type data = (Sentdm::WebhookEventTypesList | top)?
-
-      module Data
-        extend Sentdm::Internal::Type::Union
-
-        def self?.variants: () -> ::Array[Sentdm::Models::APIResponseOfWebhookEventTypesList::data]
-      end
-
-      type error = (Sentdm::ErrorDetail | top)?
-
-      module Error
-        extend Sentdm::Internal::Type::Union
-
-        def self?.variants: () -> ::Array[Sentdm::Models::APIResponseOfWebhookEventTypesList::error]
-      end
+      def to_hash: () -> {data: Sentdm::WebhookEventTypesList?, error: Sentdm::ErrorDetail?, meta: Sentdm::APIMeta, success: bool}
     end
   end
 end

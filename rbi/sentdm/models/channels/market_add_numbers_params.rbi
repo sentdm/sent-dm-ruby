@@ -9,13 +9,13 @@ module Sentdm
 
         OrHash = T.type_alias { T.any(Sentdm::Channels::MarketAddNumbersParams, Sentdm::Internal::AnyHash) }
 
-        sig { returns(Sentdm::Channels::MarketAddNumbersParams::Channel::OrSymbol) }
+        sig { returns(String) }
         attr_accessor :channel
 
         sig { returns(String) }
         attr_accessor :country
 
-        sig { returns(Sentdm::Channels::MarketAddNumbersParams::Type::OrSymbol) }
+        sig { returns(String) }
         attr_accessor :type
 
         # The numbers, one entry per area code, e.g. [{"area_code": "415", "quantity": 2},
@@ -53,9 +53,9 @@ module Sentdm
 
         sig do
           params(
-            channel: Sentdm::Channels::MarketAddNumbersParams::Channel::OrSymbol,
+            channel: String,
             country: String,
-            type: Sentdm::Channels::MarketAddNumbersParams::Type::OrSymbol,
+            type: String,
             numbers: T::Array[Sentdm::Channels::SMSNumberRequest::OrHash],
             idempotency_key: String,
             campaign_id: T.nilable(String),
@@ -93,9 +93,9 @@ module Sentdm
           override
             .returns(
               {
-                channel: Sentdm::Channels::MarketAddNumbersParams::Channel::OrSymbol,
+                channel: String,
                 country: String,
-                type: Sentdm::Channels::MarketAddNumbersParams::Type::OrSymbol,
+                type: String,
                 numbers: T::Array[Sentdm::Channels::SMSNumberRequest],
                 idempotency_key: String,
                 campaign_id: T.nilable(String),
@@ -106,36 +106,6 @@ module Sentdm
             )
         end
         def to_hash; end
-
-        module Type
-          extend Sentdm::Internal::Type::Enum
-
-          TaggedSymbol = T.type_alias { T.all(Symbol, Sentdm::Channels::MarketAddNumbersParams::Type) }
-          OrSymbol = T.type_alias { T.any(Symbol, String) }
-
-          LOCAL = T.let(:LOCAL, Sentdm::Channels::MarketAddNumbersParams::Type::TaggedSymbol)
-          TOLL_FREE = T.let(:TOLL_FREE, Sentdm::Channels::MarketAddNumbersParams::Type::TaggedSymbol)
-          SHORT_CODE = T.let(:SHORT_CODE, Sentdm::Channels::MarketAddNumbersParams::Type::TaggedSymbol)
-          ALPHANUMERIC = T.let(:ALPHANUMERIC, Sentdm::Channels::MarketAddNumbersParams::Type::TaggedSymbol)
-          TEN_DLC = T.let(:TEN_DLC, Sentdm::Channels::MarketAddNumbersParams::Type::TaggedSymbol)
-          MOBILE = T.let(:MOBILE, Sentdm::Channels::MarketAddNumbersParams::Type::TaggedSymbol)
-          TYPE_10_DLC = T.let(:"10DLC", Sentdm::Channels::MarketAddNumbersParams::Type::TaggedSymbol)
-
-          sig { override.returns(T::Array[Sentdm::Channels::MarketAddNumbersParams::Type::TaggedSymbol]) }
-          def self.values; end
-        end
-
-        module Channel
-          extend Sentdm::Internal::Type::Enum
-
-          TaggedSymbol = T.type_alias { T.all(Symbol, Sentdm::Channels::MarketAddNumbersParams::Channel) }
-          OrSymbol = T.type_alias { T.any(Symbol, String) }
-
-          SMS = T.let(:sms, Sentdm::Channels::MarketAddNumbersParams::Channel::TaggedSymbol)
-
-          sig { override.returns(T::Array[Sentdm::Channels::MarketAddNumbersParams::Channel::TaggedSymbol]) }
-          def self.values; end
-        end
       end
     end
   end

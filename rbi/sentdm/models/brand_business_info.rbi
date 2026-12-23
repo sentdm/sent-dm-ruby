@@ -17,8 +17,7 @@ module Sentdm
       sig { returns(T.nilable(String)) }
       attr_accessor :country_of_registration
 
-      # Business entity type
-      sig { returns(T.nilable(Sentdm::BrandBusinessInfo::EntityType::OrSymbol)) }
+      sig { returns(T.nilable(Sentdm::EntityType::OrSymbol)) }
       attr_accessor :entity_type
 
       # Legal business name
@@ -55,7 +54,7 @@ module Sentdm
           city: T.nilable(String),
           country: T.nilable(String),
           country_of_registration: T.nilable(String),
-          entity_type: T.nilable(Sentdm::BrandBusinessInfo::EntityType::OrSymbol),
+          entity_type: T.nilable(Sentdm::EntityType::OrSymbol),
           legal_name: T.nilable(String),
           postal_code: T.nilable(String),
           state: T.nilable(String),
@@ -73,8 +72,7 @@ module Sentdm
       country: nil,
         # Country where the business is registered
       country_of_registration: nil,
-        # Business entity type
-      entity_type: nil,
+        entity_type: nil,
         # Legal business name
       legal_name: nil,
         # Postal/ZIP code
@@ -98,7 +96,7 @@ module Sentdm
               city: T.nilable(String),
               country: T.nilable(String),
               country_of_registration: T.nilable(String),
-              entity_type: T.nilable(Sentdm::BrandBusinessInfo::EntityType::OrSymbol),
+              entity_type: T.nilable(Sentdm::EntityType::OrSymbol),
               legal_name: T.nilable(String),
               postal_code: T.nilable(String),
               state: T.nilable(String),
@@ -110,23 +108,6 @@ module Sentdm
           )
       end
       def to_hash; end
-
-      # Business entity type
-      module EntityType
-        extend Sentdm::Internal::Type::Enum
-
-        TaggedSymbol = T.type_alias { T.all(Symbol, Sentdm::BrandBusinessInfo::EntityType) }
-        OrSymbol = T.type_alias { T.any(Symbol, String) }
-
-        PRIVATE_PROFIT = T.let(:PRIVATE_PROFIT, Sentdm::BrandBusinessInfo::EntityType::TaggedSymbol)
-        PUBLIC_PROFIT = T.let(:PUBLIC_PROFIT, Sentdm::BrandBusinessInfo::EntityType::TaggedSymbol)
-        NON_PROFIT = T.let(:NON_PROFIT, Sentdm::BrandBusinessInfo::EntityType::TaggedSymbol)
-        SOLE_PROPRIETOR = T.let(:SOLE_PROPRIETOR, Sentdm::BrandBusinessInfo::EntityType::TaggedSymbol)
-        GOVERNMENT = T.let(:GOVERNMENT, Sentdm::BrandBusinessInfo::EntityType::TaggedSymbol)
-
-        sig { override.returns(T::Array[Sentdm::BrandBusinessInfo::EntityType::TaggedSymbol]) }
-        def self.values; end
-      end
     end
   end
 end

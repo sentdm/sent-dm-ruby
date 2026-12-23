@@ -31,21 +31,26 @@ module Sentdm
       optional :channel, String
 
       # @!attribute compliance
-      #   What this market has supplied for compliance, in the same shape as GET
-      #   /v3/channels/sms/{country}/{type}. A US 10DLC market carries its brand and
-      #   campaign when available, including their inheritance flags. Other markets carry
-      #   their own documents, without a brand or campaign. When available, brand includes
-      #   the registration ID and each entry in campaigns includes its campaign ID.
+      #   What a market has been given: the identity it registers under, its programme,
+      #   and any documents attached.
       #
-      #   Includes supplied tax identifiers and contact details, as on the market read.
+      #   What it does not carry is what the market asks for. That is the subject of GET
+      #   /v3/compliance/requirements, and it is the same answer for every caller — a
+      #   description of what a compliance regime wants, not a record of one customer's
+      #   progress through it. It was reported here as well for a while, which put the
+      #   same array in six response shapes and left a caller deciding which of two
+      #   sources to believe.
       #
-      #   Omitted when no compliance data is available, including sender release and
-      #   removal events emitted after the market is deleted or cleared. Within the
-      #   object, absent documents means they were not read, while an empty list means
-      #   none were supplied.
+      #   Present on a list read for markets that register (carrying brand and campaign),
+      #   but with documents absent — documents are not fetched for a list, because a
+      #   catalog lookup and a document read per market would multiply across a page.
+      #   Absent documents is distinct from an empty list: absent says they were not
+      #   fetched; empty says the market has been given none. The parent object is null
+      #   only when the market registers with nobody and compliance was not computed —
+      #   nothing to show at all.
       #
-      #   @return [Sentdm::Models::Channels::SuppliedCompliance, Object, nil]
-      optional :compliance, union: -> { Sentdm::ChannelEventPayload::Compliance }, nil?: true
+      #   @return [Sentdm::Models::Channels::SuppliedCompliance, nil]
+      optional :compliance, -> { Sentdm::Channels::SuppliedCompliance }, nil?: true
 
       # @!attribute number_type
       #   The kind of sender the market uses, for example TEN_DLC, LOCAL, or ALPHANUMERIC.
@@ -141,7 +146,7 @@ module Sentdm
       #
       #   @param channel [String] The channel this market belongs to: sms, whatsapp, or rcs. Never
       #
-      #   @param compliance [Sentdm::Models::Channels::SuppliedCompliance, Object, nil] What this market has supplied for compliance, in the same shape as
+      #   @param compliance [Sentdm::Models::Channels::SuppliedCompliance, nil] What a market has been given: the identity it registers under, its programme, an
       #
       #   @param number_type [String, nil] The kind of sender the market uses, for example TEN_DLC, LOCAL, or
       #
@@ -154,44 +159,6 @@ module Sentdm
       #   @param status [String] Where the market stands: PENDING_REVIEW, ACTION_NEEDED, PROVISIONING,
       #
       #   @param updated_at [String] When the transition happened, in UTC (yyyy-MM-ddTHH:mm:ssZ).
-
-      # What this market has supplied for compliance, in the same shape as GET
-      # /v3/channels/sms/{country}/{type}. A US 10DLC market carries its brand and
-      # campaign when available, including their inheritance flags. Other markets carry
-      # their own documents, without a brand or campaign. When available, brand includes
-      # the registration ID and each entry in campaigns includes its campaign ID.
-      #
-      # Includes supplied tax identifiers and contact details, as on the market read.
-      #
-      # Omitted when no compliance data is available, including sender release and
-      # removal events emitted after the market is deleted or cleared. Within the
-      # object, absent documents means they were not read, while an empty list means
-      # none were supplied.
-      #
-      # @see Sentdm::Models::ChannelEventPayload#compliance
-      module Compliance
-        extend Sentdm::Internal::Type::Union
-
-        # What a market has been given: the identity it registers under, its programme, and any documents attached.
-        #             
-        # What it does not carry is what the market asks for. That is the subject of
-        # GET /v3/compliance/requirements, and it is the same answer for every caller — a description of what
-        # a compliance regime wants, not a record of one customer's progress through it. It was reported here as
-        # well for a while, which put the same array in six response shapes and left a caller deciding which of two
-        # sources to believe.
-        #             
-        # Present on a list read for markets that register (carrying brand and campaign), but with
-        # documents absent — documents are not fetched for a list, because a catalog lookup and a document
-        # read per market would multiply across a page. Absent documents is distinct from an empty list:
-        # absent says they were not fetched; empty says the market has been given none. The parent object is null
-        # only when the market registers with nobody and compliance was not computed — nothing to show at all.
-        variant -> { Sentdm::Channels::SuppliedCompliance }
-
-        variant Sentdm::Internal::Type::Unknown
-
-        # @!method self.variants
-        #   @return [Array(Sentdm::Models::Channels::SuppliedCompliance, Object)]
-      end
     end
   end
 end

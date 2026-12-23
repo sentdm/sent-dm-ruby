@@ -269,7 +269,7 @@ module Sentdm
       #
       # @param agent_id [String, nil] Body param: Optional Sent Agent ID to hand this conversation off to. The agent m
       #
-      # @param channel [Array<Symbol, Sentdm::Models::MessageSendParams::Channel>, nil] Body param: Channels to broadcast on, e.g. ["whatsapp", "sms"].
+      # @param channel [Array<String>, nil] Body param: Channels to broadcast on, e.g. ["whatsapp", "sms"].
       #
       # @param channels [Hash{Symbol=>Array<Sentdm::Models::MessageChannelOptions>}, nil] Body param: Which of your own numbers to send from, keyed by channel, each chann
       #
@@ -281,7 +281,7 @@ module Sentdm
       #
       # @param subject [String, nil] Body param: Subject line for this send, overriding the template's. MMS only; ign
       #
-      # @param template [Sentdm::Models::TemplateRef, Object, nil] Body param: Supply exactly one of template and text. Identify a template by exac
+      # @param template [Sentdm::Models::TemplateRef, nil] Body param: SDK-style template reference: resolve by id, by slug or by name (exa
       #
       # @param text [String, nil] Body param: Plain-text (free-form) message body. Provide either Template or this
       #

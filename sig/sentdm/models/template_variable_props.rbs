@@ -7,7 +7,7 @@ module Sentdm
       sample: String,
       short_url: String?,
       url: String,
-      variable_type: Sentdm::Models::TemplateVariableProps::variable_type
+      variable_type: String
     }
 
     class TemplateVariableProps < Sentdm::Internal::Type::BaseModel
@@ -29,11 +29,11 @@ module Sentdm
 
       def url=: (String) -> String
 
-      attr_reader variable_type: Sentdm::Models::TemplateVariableProps::variable_type?
+      attr_reader variable_type: String?
 
-      def variable_type=: (Sentdm::Models::TemplateVariableProps::variable_type) -> Sentdm::Models::TemplateVariableProps::variable_type
+      def variable_type=: (String) -> String
 
-      def initialize: (?alt: String?, ?media_type: String, ?regex: String?, ?sample: String, ?short_url: String?, ?url: String, ?variable_type: Sentdm::Models::TemplateVariableProps::variable_type) -> void
+      def initialize: (?alt: String?, ?media_type: String, ?regex: String?, ?sample: String, ?short_url: String?, ?url: String, ?variable_type: String) -> void
 
       def to_hash: () -> {
         alt: String?,
@@ -42,21 +42,8 @@ module Sentdm
         sample: String,
         short_url: String?,
         url: String,
-        variable_type: Sentdm::Models::TemplateVariableProps::variable_type
+        variable_type: String
       }
-
-      type variable_type = (:text | :link | :image | :file)
-
-      module VariableType
-        extend Sentdm::Internal::Type::Enum
-
-        TEXT: :text
-        LINK: :link
-        IMAGE: :image
-        FILE: :file
-
-        def self?.values: () -> ::Array[Sentdm::Models::TemplateVariableProps::variable_type]
-      end
     end
   end
 end

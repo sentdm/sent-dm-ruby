@@ -19,10 +19,15 @@ module Sentdm
       sig { returns(T.nilable(String)) }
       attr_accessor :example_url
 
-      # Request-only, location headers only. Normalized into the four reserved
-      # LocationVariableNames variables and cleared, for the same reason as ExampleUrl.
-      sig { returns(T.nilable(T.any(Sentdm::TemplateHeaderLocation, T.anything))) }
-      attr_accessor :location
+      # The map pin a location header drops. Meta wants none of this at creation — the
+      # component is just {"type":"header","format":"location"} — so these values exist
+      # for Sent: a preview, and the default a StaticResource header falls back to at
+      # send.
+      sig { returns(T.nilable(Sentdm::TemplateHeaderLocation)) }
+      attr_reader :location
+
+      sig { params(location: T.nilable(Sentdm::TemplateHeaderLocation::OrHash)).void }
+      attr_writer :location
 
       # Whether the asset registered at creation is reused when a caller omits the
       # header's variable at send time. Default false — the caller must supply it per
@@ -63,38 +68,18 @@ module Sentdm
       attr_accessor :type
 
       # List of variables used in the header template
-      sig do
-        returns(
-          T.nilable(
-            T::Array[
-              T.any(
-                Sentdm::TemplateVariable::UnionMember0,
-                Sentdm::TemplateVariable::UnionMember1,
-                Sentdm::TemplateVariable::UnionMember2
-              )
-            ]
-          )
-        )
-      end
+      sig { returns(T.nilable(T::Array[Sentdm::TemplateVariable])) }
       attr_accessor :variables
 
       # Header section of a message template
       sig do
         params(
           example_url: T.nilable(String),
-          location: T.nilable(T.any(Sentdm::TemplateHeaderLocation::OrHash, T.anything)),
+          location: T.nilable(Sentdm::TemplateHeaderLocation::OrHash),
           static_resource: T::Boolean,
           template: String,
           type: T.nilable(String),
-          variables: T.nilable(
-            T::Array[
-              T.any(
-                Sentdm::TemplateVariable::UnionMember0::OrHash,
-                Sentdm::TemplateVariable::UnionMember1::OrHash,
-                Sentdm::TemplateVariable::UnionMember2::OrHash
-              )
-            ]
-          )
+          variables: T.nilable(T::Array[Sentdm::TemplateVariable::OrHash])
         )
           .returns(T.attached_class)
       end
@@ -111,8 +96,10 @@ module Sentdm
       # CDN link. This one is the review sample, has to outlive every resubmission, and
       # so must be ours. Do not "fix" one to match the other.
       example_url: nil,
-        # Request-only, location headers only. Normalized into the four reserved
-      # LocationVariableNames variables and cleared, for the same reason as ExampleUrl.
+        # The map pin a location header drops. Meta wants none of this at creation — the
+      # component is just {"type":"header","format":"location"} — so these values exist
+      # for Sent: a preview, and the default a StaticResource header falls back to at
+      # send.
       location: nil,
         # Whether the asset registered at creation is reused when a caller omits the
       # header's variable at send time. Default false — the caller must supply it per
@@ -149,34 +136,15 @@ module Sentdm
           .returns(
             {
               example_url: T.nilable(String),
-              location: T.nilable(T.any(Sentdm::TemplateHeaderLocation, T.anything)),
+              location: T.nilable(Sentdm::TemplateHeaderLocation),
               static_resource: T::Boolean,
               template: String,
               type: T.nilable(String),
-              variables: T.nilable(
-                T::Array[
-                  T.any(
-                    Sentdm::TemplateVariable::UnionMember0,
-                    Sentdm::TemplateVariable::UnionMember1,
-                    Sentdm::TemplateVariable::UnionMember2
-                  )
-                ]
-              )
+              variables: T.nilable(T::Array[Sentdm::TemplateVariable])
             }
           )
       end
       def to_hash; end
-
-      # Request-only, location headers only. Normalized into the four reserved
-      # LocationVariableNames variables and cleared, for the same reason as ExampleUrl.
-      module Location
-        extend Sentdm::Internal::Type::Union
-
-        Variants = T.type_alias { T.nilable(T.any(Sentdm::TemplateHeaderLocation, T.anything)) }
-
-        sig { override.returns(T::Array[Sentdm::TemplateHeader::Location::Variants]) }
-        def self.variants; end
-      end
     end
   end
 end

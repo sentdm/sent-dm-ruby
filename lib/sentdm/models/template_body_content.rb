@@ -37,8 +37,8 @@ module Sentdm
       #   The variables referenced by the body copy, one entry per {{index:variable}}
       #   placeholder.
       #
-      #   @return [Array<Sentdm::Models::TemplateVariable::UnionMember0, Sentdm::Models::TemplateVariable::UnionMember1, Sentdm::Models::TemplateVariable::UnionMember2>, nil]
-      optional :variables, -> { Sentdm::Internal::Type::ArrayOf[union: Sentdm::TemplateVariable] }, nil?: true
+      #   @return [Array<Sentdm::Models::TemplateVariable>, nil]
+      optional :variables, -> { Sentdm::Internal::Type::ArrayOf[Sentdm::TemplateVariable] }, nil?: true
 
       # @!method initialize(template: nil, type: nil, variables: nil)
       #   Some parameter documentations has been truncated, see
@@ -48,7 +48,7 @@ module Sentdm
       #
       #   @param type [String, nil] The type of body content. Defaults to "text" when omitted, which also fills it i
       #
-      #   @param variables [Array<Sentdm::Models::TemplateVariable::UnionMember0, Sentdm::Models::TemplateVariable::UnionMember1, Sentdm::Models::TemplateVariable::UnionMember2>, nil] The variables referenced by the body copy, one entry per {{index:variable}} plac
+      #   @param variables [Array<Sentdm::Models::TemplateVariable>, nil] The variables referenced by the body copy, one entry per {{index:variable}} plac
     end
   end
 end

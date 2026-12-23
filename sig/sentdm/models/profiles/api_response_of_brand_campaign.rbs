@@ -1,17 +1,12 @@
 module Sentdm
   module Models
     module Profiles
-      type api_response_of_brand_campaign = {
-        data: Sentdm::Models::Profiles::APIResponseOfBrandCampaign::data?,
-        error: Sentdm::Models::Profiles::APIResponseOfBrandCampaign::error?,
-        meta: Sentdm::APIMeta,
-        success: bool
-      }
+      type api_response_of_brand_campaign = {data: Sentdm::Profiles::BrandCampaign?, error: Sentdm::ErrorDetail?, meta: Sentdm::APIMeta, success: bool}
 
       class APIResponseOfBrandCampaign < Sentdm::Internal::Type::BaseModel
-        attr_accessor data: Sentdm::Models::Profiles::APIResponseOfBrandCampaign::data?
+        attr_accessor data: Sentdm::Profiles::BrandCampaign?
 
-        attr_accessor error: Sentdm::Models::Profiles::APIResponseOfBrandCampaign::error?
+        attr_accessor error: Sentdm::ErrorDetail?
 
         attr_reader meta: Sentdm::APIMeta?
 
@@ -21,30 +16,9 @@ module Sentdm
 
         def success=: (bool) -> bool
 
-        def initialize: (?data: Sentdm::Models::Profiles::APIResponseOfBrandCampaign::data?, ?error: Sentdm::Models::Profiles::APIResponseOfBrandCampaign::error?, ?meta: Sentdm::APIMeta, ?success: bool) -> void
+        def initialize: (?data: Sentdm::Profiles::BrandCampaign?, ?error: Sentdm::ErrorDetail?, ?meta: Sentdm::APIMeta, ?success: bool) -> void
 
-        def to_hash: () -> {
-          data: Sentdm::Models::Profiles::APIResponseOfBrandCampaign::data?,
-          error: Sentdm::Models::Profiles::APIResponseOfBrandCampaign::error?,
-          meta: Sentdm::APIMeta,
-          success: bool
-        }
-
-        type data = (Sentdm::Profiles::BrandCampaign | top)?
-
-        module Data
-          extend Sentdm::Internal::Type::Union
-
-          def self?.variants: () -> ::Array[Sentdm::Models::Profiles::APIResponseOfBrandCampaign::data]
-        end
-
-        type error = (Sentdm::ErrorDetail | top)?
-
-        module Error
-          extend Sentdm::Internal::Type::Union
-
-          def self?.variants: () -> ::Array[Sentdm::Models::Profiles::APIResponseOfBrandCampaign::error]
-        end
+        def to_hash: () -> {data: Sentdm::Profiles::BrandCampaign?, error: Sentdm::ErrorDetail?, meta: Sentdm::APIMeta, success: bool}
       end
     end
   end

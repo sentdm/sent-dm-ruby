@@ -60,16 +60,10 @@ module Sentdm
       optional :header, String, nil?: true
 
       # @!attribute header_media
-      #   The asset delivered on a media header, when the template has one.
+      #   The media asset that rode a message's header, recorded as sent.
       #
-      #   Deliberately a separate field rather than part of Header: that is rendered
-      #   _text_ which RcsChannelOrchestrator prepends as a line of the body, so putting a
-      #   URL there would leak a raw link into RCS and SMS transcripts. Keeping the asset
-      #   out of the text means display surfaces can show the image while every text path
-      #   stays clean.
-      #
-      #   @return [Sentdm::Models::MessageHeaderMedia, Object, nil]
-      optional :header_media, union: -> { Sentdm::MessageBody::HeaderMedia }, api_name: :headerMedia, nil?: true
+      #   @return [Sentdm::Models::MessageHeaderMedia, nil]
+      optional :header_media, -> { Sentdm::MessageHeaderMedia }, api_name: :headerMedia, nil?: true
 
       # @!attribute media
       #   Media recorded with the message, including MMS attachments, RCS files and
@@ -117,7 +111,7 @@ module Sentdm
       #
       #   @param header [String, nil]
       #
-      #   @param header_media [Sentdm::Models::MessageHeaderMedia, Object, nil] The asset delivered on a media header, when the template has one.
+      #   @param header_media [Sentdm::Models::MessageHeaderMedia, nil] The media asset that rode a message's header, recorded as sent.
       #
       #   @param media [Array<Sentdm::Models::MessageMedia>, nil] Media recorded with the message, including MMS attachments, RCS files and templa
       #
@@ -182,27 +176,6 @@ module Sentdm
 
         # @!method self.variants
         #   @return [Array(Sentdm::Models::MessageBody::FlowResponse::SentDmServicesCommonEntitiesMessageFlowResponse, Object)]
-      end
-
-      # The asset delivered on a media header, when the template has one.
-      #
-      # Deliberately a separate field rather than part of Header: that is rendered
-      # _text_ which RcsChannelOrchestrator prepends as a line of the body, so putting a
-      # URL there would leak a raw link into RCS and SMS transcripts. Keeping the asset
-      # out of the text means display surfaces can show the image while every text path
-      # stays clean.
-      #
-      # @see Sentdm::Models::MessageBody#header_media
-      module HeaderMedia
-        extend Sentdm::Internal::Type::Union
-
-        # The media asset that rode a message's header, recorded as sent.
-        variant -> { Sentdm::MessageHeaderMedia }
-
-        variant Sentdm::Internal::Type::Unknown
-
-        # @!method self.variants
-        #   @return [Array(Sentdm::Models::MessageHeaderMedia, Object)]
       end
     end
   end

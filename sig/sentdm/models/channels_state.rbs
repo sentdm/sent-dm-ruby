@@ -3,10 +3,10 @@ module Sentdm
     type channels_state = {
       customer_id: String?,
       mms: ::Array[Sentdm::MmsMarket],
-      rcs: Sentdm::Models::ChannelsState::rcs?,
+      rcs: Sentdm::Channels::RcsAgent?,
       sms: ::Array[Sentdm::Channels::ChannelMarket],
       voice: ::Array[Sentdm::Channels::VoiceNumber],
-      whatsapp: Sentdm::Models::ChannelsState::whatsapp?
+      whatsapp: Sentdm::Channels::WhatsappChannel?
     }
 
     class ChannelsState < Sentdm::Internal::Type::BaseModel
@@ -16,7 +16,7 @@ module Sentdm
 
       def mms=: (::Array[Sentdm::MmsMarket]) -> ::Array[Sentdm::MmsMarket]
 
-      attr_accessor rcs: Sentdm::Models::ChannelsState::rcs?
+      attr_accessor rcs: Sentdm::Channels::RcsAgent?
 
       attr_reader sms: ::Array[Sentdm::Channels::ChannelMarket]?
 
@@ -26,34 +26,18 @@ module Sentdm
 
       def voice=: (::Array[Sentdm::Channels::VoiceNumber]) -> ::Array[Sentdm::Channels::VoiceNumber]
 
-      attr_accessor whatsapp: Sentdm::Models::ChannelsState::whatsapp?
+      attr_accessor whatsapp: Sentdm::Channels::WhatsappChannel?
 
-      def initialize: (?customer_id: String?, ?mms: ::Array[Sentdm::MmsMarket], ?rcs: Sentdm::Models::ChannelsState::rcs?, ?sms: ::Array[Sentdm::Channels::ChannelMarket], ?voice: ::Array[Sentdm::Channels::VoiceNumber], ?whatsapp: Sentdm::Models::ChannelsState::whatsapp?) -> void
+      def initialize: (?customer_id: String?, ?mms: ::Array[Sentdm::MmsMarket], ?rcs: Sentdm::Channels::RcsAgent?, ?sms: ::Array[Sentdm::Channels::ChannelMarket], ?voice: ::Array[Sentdm::Channels::VoiceNumber], ?whatsapp: Sentdm::Channels::WhatsappChannel?) -> void
 
       def to_hash: () -> {
         customer_id: String?,
         mms: ::Array[Sentdm::MmsMarket],
-        rcs: Sentdm::Models::ChannelsState::rcs?,
+        rcs: Sentdm::Channels::RcsAgent?,
         sms: ::Array[Sentdm::Channels::ChannelMarket],
         voice: ::Array[Sentdm::Channels::VoiceNumber],
-        whatsapp: Sentdm::Models::ChannelsState::whatsapp?
+        whatsapp: Sentdm::Channels::WhatsappChannel?
       }
-
-      type rcs = (Sentdm::Channels::RcsAgent | top)?
-
-      module Rcs
-        extend Sentdm::Internal::Type::Union
-
-        def self?.variants: () -> ::Array[Sentdm::Models::ChannelsState::rcs]
-      end
-
-      type whatsapp = (Sentdm::Channels::WhatsappChannel | top)?
-
-      module Whatsapp
-        extend Sentdm::Internal::Type::Union
-
-        def self?.variants: () -> ::Array[Sentdm::Models::ChannelsState::whatsapp]
-      end
     end
   end
 end

@@ -41,8 +41,8 @@ module Sentdm
       #   sends from. So a read after a write shows the form as stored rather than as
       #   echoed.
       #
-      #   @return [Sentdm::Models::Channels::RcsAgent, Object, nil]
-      optional :rcs, union: -> { Sentdm::ChannelsState::Rcs }, nil?: true
+      #   @return [Sentdm::Models::Channels::RcsAgent, nil]
+      optional :rcs, -> { Sentdm::Channels::RcsAgent }, nil?: true
 
       # @!attribute sms
       #
@@ -62,8 +62,8 @@ module Sentdm
       #   Local WhatsApp status. An active row is ACTIVE. Otherwise, a missing account or
       #   phone number ID means ACTION_NEEDED, and having both means PROVISIONING.
       #
-      #   @return [Sentdm::Models::Channels::WhatsappChannel, Object, nil]
-      optional :whatsapp, union: -> { Sentdm::ChannelsState::Whatsapp }, nil?: true
+      #   @return [Sentdm::Models::Channels::WhatsappChannel, nil]
+      optional :whatsapp, -> { Sentdm::Channels::WhatsappChannel }, nil?: true
 
       # @!method initialize(customer_id: nil, mms: nil, rcs: nil, sms: nil, voice: nil, whatsapp: nil)
       #   Some parameter documentations has been truncated, see
@@ -77,67 +77,13 @@ module Sentdm
       #
       #   @param mms [Array<Sentdm::Models::MmsMarket>] One entry per MMS sender. Several senders can share a country. Empty when none.
       #
-      #   @param rcs [Sentdm::Models::Channels::RcsAgent, Object, nil] An RCS agent as its owner sees it: the order form back, plus where the submissio
+      #   @param rcs [Sentdm::Models::Channels::RcsAgent, nil] An RCS agent as its owner sees it: the order form back, plus where the submissio
       #
       #   @param sms [Array<Sentdm::Models::Channels::ChannelMarket>]
       #
       #   @param voice [Array<Sentdm::Models::Channels::VoiceNumber>] The numbers this profile carries phone calls on, one entry per number, or empty
       #
-      #   @param whatsapp [Sentdm::Models::Channels::WhatsappChannel, Object, nil] Local WhatsApp status. An active row is ACTIVE. Otherwise, a missing account or
-
-      # An RCS agent as its owner sees it: the order form back, plus where the
-      # submission stands.
-      #
-      # Not RcsSenderResponse. That one is the admin projection and carries the pipeline
-      # we track about a customer's request — internalStatus, statusReason, isLaunched —
-      # and the S3 keys behind the assets. None of that is the customer's to read: an
-      # internal status is a note to ourselves, and an S3 key is a storage detail that
-      # would become a contract the moment it was published.
-      #
-      # What is here is what the caller sent, in the names it sent them under, plus the
-      # three things only we can answer: the record's id, its status, and the number it
-      # sends from. So a read after a write shows the form as stored rather than as
-      # echoed.
-      #
-      # @see Sentdm::Models::ChannelsState#rcs
-      module Rcs
-        extend Sentdm::Internal::Type::Union
-
-        # An RCS agent as its owner sees it: the order form back, plus where the submission stands.
-        #             
-        # Not RcsSenderResponse. That one is the admin projection and carries the pipeline we
-        # track about a customer's request — internalStatus, statusReason,
-        # isLaunched — and the S3 keys behind the assets. None of that is the customer's to read: an internal
-        # status is a note to ourselves, and an S3 key is a storage detail that would become a contract the moment
-        # it was published.
-        #             
-        # What is here is what the caller sent, in the names it sent them under, plus the three things only we
-        # can answer: the record's id, its status, and the number it sends from. So a read after a
-        # write shows the form as stored rather than as echoed.
-        variant -> { Sentdm::Channels::RcsAgent }
-
-        variant Sentdm::Internal::Type::Unknown
-
-        # @!method self.variants
-        #   @return [Array(Sentdm::Models::Channels::RcsAgent, Object)]
-      end
-
-      # Local WhatsApp status. An active row is ACTIVE. Otherwise, a missing account or
-      # phone number ID means ACTION_NEEDED, and having both means PROVISIONING.
-      #
-      # @see Sentdm::Models::ChannelsState#whatsapp
-      module Whatsapp
-        extend Sentdm::Internal::Type::Union
-
-        # Local WhatsApp status. An active row is ACTIVE. Otherwise, a missing account or
-        #             phone number ID means ACTION_NEEDED, and having both means PROVISIONING.
-        variant -> { Sentdm::Channels::WhatsappChannel }
-
-        variant Sentdm::Internal::Type::Unknown
-
-        # @!method self.variants
-        #   @return [Array(Sentdm::Models::Channels::WhatsappChannel, Object)]
-      end
+      #   @param whatsapp [Sentdm::Models::Channels::WhatsappChannel, nil] Local WhatsApp status. An active row is ACTIVE. Otherwise, a missing account or
     end
   end
 end

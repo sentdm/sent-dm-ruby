@@ -13,10 +13,10 @@ module Sentdm
         attr_accessor :id
 
         # start or stop, trimmed and matched ignoring case.
-        sig { returns(T.nilable(Sentdm::Voice::CallRecordParams::Action::OrSymbol)) }
+        sig { returns(T.nilable(String)) }
         attr_reader :action
 
-        sig { params(action: Sentdm::Voice::CallRecordParams::Action::OrSymbol).void }
+        sig { params(action: String).void }
         attr_writer :action
 
         # Set to true to simulate this change. Validation can read live data. Rate limits
@@ -42,7 +42,7 @@ module Sentdm
         sig do
           params(
             id: String,
-            action: Sentdm::Voice::CallRecordParams::Action::OrSymbol,
+            action: String,
             sandbox: T::Boolean,
             idempotency_key: String,
             x_profile_id: String,
@@ -67,7 +67,7 @@ module Sentdm
             .returns(
               {
                 id: String,
-                action: Sentdm::Voice::CallRecordParams::Action::OrSymbol,
+                action: String,
                 sandbox: T::Boolean,
                 idempotency_key: String,
                 x_profile_id: String,
@@ -76,20 +76,6 @@ module Sentdm
             )
         end
         def to_hash; end
-
-        # start or stop, trimmed and matched ignoring case.
-        module Action
-          extend Sentdm::Internal::Type::Enum
-
-          TaggedSymbol = T.type_alias { T.all(Symbol, Sentdm::Voice::CallRecordParams::Action) }
-          OrSymbol = T.type_alias { T.any(Symbol, String) }
-
-          START = T.let(:start, Sentdm::Voice::CallRecordParams::Action::TaggedSymbol)
-          STOP = T.let(:stop, Sentdm::Voice::CallRecordParams::Action::TaggedSymbol)
-
-          sig { override.returns(T::Array[Sentdm::Voice::CallRecordParams::Action::TaggedSymbol]) }
-          def self.values; end
-        end
       end
     end
   end

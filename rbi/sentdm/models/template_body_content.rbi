@@ -36,34 +36,14 @@ module Sentdm
 
       # The variables referenced by the body copy, one entry per {{index:variable}}
       # placeholder.
-      sig do
-        returns(
-          T.nilable(
-            T::Array[
-              T.any(
-                Sentdm::TemplateVariable::UnionMember0,
-                Sentdm::TemplateVariable::UnionMember1,
-                Sentdm::TemplateVariable::UnionMember2
-              )
-            ]
-          )
-        )
-      end
+      sig { returns(T.nilable(T::Array[Sentdm::TemplateVariable])) }
       attr_accessor :variables
 
       sig do
         params(
           template: String,
           type: T.nilable(String),
-          variables: T.nilable(
-            T::Array[
-              T.any(
-                Sentdm::TemplateVariable::UnionMember0::OrHash,
-                Sentdm::TemplateVariable::UnionMember1::OrHash,
-                Sentdm::TemplateVariable::UnionMember2::OrHash
-              )
-            ]
-          )
+          variables: T.nilable(T::Array[Sentdm::TemplateVariable::OrHash])
         )
           .returns(T.attached_class)
       end
@@ -98,19 +78,7 @@ module Sentdm
       sig do
         override
           .returns(
-            {
-              template: String,
-              type: T.nilable(String),
-              variables: T.nilable(
-                T::Array[
-                  T.any(
-                    Sentdm::TemplateVariable::UnionMember0,
-                    Sentdm::TemplateVariable::UnionMember1,
-                    Sentdm::TemplateVariable::UnionMember2
-                  )
-                ]
-              )
-            }
+            {template: String, type: T.nilable(String), variables: T.nilable(T::Array[Sentdm::TemplateVariable])}
           )
       end
       def to_hash; end

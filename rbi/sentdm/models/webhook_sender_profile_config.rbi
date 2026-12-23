@@ -9,19 +9,16 @@ module Sentdm
       sig { returns(T.nilable(T::Hash[Symbol, T::Array[String]])) }
       attr_accessor :event_filters
 
-      sig { returns(T.nilable(T::Array[Sentdm::WebhookSenderProfileConfig::EventType::OrSymbol])) }
+      sig { returns(T.nilable(T::Array[String])) }
       attr_reader :event_types
 
-      sig { params(event_types: T::Array[Sentdm::WebhookSenderProfileConfig::EventType::OrSymbol]).void }
+      sig { params(event_types: T::Array[String]).void }
       attr_writer :event_types
 
       # Request-only, accepted and ignored: the selection sender profile copies of a
       # webhook once received.
       sig do
-        params(
-          event_filters: T.nilable(T::Hash[Symbol, T::Array[String]]),
-          event_types: T::Array[Sentdm::WebhookSenderProfileConfig::EventType::OrSymbol]
-        )
+        params(event_filters: T.nilable(T::Hash[Symbol, T::Array[String]]), event_types: T::Array[String])
           .returns(T.attached_class)
       end
       def self.new(
@@ -32,32 +29,9 @@ module Sentdm
 
       sig do
         override
-          .returns(
-            {
-              event_filters: T.nilable(T::Hash[Symbol, T::Array[String]]),
-              event_types: T::Array[Sentdm::WebhookSenderProfileConfig::EventType::OrSymbol]
-            }
-          )
+          .returns({event_filters: T.nilable(T::Hash[Symbol, T::Array[String]]), event_types: T::Array[String]})
       end
       def to_hash; end
-
-      module EventType
-        extend Sentdm::Internal::Type::Enum
-
-        TaggedSymbol = T.type_alias { T.all(Symbol, Sentdm::WebhookSenderProfileConfig::EventType) }
-        OrSymbol = T.type_alias { T.any(Symbol, String) }
-
-        AGENT = T.let(:agent, Sentdm::WebhookSenderProfileConfig::EventType::TaggedSymbol)
-        CALL = T.let(:call, Sentdm::WebhookSenderProfileConfig::EventType::TaggedSymbol)
-        CHANNEL = T.let(:channel, Sentdm::WebhookSenderProfileConfig::EventType::TaggedSymbol)
-        CONTACT = T.let(:contact, Sentdm::WebhookSenderProfileConfig::EventType::TaggedSymbol)
-        LINK = T.let(:link, Sentdm::WebhookSenderProfileConfig::EventType::TaggedSymbol)
-        MESSAGE = T.let(:message, Sentdm::WebhookSenderProfileConfig::EventType::TaggedSymbol)
-        TEMPLATES = T.let(:templates, Sentdm::WebhookSenderProfileConfig::EventType::TaggedSymbol)
-
-        sig { override.returns(T::Array[Sentdm::WebhookSenderProfileConfig::EventType::TaggedSymbol]) }
-        def self.values; end
-      end
     end
   end
 end

@@ -5,15 +5,15 @@ module Sentdm
     module Voice
       type voice_agent = {
         id: String,
-        audio: Sentdm::Models::Voice::VoiceAgent::audio?,
+        audio: Sentdm::Voice::VoiceAgentAudio?,
         created_at: Time,
-        fallback: Sentdm::Models::Voice::VoiceAgent::fallback?,
+        fallback: Sentdm::Voice::VoiceAgentParty?,
         greeting: String?,
         limits: Sentdm::Voice::VoiceAgentLimits,
         name: String,
         session_type: String,
         signing_secret: String?,
-        speech: Sentdm::Models::Voice::VoiceAgent::speech?,
+        speech: Sentdm::Voice::VoiceAgentSpeech?,
         tools: ::Array[String],
         transcripts: Sentdm::Voice::VoiceAgentTranscripts,
         transfer_targets: ::Array[Sentdm::Voice::VoiceAgentParty],
@@ -26,13 +26,13 @@ module Sentdm
 
         def id=: (String) -> String
 
-        attr_accessor audio: Sentdm::Models::Voice::VoiceAgent::audio?
+        attr_accessor audio: Sentdm::Voice::VoiceAgentAudio?
 
         attr_reader created_at: Time?
 
         def created_at=: (Time) -> Time
 
-        attr_accessor fallback: Sentdm::Models::Voice::VoiceAgent::fallback?
+        attr_accessor fallback: Sentdm::Voice::VoiceAgentParty?
 
         attr_accessor greeting: String?
 
@@ -50,7 +50,7 @@ module Sentdm
 
         attr_accessor signing_secret: String?
 
-        attr_accessor speech: Sentdm::Models::Voice::VoiceAgent::speech?
+        attr_accessor speech: Sentdm::Voice::VoiceAgentSpeech?
 
         attr_reader tools: ::Array[String]?
 
@@ -68,49 +68,25 @@ module Sentdm
 
         attr_accessor websocket_url: String?
 
-        def initialize: (?id: String, ?audio: Sentdm::Models::Voice::VoiceAgent::audio?, ?created_at: Time, ?fallback: Sentdm::Models::Voice::VoiceAgent::fallback?, ?greeting: String?, ?limits: Sentdm::Voice::VoiceAgentLimits, ?name: String, ?session_type: String, ?signing_secret: String?, ?speech: Sentdm::Models::Voice::VoiceAgent::speech?, ?tools: ::Array[String], ?transcripts: Sentdm::Voice::VoiceAgentTranscripts, ?transfer_targets: ::Array[Sentdm::Voice::VoiceAgentParty], ?updated_at: Time?, ?websocket_url: String?) -> void
+        def initialize: (?id: String, ?audio: Sentdm::Voice::VoiceAgentAudio?, ?created_at: Time, ?fallback: Sentdm::Voice::VoiceAgentParty?, ?greeting: String?, ?limits: Sentdm::Voice::VoiceAgentLimits, ?name: String, ?session_type: String, ?signing_secret: String?, ?speech: Sentdm::Voice::VoiceAgentSpeech?, ?tools: ::Array[String], ?transcripts: Sentdm::Voice::VoiceAgentTranscripts, ?transfer_targets: ::Array[Sentdm::Voice::VoiceAgentParty], ?updated_at: Time?, ?websocket_url: String?) -> void
 
         def to_hash: () -> {
           id: String,
-          audio: Sentdm::Models::Voice::VoiceAgent::audio?,
+          audio: Sentdm::Voice::VoiceAgentAudio?,
           created_at: Time,
-          fallback: Sentdm::Models::Voice::VoiceAgent::fallback?,
+          fallback: Sentdm::Voice::VoiceAgentParty?,
           greeting: String?,
           limits: Sentdm::Voice::VoiceAgentLimits,
           name: String,
           session_type: String,
           signing_secret: String?,
-          speech: Sentdm::Models::Voice::VoiceAgent::speech?,
+          speech: Sentdm::Voice::VoiceAgentSpeech?,
           tools: ::Array[String],
           transcripts: Sentdm::Voice::VoiceAgentTranscripts,
           transfer_targets: ::Array[Sentdm::Voice::VoiceAgentParty],
           updated_at: Time?,
           websocket_url: String?
         }
-
-        type audio = (Sentdm::Voice::VoiceAgentAudio | top)?
-
-        module Audio
-          extend Sentdm::Internal::Type::Union
-
-          def self?.variants: () -> ::Array[Sentdm::Models::Voice::VoiceAgent::audio]
-        end
-
-        type fallback = (Sentdm::Voice::VoiceAgentParty | top)?
-
-        module Fallback
-          extend Sentdm::Internal::Type::Union
-
-          def self?.variants: () -> ::Array[Sentdm::Models::Voice::VoiceAgent::fallback]
-        end
-
-        type speech = (Sentdm::Voice::VoiceAgentSpeech | top)?
-
-        module Speech
-          extend Sentdm::Internal::Type::Union
-
-          def self?.variants: () -> ::Array[Sentdm::Models::Voice::VoiceAgent::speech]
-        end
       end
     end
   end

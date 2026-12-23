@@ -28,9 +28,12 @@ module Sentdm
       sig { returns(T.nilable(T::Boolean)) }
       attr_accessor :allow_template_sharing
 
-      # Legacy field. Live profile responses leave it unset for every billing model.
-      sig { returns(T.nilable(Sentdm::ProfileDetail::BillingContact::Variants)) }
-      attr_accessor :billing_contact
+      # Billing contact info returned in profile responses
+      sig { returns(T.nilable(Sentdm::BillingContact)) }
+      attr_reader :billing_contact
+
+      sig { params(billing_contact: T.nilable(Sentdm::BillingContact::OrHash)).void }
+      attr_writer :billing_contact
 
       # Billing model: profile, organization, or profile_and_organization
       sig { returns(T.nilable(String)) }
@@ -39,10 +42,13 @@ module Sentdm
       sig { params(billing_model: String).void }
       attr_writer :billing_model
 
-      # Brand associated with this profile. Null if no brand has been configured yet.
-      # Includes KYC information and TCR registration status.
-      sig { returns(T.nilable(Sentdm::ProfileDetail::Brand::Variants)) }
-      attr_accessor :brand
+      # Brand response with nested contact, business, and compliance sections — mirrors
+      # the request structure.
+      sig { returns(T.nilable(Sentdm::BrandWithKYC)) }
+      attr_reader :brand
+
+      sig { params(brand: T.nilable(Sentdm::BrandWithKYC::OrHash)).void }
+      attr_writer :brand
 
       # When the profile was created
       sig { returns(T.nilable(Time)) }
@@ -131,10 +137,10 @@ module Sentdm
       attr_accessor :short_name
 
       # Profile setup status: incomplete, processing, pending_review or approved.
-      sig { returns(T.nilable(Sentdm::ProfileDetail::Status::TaggedSymbol)) }
+      sig { returns(T.nilable(String)) }
       attr_reader :status
 
-      sig { params(status: Sentdm::ProfileDetail::Status::OrSymbol).void }
+      sig { params(status: String).void }
       attr_writer :status
 
       # When the profile was last updated
@@ -158,9 +164,9 @@ module Sentdm
           allow_contact_sharing: T.nilable(T::Boolean),
           allow_number_change_during_onboarding: T.nilable(T::Boolean),
           allow_template_sharing: T.nilable(T::Boolean),
-          billing_contact: T.nilable(T.any(Sentdm::BillingContact::OrHash, T.anything)),
+          billing_contact: T.nilable(Sentdm::BillingContact::OrHash),
           billing_model: String,
-          brand: T.nilable(T.any(Sentdm::BrandWithKYC::OrHash, T.anything)),
+          brand: T.nilable(Sentdm::BrandWithKYC::OrHash),
           created_at: Time,
           description: T.nilable(String),
           email: T.nilable(String),
@@ -175,7 +181,7 @@ module Sentdm
           sending_phone_number_profile_id: T.nilable(String),
           sending_whatsapp_number_profile_id: T.nilable(String),
           short_name: T.nilable(String),
-          status: Sentdm::ProfileDetail::Status::OrSymbol,
+          status: String,
           updated_at: T.nilable(Time),
           waba_id: T.nilable(String),
           whatsapp_phone_number: T.nilable(String)
@@ -195,12 +201,12 @@ module Sentdm
       # Retained so existing v3 clients reading allow_template_sharing keep
       # deserializing; it carries no information.
       allow_template_sharing: nil,
-        # Legacy field. Live profile responses leave it unset for every billing model.
+        # Billing contact info returned in profile responses
       billing_contact: nil,
         # Billing model: profile, organization, or profile_and_organization
       billing_model: nil,
-        # Brand associated with this profile. Null if no brand has been configured yet.
-      # Includes KYC information and TCR registration status.
+        # Brand response with nested contact, business, and compliance sections — mirrors
+      # the request structure.
       brand: nil,
         # When the profile was created
       created_at: nil,
@@ -268,9 +274,9 @@ module Sentdm
               allow_contact_sharing: T.nilable(T::Boolean),
               allow_number_change_during_onboarding: T.nilable(T::Boolean),
               allow_template_sharing: T.nilable(T::Boolean),
-              billing_contact: T.nilable(Sentdm::ProfileDetail::BillingContact::Variants),
+              billing_contact: T.nilable(Sentdm::BillingContact),
               billing_model: String,
-              brand: T.nilable(Sentdm::ProfileDetail::Brand::Variants),
+              brand: T.nilable(Sentdm::BrandWithKYC),
               created_at: Time,
               description: T.nilable(String),
               email: T.nilable(String),
@@ -285,7 +291,7 @@ module Sentdm
               sending_phone_number_profile_id: T.nilable(String),
               sending_whatsapp_number_profile_id: T.nilable(String),
               short_name: T.nilable(String),
-              status: Sentdm::ProfileDetail::Status::TaggedSymbol,
+              status: String,
               updated_at: T.nilable(Time),
               waba_id: T.nilable(String),
               whatsapp_phone_number: T.nilable(String)
@@ -293,43 +299,6 @@ module Sentdm
           )
       end
       def to_hash; end
-
-      # Legacy field. Live profile responses leave it unset for every billing model.
-      module BillingContact
-        extend Sentdm::Internal::Type::Union
-
-        Variants = T.type_alias { T.nilable(T.any(Sentdm::BillingContact, T.anything)) }
-
-        sig { override.returns(T::Array[Sentdm::ProfileDetail::BillingContact::Variants]) }
-        def self.variants; end
-      end
-
-      # Brand associated with this profile. Null if no brand has been configured yet.
-      # Includes KYC information and TCR registration status.
-      module Brand
-        extend Sentdm::Internal::Type::Union
-
-        Variants = T.type_alias { T.nilable(T.any(Sentdm::BrandWithKYC, T.anything)) }
-
-        sig { override.returns(T::Array[Sentdm::ProfileDetail::Brand::Variants]) }
-        def self.variants; end
-      end
-
-      # Profile setup status: incomplete, processing, pending_review or approved.
-      module Status
-        extend Sentdm::Internal::Type::Enum
-
-        TaggedSymbol = T.type_alias { T.all(Symbol, Sentdm::ProfileDetail::Status) }
-        OrSymbol = T.type_alias { T.any(Symbol, String) }
-
-        INCOMPLETE = T.let(:incomplete, Sentdm::ProfileDetail::Status::TaggedSymbol)
-        PROCESSING = T.let(:processing, Sentdm::ProfileDetail::Status::TaggedSymbol)
-        PENDING_REVIEW = T.let(:pending_review, Sentdm::ProfileDetail::Status::TaggedSymbol)
-        APPROVED = T.let(:approved, Sentdm::ProfileDetail::Status::TaggedSymbol)
-
-        sig { override.returns(T::Array[Sentdm::ProfileDetail::Status::TaggedSymbol]) }
-        def self.values; end
-      end
     end
   end
 end

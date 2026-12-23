@@ -52,7 +52,24 @@ module Sentdm
       # rejects an envelope it does not recognise will break on the next addition rather
       # than ignore it.
       sig { returns(T.nilable(Sentdm::WebhookDelivery::EventData::Variants)) }
-      attr_accessor :event_data
+      attr_reader :event_data
+
+      sig do
+        params(
+          event_data: T.any(
+            Sentdm::MessageEvent::OrHash,
+            Sentdm::InboundMessageEvent::OrHash,
+            Sentdm::TemplateEvent::OrHash,
+            Sentdm::ChannelEvent::OrHash,
+            Sentdm::ContactEvent::OrHash,
+            Sentdm::LinkEvent::OrHash,
+            Sentdm::CallEvent::OrHash,
+            Sentdm::AgentEvent::OrHash
+          )
+        )
+          .void
+      end
+      attr_writer :event_data
 
       sig { returns(T.nilable(String)) }
       attr_reader :event_type
@@ -79,18 +96,15 @@ module Sentdm
           delivery_attempts: Integer,
           delivery_status: String,
           error_message: T.nilable(String),
-          event_data: T.nilable(
-            T.any(
-              Sentdm::MessageEvent::OrHash,
-              Sentdm::InboundMessageEvent::OrHash,
-              Sentdm::TemplateEvent::OrHash,
-              Sentdm::ChannelEvent::OrHash,
-              Sentdm::ContactEvent::OrHash,
-              Sentdm::LinkEvent::OrHash,
-              Sentdm::CallEvent::OrHash,
-              Sentdm::AgentEvent::OrHash,
-              T.anything
-            )
+          event_data: T.any(
+            Sentdm::MessageEvent::OrHash,
+            Sentdm::InboundMessageEvent::OrHash,
+            Sentdm::TemplateEvent::OrHash,
+            Sentdm::ChannelEvent::OrHash,
+            Sentdm::ContactEvent::OrHash,
+            Sentdm::LinkEvent::OrHash,
+            Sentdm::CallEvent::OrHash,
+            Sentdm::AgentEvent::OrHash
           ),
           event_type: String,
           http_status_code: T.nilable(Integer),
@@ -142,7 +156,7 @@ module Sentdm
               delivery_attempts: Integer,
               delivery_status: String,
               error_message: T.nilable(String),
-              event_data: T.nilable(Sentdm::WebhookDelivery::EventData::Variants),
+              event_data: Sentdm::WebhookDelivery::EventData::Variants,
               event_type: String,
               http_status_code: T.nilable(Integer),
               processing_completed_at: T.nilable(Time),
@@ -177,18 +191,15 @@ module Sentdm
 
         Variants =
           T.type_alias do
-            T.nilable(
-              T.any(
-                Sentdm::MessageEvent,
-                Sentdm::InboundMessageEvent,
-                Sentdm::TemplateEvent,
-                Sentdm::ChannelEvent,
-                Sentdm::ContactEvent,
-                Sentdm::LinkEvent,
-                Sentdm::CallEvent,
-                Sentdm::AgentEvent,
-                T.anything
-              )
+            T.any(
+              Sentdm::MessageEvent,
+              Sentdm::InboundMessageEvent,
+              Sentdm::TemplateEvent,
+              Sentdm::ChannelEvent,
+              Sentdm::ContactEvent,
+              Sentdm::LinkEvent,
+              Sentdm::CallEvent,
+              Sentdm::AgentEvent
             )
           end
 

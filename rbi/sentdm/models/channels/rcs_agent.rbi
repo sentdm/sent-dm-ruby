@@ -63,8 +63,11 @@ module Sentdm
         attr_accessor :help_message
 
         # The registered address of the company behind the agent.
-        sig { returns(T.nilable(Sentdm::Channels::RcsAgent::OfficialAddress::Variants)) }
-        attr_accessor :official_address
+        sig { returns(T.nilable(Sentdm::Channels::RcsAddress)) }
+        attr_reader :official_address
+
+        sig { params(official_address: T.nilable(Sentdm::Channels::RcsAddress::OrHash)).void }
+        attr_writer :official_address
 
         sig { returns(T.nilable(String)) }
         attr_accessor :opt_in_process_description
@@ -144,7 +147,7 @@ module Sentdm
             display_name: T.nilable(String),
             entity_type: T.nilable(String),
             help_message: T.nilable(String),
-            official_address: T.nilable(T.any(Sentdm::Channels::RcsAddress::OrHash, T.anything)),
+            official_address: T.nilable(Sentdm::Channels::RcsAddress::OrHash),
             opt_in_process_description: T.nilable(String),
             phone_number: T.nilable(String),
             privacy_policy_url: T.nilable(String),
@@ -233,7 +236,7 @@ module Sentdm
                 display_name: T.nilable(String),
                 entity_type: T.nilable(String),
                 help_message: T.nilable(String),
-                official_address: T.nilable(Sentdm::Channels::RcsAgent::OfficialAddress::Variants),
+                official_address: T.nilable(Sentdm::Channels::RcsAddress),
                 opt_in_process_description: T.nilable(String),
                 phone_number: T.nilable(String),
                 privacy_policy_url: T.nilable(String),
@@ -249,16 +252,6 @@ module Sentdm
             )
         end
         def to_hash; end
-
-        # The registered address of the company behind the agent.
-        module OfficialAddress
-          extend Sentdm::Internal::Type::Union
-
-          Variants = T.type_alias { T.nilable(T.any(Sentdm::Channels::RcsAddress, T.anything)) }
-
-          sig { override.returns(T::Array[Sentdm::Channels::RcsAgent::OfficialAddress::Variants]) }
-          def self.variants; end
-        end
 
         # Where the agent stands, in terms of who is holding it up — PROVISIONING,
         # ACTION_NEEDED, PENDING_REVIEW or ACTIVE.

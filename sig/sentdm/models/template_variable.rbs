@@ -1,101 +1,21 @@
 module Sentdm
   module Models
-    type template_variable = (Sentdm::TemplateVariable::UnionMember0 | Sentdm::TemplateVariable::UnionMember1 | Sentdm::TemplateVariable::UnionMember2)
+    type template_variable = {name: String, props: Sentdm::TemplateVariableProps, type: String, id: Integer}
 
-    module TemplateVariable
-      extend Sentdm::Internal::Type::Union
+    class TemplateVariable < Sentdm::Internal::Type::BaseModel
+      attr_accessor name: String
 
-      type union_member0 = {props: top, type: Sentdm::Models::TemplateVariable::UnionMember0::type_, id: Integer, name: String}
+      attr_accessor props: Sentdm::TemplateVariableProps
 
-      class UnionMember0 < Sentdm::Internal::Type::BaseModel
-        attr_accessor props: top
+      attr_accessor type: String
 
-        attr_accessor type: Sentdm::Models::TemplateVariable::UnionMember0::type_
+      attr_reader id: Integer?
 
-        attr_reader id: Integer?
+      def id=: (Integer) -> Integer
 
-        def id=: (Integer) -> Integer
+      def initialize: (name: String, props: Sentdm::TemplateVariableProps, type: String, ?id: Integer) -> void
 
-        attr_reader name: String?
-
-        def name=: (String) -> String
-
-        def initialize: (props: top, type: Sentdm::Models::TemplateVariable::UnionMember0::type_, ?id: Integer, ?name: String) -> void
-
-        def to_hash: () -> {props: top, type: Sentdm::Models::TemplateVariable::UnionMember0::type_, id: Integer, name: String}
-
-        type type_ = :variable
-
-        module Type
-          extend Sentdm::Internal::Type::Enum
-
-          VARIABLE: :variable
-
-          def self?.values: () -> ::Array[Sentdm::Models::TemplateVariable::UnionMember0::type_]
-        end
-      end
-
-      type union_member1 = {props: top, type: Sentdm::Models::TemplateVariable::UnionMember1::type_, id: Integer, name: String}
-
-      class UnionMember1 < Sentdm::Internal::Type::BaseModel
-        attr_accessor props: top
-
-        attr_accessor type: Sentdm::Models::TemplateVariable::UnionMember1::type_
-
-        attr_reader id: Integer?
-
-        def id=: (Integer) -> Integer
-
-        attr_reader name: String?
-
-        def name=: (String) -> String
-
-        def initialize: (props: top, type: Sentdm::Models::TemplateVariable::UnionMember1::type_, ?id: Integer, ?name: String) -> void
-
-        def to_hash: () -> {props: top, type: Sentdm::Models::TemplateVariable::UnionMember1::type_, id: Integer, name: String}
-
-        type type_ = :link
-
-        module Type
-          extend Sentdm::Internal::Type::Enum
-
-          LINK: :link
-
-          def self?.values: () -> ::Array[Sentdm::Models::TemplateVariable::UnionMember1::type_]
-        end
-      end
-
-      type union_member2 = {props: top, type: Sentdm::Models::TemplateVariable::UnionMember2::type_, id: Integer, name: String}
-
-      class UnionMember2 < Sentdm::Internal::Type::BaseModel
-        attr_accessor props: top
-
-        attr_accessor type: Sentdm::Models::TemplateVariable::UnionMember2::type_
-
-        attr_reader id: Integer?
-
-        def id=: (Integer) -> Integer
-
-        attr_reader name: String?
-
-        def name=: (String) -> String
-
-        def initialize: (props: top, type: Sentdm::Models::TemplateVariable::UnionMember2::type_, ?id: Integer, ?name: String) -> void
-
-        def to_hash: () -> {props: top, type: Sentdm::Models::TemplateVariable::UnionMember2::type_, id: Integer, name: String}
-
-        type type_ = :media
-
-        module Type
-          extend Sentdm::Internal::Type::Enum
-
-          MEDIA: :media
-
-          def self?.values: () -> ::Array[Sentdm::Models::TemplateVariable::UnionMember2::type_]
-        end
-      end
-
-      def self?.variants: () -> ::Array[Sentdm::Models::template_variable]
+      def to_hash: () -> {name: String, props: Sentdm::TemplateVariableProps, type: String, id: Integer}
     end
   end
 end

@@ -18,7 +18,7 @@ module Sentdm
         display_name: String?,
         entity_type: String?,
         help_message: String?,
-        official_address: Sentdm::Models::Channels::RcsAgent::official_address?,
+        official_address: Sentdm::Channels::RcsAddress?,
         opt_in_process_description: String?,
         phone_number: String?,
         privacy_policy_url: String?,
@@ -65,7 +65,7 @@ module Sentdm
 
         attr_accessor help_message: String?
 
-        attr_accessor official_address: Sentdm::Models::Channels::RcsAgent::official_address?
+        attr_accessor official_address: Sentdm::Channels::RcsAddress?
 
         attr_accessor opt_in_process_description: String?
 
@@ -89,7 +89,7 @@ module Sentdm
 
         attr_accessor website_url: String?
 
-        def initialize: (?id: String?, ?agent_use_case: String?, ?brand_color: String?, ?brand_email: String?, ?brand_name: String?, ?brand_phone_number: String?, ?brief_company_description: String?, ?company_ein: String?, ?contact_name_and_title: String?, ?created_at: Time?, ?customer_support_email: String?, ?customer_support_phone_number: String?, ?description: String?, ?display_name: String?, ?entity_type: String?, ?help_message: String?, ?official_address: Sentdm::Models::Channels::RcsAgent::official_address?, ?opt_in_process_description: String?, ?phone_number: String?, ?privacy_policy_url: String?, ?reason: String?, ?reason_code: String?, ?sample_messages: ::Array[String]?, ?start_message: String?, ?status: Sentdm::Models::Channels::RcsAgent::status?, ?stop_message: String?, ?terms_and_conditions_url: String?, ?website_url: String?) -> void
+        def initialize: (?id: String?, ?agent_use_case: String?, ?brand_color: String?, ?brand_email: String?, ?brand_name: String?, ?brand_phone_number: String?, ?brief_company_description: String?, ?company_ein: String?, ?contact_name_and_title: String?, ?created_at: Time?, ?customer_support_email: String?, ?customer_support_phone_number: String?, ?description: String?, ?display_name: String?, ?entity_type: String?, ?help_message: String?, ?official_address: Sentdm::Channels::RcsAddress?, ?opt_in_process_description: String?, ?phone_number: String?, ?privacy_policy_url: String?, ?reason: String?, ?reason_code: String?, ?sample_messages: ::Array[String]?, ?start_message: String?, ?status: Sentdm::Models::Channels::RcsAgent::status?, ?stop_message: String?, ?terms_and_conditions_url: String?, ?website_url: String?) -> void
 
         def to_hash: () -> {
           id: String?,
@@ -108,7 +108,7 @@ module Sentdm
           display_name: String?,
           entity_type: String?,
           help_message: String?,
-          official_address: Sentdm::Models::Channels::RcsAgent::official_address?,
+          official_address: Sentdm::Channels::RcsAddress?,
           opt_in_process_description: String?,
           phone_number: String?,
           privacy_policy_url: String?,
@@ -121,14 +121,6 @@ module Sentdm
           terms_and_conditions_url: String?,
           website_url: String?
         }
-
-        type official_address = (Sentdm::Channels::RcsAddress | top)?
-
-        module OfficialAddress
-          extend Sentdm::Internal::Type::Union
-
-          def self?.variants: () -> ::Array[Sentdm::Models::Channels::RcsAgent::official_address]
-        end
 
         type status = (:PROVISIONING | :ACTION_NEEDED | :PENDING_REVIEW | :ACTIVE)
 

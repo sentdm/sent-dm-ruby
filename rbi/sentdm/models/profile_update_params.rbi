@@ -31,10 +31,14 @@ module Sentdm
       sig { returns(T.nilable(T::Boolean)) }
       attr_accessor :allow_template_sharing
 
-      # Required when switching to profile or profile_and_organization. Validated but
-      # never saved. A request with only this field returns 400, including in sandbox.
-      sig { returns(T.nilable(T.any(Sentdm::BillingContactInfo, T.anything))) }
-      attr_accessor :billing_contact
+      # Legacy contact validated on explicit profile billing selections at creation and
+      # on switches to profile billing. Supplying a contact does not update invoice
+      # delivery.
+      sig { returns(T.nilable(Sentdm::BillingContactInfo)) }
+      attr_reader :billing_contact
+
+      sig { params(billing_contact: T.nilable(Sentdm::BillingContactInfo::OrHash)).void }
+      attr_writer :billing_contact
 
       # Billing model: profile, organization, or profile_and_organization (optional).
       # Switching to either profile billing model requires billing_contact.
@@ -44,15 +48,15 @@ module Sentdm
       # - "profile": the profile is billed independently.
       # - "profile_and_organization": the profile is billed first with the organization
       #   as fallback.
-      sig { returns(T.nilable(Sentdm::ProfileUpdateParams::BillingModel::OrSymbol)) }
+      sig { returns(T.nilable(String)) }
       attr_accessor :billing_model
 
-      # Brand and KYC information for this profile (optional). When provided, creates or
-      # updates the brand associated with this profile. Cannot be set when
-      # inherit_tcr_brand is true. Once a brand has been submitted to TCR it cannot be
-      # modified.
-      sig { returns(T.nilable(T.any(Sentdm::BrandsBrandData, T.anything))) }
-      attr_accessor :brand
+      # Brand and KYC data grouped into contact, business, and compliance sections
+      sig { returns(T.nilable(Sentdm::BrandsBrandData)) }
+      attr_reader :brand
+
+      sig { params(brand: T.nilable(Sentdm::BrandsBrandData::OrHash)).void }
+      attr_writer :brand
 
       # Profile description (optional)
       sig { returns(T.nilable(String)) }
@@ -82,8 +86,11 @@ module Sentdm
 
       # Deprecated. Omit this field. No card is registered or forwarded to a payment
       # processor.
-      sig { returns(T.nilable(T.any(Sentdm::PaymentDetails, T.anything))) }
-      attr_accessor :payment_details
+      sig { returns(T.nilable(Sentdm::PaymentDetails)) }
+      attr_reader :payment_details
+
+      sig { params(payment_details: T.nilable(Sentdm::PaymentDetails::OrHash)).void }
+      attr_writer :payment_details
 
       # Set to true to simulate this change. Validation can read live data. Rate limits
       # and replay handling still apply.
@@ -139,9 +146,9 @@ module Sentdm
           allow_contact_sharing: T.nilable(T::Boolean),
           allow_number_change_during_onboarding: T.nilable(T::Boolean),
           allow_template_sharing: T.nilable(T::Boolean),
-          billing_contact: T.nilable(T.any(Sentdm::BillingContactInfo::OrHash, T.anything)),
-          billing_model: T.nilable(Sentdm::ProfileUpdateParams::BillingModel::OrSymbol),
-          brand: T.nilable(T.any(Sentdm::BrandsBrandData::OrHash, T.anything)),
+          billing_contact: T.nilable(Sentdm::BillingContactInfo::OrHash),
+          billing_model: T.nilable(String),
+          brand: T.nilable(Sentdm::BrandsBrandData::OrHash),
           description: T.nilable(String),
           icon: T.nilable(String),
           inherit_contacts: T.nilable(T::Boolean),
@@ -149,7 +156,7 @@ module Sentdm
           inherit_tcr_campaign: T.nilable(T::Boolean),
           inherit_templates: T.nilable(T::Boolean),
           name: T.nilable(String),
-          payment_details: T.nilable(T.any(Sentdm::PaymentDetails::OrHash, T.anything)),
+          payment_details: T.nilable(Sentdm::PaymentDetails::OrHash),
           sandbox: T::Boolean,
           sending_phone_number: T.nilable(String),
           sending_phone_number_profile_id: T.nilable(String),
@@ -178,8 +185,9 @@ module Sentdm
         # Whether number changes are allowed during onboarding (optional)
       allow_number_change_during_onboarding: nil,
         allow_template_sharing: nil,
-        # Required when switching to profile or profile_and_organization. Validated but
-      # never saved. A request with only this field returns 400, including in sandbox.
+        # Legacy contact validated on explicit profile billing selections at creation and
+      # on switches to profile billing. Supplying a contact does not update invoice
+      # delivery.
       billing_contact: nil,
         # Billing model: profile, organization, or profile_and_organization (optional).
       # Switching to either profile billing model requires billing_contact.
@@ -190,10 +198,7 @@ module Sentdm
       # - "profile_and_organization": the profile is billed first with the organization
       #   as fallback.
       billing_model: nil,
-        # Brand and KYC information for this profile (optional). When provided, creates or
-      # updates the brand associated with this profile. Cannot be set when
-      # inherit_tcr_brand is true. Once a brand has been submitted to TCR it cannot be
-      # modified.
+        # Brand and KYC data grouped into contact, business, and compliance sections
       brand: nil,
         # Profile description (optional)
       description: nil,
@@ -244,9 +249,9 @@ module Sentdm
               allow_contact_sharing: T.nilable(T::Boolean),
               allow_number_change_during_onboarding: T.nilable(T::Boolean),
               allow_template_sharing: T.nilable(T::Boolean),
-              billing_contact: T.nilable(T.any(Sentdm::BillingContactInfo, T.anything)),
-              billing_model: T.nilable(Sentdm::ProfileUpdateParams::BillingModel::OrSymbol),
-              brand: T.nilable(T.any(Sentdm::BrandsBrandData, T.anything)),
+              billing_contact: T.nilable(Sentdm::BillingContactInfo),
+              billing_model: T.nilable(String),
+              brand: T.nilable(Sentdm::BrandsBrandData),
               description: T.nilable(String),
               icon: T.nilable(String),
               inherit_contacts: T.nilable(T::Boolean),
@@ -254,7 +259,7 @@ module Sentdm
               inherit_tcr_campaign: T.nilable(T::Boolean),
               inherit_templates: T.nilable(T::Boolean),
               name: T.nilable(String),
-              payment_details: T.nilable(T.any(Sentdm::PaymentDetails, T.anything)),
+              payment_details: T.nilable(Sentdm::PaymentDetails),
               sandbox: T::Boolean,
               sending_phone_number: T.nilable(String),
               sending_phone_number_profile_id: T.nilable(String),
@@ -268,64 +273,6 @@ module Sentdm
           )
       end
       def to_hash; end
-
-      # Required when switching to profile or profile_and_organization. Validated but
-      # never saved. A request with only this field returns 400, including in sandbox.
-      module BillingContact
-        extend Sentdm::Internal::Type::Union
-
-        Variants = T.type_alias { T.nilable(T.any(Sentdm::BillingContactInfo, T.anything)) }
-
-        sig { override.returns(T::Array[Sentdm::ProfileUpdateParams::BillingContact::Variants]) }
-        def self.variants; end
-      end
-
-      # Billing model: profile, organization, or profile_and_organization (optional).
-      # Switching to either profile billing model requires billing_contact.
-      #
-      # - "organization": the organization's billing details are used; no profile-level
-      #   billing info needed.
-      # - "profile": the profile is billed independently.
-      # - "profile_and_organization": the profile is billed first with the organization
-      #   as fallback.
-      module BillingModel
-        extend Sentdm::Internal::Type::Enum
-
-        TaggedSymbol = T.type_alias { T.all(Symbol, Sentdm::ProfileUpdateParams::BillingModel) }
-        OrSymbol = T.type_alias { T.any(Symbol, String) }
-
-        PROFILE = T.let(:profile, Sentdm::ProfileUpdateParams::BillingModel::TaggedSymbol)
-        ORGANIZATION = T.let(:organization, Sentdm::ProfileUpdateParams::BillingModel::TaggedSymbol)
-        PROFILE_AND_ORGANIZATION =
-          T.let(:profile_and_organization, Sentdm::ProfileUpdateParams::BillingModel::TaggedSymbol)
-
-        sig { override.returns(T::Array[Sentdm::ProfileUpdateParams::BillingModel::TaggedSymbol]) }
-        def self.values; end
-      end
-
-      # Brand and KYC information for this profile (optional). When provided, creates or
-      # updates the brand associated with this profile. Cannot be set when
-      # inherit_tcr_brand is true. Once a brand has been submitted to TCR it cannot be
-      # modified.
-      module Brand
-        extend Sentdm::Internal::Type::Union
-
-        Variants = T.type_alias { T.nilable(T.any(Sentdm::BrandsBrandData, T.anything)) }
-
-        sig { override.returns(T::Array[Sentdm::ProfileUpdateParams::Brand::Variants]) }
-        def self.variants; end
-      end
-
-      # Deprecated. Omit this field. No card is registered or forwarded to a payment
-      # processor.
-      module PaymentDetails
-        extend Sentdm::Internal::Type::Union
-
-        Variants = T.type_alias { T.nilable(T.any(Sentdm::PaymentDetails, T.anything)) }
-
-        sig { override.returns(T::Array[Sentdm::ProfileUpdateParams::PaymentDetails::Variants]) }
-        def self.variants; end
-      end
     end
   end
 end

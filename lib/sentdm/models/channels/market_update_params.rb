@@ -10,8 +10,8 @@ module Sentdm
 
         # @!attribute channel
         #
-        #   @return [Symbol, Sentdm::Models::Channels::MarketUpdateParams::Channel]
-        required :channel, enum: -> { Sentdm::Channels::MarketUpdateParams::Channel }
+        #   @return [String]
+        required :channel, String
 
         # @!attribute country
         #
@@ -20,8 +20,8 @@ module Sentdm
 
         # @!attribute type
         #
-        #   @return [Symbol, Sentdm::Models::Channels::MarketUpdateParams::Type]
-        required :type, enum: -> { Sentdm::Channels::MarketUpdateParams::Type }
+        #   @return [String]
+        required :type, String
 
         # @!attribute compliance
         #   The compliance values a market registers with. `brand` and `campaign` apply to
@@ -50,11 +50,11 @@ module Sentdm
         #   Some parameter documentations has been truncated, see
         #   {Sentdm::Models::Channels::MarketUpdateParams} for more details.
         #
-        #   @param channel [Symbol, Sentdm::Models::Channels::MarketUpdateParams::Channel]
+        #   @param channel [String]
         #
         #   @param country [String]
         #
-        #   @param type [Symbol, Sentdm::Models::Channels::MarketUpdateParams::Type]
+        #   @param type [String]
         #
         #   @param compliance [Sentdm::Models::Channels::MarketCompliance] The compliance values a market registers with. `brand` and `campaign` apply to U
         #
@@ -65,30 +65,6 @@ module Sentdm
         #   @param x_profile_id [String]
         #
         #   @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}]
-
-        module Type
-          extend Sentdm::Internal::Type::Enum
-
-          LOCAL = :LOCAL
-          TOLL_FREE = :TOLL_FREE
-          SHORT_CODE = :SHORT_CODE
-          ALPHANUMERIC = :ALPHANUMERIC
-          TEN_DLC = :TEN_DLC
-          MOBILE = :MOBILE
-          TYPE_10_DLC = :"10DLC"
-
-          # @!method self.values
-          #   @return [Array<Symbol>]
-        end
-
-        module Channel
-          extend Sentdm::Internal::Type::Enum
-
-          SMS = :sms
-
-          # @!method self.values
-          #   @return [Array<Symbol>]
-        end
       end
     end
   end

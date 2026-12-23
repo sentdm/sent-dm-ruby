@@ -6,16 +6,16 @@ module Sentdm
       # @see Sentdm::Resources::Profiles::Campaigns#create
       class APIResponseOfBrandCampaign < Sentdm::Internal::Type::BaseModel
         # @!attribute data
-        #   The response data (null if error)
+        #   A 10DLC campaign registered for a brand.
         #
-        #   @return [Sentdm::Models::Profiles::BrandCampaign, Object, nil]
-        optional :data, union: -> { Sentdm::Profiles::APIResponseOfBrandCampaign::Data }, nil?: true
+        #   @return [Sentdm::Models::Profiles::BrandCampaign, nil]
+        optional :data, -> { Sentdm::Profiles::BrandCampaign }, nil?: true
 
         # @!attribute error
-        #   Error details. Omitted on success.
+        #   Error information
         #
-        #   @return [Sentdm::Models::ErrorDetail, Object, nil]
-        optional :error, union: -> { Sentdm::Profiles::APIResponseOfBrandCampaign::Error }, nil?: true
+        #   @return [Sentdm::Models::ErrorDetail, nil]
+        optional :error, -> { Sentdm::ErrorDetail }, nil?: true
 
         # @!attribute meta
         #   Request and response metadata
@@ -32,43 +32,13 @@ module Sentdm
         # @!method initialize(data: nil, error: nil, meta: nil, success: nil)
         #   Standard API response envelope for all v3 endpoints
         #
-        #   @param data [Sentdm::Models::Profiles::BrandCampaign, Object, nil] The response data (null if error)
+        #   @param data [Sentdm::Models::Profiles::BrandCampaign, nil] A 10DLC campaign registered for a brand.
         #
-        #   @param error [Sentdm::Models::ErrorDetail, Object, nil] Error details. Omitted on success.
+        #   @param error [Sentdm::Models::ErrorDetail, nil] Error information
         #
         #   @param meta [Sentdm::Models::APIMeta] Request and response metadata
         #
         #   @param success [Boolean] Indicates whether the request was successful
-
-        # The response data (null if error)
-        #
-        # @see Sentdm::Models::Profiles::APIResponseOfBrandCampaign#data
-        module Data
-          extend Sentdm::Internal::Type::Union
-
-          # A 10DLC campaign registered for a brand.
-          variant -> { Sentdm::Profiles::BrandCampaign }
-
-          variant Sentdm::Internal::Type::Unknown
-
-          # @!method self.variants
-          #   @return [Array(Sentdm::Models::Profiles::BrandCampaign, Object)]
-        end
-
-        # Error details. Omitted on success.
-        #
-        # @see Sentdm::Models::Profiles::APIResponseOfBrandCampaign#error
-        module Error
-          extend Sentdm::Internal::Type::Union
-
-          # Error information
-          variant -> { Sentdm::ErrorDetail }
-
-          variant Sentdm::Internal::Type::Unknown
-
-          # @!method self.variants
-          #   @return [Array(Sentdm::Models::ErrorDetail, Object)]
-        end
       end
     end
   end

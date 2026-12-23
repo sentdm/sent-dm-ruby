@@ -9,13 +9,13 @@ module Sentdm
 
         OrHash = T.type_alias { T.any(Sentdm::Channels::MarketUpdateParams, Sentdm::Internal::AnyHash) }
 
-        sig { returns(Sentdm::Channels::MarketUpdateParams::Channel::OrSymbol) }
+        sig { returns(String) }
         attr_accessor :channel
 
         sig { returns(String) }
         attr_accessor :country
 
-        sig { returns(Sentdm::Channels::MarketUpdateParams::Type::OrSymbol) }
+        sig { returns(String) }
         attr_accessor :type
 
         # The compliance values a market registers with. `brand` and `campaign` apply to
@@ -47,9 +47,9 @@ module Sentdm
 
         sig do
           params(
-            channel: Sentdm::Channels::MarketUpdateParams::Channel::OrSymbol,
+            channel: String,
             country: String,
-            type: Sentdm::Channels::MarketUpdateParams::Type::OrSymbol,
+            type: String,
             compliance: Sentdm::Channels::MarketCompliance::OrHash,
             sandbox: T::Boolean,
             idempotency_key: String,
@@ -76,9 +76,9 @@ module Sentdm
           override
             .returns(
               {
-                channel: Sentdm::Channels::MarketUpdateParams::Channel::OrSymbol,
+                channel: String,
                 country: String,
-                type: Sentdm::Channels::MarketUpdateParams::Type::OrSymbol,
+                type: String,
                 compliance: Sentdm::Channels::MarketCompliance,
                 sandbox: T::Boolean,
                 idempotency_key: String,
@@ -88,36 +88,6 @@ module Sentdm
             )
         end
         def to_hash; end
-
-        module Type
-          extend Sentdm::Internal::Type::Enum
-
-          TaggedSymbol = T.type_alias { T.all(Symbol, Sentdm::Channels::MarketUpdateParams::Type) }
-          OrSymbol = T.type_alias { T.any(Symbol, String) }
-
-          LOCAL = T.let(:LOCAL, Sentdm::Channels::MarketUpdateParams::Type::TaggedSymbol)
-          TOLL_FREE = T.let(:TOLL_FREE, Sentdm::Channels::MarketUpdateParams::Type::TaggedSymbol)
-          SHORT_CODE = T.let(:SHORT_CODE, Sentdm::Channels::MarketUpdateParams::Type::TaggedSymbol)
-          ALPHANUMERIC = T.let(:ALPHANUMERIC, Sentdm::Channels::MarketUpdateParams::Type::TaggedSymbol)
-          TEN_DLC = T.let(:TEN_DLC, Sentdm::Channels::MarketUpdateParams::Type::TaggedSymbol)
-          MOBILE = T.let(:MOBILE, Sentdm::Channels::MarketUpdateParams::Type::TaggedSymbol)
-          TYPE_10_DLC = T.let(:"10DLC", Sentdm::Channels::MarketUpdateParams::Type::TaggedSymbol)
-
-          sig { override.returns(T::Array[Sentdm::Channels::MarketUpdateParams::Type::TaggedSymbol]) }
-          def self.values; end
-        end
-
-        module Channel
-          extend Sentdm::Internal::Type::Enum
-
-          TaggedSymbol = T.type_alias { T.all(Symbol, Sentdm::Channels::MarketUpdateParams::Channel) }
-          OrSymbol = T.type_alias { T.any(Symbol, String) }
-
-          SMS = T.let(:sms, Sentdm::Channels::MarketUpdateParams::Channel::TaggedSymbol)
-
-          sig { override.returns(T::Array[Sentdm::Channels::MarketUpdateParams::Channel::TaggedSymbol]) }
-          def self.values; end
-        end
       end
     end
   end

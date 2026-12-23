@@ -1,16 +1,11 @@
 module Sentdm
   module Models
-    type api_response_of_contact_message_summary = {
-      data: Sentdm::Models::APIResponseOfContactMessageSummary::data?,
-      error: Sentdm::Models::APIResponseOfContactMessageSummary::error?,
-      meta: Sentdm::APIMeta,
-      success: bool
-    }
+    type api_response_of_contact_message_summary = {data: Sentdm::ContactMessageSummary?, error: Sentdm::ErrorDetail?, meta: Sentdm::APIMeta, success: bool}
 
     class APIResponseOfContactMessageSummary < Sentdm::Internal::Type::BaseModel
-      attr_accessor data: Sentdm::Models::APIResponseOfContactMessageSummary::data?
+      attr_accessor data: Sentdm::ContactMessageSummary?
 
-      attr_accessor error: Sentdm::Models::APIResponseOfContactMessageSummary::error?
+      attr_accessor error: Sentdm::ErrorDetail?
 
       attr_reader meta: Sentdm::APIMeta?
 
@@ -20,30 +15,9 @@ module Sentdm
 
       def success=: (bool) -> bool
 
-      def initialize: (?data: Sentdm::Models::APIResponseOfContactMessageSummary::data?, ?error: Sentdm::Models::APIResponseOfContactMessageSummary::error?, ?meta: Sentdm::APIMeta, ?success: bool) -> void
+      def initialize: (?data: Sentdm::ContactMessageSummary?, ?error: Sentdm::ErrorDetail?, ?meta: Sentdm::APIMeta, ?success: bool) -> void
 
-      def to_hash: () -> {
-        data: Sentdm::Models::APIResponseOfContactMessageSummary::data?,
-        error: Sentdm::Models::APIResponseOfContactMessageSummary::error?,
-        meta: Sentdm::APIMeta,
-        success: bool
-      }
-
-      type data = (Sentdm::ContactMessageSummary | top)?
-
-      module Data
-        extend Sentdm::Internal::Type::Union
-
-        def self?.variants: () -> ::Array[Sentdm::Models::APIResponseOfContactMessageSummary::data]
-      end
-
-      type error = (Sentdm::ErrorDetail | top)?
-
-      module Error
-        extend Sentdm::Internal::Type::Union
-
-        def self?.variants: () -> ::Array[Sentdm::Models::APIResponseOfContactMessageSummary::error]
-      end
+      def to_hash: () -> {data: Sentdm::ContactMessageSummary?, error: Sentdm::ErrorDetail?, meta: Sentdm::APIMeta, success: bool}
     end
   end
 end

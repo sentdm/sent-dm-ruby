@@ -244,9 +244,9 @@ module Sentdm
       #
       # @param agent_template_id [String, nil] Body param: One of the organization's agent templates (GET /v3/agents/templates
       #
-      # @param billing [Sentdm::Models::SenderProfileBillingRequest, Object, nil] Body param: Who pays for what this profile sends.
+      # @param billing [Sentdm::Models::SenderProfileBillingRequest, nil] Body param: Who pays for what a sender profile sends.
       #
-      # @param channels [Sentdm::Models::SenderProfileChannels, Object, nil] Body param: The channels the profile sends on. Each is independently the profile
+      # @param channels [Sentdm::Models::SenderProfileChannels, nil] Body param: The channels the profile sends on. Each is independently the profile
       #
       # @param compliance [Sentdm::Models::Channels::MarketCompliance] Body param: The compliance values a market registers with. `brand` and `campaign
       #
@@ -254,7 +254,7 @@ module Sentdm
       #
       # @param name [String] Body param: Display name for the profile. Required.
       #
-      # @param notifications [Symbol, Sentdm::Models::SenderProfileCreateParams::Notifications, nil] Body param: Who is notified about this profile's events: ORGANIZATION, SENDER_PR
+      # @param notifications [String, nil] Body param: Who is notified about this profile's events: ORGANIZATION, SENDER_PR
       #
       # @param sandbox [Boolean] Body param: Set to true to simulate this change. Validation can read live data.
       #
@@ -351,11 +351,19 @@ module Sentdm
       # Returns the profile as `GET /v3/sender-profiles/{id}` would, so the result of
       # the change needs no second call to see.
       #
-      # @overload update(id, body:, idempotency_key: nil, request_options: {})
+      # @overload update(id, description: nil, name: nil, notifications: nil, sandbox: nil, short_name: nil, idempotency_key: nil, request_options: {})
       #
       # @param id [String] Path param
       #
-      # @param body [Sentdm::Models::SenderProfileUpdateParams::Body] Body param: Changes a sender profile's own attributes.
+      # @param description [String, nil] Body param
+      #
+      # @param name [String] Body param
+      #
+      # @param notifications [String, nil] Body param: Who is notified about this profile's events: ORGANIZATION, SENDER_PR
+      #
+      # @param sandbox [Boolean] Body param: Set to true to simulate this change. Validation can read live data.
+      #
+      # @param short_name [String, nil] Body param
       #
       # @param idempotency_key [String] Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
       #
@@ -364,13 +372,14 @@ module Sentdm
       # @return [Sentdm::Models::APIResponseOfSenderProfile]
       #
       # @see Sentdm::Models::SenderProfileUpdateParams
-      def update(id, params)
+      def update(id, params = {})
         parsed, options = Sentdm::SenderProfileUpdateParams.dump_request(params)
+        header_params = {idempotency_key: "idempotency-key"}
         @client.request(
           method: :patch,
           path: ["v3/sender-profiles/%1$s", id],
-          headers: parsed.except(:body).transform_keys(idempotency_key: "idempotency-key"),
-          body: parsed[:body],
+          headers: parsed.slice(*header_params.keys).transform_keys(header_params),
+          body: parsed.except(*header_params.keys),
           model: Sentdm::APIResponseOfSenderProfile,
           options: options
         )

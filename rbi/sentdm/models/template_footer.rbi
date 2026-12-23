@@ -14,19 +14,7 @@ module Sentdm
       attr_accessor :type
 
       # Omit or pass an empty list. Footers do not support variables.
-      sig do
-        returns(
-          T.nilable(
-            T::Array[
-              T.any(
-                Sentdm::TemplateVariable::UnionMember0,
-                Sentdm::TemplateVariable::UnionMember1,
-                Sentdm::TemplateVariable::UnionMember2
-              )
-            ]
-          )
-        )
-      end
+      sig { returns(T.nilable(T::Array[Sentdm::TemplateVariable])) }
       attr_accessor :variables
 
       # Footer section of a message template
@@ -34,15 +22,7 @@ module Sentdm
         params(
           template: String,
           type: T.nilable(String),
-          variables: T.nilable(
-            T::Array[
-              T.any(
-                Sentdm::TemplateVariable::UnionMember0::OrHash,
-                Sentdm::TemplateVariable::UnionMember1::OrHash,
-                Sentdm::TemplateVariable::UnionMember2::OrHash
-              )
-            ]
-          )
+          variables: T.nilable(T::Array[Sentdm::TemplateVariable::OrHash])
         )
           .returns(T.attached_class)
       end
@@ -58,19 +38,7 @@ module Sentdm
       sig do
         override
           .returns(
-            {
-              template: String,
-              type: T.nilable(String),
-              variables: T.nilable(
-                T::Array[
-                  T.any(
-                    Sentdm::TemplateVariable::UnionMember0,
-                    Sentdm::TemplateVariable::UnionMember1,
-                    Sentdm::TemplateVariable::UnionMember2
-                  )
-                ]
-              )
-            }
+            {template: String, type: T.nilable(String), variables: T.nilable(T::Array[Sentdm::TemplateVariable])}
           )
       end
       def to_hash; end

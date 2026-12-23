@@ -19,10 +19,10 @@ module Sentdm
       optional :field, String
 
       # @!attribute payload
-      #   The event-specific body.
+      #   Template review, category change, quality change or deletion.
       #
-      #   @return [Sentdm::Models::TemplateEventPayload, Object, nil]
-      optional :payload, union: -> { Sentdm::TemplateEvent::Payload }, nil?: true
+      #   @return [Sentdm::Models::TemplateEventPayload, nil]
+      optional :payload, -> { Sentdm::TemplateEventPayload }, nil?: true
 
       # @!attribute request_id
       #   Groups every delivery that came from one action, so a subscriber can batch
@@ -51,26 +51,11 @@ module Sentdm
       #
       #   @param field [String] The event family, for example message, templates or contact. Route on
       #
-      #   @param payload [Sentdm::Models::TemplateEventPayload, Object, nil] The event-specific body.
+      #   @param payload [Sentdm::Models::TemplateEventPayload, nil] Template review, category change, quality change or deletion.
       #
       #   @param request_id [String, nil] Groups every delivery that came from one action, so a subscriber can batch witho
       #
       #   @param timestamp [String] When Sent emitted the event, in UTC (yyyy-MM-ddTHH:mm:ssZ). This is the emission
-
-      # The event-specific body.
-      #
-      # @see Sentdm::Models::TemplateEvent#payload
-      module Payload
-        extend Sentdm::Internal::Type::Union
-
-        # Template review, category change, quality change or deletion.
-        variant -> { Sentdm::TemplateEventPayload }
-
-        variant Sentdm::Internal::Type::Unknown
-
-        # @!method self.variants
-        #   @return [Array(Sentdm::Models::TemplateEventPayload, Object)]
-      end
     end
   end
 end

@@ -14,8 +14,8 @@ class Sentdm::Test::Resources::Voice::AgentsTest < Sentdm::Test::ResourceTest
 
     assert_pattern do
       response => {
-        data: Sentdm::Voice::APIResponseOfVoiceAgent::Data | nil,
-        error: Sentdm::Voice::APIResponseOfVoiceAgent::Error | nil,
+        data: Sentdm::Voice::VoiceAgent | nil,
+        error: Sentdm::ErrorDetail | nil,
         meta: Sentdm::APIMeta | nil,
         success: Sentdm::Internal::Type::Boolean | nil
       }
@@ -33,8 +33,8 @@ class Sentdm::Test::Resources::Voice::AgentsTest < Sentdm::Test::ResourceTest
 
     assert_pattern do
       response => {
-        data: Sentdm::Voice::APIResponseOfVoiceAgent::Data | nil,
-        error: Sentdm::Voice::APIResponseOfVoiceAgent::Error | nil,
+        data: Sentdm::Voice::VoiceAgent | nil,
+        error: Sentdm::ErrorDetail | nil,
         meta: Sentdm::APIMeta | nil,
         success: Sentdm::Internal::Type::Boolean | nil
       }
@@ -52,8 +52,8 @@ class Sentdm::Test::Resources::Voice::AgentsTest < Sentdm::Test::ResourceTest
 
     assert_pattern do
       response => {
-        data: Sentdm::Voice::APIResponseOfVoiceAgent::Data | nil,
-        error: Sentdm::Voice::APIResponseOfVoiceAgent::Error | nil,
+        data: Sentdm::Voice::VoiceAgent | nil,
+        error: Sentdm::ErrorDetail | nil,
         meta: Sentdm::APIMeta | nil,
         success: Sentdm::Internal::Type::Boolean | nil
       }
@@ -79,15 +79,15 @@ class Sentdm::Test::Resources::Voice::AgentsTest < Sentdm::Test::ResourceTest
     assert_pattern do
       row => {
         id: String | nil,
-        audio: Sentdm::Voice::VoiceAgent::Audio | nil,
+        audio: Sentdm::Voice::VoiceAgentAudio | nil,
         created_at: Time | nil,
-        fallback: Sentdm::Voice::VoiceAgent::Fallback | nil,
+        fallback: Sentdm::Voice::VoiceAgentParty | nil,
         greeting: String | nil,
         limits: Sentdm::Voice::VoiceAgentLimits | nil,
         name: String | nil,
         session_type: String | nil,
         signing_secret: String | nil,
-        speech: Sentdm::Voice::VoiceAgent::Speech | nil,
+        speech: Sentdm::Voice::VoiceAgentSpeech | nil,
         tools: ^(Sentdm::Internal::Type::ArrayOf[String]) | nil,
         transcripts: Sentdm::Voice::VoiceAgentTranscripts | nil,
         transfer_targets: ^(Sentdm::Internal::Type::ArrayOf[Sentdm::Voice::VoiceAgentParty]) | nil,
@@ -118,8 +118,8 @@ class Sentdm::Test::Resources::Voice::AgentsTest < Sentdm::Test::ResourceTest
 
     assert_pattern do
       response => {
-        data: Sentdm::Voice::APIResponseOfVoiceAgentSecret::Data | nil,
-        error: Sentdm::Voice::APIResponseOfVoiceAgentSecret::Error | nil,
+        data: Sentdm::Voice::VoiceAgentSecret | nil,
+        error: Sentdm::ErrorDetail | nil,
         meta: Sentdm::APIMeta | nil,
         success: Sentdm::Internal::Type::Boolean | nil
       }

@@ -1,16 +1,11 @@
 module Sentdm
   module Models
-    type api_response_webhook = {
-      data: Sentdm::Models::APIResponseWebhook::data?,
-      error: Sentdm::Models::APIResponseWebhook::error?,
-      meta: Sentdm::APIMeta,
-      success: bool
-    }
+    type api_response_webhook = {data: Sentdm::WebhookResponse?, error: Sentdm::ErrorDetail?, meta: Sentdm::APIMeta, success: bool}
 
     class APIResponseWebhook < Sentdm::Internal::Type::BaseModel
-      attr_accessor data: Sentdm::Models::APIResponseWebhook::data?
+      attr_accessor data: Sentdm::WebhookResponse?
 
-      attr_accessor error: Sentdm::Models::APIResponseWebhook::error?
+      attr_accessor error: Sentdm::ErrorDetail?
 
       attr_reader meta: Sentdm::APIMeta?
 
@@ -20,30 +15,9 @@ module Sentdm
 
       def success=: (bool) -> bool
 
-      def initialize: (?data: Sentdm::Models::APIResponseWebhook::data?, ?error: Sentdm::Models::APIResponseWebhook::error?, ?meta: Sentdm::APIMeta, ?success: bool) -> void
+      def initialize: (?data: Sentdm::WebhookResponse?, ?error: Sentdm::ErrorDetail?, ?meta: Sentdm::APIMeta, ?success: bool) -> void
 
-      def to_hash: () -> {
-        data: Sentdm::Models::APIResponseWebhook::data?,
-        error: Sentdm::Models::APIResponseWebhook::error?,
-        meta: Sentdm::APIMeta,
-        success: bool
-      }
-
-      type data = (Sentdm::WebhookResponse | top)?
-
-      module Data
-        extend Sentdm::Internal::Type::Union
-
-        def self?.variants: () -> ::Array[Sentdm::Models::APIResponseWebhook::data]
-      end
-
-      type error = (Sentdm::ErrorDetail | top)?
-
-      module Error
-        extend Sentdm::Internal::Type::Union
-
-        def self?.variants: () -> ::Array[Sentdm::Models::APIResponseWebhook::error]
-      end
+      def to_hash: () -> {data: Sentdm::WebhookResponse?, error: Sentdm::ErrorDetail?, meta: Sentdm::APIMeta, success: bool}
     end
   end
 end

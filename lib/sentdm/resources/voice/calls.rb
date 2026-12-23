@@ -109,11 +109,11 @@ module Sentdm
         #
         # @param agent_id [String, nil] Query param: Optional filter on the voice agent that answered the call, such as
         #
-        # @param direction [Symbol, Sentdm::Models::Voice::CallListParams::Direction] Query param: Optional direction filter: outbound for calls placed from your app,
+        # @param direction [String] Query param: Optional direction filter: outbound for calls placed from your app,
         #
         # @param from [Time, nil] Query param: Only calls started at or after this time (ISO 8601)
         #
-        # @param mode [Symbol, Sentdm::Models::Voice::CallListParams::Mode] Query param: Optional mode filter: inapp for calls routed by your number's callb
+        # @param mode [String] Query param: Optional mode filter: inapp for calls routed by your number's callb
         #
         # @param number [String, nil] Query param: Optional filter on the number that owns the call, one of your voice
         #
@@ -121,7 +121,7 @@ module Sentdm
         #
         # @param page_size [Integer] Query param: Number of items per page
         #
-        # @param status [Symbol, Sentdm::Models::Voice::CallListParams::Status] Query param: Optional status filter: initiated, ringing, answered, completed, fa
+        # @param status [String] Query param: Optional status filter: initiated, ringing, answered, completed, fa
         #
         # @param to [Time, nil] Query param: Only calls started at or before this time (ISO 8601)
         #
@@ -230,7 +230,7 @@ module Sentdm
         #
         # @param id [String] Path param: The call id from the route, as carried by call webhooks and the call
         #
-        # @param action [Symbol, Sentdm::Models::Voice::CallRecordParams::Action] Body param: start or stop, trimmed and matched ignoring case.
+        # @param action [String] Body param: start or stop, trimmed and matched ignoring case.
         #
         # @param sandbox [Boolean] Body param: Set to true to simulate this change. Validation can read live data.
         #

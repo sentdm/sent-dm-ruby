@@ -8,7 +8,7 @@ module Sentdm
 
         # Your answer as Sent read it, with numbers in E.164 and a missing caller id
         # filled in. Set only when the outcome is ok.
-        sig { returns(T.nilable(Sentdm::Channels::VoiceCallbackTest::Answer::Variants)) }
+        sig { returns(T.nilable(T.anything)) }
         attr_accessor :answer
 
         # The call id the test question carried. It does not exist anywhere else and
@@ -19,9 +19,12 @@ module Sentdm
         sig { params(call_id: String).void }
         attr_writer :call_id
 
-        # What was wrong. Set only when the outcome is not ok.
-        sig { returns(T.nilable(Sentdm::Channels::VoiceCallbackTest::Error::Variants)) }
-        attr_accessor :error
+        # Why the test did not end with ok
+        sig { returns(T.nilable(Sentdm::Channels::VoiceCallbackTestErrorInfo)) }
+        attr_reader :error
+
+        sig { params(error: T.nilable(Sentdm::Channels::VoiceCallbackTestErrorInfo::OrHash)).void }
+        attr_writer :error
 
         # What happened: ok, timeout, connection_failed, http_error or invalid_answer
         sig { returns(T.nilable(String)) }
@@ -30,24 +33,29 @@ module Sentdm
         sig { params(outcome: String).void }
         attr_writer :outcome
 
-        # Prepared request. Null if initial URL validation fails. A connection_failed
-        # result can include a request that never reached your endpoint.
-        sig { returns(T.nilable(Sentdm::Channels::VoiceCallbackTest::Request::Variants)) }
-        attr_accessor :request
+        # The test question exactly as it was sent
+        sig { returns(T.nilable(Sentdm::Channels::VoiceCallbackTestRequestInfo)) }
+        attr_reader :request
 
-        # What your endpoint answered. Null when no response arrived.
-        sig { returns(T.nilable(Sentdm::Channels::VoiceCallbackTest::Response::Variants)) }
-        attr_accessor :response
+        sig { params(request: T.nilable(Sentdm::Channels::VoiceCallbackTestRequestInfo::OrHash)).void }
+        attr_writer :request
+
+        # What your endpoint answered
+        sig { returns(T.nilable(Sentdm::Channels::VoiceCallbackTestResponseInfo)) }
+        attr_reader :response
+
+        sig { params(response: T.nilable(Sentdm::Channels::VoiceCallbackTestResponseInfo::OrHash)).void }
+        attr_writer :response
 
         # The verdict of a test question sent to your callback URL
         sig do
           params(
-            answer: T.nilable(Sentdm::Channels::VoiceCallbackTest::Answer::Variants),
+            answer: T.nilable(T.anything),
             call_id: String,
-            error: T.nilable(T.any(Sentdm::Channels::VoiceCallbackTestErrorInfo::OrHash, T.anything)),
+            error: T.nilable(Sentdm::Channels::VoiceCallbackTestErrorInfo::OrHash),
             outcome: String,
-            request: T.nilable(T.any(Sentdm::Channels::VoiceCallbackTestRequestInfo::OrHash, T.anything)),
-            response: T.nilable(T.any(Sentdm::Channels::VoiceCallbackTestResponseInfo::OrHash, T.anything))
+            request: T.nilable(Sentdm::Channels::VoiceCallbackTestRequestInfo::OrHash),
+            response: T.nilable(Sentdm::Channels::VoiceCallbackTestResponseInfo::OrHash)
           )
             .returns(T.attached_class)
         end
@@ -58,14 +66,13 @@ module Sentdm
           # The call id the test question carried. It does not exist anywhere else and
         # cannot be looked up.
         call_id: nil,
-          # What was wrong. Set only when the outcome is not ok.
+          # Why the test did not end with ok
         error: nil,
           # What happened: ok, timeout, connection_failed, http_error or invalid_answer
         outcome: nil,
-          # Prepared request. Null if initial URL validation fails. A connection_failed
-        # result can include a request that never reached your endpoint.
+          # The test question exactly as it was sent
         request: nil,
-          # What your endpoint answered. Null when no response arrived.
+          # What your endpoint answered
         response: nil
         ); end
 
@@ -73,58 +80,16 @@ module Sentdm
           override
             .returns(
               {
-                answer: T.nilable(Sentdm::Channels::VoiceCallbackTest::Answer::Variants),
+                answer: T.nilable(T.anything),
                 call_id: String,
-                error: T.nilable(Sentdm::Channels::VoiceCallbackTest::Error::Variants),
+                error: T.nilable(Sentdm::Channels::VoiceCallbackTestErrorInfo),
                 outcome: String,
-                request: T.nilable(Sentdm::Channels::VoiceCallbackTest::Request::Variants),
-                response: T.nilable(Sentdm::Channels::VoiceCallbackTest::Response::Variants)
+                request: T.nilable(Sentdm::Channels::VoiceCallbackTestRequestInfo),
+                response: T.nilable(Sentdm::Channels::VoiceCallbackTestResponseInfo)
               }
             )
         end
         def to_hash; end
-
-        # Your answer as Sent read it, with numbers in E.164 and a missing caller id
-        # filled in. Set only when the outcome is ok.
-        module Answer
-          extend Sentdm::Internal::Type::Union
-
-          Variants = T.type_alias { T.anything }
-
-          sig { override.returns(T::Array[Sentdm::Channels::VoiceCallbackTest::Answer::Variants]) }
-          def self.variants; end
-        end
-
-        # What was wrong. Set only when the outcome is not ok.
-        module Error
-          extend Sentdm::Internal::Type::Union
-
-          Variants = T.type_alias { T.nilable(T.any(Sentdm::Channels::VoiceCallbackTestErrorInfo, T.anything)) }
-
-          sig { override.returns(T::Array[Sentdm::Channels::VoiceCallbackTest::Error::Variants]) }
-          def self.variants; end
-        end
-
-        # Prepared request. Null if initial URL validation fails. A connection_failed
-        # result can include a request that never reached your endpoint.
-        module Request
-          extend Sentdm::Internal::Type::Union
-
-          Variants = T.type_alias { T.nilable(T.any(Sentdm::Channels::VoiceCallbackTestRequestInfo, T.anything)) }
-
-          sig { override.returns(T::Array[Sentdm::Channels::VoiceCallbackTest::Request::Variants]) }
-          def self.variants; end
-        end
-
-        # What your endpoint answered. Null when no response arrived.
-        module Response
-          extend Sentdm::Internal::Type::Union
-
-          Variants = T.type_alias { T.nilable(T.any(Sentdm::Channels::VoiceCallbackTestResponseInfo, T.anything)) }
-
-          sig { override.returns(T::Array[Sentdm::Channels::VoiceCallbackTest::Response::Variants]) }
-          def self.variants; end
-        end
       end
     end
   end

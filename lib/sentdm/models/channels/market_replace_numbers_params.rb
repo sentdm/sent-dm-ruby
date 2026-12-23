@@ -10,8 +10,8 @@ module Sentdm
 
         # @!attribute channel
         #
-        #   @return [Symbol, Sentdm::Models::Channels::MarketReplaceNumbersParams::Channel]
-        required :channel, enum: -> { Sentdm::Channels::MarketReplaceNumbersParams::Channel }
+        #   @return [String]
+        required :channel, String
 
         # @!attribute country
         #
@@ -20,8 +20,8 @@ module Sentdm
 
         # @!attribute type
         #
-        #   @return [Symbol, Sentdm::Models::Channels::MarketReplaceNumbersParams::Type]
-        required :type, enum: -> { Sentdm::Channels::MarketReplaceNumbersParams::Type }
+        #   @return [String]
+        required :type, String
 
         # @!attribute numbers
         #   The numbers, one entry per area code, e.g. [{"area_code": "415", "quantity": 2},
@@ -64,11 +64,11 @@ module Sentdm
         #   Some parameter documentations has been truncated, see
         #   {Sentdm::Models::Channels::MarketReplaceNumbersParams} for more details.
         #
-        #   @param channel [Symbol, Sentdm::Models::Channels::MarketReplaceNumbersParams::Channel]
+        #   @param channel [String]
         #
         #   @param country [String]
         #
-        #   @param type [Symbol, Sentdm::Models::Channels::MarketReplaceNumbersParams::Type]
+        #   @param type [String]
         #
         #   @param numbers [Array<Sentdm::Models::Channels::SMSNumberRequest>] The numbers, one entry per area code, e.g. [{"area_code": "415", "quantity": 2},
         #
@@ -81,30 +81,6 @@ module Sentdm
         #   @param x_profile_id [String]
         #
         #   @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}]
-
-        module Type
-          extend Sentdm::Internal::Type::Enum
-
-          LOCAL = :LOCAL
-          TOLL_FREE = :TOLL_FREE
-          SHORT_CODE = :SHORT_CODE
-          ALPHANUMERIC = :ALPHANUMERIC
-          TEN_DLC = :TEN_DLC
-          MOBILE = :MOBILE
-          TYPE_10_DLC = :"10DLC"
-
-          # @!method self.values
-          #   @return [Array<Symbol>]
-        end
-
-        module Channel
-          extend Sentdm::Internal::Type::Enum
-
-          SMS = :sms
-
-          # @!method self.values
-          #   @return [Array<Symbol>]
-        end
       end
     end
   end

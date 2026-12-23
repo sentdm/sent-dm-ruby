@@ -108,10 +108,7 @@ module Sentdm
               id: String,
               caller_id: T.nilable(String),
               sandbox: T::Boolean,
-              to: T.any(
-                Sentdm::Voice::Calls::CallParticipantTarget::UnionMember0::OrHash,
-                Sentdm::Voice::Calls::CallParticipantTarget::UnionMember1::OrHash
-              ),
+              to: Sentdm::Voice::Calls::CallParticipantTarget::OrHash,
               idempotency_key: String,
               x_profile_id: String,
               request_options: Sentdm::RequestOptions::OrHash

@@ -2,12 +2,12 @@ module Sentdm
   module Models
     type sender_profile_create_params = ({
       agent_template_id: String?,
-      billing: Sentdm::Models::SenderProfileCreateParams::billing?,
-      channels: Sentdm::Models::SenderProfileCreateParams::channels?,
+      billing: Sentdm::SenderProfileBillingRequest?,
+      channels: Sentdm::SenderProfileChannels?,
       compliance: Sentdm::Channels::MarketCompliance,
       description: String?,
       name: String,
-      notifications: Sentdm::Models::SenderProfileCreateParams::notifications?,
+      notifications: String?,
       sandbox: bool,
       short_name: String,
       idempotency_key: String
@@ -19,9 +19,9 @@ module Sentdm
 
       attr_accessor agent_template_id: String?
 
-      attr_accessor billing: Sentdm::Models::SenderProfileCreateParams::billing?
+      attr_accessor billing: Sentdm::SenderProfileBillingRequest?
 
-      attr_accessor channels: Sentdm::Models::SenderProfileCreateParams::channels?
+      attr_accessor channels: Sentdm::SenderProfileChannels?
 
       attr_reader compliance: Sentdm::Channels::MarketCompliance?
 
@@ -33,7 +33,7 @@ module Sentdm
 
       def name=: (String) -> String
 
-      attr_accessor notifications: Sentdm::Models::SenderProfileCreateParams::notifications?
+      attr_accessor notifications: String?
 
       attr_reader sandbox: bool?
 
@@ -47,49 +47,21 @@ module Sentdm
 
       def idempotency_key=: (String) -> String
 
-      def initialize: (?agent_template_id: String?, ?billing: Sentdm::Models::SenderProfileCreateParams::billing?, ?channels: Sentdm::Models::SenderProfileCreateParams::channels?, ?compliance: Sentdm::Channels::MarketCompliance, ?description: String?, ?name: String, ?notifications: Sentdm::Models::SenderProfileCreateParams::notifications?, ?sandbox: bool, ?short_name: String, ?idempotency_key: String, ?request_options: Sentdm::request_opts) -> void
+      def initialize: (?agent_template_id: String?, ?billing: Sentdm::SenderProfileBillingRequest?, ?channels: Sentdm::SenderProfileChannels?, ?compliance: Sentdm::Channels::MarketCompliance, ?description: String?, ?name: String, ?notifications: String?, ?sandbox: bool, ?short_name: String, ?idempotency_key: String, ?request_options: Sentdm::request_opts) -> void
 
       def to_hash: () -> {
         agent_template_id: String?,
-        billing: Sentdm::Models::SenderProfileCreateParams::billing?,
-        channels: Sentdm::Models::SenderProfileCreateParams::channels?,
+        billing: Sentdm::SenderProfileBillingRequest?,
+        channels: Sentdm::SenderProfileChannels?,
         compliance: Sentdm::Channels::MarketCompliance,
         description: String?,
         name: String,
-        notifications: Sentdm::Models::SenderProfileCreateParams::notifications?,
+        notifications: String?,
         sandbox: bool,
         short_name: String,
         idempotency_key: String,
         request_options: Sentdm::RequestOptions
       }
-
-      type billing = (Sentdm::SenderProfileBillingRequest | top)?
-
-      module Billing
-        extend Sentdm::Internal::Type::Union
-
-        def self?.variants: () -> ::Array[Sentdm::Models::SenderProfileCreateParams::billing]
-      end
-
-      type channels = (Sentdm::SenderProfileChannels | top)?
-
-      module Channels
-        extend Sentdm::Internal::Type::Union
-
-        def self?.variants: () -> ::Array[Sentdm::Models::SenderProfileCreateParams::channels]
-      end
-
-      type notifications = (:ORGANIZATION | :SENDER_PROFILE | :ORGANIZATION_AND_SENDER_PROFILE)
-
-      module Notifications
-        extend Sentdm::Internal::Type::Enum
-
-        ORGANIZATION: :ORGANIZATION
-        SENDER_PROFILE: :SENDER_PROFILE
-        ORGANIZATION_AND_SENDER_PROFILE: :ORGANIZATION_AND_SENDER_PROFILE
-
-        def self?.values: () -> ::Array[Sentdm::Models::SenderProfileCreateParams::notifications]
-      end
     end
   end
 end

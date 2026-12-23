@@ -19,9 +19,12 @@ module Sentdm
       sig { params(field: String).void }
       attr_writer :field
 
-      # The event-specific body.
-      sig { returns(T.nilable(Sentdm::TemplateEvent::Payload::Variants)) }
-      attr_accessor :payload
+      # Template review, category change, quality change or deletion.
+      sig { returns(T.nilable(Sentdm::TemplateEventPayload)) }
+      attr_reader :payload
+
+      sig { params(payload: T.nilable(Sentdm::TemplateEventPayload::OrHash)).void }
+      attr_writer :payload
 
       # Groups every delivery that came from one action, so a subscriber can batch
       # without the feed having to send an aggregate event that averages several states.
@@ -44,7 +47,7 @@ module Sentdm
         params(
           event: T.nilable(String),
           field: String,
-          payload: T.nilable(T.any(Sentdm::TemplateEventPayload::OrHash, T.anything)),
+          payload: T.nilable(Sentdm::TemplateEventPayload::OrHash),
           request_id: T.nilable(String),
           timestamp: String
         )
@@ -58,7 +61,7 @@ module Sentdm
         # The event family, for example message, templates or contact. Route on this
       # first, then on event for the specific change.
       field: nil,
-        # The event-specific body.
+        # Template review, category change, quality change or deletion.
       payload: nil,
         # Groups every delivery that came from one action, so a subscriber can batch
       # without the feed having to send an aggregate event that averages several states.
@@ -76,23 +79,13 @@ module Sentdm
             {
               event: T.nilable(String),
               field: String,
-              payload: T.nilable(Sentdm::TemplateEvent::Payload::Variants),
+              payload: T.nilable(Sentdm::TemplateEventPayload),
               request_id: T.nilable(String),
               timestamp: String
             }
           )
       end
       def to_hash; end
-
-      # The event-specific body.
-      module Payload
-        extend Sentdm::Internal::Type::Union
-
-        Variants = T.type_alias { T.nilable(T.any(Sentdm::TemplateEventPayload, T.anything)) }
-
-        sig { override.returns(T::Array[Sentdm::TemplateEvent::Payload::Variants]) }
-        def self.variants; end
-      end
     end
   end
 end

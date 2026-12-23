@@ -10,13 +10,19 @@ module Sentdm
         OrHash = T.type_alias { T.any(Sentdm::Voice::AgentCreateParams, Sentdm::Internal::AnyHash) }
 
         # Audio sessions only: the sound format.
-        sig { returns(T.nilable(T.any(Sentdm::Voice::VoiceAgentAudioSpec, T.anything))) }
-        attr_accessor :audio
+        sig { returns(T.nilable(Sentdm::Voice::VoiceAgentAudioSpec)) }
+        attr_reader :audio
+
+        sig { params(audio: T.nilable(Sentdm::Voice::VoiceAgentAudioSpec::OrHash)).void }
+        attr_writer :audio
 
         # Who takes the call when the agent cannot: a phone number (kind: number). Omit it
         # and such a call hangs up.
-        sig { returns(T.nilable(T.any(Sentdm::Voice::VoiceAgentPartySpec, T.anything))) }
-        attr_accessor :fallback
+        sig { returns(T.nilable(Sentdm::Voice::VoiceAgentPartySpec)) }
+        attr_reader :fallback
+
+        sig { params(fallback: T.nilable(Sentdm::Voice::VoiceAgentPartySpec::OrHash)).void }
+        attr_writer :fallback
 
         # Text sessions only: what the caller hears as soon as the call is answered,
         # before the agent's first turn. 1 to 4,096 characters. Omit it and the agent
@@ -24,15 +30,15 @@ module Sentdm
         sig { returns(T.nilable(String)) }
         attr_accessor :greeting
 
-        sig { returns(T.nilable(T.any(Sentdm::Voice::VoiceAgentLimitsSpec, T.anything))) }
-        attr_accessor :limits
+        sig { returns(T.nilable(Sentdm::Voice::VoiceAgentLimitsSpec)) }
+        attr_reader :limits
+
+        sig { params(limits: T.nilable(Sentdm::Voice::VoiceAgentLimitsSpec::OrHash)).void }
+        attr_writer :limits
 
         # A name for your own reference, 1 to 100 characters.
         sig { returns(T.nilable(String)) }
-        attr_reader :name
-
-        sig { params(name: String).void }
-        attr_writer :name
+        attr_accessor :name
 
         # Set to true to simulate this change. Validation can read live data. Rate limits
         # and replay handling still apply.
@@ -45,15 +51,15 @@ module Sentdm
         # text: Sent turns the caller's speech into text and the agent's text into speech,
         # so the agent exchanges text frames. audio: the agent receives and sends the
         # sound itself.
-        sig { returns(T.nilable(Sentdm::Voice::AgentCreateParams::SessionType::OrSymbol)) }
-        attr_reader :session_type
-
-        sig { params(session_type: Sentdm::Voice::AgentCreateParams::SessionType::OrSymbol).void }
-        attr_writer :session_type
+        sig { returns(T.nilable(String)) }
+        attr_accessor :session_type
 
         # Text sessions only: how the caller is spoken to and listened to.
-        sig { returns(T.nilable(T.any(Sentdm::Voice::VoiceAgentSpeechSpec, T.anything))) }
-        attr_accessor :speech
+        sig { returns(T.nilable(Sentdm::Voice::VoiceAgentSpeechSpec)) }
+        attr_reader :speech
+
+        sig { params(speech: T.nilable(Sentdm::Voice::VoiceAgentSpeechSpec::OrHash)).void }
+        attr_writer :speech
 
         # What the agent may do to the call: any of transfer, hangup, send_dtmf and hold.
         # Defaults to hangup and send_dtmf, plus transfer when transfer_targets has
@@ -61,8 +67,11 @@ module Sentdm
         sig { returns(T.nilable(T::Array[String])) }
         attr_accessor :tools
 
-        sig { returns(T.nilable(T.any(Sentdm::Voice::VoiceAgentTranscriptsSpec, T.anything))) }
-        attr_accessor :transcripts
+        sig { returns(T.nilable(Sentdm::Voice::VoiceAgentTranscriptsSpec)) }
+        attr_reader :transcripts
+
+        sig { params(transcripts: T.nilable(Sentdm::Voice::VoiceAgentTranscriptsSpec::OrHash)).void }
+        attr_writer :transcripts
 
         # Where the agent may transfer a call to, up to 20 parties: a phone number (kind:
         # number, E.164), one of your app users (kind: user, the identity) or another of
@@ -93,16 +102,16 @@ module Sentdm
 
         sig do
           params(
-            audio: T.nilable(T.any(Sentdm::Voice::VoiceAgentAudioSpec::OrHash, T.anything)),
-            fallback: T.nilable(T.any(Sentdm::Voice::VoiceAgentPartySpec::OrHash, T.anything)),
+            audio: T.nilable(Sentdm::Voice::VoiceAgentAudioSpec::OrHash),
+            fallback: T.nilable(Sentdm::Voice::VoiceAgentPartySpec::OrHash),
             greeting: T.nilable(String),
-            limits: T.nilable(T.any(Sentdm::Voice::VoiceAgentLimitsSpec::OrHash, T.anything)),
-            name: String,
+            limits: T.nilable(Sentdm::Voice::VoiceAgentLimitsSpec::OrHash),
+            name: T.nilable(String),
             sandbox: T::Boolean,
-            session_type: Sentdm::Voice::AgentCreateParams::SessionType::OrSymbol,
-            speech: T.nilable(T.any(Sentdm::Voice::VoiceAgentSpeechSpec::OrHash, T.anything)),
+            session_type: T.nilable(String),
+            speech: T.nilable(Sentdm::Voice::VoiceAgentSpeechSpec::OrHash),
             tools: T.nilable(T::Array[String]),
-            transcripts: T.nilable(T.any(Sentdm::Voice::VoiceAgentTranscriptsSpec::OrHash, T.anything)),
+            transcripts: T.nilable(Sentdm::Voice::VoiceAgentTranscriptsSpec::OrHash),
             transfer_targets: T.nilable(T::Array[Sentdm::Voice::VoiceAgentPartySpec::OrHash]),
             websocket_url: T.nilable(String),
             idempotency_key: String,
@@ -158,16 +167,16 @@ module Sentdm
           override
             .returns(
               {
-                audio: T.nilable(T.any(Sentdm::Voice::VoiceAgentAudioSpec, T.anything)),
-                fallback: T.nilable(T.any(Sentdm::Voice::VoiceAgentPartySpec, T.anything)),
+                audio: T.nilable(Sentdm::Voice::VoiceAgentAudioSpec),
+                fallback: T.nilable(Sentdm::Voice::VoiceAgentPartySpec),
                 greeting: T.nilable(String),
-                limits: T.nilable(T.any(Sentdm::Voice::VoiceAgentLimitsSpec, T.anything)),
-                name: String,
+                limits: T.nilable(Sentdm::Voice::VoiceAgentLimitsSpec),
+                name: T.nilable(String),
                 sandbox: T::Boolean,
-                session_type: Sentdm::Voice::AgentCreateParams::SessionType::OrSymbol,
-                speech: T.nilable(T.any(Sentdm::Voice::VoiceAgentSpeechSpec, T.anything)),
+                session_type: T.nilable(String),
+                speech: T.nilable(Sentdm::Voice::VoiceAgentSpeechSpec),
                 tools: T.nilable(T::Array[String]),
-                transcripts: T.nilable(T.any(Sentdm::Voice::VoiceAgentTranscriptsSpec, T.anything)),
+                transcripts: T.nilable(Sentdm::Voice::VoiceAgentTranscriptsSpec),
                 transfer_targets: T.nilable(T::Array[Sentdm::Voice::VoiceAgentPartySpec]),
                 websocket_url: T.nilable(String),
                 idempotency_key: String,
@@ -177,71 +186,6 @@ module Sentdm
             )
         end
         def to_hash; end
-
-        # Audio sessions only: the sound format.
-        module Audio
-          extend Sentdm::Internal::Type::Union
-
-          Variants = T.type_alias { T.nilable(T.any(Sentdm::Voice::VoiceAgentAudioSpec, T.anything)) }
-
-          sig { override.returns(T::Array[Sentdm::Voice::AgentCreateParams::Audio::Variants]) }
-          def self.variants; end
-        end
-
-        # Who takes the call when the agent cannot: a phone number (kind: number). Omit it
-        # and such a call hangs up.
-        module Fallback
-          extend Sentdm::Internal::Type::Union
-
-          Variants = T.type_alias { T.nilable(T.any(Sentdm::Voice::VoiceAgentPartySpec, T.anything)) }
-
-          sig { override.returns(T::Array[Sentdm::Voice::AgentCreateParams::Fallback::Variants]) }
-          def self.variants; end
-        end
-
-        module Limits
-          extend Sentdm::Internal::Type::Union
-
-          Variants = T.type_alias { T.nilable(T.any(Sentdm::Voice::VoiceAgentLimitsSpec, T.anything)) }
-
-          sig { override.returns(T::Array[Sentdm::Voice::AgentCreateParams::Limits::Variants]) }
-          def self.variants; end
-        end
-
-        # text: Sent turns the caller's speech into text and the agent's text into speech,
-        # so the agent exchanges text frames. audio: the agent receives and sends the
-        # sound itself.
-        module SessionType
-          extend Sentdm::Internal::Type::Enum
-
-          TaggedSymbol = T.type_alias { T.all(Symbol, Sentdm::Voice::AgentCreateParams::SessionType) }
-          OrSymbol = T.type_alias { T.any(Symbol, String) }
-
-          TEXT = T.let(:text, Sentdm::Voice::AgentCreateParams::SessionType::TaggedSymbol)
-          AUDIO = T.let(:audio, Sentdm::Voice::AgentCreateParams::SessionType::TaggedSymbol)
-
-          sig { override.returns(T::Array[Sentdm::Voice::AgentCreateParams::SessionType::TaggedSymbol]) }
-          def self.values; end
-        end
-
-        # Text sessions only: how the caller is spoken to and listened to.
-        module Speech
-          extend Sentdm::Internal::Type::Union
-
-          Variants = T.type_alias { T.nilable(T.any(Sentdm::Voice::VoiceAgentSpeechSpec, T.anything)) }
-
-          sig { override.returns(T::Array[Sentdm::Voice::AgentCreateParams::Speech::Variants]) }
-          def self.variants; end
-        end
-
-        module Transcripts
-          extend Sentdm::Internal::Type::Union
-
-          Variants = T.type_alias { T.nilable(T.any(Sentdm::Voice::VoiceAgentTranscriptsSpec, T.anything)) }
-
-          sig { override.returns(T::Array[Sentdm::Voice::AgentCreateParams::Transcripts::Variants]) }
-          def self.variants; end
-        end
       end
     end
   end

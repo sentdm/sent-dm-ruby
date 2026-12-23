@@ -50,8 +50,8 @@ module Sentdm
       #   rejects an envelope it does not recognise will break on the next addition rather
       #   than ignore it.
       #
-      #   @return [Sentdm::Models::MessageEvent, Sentdm::Models::InboundMessageEvent, Sentdm::Models::TemplateEvent, Sentdm::Models::ChannelEvent, Sentdm::Models::ContactEvent, Sentdm::Models::LinkEvent, Sentdm::Models::CallEvent, Sentdm::Models::AgentEvent, Object, nil]
-      optional :event_data, union: -> { Sentdm::WebhookDelivery::EventData }, nil?: true
+      #   @return [Sentdm::Models::MessageEvent, Sentdm::Models::InboundMessageEvent, Sentdm::Models::TemplateEvent, Sentdm::Models::ChannelEvent, Sentdm::Models::ContactEvent, Sentdm::Models::LinkEvent, Sentdm::Models::CallEvent, Sentdm::Models::AgentEvent, nil]
+      optional :event_data, union: -> { Sentdm::WebhookDelivery::EventData }
 
       # @!attribute event_type
       #
@@ -92,7 +92,7 @@ module Sentdm
       #
       #   @param error_message [String, nil]
       #
-      #   @param event_data [Sentdm::Models::MessageEvent, Sentdm::Models::InboundMessageEvent, Sentdm::Models::TemplateEvent, Sentdm::Models::ChannelEvent, Sentdm::Models::ContactEvent, Sentdm::Models::LinkEvent, Sentdm::Models::CallEvent, Sentdm::Models::AgentEvent, Object, nil] The original event body, or null when the delivery provider no longer has it. On
+      #   @param event_data [Sentdm::Models::MessageEvent, Sentdm::Models::InboundMessageEvent, Sentdm::Models::TemplateEvent, Sentdm::Models::ChannelEvent, Sentdm::Models::ContactEvent, Sentdm::Models::LinkEvent, Sentdm::Models::CallEvent, Sentdm::Models::AgentEvent] The original event body, or null when the delivery provider no longer has it. On
       #
       #   @param event_type [String]
       #
@@ -160,10 +160,8 @@ module Sentdm
         # varies only in Payload.
         variant -> { Sentdm::AgentEvent }
 
-        variant Sentdm::Internal::Type::Unknown
-
         # @!method self.variants
-        #   @return [Array(Sentdm::Models::MessageEvent, Sentdm::Models::InboundMessageEvent, Sentdm::Models::TemplateEvent, Sentdm::Models::ChannelEvent, Sentdm::Models::ContactEvent, Sentdm::Models::LinkEvent, Sentdm::Models::CallEvent, Sentdm::Models::AgentEvent, Object)]
+        #   @return [Array(Sentdm::Models::MessageEvent, Sentdm::Models::InboundMessageEvent, Sentdm::Models::TemplateEvent, Sentdm::Models::ChannelEvent, Sentdm::Models::ContactEvent, Sentdm::Models::LinkEvent, Sentdm::Models::CallEvent, Sentdm::Models::AgentEvent)]
       end
     end
   end

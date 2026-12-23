@@ -1,367 +1,123 @@
 module Sentdm
   module Models
-    type sender_profile_rcs = (Sentdm::SenderProfileRcs::UnionMember0 | Sentdm::SenderProfileRcs::UnionMember1)
+    type sender_profile_rcs = {
+      agent_use_case: String?,
+      banner_url: String?,
+      billing_category: String?,
+      brand_color: String?,
+      brand_email: String?,
+      brand_name: String?,
+      brand_phone_number: String?,
+      brief_company_description: String?,
+      company_ein: String?,
+      contact_name_and_title: String?,
+      customer_support_email: String?,
+      customer_support_phone_number: String?,
+      description: String,
+      display_name: String?,
+      entity_type: String?,
+      help_message: String?,
+      hosting_region: String?,
+      logo_url: String?,
+      official_address: Sentdm::Channels::RcsAddress?,
+      opt_in_process_description: String?,
+      opt_in_screenshot_url: String?,
+      privacy_policy_url: String?,
+      sample_messages: ::Array[String]?,
+      start_message: String?,
+      stop_message: String?,
+      terms_and_conditions_url: String?,
+      website_url: String?
+    }
 
-    module SenderProfileRcs
-      extend Sentdm::Internal::Type::Union
+    class SenderProfileRcs < Sentdm::Internal::Type::BaseModel
+      attr_accessor agent_use_case: String?
 
-      type union_member0 = {
-        agent_use_case: Sentdm::Models::SenderProfileRcs::UnionMember0::agent_use_case,
-        banner_url: String,
-        billing_category: Sentdm::Models::SenderProfileRcs::UnionMember0::billing_category?,
-        brand_color: String,
-        brand_email: String,
-        brand_name: String,
-        brand_phone_number: String,
-        brief_company_description: String,
-        company_ein: String,
-        contact_name_and_title: String,
-        customer_support_email: String,
-        customer_support_phone_number: String,
+      attr_accessor banner_url: String?
+
+      attr_accessor billing_category: String?
+
+      attr_accessor brand_color: String?
+
+      attr_accessor brand_email: String?
+
+      attr_accessor brand_name: String?
+
+      attr_accessor brand_phone_number: String?
+
+      attr_accessor brief_company_description: String?
+
+      attr_accessor company_ein: String?
+
+      attr_accessor contact_name_and_title: String?
+
+      attr_accessor customer_support_email: String?
+
+      attr_accessor customer_support_phone_number: String?
+
+      attr_reader description: String?
+
+      def description=: (String) -> String
+
+      attr_accessor display_name: String?
+
+      attr_accessor entity_type: String?
+
+      attr_accessor help_message: String?
+
+      attr_accessor hosting_region: String?
+
+      attr_accessor logo_url: String?
+
+      attr_accessor official_address: Sentdm::Channels::RcsAddress?
+
+      attr_accessor opt_in_process_description: String?
+
+      attr_accessor opt_in_screenshot_url: String?
+
+      attr_accessor privacy_policy_url: String?
+
+      attr_accessor sample_messages: ::Array[String]?
+
+      attr_accessor start_message: String?
+
+      attr_accessor stop_message: String?
+
+      attr_accessor terms_and_conditions_url: String?
+
+      attr_accessor website_url: String?
+
+      def initialize: (?agent_use_case: String?, ?banner_url: String?, ?billing_category: String?, ?brand_color: String?, ?brand_email: String?, ?brand_name: String?, ?brand_phone_number: String?, ?brief_company_description: String?, ?company_ein: String?, ?contact_name_and_title: String?, ?customer_support_email: String?, ?customer_support_phone_number: String?, ?description: String, ?display_name: String?, ?entity_type: String?, ?help_message: String?, ?hosting_region: String?, ?logo_url: String?, ?official_address: Sentdm::Channels::RcsAddress?, ?opt_in_process_description: String?, ?opt_in_screenshot_url: String?, ?privacy_policy_url: String?, ?sample_messages: ::Array[String]?, ?start_message: String?, ?stop_message: String?, ?terms_and_conditions_url: String?, ?website_url: String?) -> void
+
+      def to_hash: () -> {
+        agent_use_case: String?,
+        banner_url: String?,
+        billing_category: String?,
+        brand_color: String?,
+        brand_email: String?,
+        brand_name: String?,
+        brand_phone_number: String?,
+        brief_company_description: String?,
+        company_ein: String?,
+        contact_name_and_title: String?,
+        customer_support_email: String?,
+        customer_support_phone_number: String?,
         description: String,
-        display_name: String,
-        entity_type: String,
-        help_message: String,
-        hosting_region: Sentdm::Models::SenderProfileRcs::UnionMember0::hosting_region?,
-        logo_url: String,
-        official_address: Sentdm::Channels::RcsAddress,
-        opt_in_process_description: String,
+        display_name: String?,
+        entity_type: String?,
+        help_message: String?,
+        hosting_region: String?,
+        logo_url: String?,
+        official_address: Sentdm::Channels::RcsAddress?,
+        opt_in_process_description: String?,
         opt_in_screenshot_url: String?,
-        privacy_policy_url: String,
-        sample_messages: ::Array[String],
-        start_message: String,
-        stop_message: String,
-        terms_and_conditions_url: String,
-        website_url: String
+        privacy_policy_url: String?,
+        sample_messages: ::Array[String]?,
+        start_message: String?,
+        stop_message: String?,
+        terms_and_conditions_url: String?,
+        website_url: String?
       }
-
-      class UnionMember0 < Sentdm::Internal::Type::BaseModel
-        attr_reader agent_use_case: Sentdm::Models::SenderProfileRcs::UnionMember0::agent_use_case?
-
-        def agent_use_case=: (Sentdm::Models::SenderProfileRcs::UnionMember0::agent_use_case) -> Sentdm::Models::SenderProfileRcs::UnionMember0::agent_use_case
-
-        attr_reader banner_url: String?
-
-        def banner_url=: (String) -> String
-
-        attr_accessor billing_category: Sentdm::Models::SenderProfileRcs::UnionMember0::billing_category?
-
-        attr_reader brand_color: String?
-
-        def brand_color=: (String) -> String
-
-        attr_reader brand_email: String?
-
-        def brand_email=: (String) -> String
-
-        attr_reader brand_name: String?
-
-        def brand_name=: (String) -> String
-
-        attr_reader brand_phone_number: String?
-
-        def brand_phone_number=: (String) -> String
-
-        attr_reader brief_company_description: String?
-
-        def brief_company_description=: (String) -> String
-
-        attr_reader company_ein: String?
-
-        def company_ein=: (String) -> String
-
-        attr_reader contact_name_and_title: String?
-
-        def contact_name_and_title=: (String) -> String
-
-        attr_reader customer_support_email: String?
-
-        def customer_support_email=: (String) -> String
-
-        attr_reader customer_support_phone_number: String?
-
-        def customer_support_phone_number=: (String) -> String
-
-        attr_reader description: String?
-
-        def description=: (String) -> String
-
-        attr_reader display_name: String?
-
-        def display_name=: (String) -> String
-
-        attr_reader entity_type: String?
-
-        def entity_type=: (String) -> String
-
-        attr_reader help_message: String?
-
-        def help_message=: (String) -> String
-
-        attr_accessor hosting_region: Sentdm::Models::SenderProfileRcs::UnionMember0::hosting_region?
-
-        attr_reader logo_url: String?
-
-        def logo_url=: (String) -> String
-
-        attr_reader official_address: Sentdm::Channels::RcsAddress?
-
-        def official_address=: (Sentdm::Channels::RcsAddress) -> Sentdm::Channels::RcsAddress
-
-        attr_reader opt_in_process_description: String?
-
-        def opt_in_process_description=: (String) -> String
-
-        attr_accessor opt_in_screenshot_url: String?
-
-        attr_reader privacy_policy_url: String?
-
-        def privacy_policy_url=: (String) -> String
-
-        attr_reader sample_messages: ::Array[String]?
-
-        def sample_messages=: (::Array[String]) -> ::Array[String]
-
-        attr_reader start_message: String?
-
-        def start_message=: (String) -> String
-
-        attr_reader stop_message: String?
-
-        def stop_message=: (String) -> String
-
-        attr_reader terms_and_conditions_url: String?
-
-        def terms_and_conditions_url=: (String) -> String
-
-        attr_reader website_url: String?
-
-        def website_url=: (String) -> String
-
-        def initialize: (?agent_use_case: Sentdm::Models::SenderProfileRcs::UnionMember0::agent_use_case, ?banner_url: String, ?billing_category: Sentdm::Models::SenderProfileRcs::UnionMember0::billing_category?, ?brand_color: String, ?brand_email: String, ?brand_name: String, ?brand_phone_number: String, ?brief_company_description: String, ?company_ein: String, ?contact_name_and_title: String, ?customer_support_email: String, ?customer_support_phone_number: String, ?description: String, ?display_name: String, ?entity_type: String, ?help_message: String, ?hosting_region: Sentdm::Models::SenderProfileRcs::UnionMember0::hosting_region?, ?logo_url: String, ?official_address: Sentdm::Channels::RcsAddress, ?opt_in_process_description: String, ?opt_in_screenshot_url: String?, ?privacy_policy_url: String, ?sample_messages: ::Array[String], ?start_message: String, ?stop_message: String, ?terms_and_conditions_url: String, ?website_url: String) -> void
-
-        def to_hash: () -> {
-          agent_use_case: Sentdm::Models::SenderProfileRcs::UnionMember0::agent_use_case,
-          banner_url: String,
-          billing_category: Sentdm::Models::SenderProfileRcs::UnionMember0::billing_category?,
-          brand_color: String,
-          brand_email: String,
-          brand_name: String,
-          brand_phone_number: String,
-          brief_company_description: String,
-          company_ein: String,
-          contact_name_and_title: String,
-          customer_support_email: String,
-          customer_support_phone_number: String,
-          description: String,
-          display_name: String,
-          entity_type: String,
-          help_message: String,
-          hosting_region: Sentdm::Models::SenderProfileRcs::UnionMember0::hosting_region?,
-          logo_url: String,
-          official_address: Sentdm::Channels::RcsAddress,
-          opt_in_process_description: String,
-          opt_in_screenshot_url: String?,
-          privacy_policy_url: String,
-          sample_messages: ::Array[String],
-          start_message: String,
-          stop_message: String,
-          terms_and_conditions_url: String,
-          website_url: String
-        }
-
-        type agent_use_case = (:VERIFICATION | :NOTIFICATIONS | :MARKETING | :MULTI_USE)
-
-        module AgentUseCase
-          extend Sentdm::Internal::Type::Enum
-
-          VERIFICATION: :VERIFICATION
-          NOTIFICATIONS: :NOTIFICATIONS
-          MARKETING: :MARKETING
-          MULTI_USE: :MULTI_USE
-
-          def self?.values: () -> ::Array[Sentdm::Models::SenderProfileRcs::UnionMember0::agent_use_case]
-        end
-
-        type billing_category = (:CONVERSATIONAL | :SINGLE_MESSAGE | :BASIC_MESSAGE)
-
-        module BillingCategory
-          extend Sentdm::Internal::Type::Enum
-
-          CONVERSATIONAL: :CONVERSATIONAL
-          SINGLE_MESSAGE: :SINGLE_MESSAGE
-          BASIC_MESSAGE: :BASIC_MESSAGE
-
-          def self?.values: () -> ::Array[Sentdm::Models::SenderProfileRcs::UnionMember0::billing_category]
-        end
-
-        type hosting_region = (:us | :eu)
-
-        module HostingRegion
-          extend Sentdm::Internal::Type::Enum
-
-          US: :us
-          EU: :eu
-
-          def self?.values: () -> ::Array[Sentdm::Models::SenderProfileRcs::UnionMember0::hosting_region]
-        end
-      end
-
-      type union_member1 = {
-        agent_use_case: Sentdm::Models::SenderProfileRcs::UnionMember1::agent_use_case,
-        banner_url: String,
-        brand_color: String,
-        brand_email: String,
-        brand_name: String,
-        brand_phone_number: String,
-        brief_company_description: String,
-        company_ein: String,
-        contact_name_and_title: String,
-        customer_support_email: String,
-        customer_support_phone_number: String,
-        description: String,
-        display_name: String,
-        entity_type: String,
-        help_message: String,
-        logo_url: String,
-        official_address: Sentdm::Channels::RcsAddress,
-        opt_in_process_description: String,
-        privacy_policy_url: String,
-        sample_messages: ::Array[String],
-        start_message: String,
-        stop_message: String,
-        terms_and_conditions_url: String,
-        website_url: String,
-        billing_category: Sentdm::Models::SenderProfileRcs::UnionMember1::billing_category?,
-        hosting_region: Sentdm::Models::SenderProfileRcs::UnionMember1::hosting_region?,
-        opt_in_screenshot_url: String?
-      }
-
-      class UnionMember1 < Sentdm::Internal::Type::BaseModel
-        attr_accessor agent_use_case: Sentdm::Models::SenderProfileRcs::UnionMember1::agent_use_case
-
-        attr_accessor banner_url: String
-
-        attr_accessor brand_color: String
-
-        attr_accessor brand_email: String
-
-        attr_accessor brand_name: String
-
-        attr_accessor brand_phone_number: String
-
-        attr_accessor brief_company_description: String
-
-        attr_accessor company_ein: String
-
-        attr_accessor contact_name_and_title: String
-
-        attr_accessor customer_support_email: String
-
-        attr_accessor customer_support_phone_number: String
-
-        attr_accessor description: String
-
-        attr_accessor display_name: String
-
-        attr_accessor entity_type: String
-
-        attr_accessor help_message: String
-
-        attr_accessor logo_url: String
-
-        attr_accessor official_address: Sentdm::Channels::RcsAddress
-
-        attr_accessor opt_in_process_description: String
-
-        attr_accessor privacy_policy_url: String
-
-        attr_accessor sample_messages: ::Array[String]
-
-        attr_accessor start_message: String
-
-        attr_accessor stop_message: String
-
-        attr_accessor terms_and_conditions_url: String
-
-        attr_accessor website_url: String
-
-        attr_accessor billing_category: Sentdm::Models::SenderProfileRcs::UnionMember1::billing_category?
-
-        attr_accessor hosting_region: Sentdm::Models::SenderProfileRcs::UnionMember1::hosting_region?
-
-        attr_accessor opt_in_screenshot_url: String?
-
-        def initialize: (agent_use_case: Sentdm::Models::SenderProfileRcs::UnionMember1::agent_use_case, banner_url: String, brand_color: String, brand_email: String, brand_name: String, brand_phone_number: String, brief_company_description: String, company_ein: String, contact_name_and_title: String, customer_support_email: String, customer_support_phone_number: String, description: String, display_name: String, entity_type: String, help_message: String, logo_url: String, official_address: Sentdm::Channels::RcsAddress, opt_in_process_description: String, privacy_policy_url: String, sample_messages: ::Array[String], start_message: String, stop_message: String, terms_and_conditions_url: String, website_url: String, ?billing_category: Sentdm::Models::SenderProfileRcs::UnionMember1::billing_category?, ?hosting_region: Sentdm::Models::SenderProfileRcs::UnionMember1::hosting_region?, ?opt_in_screenshot_url: String?) -> void
-
-        def to_hash: () -> {
-          agent_use_case: Sentdm::Models::SenderProfileRcs::UnionMember1::agent_use_case,
-          banner_url: String,
-          brand_color: String,
-          brand_email: String,
-          brand_name: String,
-          brand_phone_number: String,
-          brief_company_description: String,
-          company_ein: String,
-          contact_name_and_title: String,
-          customer_support_email: String,
-          customer_support_phone_number: String,
-          description: String,
-          display_name: String,
-          entity_type: String,
-          help_message: String,
-          logo_url: String,
-          official_address: Sentdm::Channels::RcsAddress,
-          opt_in_process_description: String,
-          privacy_policy_url: String,
-          sample_messages: ::Array[String],
-          start_message: String,
-          stop_message: String,
-          terms_and_conditions_url: String,
-          website_url: String,
-          billing_category: Sentdm::Models::SenderProfileRcs::UnionMember1::billing_category?,
-          hosting_region: Sentdm::Models::SenderProfileRcs::UnionMember1::hosting_region?,
-          opt_in_screenshot_url: String?
-        }
-
-        type agent_use_case = (:VERIFICATION | :NOTIFICATIONS | :MARKETING | :MULTI_USE)
-
-        module AgentUseCase
-          extend Sentdm::Internal::Type::Enum
-
-          VERIFICATION: :VERIFICATION
-          NOTIFICATIONS: :NOTIFICATIONS
-          MARKETING: :MARKETING
-          MULTI_USE: :MULTI_USE
-
-          def self?.values: () -> ::Array[Sentdm::Models::SenderProfileRcs::UnionMember1::agent_use_case]
-        end
-
-        type billing_category = (:CONVERSATIONAL | :SINGLE_MESSAGE | :BASIC_MESSAGE)
-
-        module BillingCategory
-          extend Sentdm::Internal::Type::Enum
-
-          CONVERSATIONAL: :CONVERSATIONAL
-          SINGLE_MESSAGE: :SINGLE_MESSAGE
-          BASIC_MESSAGE: :BASIC_MESSAGE
-
-          def self?.values: () -> ::Array[Sentdm::Models::SenderProfileRcs::UnionMember1::billing_category]
-        end
-
-        type hosting_region = (:us | :eu)
-
-        module HostingRegion
-          extend Sentdm::Internal::Type::Enum
-
-          US: :us
-          EU: :eu
-
-          def self?.values: () -> ::Array[Sentdm::Models::SenderProfileRcs::UnionMember1::hosting_region]
-        end
-      end
-
-      def self?.variants: () -> ::Array[Sentdm::Models::sender_profile_rcs]
     end
   end
 end

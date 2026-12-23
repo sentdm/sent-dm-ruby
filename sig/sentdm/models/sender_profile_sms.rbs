@@ -2,8 +2,8 @@ module Sentdm
   module Models
     type sender_profile_sms = {
       country: String,
-      number_type: Sentdm::Models::SenderProfileSMS::number_type,
       area_codes: ::Array[String]?,
+      number_type: String?,
       numbers: ::Array[Sentdm::Channels::SMSNumberRequest]?,
       sender_value: String?
     }
@@ -11,36 +11,23 @@ module Sentdm
     class SenderProfileSMS < Sentdm::Internal::Type::BaseModel
       attr_accessor country: String
 
-      attr_accessor number_type: Sentdm::Models::SenderProfileSMS::number_type
-
       attr_accessor area_codes: ::Array[String]?
+
+      attr_accessor number_type: String?
 
       attr_accessor numbers: ::Array[Sentdm::Channels::SMSNumberRequest]?
 
       attr_accessor sender_value: String?
 
-      def initialize: (country: String, number_type: Sentdm::Models::SenderProfileSMS::number_type, ?area_codes: ::Array[String]?, ?numbers: ::Array[Sentdm::Channels::SMSNumberRequest]?, ?sender_value: String?) -> void
+      def initialize: (country: String, ?area_codes: ::Array[String]?, ?number_type: String?, ?numbers: ::Array[Sentdm::Channels::SMSNumberRequest]?, ?sender_value: String?) -> void
 
       def to_hash: () -> {
         country: String,
-        number_type: Sentdm::Models::SenderProfileSMS::number_type,
         area_codes: ::Array[String]?,
+        number_type: String?,
         numbers: ::Array[Sentdm::Channels::SMSNumberRequest]?,
         sender_value: String?
       }
-
-      type number_type = (:TEN_DLC | :"10DLC" | :LOCAL | :ALPHANUMERIC)
-
-      module NumberType
-        extend Sentdm::Internal::Type::Enum
-
-        TEN_DLC: :TEN_DLC
-        NUMBER_TYPE_10_DLC: :"10DLC"
-        LOCAL: :LOCAL
-        ALPHANUMERIC: :ALPHANUMERIC
-
-        def self?.values: () -> ::Array[Sentdm::Models::SenderProfileSMS::number_type]
-      end
     end
   end
 end

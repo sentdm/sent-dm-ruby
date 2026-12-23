@@ -2,10 +2,10 @@ module Sentdm
   module Models
     module Channels
       type sms_create_params = ({
-        country: String,
         number_type: Sentdm::Models::Channels::SMSCreateParams::number_type,
         area_codes: ::Array[String]?,
         compliance: Sentdm::Channels::MarketCompliance,
+        country: String,
         numbers: ::Array[Sentdm::Channels::SMSNumberRequest]?,
         sandbox: bool,
         sender_value: String?,
@@ -17,8 +17,6 @@ module Sentdm
         extend Sentdm::Internal::Type::RequestParameters::Converter
         include Sentdm::Internal::Type::RequestParameters
 
-        attr_accessor country: String
-
         attr_accessor number_type: Sentdm::Models::Channels::SMSCreateParams::number_type
 
         attr_accessor area_codes: ::Array[String]?
@@ -26,6 +24,10 @@ module Sentdm
         attr_reader compliance: Sentdm::Channels::MarketCompliance?
 
         def compliance=: (Sentdm::Channels::MarketCompliance) -> Sentdm::Channels::MarketCompliance
+
+        attr_reader country: String?
+
+        def country=: (String) -> String
 
         attr_accessor numbers: ::Array[Sentdm::Channels::SMSNumberRequest]?
 
@@ -43,13 +45,13 @@ module Sentdm
 
         def x_profile_id=: (String) -> String
 
-        def initialize: (country: String, number_type: Sentdm::Models::Channels::SMSCreateParams::number_type, ?area_codes: ::Array[String]?, ?compliance: Sentdm::Channels::MarketCompliance, ?numbers: ::Array[Sentdm::Channels::SMSNumberRequest]?, ?sandbox: bool, ?sender_value: String?, ?idempotency_key: String, ?x_profile_id: String, ?request_options: Sentdm::request_opts) -> void
+        def initialize: (number_type: Sentdm::Models::Channels::SMSCreateParams::number_type, ?area_codes: ::Array[String]?, ?compliance: Sentdm::Channels::MarketCompliance, ?country: String, ?numbers: ::Array[Sentdm::Channels::SMSNumberRequest]?, ?sandbox: bool, ?sender_value: String?, ?idempotency_key: String, ?x_profile_id: String, ?request_options: Sentdm::request_opts) -> void
 
         def to_hash: () -> {
-          country: String,
           number_type: Sentdm::Models::Channels::SMSCreateParams::number_type,
           area_codes: ::Array[String]?,
           compliance: Sentdm::Channels::MarketCompliance,
+          country: String,
           numbers: ::Array[Sentdm::Channels::SMSNumberRequest]?,
           sandbox: bool,
           sender_value: String?,

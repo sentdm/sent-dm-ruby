@@ -5,13 +5,19 @@ module Sentdm
     class APIResponseTemplate < Sentdm::Internal::Type::BaseModel
       OrHash = T.type_alias { T.any(Sentdm::APIResponseTemplate, Sentdm::Internal::AnyHash) }
 
-      # The response data (null if error)
-      sig { returns(T.nilable(Sentdm::APIResponseTemplate::Data::Variants)) }
-      attr_accessor :data
+      # Template response for v3 API
+      sig { returns(T.nilable(Sentdm::Template)) }
+      attr_reader :data
 
-      # Error details. Omitted on success.
-      sig { returns(T.nilable(Sentdm::APIResponseTemplate::Error::Variants)) }
-      attr_accessor :error
+      sig { params(data: T.nilable(Sentdm::Template::OrHash)).void }
+      attr_writer :data
+
+      # Error information
+      sig { returns(T.nilable(Sentdm::ErrorDetail)) }
+      attr_reader :error
+
+      sig { params(error: T.nilable(Sentdm::ErrorDetail::OrHash)).void }
+      attr_writer :error
 
       # Request and response metadata
       sig { returns(T.nilable(Sentdm::APIMeta)) }
@@ -30,17 +36,17 @@ module Sentdm
       # Standard API response envelope for all v3 endpoints
       sig do
         params(
-          data: T.nilable(T.any(Sentdm::Template::OrHash, T.anything)),
-          error: T.nilable(T.any(Sentdm::ErrorDetail::OrHash, T.anything)),
+          data: T.nilable(Sentdm::Template::OrHash),
+          error: T.nilable(Sentdm::ErrorDetail::OrHash),
           meta: Sentdm::APIMeta::OrHash,
           success: T::Boolean
         )
           .returns(T.attached_class)
       end
       def self.new(
-        # The response data (null if error)
+        # Template response for v3 API
       data: nil,
-        # Error details. Omitted on success.
+        # Error information
       error: nil,
         # Request and response metadata
       meta: nil,
@@ -52,34 +58,14 @@ module Sentdm
         override
           .returns(
             {
-              data: T.nilable(Sentdm::APIResponseTemplate::Data::Variants),
-              error: T.nilable(Sentdm::APIResponseTemplate::Error::Variants),
+              data: T.nilable(Sentdm::Template),
+              error: T.nilable(Sentdm::ErrorDetail),
               meta: Sentdm::APIMeta,
               success: T::Boolean
             }
           )
       end
       def to_hash; end
-
-      # The response data (null if error)
-      module Data
-        extend Sentdm::Internal::Type::Union
-
-        Variants = T.type_alias { T.nilable(T.any(Sentdm::Template, T.anything)) }
-
-        sig { override.returns(T::Array[Sentdm::APIResponseTemplate::Data::Variants]) }
-        def self.variants; end
-      end
-
-      # Error details. Omitted on success.
-      module Error
-        extend Sentdm::Internal::Type::Union
-
-        Variants = T.type_alias { T.nilable(T.any(Sentdm::ErrorDetail, T.anything)) }
-
-        sig { override.returns(T::Array[Sentdm::APIResponseTemplate::Error::Variants]) }
-        def self.variants; end
-      end
     end
   end
 end

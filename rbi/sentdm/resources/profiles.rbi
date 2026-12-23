@@ -57,9 +57,9 @@ module Sentdm
         params(
           allow_contact_sharing: T.nilable(T::Boolean),
           allow_template_sharing: T.nilable(T::Boolean),
-          billing_contact: T.nilable(T.any(Sentdm::BillingContactInfo::OrHash, T.anything)),
-          billing_model: T.nilable(Sentdm::ProfileCreateParams::BillingModel::OrSymbol),
-          brand: T.nilable(T.any(Sentdm::BrandsBrandData::OrHash, T.anything)),
+          billing_contact: T.nilable(Sentdm::BillingContactInfo::OrHash),
+          billing_model: T.nilable(String),
+          brand: T.nilable(Sentdm::BrandsBrandData::OrHash),
           description: T.nilable(String),
           icon: T.nilable(String),
           inherit_contacts: T.nilable(T::Boolean),
@@ -67,15 +67,10 @@ module Sentdm
           inherit_tcr_campaign: T.nilable(T::Boolean),
           inherit_templates: T.nilable(T::Boolean),
           name: String,
-          payment_details: T.nilable(T.any(Sentdm::PaymentDetails::OrHash, T.anything)),
+          payment_details: T.nilable(Sentdm::PaymentDetails::OrHash),
           sandbox: T::Boolean,
           short_name: T.nilable(String),
-          whatsapp_business_account: T.nilable(
-            T.any(
-              Sentdm::ProfileCreateParams::WhatsappBusinessAccount::SentDmServicesEndpointsCustomerApIv3ProfilesRequestsWhatsappBusinessAccountCredentials::OrHash,
-              T.anything
-            )
-          ),
+          whatsapp_business_account: T.nilable(Sentdm::ProfileCreateParams::WhatsappBusinessAccount::OrHash),
           idempotency_key: String,
           x_profile_id: String,
           request_options: Sentdm::RequestOptions::OrHash
@@ -102,9 +97,9 @@ module Sentdm
       allow_contact_sharing: nil,
         # Body param
       allow_template_sharing: nil,
-        # Body param: Required for validation when explicitly selecting profile or
-      # profile_and_organization. This legacy field does not change the invoice
-      # recipient.
+        # Body param: Legacy contact validated on explicit profile billing selections at
+      # creation and on switches to profile billing. Supplying a contact does not update
+      # invoice delivery.
       billing_contact: nil,
         # Body param: Billing model: profile, organization, or profile_and_organization
       # (default: profile). Explicitly selecting either profile billing model requires
@@ -116,9 +111,8 @@ module Sentdm
       # - "profile_and_organization": the profile is billed first with the organization
       #   as fallback.
       billing_model: nil,
-        # Body param: Brand and KYC information for this profile (optional). When
-      # provided, creates the brand associated with this profile. Cannot be set when
-      # inherit_tcr_brand is true.
+        # Body param: Brand and KYC data grouped into contact, business, and compliance
+      # sections
       brand: nil,
         # Body param: Profile description (optional)
       description: nil,
@@ -146,8 +140,10 @@ module Sentdm
       # contain only letters, numbers, and spaces, and include at least one letter.
       # Example: "SALES", "Mkt 2", "Support1".
       short_name: nil,
-        # Body param: Direct WhatsApp Business Account credentials for this profile. When
-      # omitted, the profile is created without a WhatsApp account.
+        # Body param: Direct WhatsApp Business Account credentials for a profile. An
+      # omitted account leaves WhatsApp unconfigured; it is never inherited. Credentials
+      # must be obtained from Meta Business Manager by creating a System User with
+      # whatsapp_business_messaging and whatsapp_business_management scopes.
       whatsapp_business_account: nil,
         # Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
       # hyphens or underscores (ASCII recommended; the server also accepts Unicode
@@ -231,9 +227,9 @@ module Sentdm
           allow_contact_sharing: T.nilable(T::Boolean),
           allow_number_change_during_onboarding: T.nilable(T::Boolean),
           allow_template_sharing: T.nilable(T::Boolean),
-          billing_contact: T.nilable(T.any(Sentdm::BillingContactInfo::OrHash, T.anything)),
-          billing_model: T.nilable(Sentdm::ProfileUpdateParams::BillingModel::OrSymbol),
-          brand: T.nilable(T.any(Sentdm::BrandsBrandData::OrHash, T.anything)),
+          billing_contact: T.nilable(Sentdm::BillingContactInfo::OrHash),
+          billing_model: T.nilable(String),
+          brand: T.nilable(Sentdm::BrandsBrandData::OrHash),
           description: T.nilable(String),
           icon: T.nilable(String),
           inherit_contacts: T.nilable(T::Boolean),
@@ -241,7 +237,7 @@ module Sentdm
           inherit_tcr_campaign: T.nilable(T::Boolean),
           inherit_templates: T.nilable(T::Boolean),
           name: T.nilable(String),
-          payment_details: T.nilable(T.any(Sentdm::PaymentDetails::OrHash, T.anything)),
+          payment_details: T.nilable(Sentdm::PaymentDetails::OrHash),
           sandbox: T::Boolean,
           sending_phone_number: T.nilable(String),
           sending_phone_number_profile_id: T.nilable(String),
@@ -273,9 +269,9 @@ module Sentdm
       allow_number_change_during_onboarding: nil,
         # Body param
       allow_template_sharing: nil,
-        # Body param: Required when switching to profile or profile_and_organization.
-      # Validated but never saved. A request with only this field returns 400, including
-      # in sandbox.
+        # Body param: Legacy contact validated on explicit profile billing selections at
+      # creation and on switches to profile billing. Supplying a contact does not update
+      # invoice delivery.
       billing_contact: nil,
         # Body param: Billing model: profile, organization, or profile_and_organization
       # (optional). Switching to either profile billing model requires billing_contact.
@@ -286,10 +282,8 @@ module Sentdm
       # - "profile_and_organization": the profile is billed first with the organization
       #   as fallback.
       billing_model: nil,
-        # Body param: Brand and KYC information for this profile (optional). When
-      # provided, creates or updates the brand associated with this profile. Cannot be
-      # set when inherit_tcr_brand is true. Once a brand has been submitted to TCR it
-      # cannot be modified.
+        # Body param: Brand and KYC data grouped into contact, business, and compliance
+      # sections
       brand: nil,
         # Body param: Profile description (optional)
       description: nil,

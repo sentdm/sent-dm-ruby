@@ -95,8 +95,8 @@ module Sentdm
         # @!attribute official_address
         #   The registered address of the company behind the agent.
         #
-        #   @return [Sentdm::Models::Channels::RcsAddress, Object, nil]
-        optional :official_address, union: -> { Sentdm::Channels::RcsAgent::OfficialAddress }, nil?: true
+        #   @return [Sentdm::Models::Channels::RcsAddress, nil]
+        optional :official_address, -> { Sentdm::Channels::RcsAddress }, nil?: true
 
         # @!attribute opt_in_process_description
         #
@@ -217,7 +217,7 @@ module Sentdm
         #
         #   @param help_message [String, nil]
         #
-        #   @param official_address [Sentdm::Models::Channels::RcsAddress, Object, nil] The registered address of the company behind the agent.
+        #   @param official_address [Sentdm::Models::Channels::RcsAddress, nil] The registered address of the company behind the agent.
         #
         #   @param opt_in_process_description [String, nil]
         #
@@ -241,21 +241,6 @@ module Sentdm
         #   @param terms_and_conditions_url [String, nil]
         #
         #   @param website_url [String, nil]
-
-        # The registered address of the company behind the agent.
-        #
-        # @see Sentdm::Models::Channels::RcsAgent#official_address
-        module OfficialAddress
-          extend Sentdm::Internal::Type::Union
-
-          # The registered address of the company behind the agent.
-          variant -> { Sentdm::Channels::RcsAddress }
-
-          variant Sentdm::Internal::Type::Unknown
-
-          # @!method self.variants
-          #   @return [Array(Sentdm::Models::Channels::RcsAddress, Object)]
-        end
 
         # Where the agent stands, in terms of who is holding it up — PROVISIONING,
         # ACTION_NEEDED, PENDING_REVIEW or ACTIVE.

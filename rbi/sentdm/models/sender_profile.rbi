@@ -36,24 +36,47 @@ module Sentdm
       sig { returns(T.nilable(String)) }
       attr_accessor :api_key
 
-      # inherit: true for organization billing. False for both profile-only billing and
-      # profile billing with organization fallback.
-      sig { returns(T.nilable(Sentdm::SenderProfile::Billing::Variants)) }
-      attr_accessor :billing
+      # Who pays for a sender profile's traffic, as a read reports it.
+      #
+      # Its own type, field for field the same as BillingRequest. Same reason as the
+      # brand: a response is not a request, whatever it carries.
+      sig { returns(T.nilable(Sentdm::SenderProfileBilling)) }
+      attr_reader :billing
+
+      sig { params(billing: T.nilable(Sentdm::SenderProfileBilling::OrHash)).void }
+      attr_writer :billing
 
       # The channels a profile sends on. SMS is a list because a profile can send in
       # several markets; WhatsApp and RCS are single, because a profile has one business
       # account and one agent.
-      sig { returns(T.nilable(Sentdm::SenderProfile::Channels::Variants)) }
-      attr_accessor :channels
+      sig { returns(T.nilable(Sentdm::ChannelsState)) }
+      attr_reader :channels
 
-      # Brand, campaign, and compliance documents lifted from all SMS markets to the
-      # profile root, so a caller finds everything in one place rather than walking
-      # channels.sms[n].compliance. Per-market compliance is always null in profile
-      # responses after the lift. Profile lists can include brands and campaigns but
-      # omit documents.
-      sig { returns(T.nilable(Sentdm::SenderProfile::Compliance::Variants)) }
-      attr_accessor :compliance
+      sig { params(channels: T.nilable(Sentdm::ChannelsState::OrHash)).void }
+      attr_writer :channels
+
+      # What a market has been given: the identity it registers under, its programme,
+      # and any documents attached.
+      #
+      # What it does not carry is what the market asks for. That is the subject of GET
+      # /v3/compliance/requirements, and it is the same answer for every caller — a
+      # description of what a compliance regime wants, not a record of one customer's
+      # progress through it. It was reported here as well for a while, which put the
+      # same array in six response shapes and left a caller deciding which of two
+      # sources to believe.
+      #
+      # Present on a list read for markets that register (carrying brand and campaign),
+      # but with documents absent — documents are not fetched for a list, because a
+      # catalog lookup and a document read per market would multiply across a page.
+      # Absent documents is distinct from an empty list: absent says they were not
+      # fetched; empty says the market has been given none. The parent object is null
+      # only when the market registers with nobody and compliance was not computed —
+      # nothing to show at all.
+      sig { returns(T.nilable(Sentdm::Channels::SuppliedCompliance)) }
+      attr_reader :compliance
+
+      sig { params(compliance: T.nilable(Sentdm::Channels::SuppliedCompliance::OrHash)).void }
+      attr_writer :compliance
 
       sig { returns(T.nilable(Time)) }
       attr_reader :created_at
@@ -98,9 +121,9 @@ module Sentdm
           agent_error: T.nilable(String),
           agent_id: T.nilable(String),
           api_key: T.nilable(String),
-          billing: T.nilable(T.any(Sentdm::SenderProfileBilling::OrHash, T.anything)),
-          channels: T.nilable(T.any(Sentdm::ChannelsState::OrHash, T.anything)),
-          compliance: T.nilable(T.any(Sentdm::Channels::SuppliedCompliance::OrHash, T.anything)),
+          billing: T.nilable(Sentdm::SenderProfileBilling::OrHash),
+          channels: T.nilable(Sentdm::ChannelsState::OrHash),
+          compliance: T.nilable(Sentdm::Channels::SuppliedCompliance::OrHash),
           created_at: Time,
           description: T.nilable(String),
           name: String,
@@ -131,18 +154,32 @@ module Sentdm
       # condition rather than a second response type keeps create and read on one shape,
       # which is what stops them drifting.
       api_key: nil,
-        # inherit: true for organization billing. False for both profile-only billing and
-      # profile billing with organization fallback.
+        # Who pays for a sender profile's traffic, as a read reports it.
+      #
+      # Its own type, field for field the same as BillingRequest. Same reason as the
+      # brand: a response is not a request, whatever it carries.
       billing: nil,
         # The channels a profile sends on. SMS is a list because a profile can send in
       # several markets; WhatsApp and RCS are single, because a profile has one business
       # account and one agent.
       channels: nil,
-        # Brand, campaign, and compliance documents lifted from all SMS markets to the
-      # profile root, so a caller finds everything in one place rather than walking
-      # channels.sms[n].compliance. Per-market compliance is always null in profile
-      # responses after the lift. Profile lists can include brands and campaigns but
-      # omit documents.
+        # What a market has been given: the identity it registers under, its programme,
+      # and any documents attached.
+      #
+      # What it does not carry is what the market asks for. That is the subject of GET
+      # /v3/compliance/requirements, and it is the same answer for every caller — a
+      # description of what a compliance regime wants, not a record of one customer's
+      # progress through it. It was reported here as well for a while, which put the
+      # same array in six response shapes and left a caller deciding which of two
+      # sources to believe.
+      #
+      # Present on a list read for markets that register (carrying brand and campaign),
+      # but with documents absent — documents are not fetched for a list, because a
+      # catalog lookup and a document read per market would multiply across a page.
+      # Absent documents is distinct from an empty list: absent says they were not
+      # fetched; empty says the market has been given none. The parent object is null
+      # only when the market registers with nobody and compliance was not computed —
+      # nothing to show at all.
       compliance: nil,
         created_at: nil,
         description: nil,
@@ -164,9 +201,9 @@ module Sentdm
               agent_error: T.nilable(String),
               agent_id: T.nilable(String),
               api_key: T.nilable(String),
-              billing: T.nilable(Sentdm::SenderProfile::Billing::Variants),
-              channels: T.nilable(Sentdm::SenderProfile::Channels::Variants),
-              compliance: T.nilable(Sentdm::SenderProfile::Compliance::Variants),
+              billing: T.nilable(Sentdm::SenderProfileBilling),
+              channels: T.nilable(Sentdm::ChannelsState),
+              compliance: T.nilable(Sentdm::Channels::SuppliedCompliance),
               created_at: Time,
               description: T.nilable(String),
               name: String,
@@ -177,43 +214,6 @@ module Sentdm
           )
       end
       def to_hash; end
-
-      # inherit: true for organization billing. False for both profile-only billing and
-      # profile billing with organization fallback.
-      module Billing
-        extend Sentdm::Internal::Type::Union
-
-        Variants = T.type_alias { T.nilable(T.any(Sentdm::SenderProfileBilling, T.anything)) }
-
-        sig { override.returns(T::Array[Sentdm::SenderProfile::Billing::Variants]) }
-        def self.variants; end
-      end
-
-      # The channels a profile sends on. SMS is a list because a profile can send in
-      # several markets; WhatsApp and RCS are single, because a profile has one business
-      # account and one agent.
-      module Channels
-        extend Sentdm::Internal::Type::Union
-
-        Variants = T.type_alias { T.nilable(T.any(Sentdm::ChannelsState, T.anything)) }
-
-        sig { override.returns(T::Array[Sentdm::SenderProfile::Channels::Variants]) }
-        def self.variants; end
-      end
-
-      # Brand, campaign, and compliance documents lifted from all SMS markets to the
-      # profile root, so a caller finds everything in one place rather than walking
-      # channels.sms[n].compliance. Per-market compliance is always null in profile
-      # responses after the lift. Profile lists can include brands and campaigns but
-      # omit documents.
-      module Compliance
-        extend Sentdm::Internal::Type::Union
-
-        Variants = T.type_alias { T.nilable(T.any(Sentdm::Channels::SuppliedCompliance, T.anything)) }
-
-        sig { override.returns(T::Array[Sentdm::SenderProfile::Compliance::Variants]) }
-        def self.variants; end
-      end
     end
   end
 end

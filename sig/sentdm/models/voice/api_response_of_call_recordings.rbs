@@ -1,17 +1,12 @@
 module Sentdm
   module Models
     module Voice
-      type api_response_of_call_recordings = {
-        data: Sentdm::Models::Voice::APIResponseOfCallRecordings::data?,
-        error: Sentdm::Models::Voice::APIResponseOfCallRecordings::error?,
-        meta: Sentdm::APIMeta,
-        success: bool
-      }
+      type api_response_of_call_recordings = {data: Sentdm::Voice::CallRecordings?, error: Sentdm::ErrorDetail?, meta: Sentdm::APIMeta, success: bool}
 
       class APIResponseOfCallRecordings < Sentdm::Internal::Type::BaseModel
-        attr_accessor data: Sentdm::Models::Voice::APIResponseOfCallRecordings::data?
+        attr_accessor data: Sentdm::Voice::CallRecordings?
 
-        attr_accessor error: Sentdm::Models::Voice::APIResponseOfCallRecordings::error?
+        attr_accessor error: Sentdm::ErrorDetail?
 
         attr_reader meta: Sentdm::APIMeta?
 
@@ -21,30 +16,9 @@ module Sentdm
 
         def success=: (bool) -> bool
 
-        def initialize: (?data: Sentdm::Models::Voice::APIResponseOfCallRecordings::data?, ?error: Sentdm::Models::Voice::APIResponseOfCallRecordings::error?, ?meta: Sentdm::APIMeta, ?success: bool) -> void
+        def initialize: (?data: Sentdm::Voice::CallRecordings?, ?error: Sentdm::ErrorDetail?, ?meta: Sentdm::APIMeta, ?success: bool) -> void
 
-        def to_hash: () -> {
-          data: Sentdm::Models::Voice::APIResponseOfCallRecordings::data?,
-          error: Sentdm::Models::Voice::APIResponseOfCallRecordings::error?,
-          meta: Sentdm::APIMeta,
-          success: bool
-        }
-
-        type data = (Sentdm::Voice::CallRecordings | top)?
-
-        module Data
-          extend Sentdm::Internal::Type::Union
-
-          def self?.variants: () -> ::Array[Sentdm::Models::Voice::APIResponseOfCallRecordings::data]
-        end
-
-        type error = (Sentdm::ErrorDetail | top)?
-
-        module Error
-          extend Sentdm::Internal::Type::Union
-
-          def self?.variants: () -> ::Array[Sentdm::Models::Voice::APIResponseOfCallRecordings::error]
-        end
+        def to_hash: () -> {data: Sentdm::Voice::CallRecordings?, error: Sentdm::ErrorDetail?, meta: Sentdm::APIMeta, success: bool}
       end
     end
   end

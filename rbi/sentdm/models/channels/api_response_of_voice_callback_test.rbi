@@ -7,13 +7,19 @@ module Sentdm
         OrHash =
           T.type_alias { T.any(Sentdm::Channels::APIResponseOfVoiceCallbackTest, Sentdm::Internal::AnyHash) }
 
-        # The response data (null if error)
-        sig { returns(T.nilable(Sentdm::Channels::APIResponseOfVoiceCallbackTest::Data::Variants)) }
-        attr_accessor :data
+        # The verdict of a test question sent to your callback URL
+        sig { returns(T.nilable(Sentdm::Channels::VoiceCallbackTest)) }
+        attr_reader :data
 
-        # Error details. Omitted on success.
-        sig { returns(T.nilable(Sentdm::Channels::APIResponseOfVoiceCallbackTest::Error::Variants)) }
-        attr_accessor :error
+        sig { params(data: T.nilable(Sentdm::Channels::VoiceCallbackTest::OrHash)).void }
+        attr_writer :data
+
+        # Error information
+        sig { returns(T.nilable(Sentdm::ErrorDetail)) }
+        attr_reader :error
+
+        sig { params(error: T.nilable(Sentdm::ErrorDetail::OrHash)).void }
+        attr_writer :error
 
         # Request and response metadata
         sig { returns(T.nilable(Sentdm::APIMeta)) }
@@ -32,17 +38,17 @@ module Sentdm
         # Standard API response envelope for all v3 endpoints
         sig do
           params(
-            data: T.nilable(T.any(Sentdm::Channels::VoiceCallbackTest::OrHash, T.anything)),
-            error: T.nilable(T.any(Sentdm::ErrorDetail::OrHash, T.anything)),
+            data: T.nilable(Sentdm::Channels::VoiceCallbackTest::OrHash),
+            error: T.nilable(Sentdm::ErrorDetail::OrHash),
             meta: Sentdm::APIMeta::OrHash,
             success: T::Boolean
           )
             .returns(T.attached_class)
         end
         def self.new(
-          # The response data (null if error)
+          # The verdict of a test question sent to your callback URL
         data: nil,
-          # Error details. Omitted on success.
+          # Error information
         error: nil,
           # Request and response metadata
         meta: nil,
@@ -54,34 +60,14 @@ module Sentdm
           override
             .returns(
               {
-                data: T.nilable(Sentdm::Channels::APIResponseOfVoiceCallbackTest::Data::Variants),
-                error: T.nilable(Sentdm::Channels::APIResponseOfVoiceCallbackTest::Error::Variants),
+                data: T.nilable(Sentdm::Channels::VoiceCallbackTest),
+                error: T.nilable(Sentdm::ErrorDetail),
                 meta: Sentdm::APIMeta,
                 success: T::Boolean
               }
             )
         end
         def to_hash; end
-
-        # The response data (null if error)
-        module Data
-          extend Sentdm::Internal::Type::Union
-
-          Variants = T.type_alias { T.nilable(T.any(Sentdm::Channels::VoiceCallbackTest, T.anything)) }
-
-          sig { override.returns(T::Array[Sentdm::Channels::APIResponseOfVoiceCallbackTest::Data::Variants]) }
-          def self.variants; end
-        end
-
-        # Error details. Omitted on success.
-        module Error
-          extend Sentdm::Internal::Type::Union
-
-          Variants = T.type_alias { T.nilable(T.any(Sentdm::ErrorDetail, T.anything)) }
-
-          sig { override.returns(T::Array[Sentdm::Channels::APIResponseOfVoiceCallbackTest::Error::Variants]) }
-          def self.variants; end
-        end
       end
     end
   end

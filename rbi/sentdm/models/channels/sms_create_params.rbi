@@ -9,10 +9,6 @@ module Sentdm
 
         OrHash = T.type_alias { T.any(Sentdm::Channels::SMSCreateParams, Sentdm::Internal::AnyHash) }
 
-        # ISO 3166-1 alpha-2 country.
-        sig { returns(String) }
-        attr_accessor :country
-
         # Sender type. Decides the provisioning flow and what compliance is asked for.
         #
         # [Required] so the published document says so. The validator has always demanded
@@ -60,6 +56,13 @@ module Sentdm
         sig { params(compliance: Sentdm::Channels::MarketCompliance::OrHash).void }
         attr_writer :compliance
 
+        # ISO 3166-1 alpha-2 country.
+        sig { returns(T.nilable(String)) }
+        attr_reader :country
+
+        sig { params(country: String).void }
+        attr_writer :country
+
         # The numbers to assign, one entry per area code, e.g. [{"area_code": "212",
         # "quantity": 2}, {"area_code": "415"}, {"quantity": 1}]: two numbers in 212, one
         # in 415 and one in any area code. quantity defaults to 1, and an entry without
@@ -102,10 +105,10 @@ module Sentdm
 
         sig do
           params(
-            country: String,
             number_type: Sentdm::Channels::SMSCreateParams::NumberType::OrSymbol,
             area_codes: T.nilable(T::Array[String]),
             compliance: Sentdm::Channels::MarketCompliance::OrHash,
+            country: String,
             numbers: T.nilable(T::Array[Sentdm::Channels::SMSNumberRequest::OrHash]),
             sandbox: T::Boolean,
             sender_value: T.nilable(String),
@@ -116,8 +119,6 @@ module Sentdm
             .returns(T.attached_class)
         end
         def self.new(
-          # ISO 3166-1 alpha-2 country.
-        country:,
           # Sender type. Decides the provisioning flow and what compliance is asked for.
         #
         # [Required] so the published document says so. The validator has always demanded
@@ -156,6 +157,8 @@ module Sentdm
         # US `TEN_DLC`; other markets use keys from their own requirements for answers.
         # Upload files separately.
         compliance: nil,
+          # ISO 3166-1 alpha-2 country.
+        country: nil,
           # The numbers to assign, one entry per area code, e.g. [{"area_code": "212",
         # "quantity": 2}, {"area_code": "415"}, {"quantity": 1}]: two numbers in 212, one
         # in 415 and one in any area code. quantity defaults to 1, and an entry without
@@ -184,10 +187,10 @@ module Sentdm
           override
             .returns(
               {
-                country: String,
                 number_type: Sentdm::Channels::SMSCreateParams::NumberType::OrSymbol,
                 area_codes: T.nilable(T::Array[String]),
                 compliance: Sentdm::Channels::MarketCompliance,
+                country: String,
                 numbers: T.nilable(T::Array[Sentdm::Channels::SMSNumberRequest]),
                 sandbox: T::Boolean,
                 sender_value: T.nilable(String),

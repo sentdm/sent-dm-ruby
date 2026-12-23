@@ -91,11 +91,11 @@ module Sentdm
       optional :created_at, Time
 
       # @!attribute definition
-      #   The template's content per channel, in the shape a create or an update takes, so
-      #   a caller can read what the template says before it sends it.
+      #   Complete definition of a message template including header, body, footer, and
+      #   buttons
       #
-      #   @return [Sentdm::Models::TemplateDefinition, Object, nil]
-      optional :definition, union: -> { Sentdm::Template::Definition }, nil?: true
+      #   @return [Sentdm::Models::TemplateDefinition, nil]
+      optional :definition, -> { Sentdm::TemplateDefinition }, nil?: true
 
       # @!attribute is_published
       #   Whether the template is published and active
@@ -181,7 +181,7 @@ module Sentdm
       #
       #   @param created_at [Time] When the template was created
       #
-      #   @param definition [Sentdm::Models::TemplateDefinition, Object, nil] The template's content per channel, in the shape a create or an update takes, so
+      #   @param definition [Sentdm::Models::TemplateDefinition, nil] Complete definition of a message template including header, body, footer, and bu
       #
       #   @param is_published [Boolean] Whether the template is published and active
       #
@@ -198,22 +198,6 @@ module Sentdm
       #   @param updated_at [Time, nil] When the template was last updated
       #
       #   @param variables [Array<String>, nil] Template variables for personalization
-
-      # The template's content per channel, in the shape a create or an update takes, so
-      # a caller can read what the template says before it sends it.
-      #
-      # @see Sentdm::Models::Template#definition
-      module Definition
-        extend Sentdm::Internal::Type::Union
-
-        # Complete definition of a message template including header, body, footer, and buttons
-        variant -> { Sentdm::TemplateDefinition }
-
-        variant Sentdm::Internal::Type::Unknown
-
-        # @!method self.variants
-        #   @return [Array(Sentdm::Models::TemplateDefinition, Object)]
-      end
 
       # List and detail reads can return a newer version awaiting review (PENDING) or
       # rejected (REJECTED). Null otherwise, including on creation and update.
