@@ -278,6 +278,9 @@ module Sentdm
           # Can carry traffic now. A channel a sender profile runs on its organization's reads `ACTIVE` too — it sends, which is what the field is about.
           ACTIVE = T.let(:ACTIVE, Sentdm::Channels::RcsAgent::Status::TaggedSymbol)
 
+          # Legacy value retained for compatibility.
+          INACTIVE = T.let(:INACTIVE, Sentdm::Channels::RcsAgent::Status::TaggedSymbol)
+
           sig { override.returns(T::Array[Sentdm::Channels::RcsAgent::Status::TaggedSymbol]) }
           def self.values; end
         end

@@ -122,7 +122,7 @@ module Sentdm
           website_url: String?
         }
 
-        type status = (:PROVISIONING | :ACTION_NEEDED | :PENDING_REVIEW | :ACTIVE)
+        type status = (:PROVISIONING | :ACTION_NEEDED | :PENDING_REVIEW | :ACTIVE | :INACTIVE)
 
         module Status
           extend Sentdm::Internal::Type::Enum
@@ -138,6 +138,9 @@ module Sentdm
 
           # Can carry traffic now. A channel a sender profile runs on its organization's reads `ACTIVE` too — it sends, which is what the field is about.
           ACTIVE: :ACTIVE
+
+          # Legacy value retained for compatibility.
+          INACTIVE: :INACTIVE
 
           def self?.values: () -> ::Array[Sentdm::Models::Channels::RcsAgent::status]
         end

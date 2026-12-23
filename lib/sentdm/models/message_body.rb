@@ -39,15 +39,12 @@ module Sentdm
       optional :content, String
 
       # @!attribute flow_response
-      #   WhatsApp only: what a contact submitted in a Flow, on the inbound message that
-      #   carried it; null on every other message. Written once, when the inbound message
-      #   is stored, so the outbound rebuilds never meet it.
+      #   The answers to a WhatsApp Flow, with the message the contact answered. The
+      #   answers are kept as WhatsApp returned them, keyed by the Flow's own field names,
+      #   which only the customer who built the Flow knows the meaning of.
       #
-      #   @return [Sentdm::Models::MessageBody::FlowResponse::SentDmServicesCommonEntitiesMessageFlowResponse, Object, nil]
-      optional :flow_response,
-               union: -> { Sentdm::MessageBody::FlowResponse },
-               api_name: :flowResponse,
-               nil?: true
+      #   @return [Sentdm::Models::MessageBody::FlowResponse, nil]
+      optional :flow_response, -> { Sentdm::MessageBody::FlowResponse }, api_name: :flowResponse, nil?: true
 
       # @!attribute footer
       #
@@ -105,7 +102,7 @@ module Sentdm
       #
       #   @param content [String]
       #
-      #   @param flow_response [Sentdm::Models::MessageBody::FlowResponse::SentDmServicesCommonEntitiesMessageFlowResponse, Object, nil] WhatsApp only: what a contact submitted in a Flow, on the inbound message that c
+      #   @param flow_response [Sentdm::Models::MessageBody::FlowResponse, nil] The answers to a WhatsApp Flow, with the message the contact answered. The answe
       #
       #   @param footer [String, nil]
       #
@@ -117,65 +114,47 @@ module Sentdm
       #
       #   @param subject [String, nil] MMS subject line. Null on every other channel.
 
-      # WhatsApp only: what a contact submitted in a Flow, on the inbound message that
-      # carried it; null on every other message. Written once, when the inbound message
-      # is stored, so the outbound rebuilds never meet it.
-      #
       # @see Sentdm::Models::MessageBody#flow_response
-      module FlowResponse
-        extend Sentdm::Internal::Type::Union
+      class FlowResponse < Sentdm::Internal::Type::BaseModel
+        # @!attribute answers
+        #
+        #   @return [Object, nil]
+        optional :answers, Sentdm::Internal::Type::Unknown
 
-        # The answers to a WhatsApp Flow, with the message the contact answered. The answers are kept as WhatsApp returned them,
-        # keyed by the Flow's own field names, which only the customer who built the Flow knows the meaning of.
-        variant -> { Sentdm::MessageBody::FlowResponse::SentDmServicesCommonEntitiesMessageFlowResponse }
+        # @!attribute flow_id
+        #   The Flow the message's button opened, as the message recorded it.
+        #
+        #   @return [String, nil]
+        optional :flow_id, String, api_name: :flowId, nil?: true
 
-        variant Sentdm::Internal::Type::Unknown
+        # @!attribute in_reply_to
+        #   The message whose Flow was submitted; null when the reply names none this
+        #   customer sent.
+        #
+        #   @return [String, nil]
+        optional :in_reply_to, String, api_name: :inReplyTo, nil?: true
 
-        class SentDmServicesCommonEntitiesMessageFlowResponse < Sentdm::Internal::Type::BaseModel
-          # @!attribute answers
-          #
-          #   @return [Object, nil]
-          optional :answers, Sentdm::Internal::Type::Unknown
+        # @!attribute template_id
+        #   The template that message was sent from.
+        #
+        #   @return [String, nil]
+        optional :template_id, String, api_name: :templateId, nil?: true
 
-          # @!attribute flow_id
-          #   The Flow the message's button opened, as the message recorded it.
-          #
-          #   @return [String, nil]
-          optional :flow_id, String, api_name: :flowId, nil?: true
-
-          # @!attribute in_reply_to
-          #   The message whose Flow was submitted; null when the reply names none this
-          #   customer sent.
-          #
-          #   @return [String, nil]
-          optional :in_reply_to, String, api_name: :inReplyTo, nil?: true
-
-          # @!attribute template_id
-          #   The template that message was sent from.
-          #
-          #   @return [String, nil]
-          optional :template_id, String, api_name: :templateId, nil?: true
-
-          # @!method initialize(answers: nil, flow_id: nil, in_reply_to: nil, template_id: nil)
-          #   Some parameter documentations has been truncated, see
-          #   {Sentdm::Models::MessageBody::FlowResponse::SentDmServicesCommonEntitiesMessageFlowResponse}
-          #   for more details.
-          #
-          #   The answers to a WhatsApp Flow, with the message the contact answered. The
-          #   answers are kept as WhatsApp returned them, keyed by the Flow's own field names,
-          #   which only the customer who built the Flow knows the meaning of.
-          #
-          #   @param answers [Object]
-          #
-          #   @param flow_id [String, nil] The Flow the message's button opened, as the message recorded it.
-          #
-          #   @param in_reply_to [String, nil] The message whose Flow was submitted; null when the reply names none this custom
-          #
-          #   @param template_id [String, nil] The template that message was sent from.
-        end
-
-        # @!method self.variants
-        #   @return [Array(Sentdm::Models::MessageBody::FlowResponse::SentDmServicesCommonEntitiesMessageFlowResponse, Object)]
+        # @!method initialize(answers: nil, flow_id: nil, in_reply_to: nil, template_id: nil)
+        #   Some parameter documentations has been truncated, see
+        #   {Sentdm::Models::MessageBody::FlowResponse} for more details.
+        #
+        #   The answers to a WhatsApp Flow, with the message the contact answered. The
+        #   answers are kept as WhatsApp returned them, keyed by the Flow's own field names,
+        #   which only the customer who built the Flow knows the meaning of.
+        #
+        #   @param answers [Object]
+        #
+        #   @param flow_id [String, nil] The Flow the message's button opened, as the message recorded it.
+        #
+        #   @param in_reply_to [String, nil] The message whose Flow was submitted; null when the reply names none this custom
+        #
+        #   @param template_id [String, nil] The template that message was sent from.
       end
     end
   end

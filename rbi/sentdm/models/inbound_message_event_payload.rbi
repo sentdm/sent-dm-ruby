@@ -31,10 +31,12 @@ module Sentdm
       sig { returns(T.nilable(String)) }
       attr_accessor :currency
 
-      # WhatsApp only: what the contact submitted in a Flow. Omitted on every other
-      # message, so their payloads keep the shape they have always had.
-      sig { returns(T.nilable(Sentdm::InboundMessageEventPayload::FlowResponse::Variants)) }
-      attr_accessor :flow_response
+      # The answers to a WhatsApp Flow and the message whose Flow was submitted.
+      sig { returns(T.nilable(Sentdm::InboundMessageEventPayload::FlowResponse)) }
+      attr_reader :flow_response
+
+      sig { params(flow_response: T.nilable(Sentdm::InboundMessageEventPayload::FlowResponse::OrHash)).void }
+      attr_writer :flow_response
 
       # Attachments the contact sent, present only on channels that carry them (mms
       # today) and omitted otherwise. Some inbound MMS routes forward text only: their
@@ -117,12 +119,7 @@ module Sentdm
           account_id: String,
           channel: String,
           currency: T.nilable(String),
-          flow_response: T.nilable(
-            T.any(
-              Sentdm::InboundMessageEventPayload::FlowResponse::SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload::OrHash,
-              T.anything
-            )
-          ),
+          flow_response: T.nilable(Sentdm::InboundMessageEventPayload::FlowResponse::OrHash),
           media: T.nilable(T::Array[Sentdm::InboundMedia::OrHash]),
           message_id: String,
           outbound_number: String,
@@ -147,8 +144,7 @@ module Sentdm
       channel: nil,
         # The currency of price: always USD. Sent with price and omitted without it.
       currency: nil,
-        # WhatsApp only: what the contact submitted in a Flow. Omitted on every other
-      # message, so their payloads keep the shape they have always had.
+        # The answers to a WhatsApp Flow and the message whose Flow was submitted.
       flow_response: nil,
         # Attachments the contact sent, present only on channels that carry them (mms
       # today) and omitted otherwise. Some inbound MMS routes forward text only: their
@@ -204,7 +200,7 @@ module Sentdm
               account_id: String,
               channel: String,
               currency: T.nilable(String),
-              flow_response: T.nilable(Sentdm::InboundMessageEventPayload::FlowResponse::Variants),
+              flow_response: T.nilable(Sentdm::InboundMessageEventPayload::FlowResponse),
               media: T.nilable(T::Array[Sentdm::InboundMedia]),
               message_id: String,
               outbound_number: String,
@@ -220,79 +216,55 @@ module Sentdm
       end
       def to_hash; end
 
-      # WhatsApp only: what the contact submitted in a Flow. Omitted on every other
-      # message, so their payloads keep the shape they have always had.
-      module FlowResponse
-        extend Sentdm::Internal::Type::Union
+      class FlowResponse < Sentdm::Internal::Type::BaseModel
+        OrHash =
+          T.type_alias { T.any(Sentdm::InboundMessageEventPayload::FlowResponse, Sentdm::Internal::AnyHash) }
 
-        Variants =
-          T.type_alias do
-            T.nilable(
-              T.any(
-                Sentdm::InboundMessageEventPayload::FlowResponse::SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload,
-                T.anything
-              )
-            )
-          end
+        # The answers as WhatsApp returns them, keyed by the Flow's own field names.
+        sig { returns(T.nilable(T.anything)) }
+        attr_reader :answers
 
-        class SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload < Sentdm::Internal::Type::BaseModel
-          OrHash =
-            T.type_alias do
-              T.any(
-                Sentdm::InboundMessageEventPayload::FlowResponse::SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload,
-                Sentdm::Internal::AnyHash
-              )
-            end
+        sig { params(answers: T.anything).void }
+        attr_writer :answers
 
-          # The answers as WhatsApp returns them, keyed by the Flow's own field names.
-          sig { returns(T.nilable(T.anything)) }
-          attr_reader :answers
+        sig { returns(T.nilable(String)) }
+        attr_accessor :flow_id
 
-          sig { params(answers: T.anything).void }
-          attr_writer :answers
+        # The Sent message whose Flow was submitted; null when the reply names none this
+        # account sent.
+        sig { returns(T.nilable(String)) }
+        attr_accessor :in_reply_to
 
-          sig { returns(T.nilable(String)) }
-          attr_accessor :flow_id
+        sig { returns(T.nilable(String)) }
+        attr_accessor :template_id
 
-          # The Sent message whose Flow was submitted; null when the reply names none this
-          # account sent.
-          sig { returns(T.nilable(String)) }
-          attr_accessor :in_reply_to
-
-          sig { returns(T.nilable(String)) }
-          attr_accessor :template_id
-
-          # The answers to a WhatsApp Flow and the message whose Flow was submitted.
-          sig do
-            params(
-              answers: T.anything,
-              flow_id: T.nilable(String),
-              in_reply_to: T.nilable(String),
-              template_id: T.nilable(String)
-            )
-              .returns(T.attached_class)
-          end
-          def self.new(
-            # The answers as WhatsApp returns them, keyed by the Flow's own field names.
-          answers: nil,
-            flow_id: nil,
-            # The Sent message whose Flow was submitted; null when the reply names none this
-          # account sent.
-          in_reply_to: nil,
-            template_id: nil
-          ); end
-
-          sig do
-            override
-              .returns(
-                {answers: T.anything, flow_id: T.nilable(String), in_reply_to: T.nilable(String), template_id: T.nilable(String)}
-              )
-          end
-          def to_hash; end
+        # The answers to a WhatsApp Flow and the message whose Flow was submitted.
+        sig do
+          params(
+            answers: T.anything,
+            flow_id: T.nilable(String),
+            in_reply_to: T.nilable(String),
+            template_id: T.nilable(String)
+          )
+            .returns(T.attached_class)
         end
+        def self.new(
+          # The answers as WhatsApp returns them, keyed by the Flow's own field names.
+        answers: nil,
+          flow_id: nil,
+          # The Sent message whose Flow was submitted; null when the reply names none this
+        # account sent.
+        in_reply_to: nil,
+          template_id: nil
+        ); end
 
-        sig { override.returns(T::Array[Sentdm::InboundMessageEventPayload::FlowResponse::Variants]) }
-        def self.variants; end
+        sig do
+          override
+            .returns(
+              {answers: T.anything, flow_id: T.nilable(String), in_reply_to: T.nilable(String), template_id: T.nilable(String)}
+            )
+        end
+        def to_hash; end
       end
     end
   end

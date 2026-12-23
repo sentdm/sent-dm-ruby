@@ -2,80 +2,32 @@ module Sentdm
   module Models
     type template_body = {
       mms: Sentdm::TemplateMmsBodyContent?,
-      multi_channel: Sentdm::TemplateBody::MultiChannel?,
-      rcs: Sentdm::TemplateBody::Rcs?,
-      sms: Sentdm::TemplateBody::SMS?,
-      whatsapp: Sentdm::TemplateBody::Whatsapp?
+      multi_channel: Sentdm::TemplateBodyContent?,
+      rcs: Sentdm::TemplateBodyContent?,
+      sms: Sentdm::TemplateBodyContent?,
+      whatsapp: Sentdm::TemplateBodyContent?
     }
 
     class TemplateBody < Sentdm::Internal::Type::BaseModel
       attr_accessor mms: Sentdm::TemplateMmsBodyContent?
 
-      attr_accessor multi_channel: Sentdm::TemplateBody::MultiChannel?
+      attr_accessor multi_channel: Sentdm::TemplateBodyContent?
 
-      attr_accessor rcs: Sentdm::TemplateBody::Rcs?
+      attr_accessor rcs: Sentdm::TemplateBodyContent?
 
-      attr_accessor sms: Sentdm::TemplateBody::SMS?
+      attr_accessor sms: Sentdm::TemplateBodyContent?
 
-      attr_accessor whatsapp: Sentdm::TemplateBody::Whatsapp?
+      attr_accessor whatsapp: Sentdm::TemplateBodyContent?
 
-      def initialize: (?mms: Sentdm::TemplateMmsBodyContent?, ?multi_channel: Sentdm::TemplateBody::MultiChannel?, ?rcs: Sentdm::TemplateBody::Rcs?, ?sms: Sentdm::TemplateBody::SMS?, ?whatsapp: Sentdm::TemplateBody::Whatsapp?) -> void
+      def initialize: (?mms: Sentdm::TemplateMmsBodyContent?, ?multi_channel: Sentdm::TemplateBodyContent?, ?rcs: Sentdm::TemplateBodyContent?, ?sms: Sentdm::TemplateBodyContent?, ?whatsapp: Sentdm::TemplateBodyContent?) -> void
 
       def to_hash: () -> {
         mms: Sentdm::TemplateMmsBodyContent?,
-        multi_channel: Sentdm::TemplateBody::MultiChannel?,
-        rcs: Sentdm::TemplateBody::Rcs?,
-        sms: Sentdm::TemplateBody::SMS?,
-        whatsapp: Sentdm::TemplateBody::Whatsapp?
+        multi_channel: Sentdm::TemplateBodyContent?,
+        rcs: Sentdm::TemplateBodyContent?,
+        sms: Sentdm::TemplateBodyContent?,
+        whatsapp: Sentdm::TemplateBodyContent?
       }
-
-      type multi_channel = {template: String}
-
-      class MultiChannel < Sentdm::Models::TemplateBodyContent
-        def template: () -> String
-
-        def template=: (String _) -> String
-
-        def initialize: (template: String) -> void
-
-        def to_hash: () -> {template: String}
-      end
-
-      type rcs = {template: String}
-
-      class Rcs < Sentdm::Models::TemplateBodyContent
-        def template: () -> String
-
-        def template=: (String _) -> String
-
-        def initialize: (template: String) -> void
-
-        def to_hash: () -> {template: String}
-      end
-
-      type sms = {template: String}
-
-      class SMS < Sentdm::Models::TemplateBodyContent
-        def template: () -> String
-
-        def template=: (String _) -> String
-
-        def initialize: (template: String) -> void
-
-        def to_hash: () -> {template: String}
-      end
-
-      type whatsapp = {template: String}
-
-      class Whatsapp < Sentdm::Models::TemplateBodyContent
-        def template: () -> String
-
-        def template=: (String _) -> String
-
-        def initialize: (template: String) -> void
-
-        def to_hash: () -> {template: String}
-      end
     end
   end
 end

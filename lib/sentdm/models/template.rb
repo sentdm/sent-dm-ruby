@@ -116,11 +116,10 @@ module Sentdm
       optional :name, String
 
       # @!attribute pending
-      #   List and detail reads can return a newer version awaiting review (PENDING) or
-      #   rejected (REJECTED). Null otherwise, including on creation and update.
+      #   An edit of a template that is not what the template sends yet.
       #
-      #   @return [Sentdm::Models::Template::Pending::SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse, Object, nil]
-      optional :pending, union: -> { Sentdm::Template::Pending }, nil?: true
+      #   @return [Sentdm::Models::Template::Pending, nil]
+      optional :pending, -> { Sentdm::Template::Pending }, nil?: true
 
       # @!attribute slug
       #   The template's slug: a stable, URL-safe name a send can use in place of the id
@@ -189,7 +188,7 @@ module Sentdm
       #
       #   @param name [String] Template display name
       #
-      #   @param pending [Sentdm::Models::Template::Pending::SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse, Object, nil] List and detail reads can return a newer version awaiting review (PENDING) or re
+      #   @param pending [Sentdm::Models::Template::Pending, nil] An edit of a template that is not what the template sends yet.
       #
       #   @param slug [String, nil] The template's slug: a stable, URL-safe name a send can use in place of the id (
       #
@@ -199,49 +198,34 @@ module Sentdm
       #
       #   @param variables [Array<String>, nil] Template variables for personalization
 
-      # List and detail reads can return a newer version awaiting review (PENDING) or
-      # rejected (REJECTED). Null otherwise, including on creation and update.
-      #
       # @see Sentdm::Models::Template#pending
-      module Pending
-        extend Sentdm::Internal::Type::Union
+      class Pending < Sentdm::Internal::Type::BaseModel
+        # @!attribute reason
+        #   Why it was rejected
+        #
+        #   @return [String, nil]
+        optional :reason, String, nil?: true
 
-        # An edit of a template that is not what the template sends yet.
-        variant -> { Sentdm::Template::Pending::SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse }
+        # @!attribute status
+        #   PENDING while it is in review, REJECTED once it was rejected
+        #
+        #   @return [String, nil]
+        optional :status, String
 
-        variant Sentdm::Internal::Type::Unknown
+        # @!attribute version
+        #   The edit's version number
+        #
+        #   @return [Integer, nil]
+        optional :version, Integer
 
-        class SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse < Sentdm::Internal::Type::BaseModel
-          # @!attribute reason
-          #   Why it was rejected
-          #
-          #   @return [String, nil]
-          optional :reason, String, nil?: true
-
-          # @!attribute status
-          #   PENDING while it is in review, REJECTED once it was rejected
-          #
-          #   @return [String, nil]
-          optional :status, String
-
-          # @!attribute version
-          #   The edit's version number
-          #
-          #   @return [Integer, nil]
-          optional :version, Integer
-
-          # @!method initialize(reason: nil, status: nil, version: nil)
-          #   An edit of a template that is not what the template sends yet.
-          #
-          #   @param reason [String, nil] Why it was rejected
-          #
-          #   @param status [String] PENDING while it is in review, REJECTED once it was rejected
-          #
-          #   @param version [Integer] The edit's version number
-        end
-
-        # @!method self.variants
-        #   @return [Array(Sentdm::Models::Template::Pending::SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse, Object)]
+        # @!method initialize(reason: nil, status: nil, version: nil)
+        #   An edit of a template that is not what the template sends yet.
+        #
+        #   @param reason [String, nil] Why it was rejected
+        #
+        #   @param status [String] PENDING while it is in review, REJECTED once it was rejected
+        #
+        #   @param version [Integer] The edit's version number
       end
     end
   end

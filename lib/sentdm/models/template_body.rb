@@ -18,28 +18,28 @@ module Sentdm
       # @!attribute multi_channel
       #   The shared body, used for every channel. One half of the choice described above.
       #
-      #   @return [Sentdm::Models::TemplateBody::MultiChannel, nil]
-      optional :multi_channel, -> { Sentdm::TemplateBody::MultiChannel }, api_name: :multiChannel, nil?: true
+      #   @return [Sentdm::Models::TemplateBodyContent, nil]
+      optional :multi_channel, -> { Sentdm::TemplateBodyContent }, api_name: :multiChannel, nil?: true
 
       # @!attribute rcs
       #   RCS-specific copy that overrides the chosen strategy for RCS only. The one true
       #   override: optional on top of either strategy, but it cannot be the only body
       #   present. Its length cap is the higher one described on Template.
       #
-      #   @return [Sentdm::Models::TemplateBody::Rcs, nil]
-      optional :rcs, -> { Sentdm::TemplateBody::Rcs }, nil?: true
+      #   @return [Sentdm::Models::TemplateBodyContent, nil]
+      optional :rcs, -> { Sentdm::TemplateBodyContent }, nil?: true
 
       # @!attribute sms
       #   The SMS body. It does not override multiChannel, it replaces it.
       #
-      #   @return [Sentdm::Models::TemplateBody::SMS, nil]
-      optional :sms, -> { Sentdm::TemplateBody::SMS }, nil?: true
+      #   @return [Sentdm::Models::TemplateBodyContent, nil]
+      optional :sms, -> { Sentdm::TemplateBodyContent }, nil?: true
 
       # @!attribute whatsapp
       #   The WhatsApp body. It does not override multiChannel, it replaces it.
       #
-      #   @return [Sentdm::Models::TemplateBody::Whatsapp, nil]
-      optional :whatsapp, -> { Sentdm::TemplateBody::Whatsapp }, nil?: true
+      #   @return [Sentdm::Models::TemplateBodyContent, nil]
+      optional :whatsapp, -> { Sentdm::TemplateBodyContent }, nil?: true
 
       # @!method initialize(mms: nil, multi_channel: nil, rcs: nil, sms: nil, whatsapp: nil)
       #   Some parameter documentations has been truncated, see
@@ -58,67 +58,13 @@ module Sentdm
       #
       #   @param mms [Sentdm::Models::TemplateMmsBodyContent, nil] MMS-specific content — subject, text and attachments.
       #
-      #   @param multi_channel [Sentdm::Models::TemplateBody::MultiChannel, nil] The shared body, used for every channel. One half of the choice described above.
+      #   @param multi_channel [Sentdm::Models::TemplateBodyContent, nil] The shared body, used for every channel. One half of the choice described above.
       #
-      #   @param rcs [Sentdm::Models::TemplateBody::Rcs, nil] RCS-specific copy that overrides the chosen strategy for RCS only. The one true
+      #   @param rcs [Sentdm::Models::TemplateBodyContent, nil] RCS-specific copy that overrides the chosen strategy for RCS only. The one true
       #
-      #   @param sms [Sentdm::Models::TemplateBody::SMS, nil] The SMS body. It does not override multiChannel, it replaces it.
+      #   @param sms [Sentdm::Models::TemplateBodyContent, nil] The SMS body. It does not override multiChannel, it replaces it.
       #
-      #   @param whatsapp [Sentdm::Models::TemplateBody::Whatsapp, nil] The WhatsApp body. It does not override multiChannel, it replaces it.
-
-      # @see Sentdm::Models::TemplateBody#multi_channel
-      class MultiChannel < Sentdm::Models::TemplateBodyContent
-        # @!attribute template
-        #
-        #   @return [String]
-        required :template, String
-
-        # @!method initialize(template:)
-        #   The shared body, used for every channel. One half of the choice described above.
-        #
-        #   @param template [String]
-      end
-
-      # @see Sentdm::Models::TemplateBody#rcs
-      class Rcs < Sentdm::Models::TemplateBodyContent
-        # @!attribute template
-        #
-        #   @return [String]
-        required :template, String
-
-        # @!method initialize(template:)
-        #   RCS-specific copy that overrides the chosen strategy for RCS only. The one true
-        #   override: optional on top of either strategy, but it cannot be the only body
-        #   present. Its length cap is the higher one described on Template.
-        #
-        #   @param template [String]
-      end
-
-      # @see Sentdm::Models::TemplateBody#sms
-      class SMS < Sentdm::Models::TemplateBodyContent
-        # @!attribute template
-        #
-        #   @return [String]
-        required :template, String
-
-        # @!method initialize(template:)
-        #   The SMS body. It does not override multiChannel, it replaces it.
-        #
-        #   @param template [String]
-      end
-
-      # @see Sentdm::Models::TemplateBody#whatsapp
-      class Whatsapp < Sentdm::Models::TemplateBodyContent
-        # @!attribute template
-        #
-        #   @return [String]
-        required :template, String
-
-        # @!method initialize(template:)
-        #   The WhatsApp body. It does not override multiChannel, it replaces it.
-        #
-        #   @param template [String]
-      end
+      #   @param whatsapp [Sentdm::Models::TemplateBodyContent, nil] The WhatsApp body. It does not override multiChannel, it replaces it.
     end
   end
 end

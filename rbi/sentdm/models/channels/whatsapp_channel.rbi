@@ -114,8 +114,14 @@ module Sentdm
           # **Waiting on you.** Something the market asks for has not been supplied, a regulator rejected what was, or we have asked you to correct and resubmit your identity data. Nothing progresses until you act. For an SMS market, `GET /v3/channels/sms/{country}/{type}` names what it wants and `PATCH` on the same path supplies it — compliance values, documents and numbers alike.
           ACTION_NEEDED = T.let(:ACTION_NEEDED, Sentdm::Channels::WhatsappChannel::Status::TaggedSymbol)
 
+          # Legacy value retained for compatibility.
+          PENDING_REVIEW = T.let(:PENDING_REVIEW, Sentdm::Channels::WhatsappChannel::Status::TaggedSymbol)
+
           # Can carry traffic now. A channel a sender profile runs on its organization's reads `ACTIVE` too — it sends, which is what the field is about.
           ACTIVE = T.let(:ACTIVE, Sentdm::Channels::WhatsappChannel::Status::TaggedSymbol)
+
+          # Legacy value retained for compatibility.
+          INACTIVE = T.let(:INACTIVE, Sentdm::Channels::WhatsappChannel::Status::TaggedSymbol)
 
           sig { override.returns(T::Array[Sentdm::Channels::WhatsappChannel::Status::TaggedSymbol]) }
           def self.values; end

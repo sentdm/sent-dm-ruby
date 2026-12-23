@@ -266,6 +266,9 @@ module Sentdm
           # Can carry traffic now. A channel a sender profile runs on its organization's reads `ACTIVE` too — it sends, which is what the field is about.
           ACTIVE = :ACTIVE
 
+          # Legacy value retained for compatibility.
+          INACTIVE = :INACTIVE
+
           # @!method self.values
           #   @return [Array<Symbol>]
         end

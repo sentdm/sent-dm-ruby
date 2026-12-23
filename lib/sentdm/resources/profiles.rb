@@ -26,8 +26,7 @@ module Sentdm
       # {Sentdm::Models::ProfileCreateParams} for more details.
       #
       # **Deprecated.** This endpoint is replaced by `/v3/sender-profiles` and will be
-      # removed in a future release. It still behaves exactly as before, so nothing
-      # needs to change today — but new integrations should use `/v3/sender-profiles`,
+      # removed in a future release. New integrations should use `/v3/sender-profiles`,
       # which models a profile's markets, compliance, brand, campaigns and billing
       # explicitly.
       #
@@ -121,8 +120,7 @@ module Sentdm
       # {Sentdm::Models::ProfileRetrieveParams} for more details.
       #
       # **Deprecated.** This endpoint is replaced by `/v3/sender-profiles` and will be
-      # removed in a future release. It still behaves exactly as before, so nothing
-      # needs to change today — but new integrations should use `/v3/sender-profiles`,
+      # removed in a future release. New integrations should use `/v3/sender-profiles`,
       # which models a profile's markets, compliance, brand, campaigns and billing
       # explicitly.
       #
@@ -158,8 +156,7 @@ module Sentdm
       # {Sentdm::Models::ProfileUpdateParams} for more details.
       #
       # **Deprecated.** This endpoint is replaced by `/v3/sender-profiles` and will be
-      # removed in a future release. It still behaves exactly as before, so nothing
-      # needs to change today — but new integrations should use `/v3/sender-profiles`,
+      # removed in a future release. New integrations should use `/v3/sender-profiles`,
       # which models a profile's markets, compliance, brand, campaigns and billing
       # explicitly.
       #
@@ -273,8 +270,7 @@ module Sentdm
       # {Sentdm::Models::ProfileListParams} for more details.
       #
       # **Deprecated.** This endpoint is replaced by `/v3/sender-profiles` and will be
-      # removed in a future release. It still behaves exactly as before, so nothing
-      # needs to change today — but new integrations should use `/v3/sender-profiles`,
+      # removed in a future release. New integrations should use `/v3/sender-profiles`,
       # which models a profile's markets, compliance, brand, campaigns and billing
       # explicitly.
       #
@@ -309,8 +305,7 @@ module Sentdm
       # {Sentdm::Models::ProfileDeleteParams} for more details.
       #
       # **Deprecated.** This endpoint is replaced by `/v3/sender-profiles` and will be
-      # removed in a future release. It still behaves exactly as before, so nothing
-      # needs to change today — but new integrations should use `/v3/sender-profiles`,
+      # removed in a future release. New integrations should use `/v3/sender-profiles`,
       # which models a profile's markets, compliance, brand, campaigns and billing
       # explicitly.
       #
@@ -359,8 +354,7 @@ module Sentdm
       # {Sentdm::Models::ProfileCompleteParams} for more details.
       #
       # **Deprecated.** This endpoint is replaced by `/v3/sender-profiles` and will be
-      # removed in a future release. It still behaves exactly as before, so nothing
-      # needs to change today — but new integrations should use `/v3/sender-profiles`,
+      # removed in a future release. New integrations should use `/v3/sender-profiles`,
       # which models a profile's markets, compliance, brand, campaigns and billing
       # explicitly.
       #

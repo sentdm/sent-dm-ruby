@@ -15,7 +15,7 @@ module Sentdm
       is_published: bool,
       language: String,
       name: String,
-      pending: Sentdm::Models::Template::pending?,
+      pending: Sentdm::Template::Pending?,
       slug: String?,
       status: String,
       updated_at: Time?,
@@ -65,7 +65,7 @@ module Sentdm
 
       def name=: (String) -> String
 
-      attr_accessor pending: Sentdm::Models::Template::pending?
+      attr_accessor pending: Sentdm::Template::Pending?
 
       attr_accessor slug: String?
 
@@ -77,7 +77,7 @@ module Sentdm
 
       attr_accessor variables: ::Array[String]?
 
-      def initialize: (customer_id: String, ?id: String, ?auto_reply_action: String?, ?auto_reply_channel: String?, ?auto_reply_number_type: String?, ?auto_reply_sender: String?, ?category: String, ?channels: ::Array[String]?, ?content_format: String, ?created_at: Time, ?definition: Sentdm::TemplateDefinition?, ?is_published: bool, ?language: String, ?name: String, ?pending: Sentdm::Models::Template::pending?, ?slug: String?, ?status: String, ?updated_at: Time?, ?variables: ::Array[String]?) -> void
+      def initialize: (customer_id: String, ?id: String, ?auto_reply_action: String?, ?auto_reply_channel: String?, ?auto_reply_number_type: String?, ?auto_reply_sender: String?, ?category: String, ?channels: ::Array[String]?, ?content_format: String, ?created_at: Time, ?definition: Sentdm::TemplateDefinition?, ?is_published: bool, ?language: String, ?name: String, ?pending: Sentdm::Template::Pending?, ?slug: String?, ?status: String, ?updated_at: Time?, ?variables: ::Array[String]?) -> void
 
       def to_hash: () -> {
         customer_id: String,
@@ -94,37 +94,29 @@ module Sentdm
         is_published: bool,
         language: String,
         name: String,
-        pending: Sentdm::Models::Template::pending?,
+        pending: Sentdm::Template::Pending?,
         slug: String?,
         status: String,
         updated_at: Time?,
         variables: ::Array[String]?
       }
 
-      type pending = (Sentdm::Template::Pending::SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse | top)?
+      type pending = {reason: String?, status: String, version: Integer}
 
-      module Pending
-        extend Sentdm::Internal::Type::Union
+      class Pending < Sentdm::Internal::Type::BaseModel
+        attr_accessor reason: String?
 
-        type sent_dm_services_endpoints_customer_ap_iv3_templates_responses_template_pending_version_response = {reason: String?, status: String, version: Integer}
+        attr_reader status: String?
 
-        class SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse < Sentdm::Internal::Type::BaseModel
-          attr_accessor reason: String?
+        def status=: (String) -> String
 
-          attr_reader status: String?
+        attr_reader version: Integer?
 
-          def status=: (String) -> String
+        def version=: (Integer) -> Integer
 
-          attr_reader version: Integer?
+        def initialize: (?reason: String?, ?status: String, ?version: Integer) -> void
 
-          def version=: (Integer) -> Integer
-
-          def initialize: (?reason: String?, ?status: String, ?version: Integer) -> void
-
-          def to_hash: () -> {reason: String?, status: String, version: Integer}
-        end
-
-        def self?.variants: () -> ::Array[Sentdm::Models::Template::pending]
+        def to_hash: () -> {reason: String?, status: String, version: Integer}
       end
     end
   end

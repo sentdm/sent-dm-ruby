@@ -19,33 +19,33 @@ module Sentdm
       attr_writer :mms
 
       # The shared body, used for every channel. One half of the choice described above.
-      sig { returns(T.nilable(Sentdm::TemplateBody::MultiChannel)) }
+      sig { returns(T.nilable(Sentdm::TemplateBodyContent)) }
       attr_reader :multi_channel
 
-      sig { params(multi_channel: T.nilable(Sentdm::TemplateBody::MultiChannel::OrHash)).void }
+      sig { params(multi_channel: T.nilable(Sentdm::TemplateBodyContent::OrHash)).void }
       attr_writer :multi_channel
 
       # RCS-specific copy that overrides the chosen strategy for RCS only. The one true
       # override: optional on top of either strategy, but it cannot be the only body
       # present. Its length cap is the higher one described on Template.
-      sig { returns(T.nilable(Sentdm::TemplateBody::Rcs)) }
+      sig { returns(T.nilable(Sentdm::TemplateBodyContent)) }
       attr_reader :rcs
 
-      sig { params(rcs: T.nilable(Sentdm::TemplateBody::Rcs::OrHash)).void }
+      sig { params(rcs: T.nilable(Sentdm::TemplateBodyContent::OrHash)).void }
       attr_writer :rcs
 
       # The SMS body. It does not override multiChannel, it replaces it.
-      sig { returns(T.nilable(Sentdm::TemplateBody::SMS)) }
+      sig { returns(T.nilable(Sentdm::TemplateBodyContent)) }
       attr_reader :sms
 
-      sig { params(sms: T.nilable(Sentdm::TemplateBody::SMS::OrHash)).void }
+      sig { params(sms: T.nilable(Sentdm::TemplateBodyContent::OrHash)).void }
       attr_writer :sms
 
       # The WhatsApp body. It does not override multiChannel, it replaces it.
-      sig { returns(T.nilable(Sentdm::TemplateBody::Whatsapp)) }
+      sig { returns(T.nilable(Sentdm::TemplateBodyContent)) }
       attr_reader :whatsapp
 
-      sig { params(whatsapp: T.nilable(Sentdm::TemplateBody::Whatsapp::OrHash)).void }
+      sig { params(whatsapp: T.nilable(Sentdm::TemplateBodyContent::OrHash)).void }
       attr_writer :whatsapp
 
       # Body section of a message template.
@@ -61,10 +61,10 @@ module Sentdm
       sig do
         params(
           mms: T.nilable(Sentdm::TemplateMmsBodyContent::OrHash),
-          multi_channel: T.nilable(Sentdm::TemplateBody::MultiChannel::OrHash),
-          rcs: T.nilable(Sentdm::TemplateBody::Rcs::OrHash),
-          sms: T.nilable(Sentdm::TemplateBody::SMS::OrHash),
-          whatsapp: T.nilable(Sentdm::TemplateBody::Whatsapp::OrHash)
+          multi_channel: T.nilable(Sentdm::TemplateBodyContent::OrHash),
+          rcs: T.nilable(Sentdm::TemplateBodyContent::OrHash),
+          sms: T.nilable(Sentdm::TemplateBodyContent::OrHash),
+          whatsapp: T.nilable(Sentdm::TemplateBodyContent::OrHash)
         )
           .returns(T.attached_class)
       end
@@ -94,72 +94,14 @@ module Sentdm
           .returns(
             {
               mms: T.nilable(Sentdm::TemplateMmsBodyContent),
-              multi_channel: T.nilable(Sentdm::TemplateBody::MultiChannel),
-              rcs: T.nilable(Sentdm::TemplateBody::Rcs),
-              sms: T.nilable(Sentdm::TemplateBody::SMS),
-              whatsapp: T.nilable(Sentdm::TemplateBody::Whatsapp)
+              multi_channel: T.nilable(Sentdm::TemplateBodyContent),
+              rcs: T.nilable(Sentdm::TemplateBodyContent),
+              sms: T.nilable(Sentdm::TemplateBodyContent),
+              whatsapp: T.nilable(Sentdm::TemplateBodyContent)
             }
           )
       end
       def to_hash; end
-
-      class MultiChannel < Sentdm::Models::TemplateBodyContent
-        OrHash = T.type_alias { T.any(Sentdm::TemplateBody::MultiChannel, Sentdm::Internal::AnyHash) }
-
-        sig { returns(String) }
-        attr_accessor :template
-
-        # The shared body, used for every channel. One half of the choice described above.
-        sig { params(template: String).returns(T.attached_class) }
-        def self.new(template:); end
-
-        sig { override.returns({template: String}) }
-        def to_hash; end
-      end
-
-      class Rcs < Sentdm::Models::TemplateBodyContent
-        OrHash = T.type_alias { T.any(Sentdm::TemplateBody::Rcs, Sentdm::Internal::AnyHash) }
-
-        sig { returns(String) }
-        attr_accessor :template
-
-        # RCS-specific copy that overrides the chosen strategy for RCS only. The one true
-        # override: optional on top of either strategy, but it cannot be the only body
-        # present. Its length cap is the higher one described on Template.
-        sig { params(template: String).returns(T.attached_class) }
-        def self.new(template:); end
-
-        sig { override.returns({template: String}) }
-        def to_hash; end
-      end
-
-      class SMS < Sentdm::Models::TemplateBodyContent
-        OrHash = T.type_alias { T.any(Sentdm::TemplateBody::SMS, Sentdm::Internal::AnyHash) }
-
-        sig { returns(String) }
-        attr_accessor :template
-
-        # The SMS body. It does not override multiChannel, it replaces it.
-        sig { params(template: String).returns(T.attached_class) }
-        def self.new(template:); end
-
-        sig { override.returns({template: String}) }
-        def to_hash; end
-      end
-
-      class Whatsapp < Sentdm::Models::TemplateBodyContent
-        OrHash = T.type_alias { T.any(Sentdm::TemplateBody::Whatsapp, Sentdm::Internal::AnyHash) }
-
-        sig { returns(String) }
-        attr_accessor :template
-
-        # The WhatsApp body. It does not override multiChannel, it replaces it.
-        sig { params(template: String).returns(T.attached_class) }
-        def self.new(template:); end
-
-        sig { override.returns({template: String}) }
-        def to_hash; end
-      end
     end
   end
 end

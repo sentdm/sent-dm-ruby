@@ -112,10 +112,12 @@ module Sentdm
       sig { params(name: String).void }
       attr_writer :name
 
-      # List and detail reads can return a newer version awaiting review (PENDING) or
-      # rejected (REJECTED). Null otherwise, including on creation and update.
-      sig { returns(T.nilable(Sentdm::Template::Pending::Variants)) }
-      attr_accessor :pending
+      # An edit of a template that is not what the template sends yet.
+      sig { returns(T.nilable(Sentdm::Template::Pending)) }
+      attr_reader :pending
+
+      sig { params(pending: T.nilable(Sentdm::Template::Pending::OrHash)).void }
+      attr_writer :pending
 
       # The template's slug: a stable, URL-safe name a send can use in place of the id
       # (template.slug on POST /v3/messages). Given at creation from the name and never
@@ -162,12 +164,7 @@ module Sentdm
           is_published: T::Boolean,
           language: String,
           name: String,
-          pending: T.nilable(
-            T.any(
-              Sentdm::Template::Pending::SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse::OrHash,
-              T.anything
-            )
-          ),
+          pending: T.nilable(Sentdm::Template::Pending::OrHash),
           slug: T.nilable(String),
           status: String,
           updated_at: T.nilable(Time),
@@ -231,8 +228,7 @@ module Sentdm
       language: nil,
         # Template display name
       name: nil,
-        # List and detail reads can return a newer version awaiting review (PENDING) or
-      # rejected (REJECTED). Null otherwise, including on creation and update.
+        # An edit of a template that is not what the template sends yet.
       pending: nil,
         # The template's slug: a stable, URL-safe name a send can use in place of the id
       # (template.slug on POST /v3/messages). Given at creation from the name and never
@@ -271,7 +267,7 @@ module Sentdm
               is_published: T::Boolean,
               language: String,
               name: String,
-              pending: T.nilable(Sentdm::Template::Pending::Variants),
+              pending: T.nilable(Sentdm::Template::Pending),
               slug: T.nilable(String),
               status: String,
               updated_at: T.nilable(Time),
@@ -281,65 +277,40 @@ module Sentdm
       end
       def to_hash; end
 
-      # List and detail reads can return a newer version awaiting review (PENDING) or
-      # rejected (REJECTED). Null otherwise, including on creation and update.
-      module Pending
-        extend Sentdm::Internal::Type::Union
+      class Pending < Sentdm::Internal::Type::BaseModel
+        OrHash = T.type_alias { T.any(Sentdm::Template::Pending, Sentdm::Internal::AnyHash) }
 
-        Variants =
-          T.type_alias do
-            T.nilable(
-              T.any(
-                Sentdm::Template::Pending::SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse,
-                T.anything
-              )
-            )
-          end
+        # Why it was rejected
+        sig { returns(T.nilable(String)) }
+        attr_accessor :reason
 
-        class SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse < Sentdm::Internal::Type::BaseModel
-          OrHash =
-            T.type_alias do
-              T.any(
-                Sentdm::Template::Pending::SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse,
-                Sentdm::Internal::AnyHash
-              )
-            end
+        # PENDING while it is in review, REJECTED once it was rejected
+        sig { returns(T.nilable(String)) }
+        attr_reader :status
 
+        sig { params(status: String).void }
+        attr_writer :status
+
+        # The edit's version number
+        sig { returns(T.nilable(Integer)) }
+        attr_reader :version
+
+        sig { params(version: Integer).void }
+        attr_writer :version
+
+        # An edit of a template that is not what the template sends yet.
+        sig { params(reason: T.nilable(String), status: String, version: Integer).returns(T.attached_class) }
+        def self.new(
           # Why it was rejected
-          sig { returns(T.nilable(String)) }
-          attr_accessor :reason
-
+        reason: nil,
           # PENDING while it is in review, REJECTED once it was rejected
-          sig { returns(T.nilable(String)) }
-          attr_reader :status
-
-          sig { params(status: String).void }
-          attr_writer :status
-
+        status: nil,
           # The edit's version number
-          sig { returns(T.nilable(Integer)) }
-          attr_reader :version
+        version: nil
+        ); end
 
-          sig { params(version: Integer).void }
-          attr_writer :version
-
-          # An edit of a template that is not what the template sends yet.
-          sig { params(reason: T.nilable(String), status: String, version: Integer).returns(T.attached_class) }
-          def self.new(
-            # Why it was rejected
-          reason: nil,
-            # PENDING while it is in review, REJECTED once it was rejected
-          status: nil,
-            # The edit's version number
-          version: nil
-          ); end
-
-          sig { override.returns({reason: T.nilable(String), status: String, version: Integer}) }
-          def to_hash; end
-        end
-
-        sig { override.returns(T::Array[Sentdm::Template::Pending::Variants]) }
-        def self.variants; end
+        sig { override.returns({reason: T.nilable(String), status: String, version: Integer}) }
+        def to_hash; end
       end
     end
   end

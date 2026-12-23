@@ -1,6 +1,6 @@
 module Sentdm
   module Models
-    type template_mms_body_content = {media: ::Array[Sentdm::TemplateMediaItem]?, subject: String?, template: String}
+    type template_mms_body_content = {media: ::Array[Sentdm::TemplateMediaItem]?, subject: String?}
 
     class TemplateMmsBodyContent < Sentdm::Models::TemplateBodyContent
       def media: () -> ::Array[Sentdm::TemplateMediaItem]?
@@ -11,13 +11,9 @@ module Sentdm
 
       def subject=: (String? _) -> String?
 
-      def template: () -> String?
+      def initialize: (?media: ::Array[Sentdm::TemplateMediaItem]?, ?subject: String?) -> void
 
-      def template=: (String _) -> String
-
-      def initialize: (?media: ::Array[Sentdm::TemplateMediaItem]?, ?subject: String?, ?template: String) -> void
-
-      def to_hash: () -> {media: ::Array[Sentdm::TemplateMediaItem]?, subject: String?, template: String}
+      def to_hash: () -> {media: ::Array[Sentdm::TemplateMediaItem]?, subject: String?}
     end
   end
 end

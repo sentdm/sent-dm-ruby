@@ -4,18 +4,18 @@ module Sentdm
   module Models
     class MessageButton < Sentdm::Internal::Type::BaseModel
       # @!attribute event
-      #   A calendar button's event, which RCS adds to the phone's calendar; null on every
-      #   other button.
+      #   The event a calendar button adds: title, start and end as ISO 8601 date-times,
+      #   and a description.
       #
-      #   @return [Sentdm::Models::MessageButton::Event::SentDmServicesCommonEntitiesMessageButtonEvent, Object, nil]
-      optional :event, union: -> { Sentdm::MessageButton::Event }, nil?: true
+      #   @return [Sentdm::Models::MessageButton::Event, nil]
+      optional :event, -> { Sentdm::MessageButton::Event }, nil?: true
 
       # @!attribute location
-      #   A view_location button's place, which RCS opens in the phone's maps app; null on
-      #   every other button.
+      #   The place a view_location button shows: its coordinates, and the label on the
+      #   pin.
       #
-      #   @return [Sentdm::Models::MessageButton::Location::SentDmServicesCommonEntitiesMessageButtonLocation, Object, nil]
-      optional :location, union: -> { Sentdm::MessageButton::Location }, nil?: true
+      #   @return [Sentdm::Models::MessageButton::Location, nil]
+      optional :location, -> { Sentdm::MessageButton::Location }, nil?: true
 
       # @!attribute postback_data
       #
@@ -48,9 +48,9 @@ module Sentdm
       #   Some parameter documentations has been truncated, see
       #   {Sentdm::Models::MessageButton} for more details.
       #
-      #   @param event [Sentdm::Models::MessageButton::Event::SentDmServicesCommonEntitiesMessageButtonEvent, Object, nil] A calendar button's event, which RCS adds to the phone's calendar; null on every
+      #   @param event [Sentdm::Models::MessageButton::Event, nil] The event a calendar button adds: title, start and end as ISO 8601 date-times, a
       #
-      #   @param location [Sentdm::Models::MessageButton::Location::SentDmServicesCommonEntitiesMessageButtonLocation, Object, nil] A view_location button's place, which RCS opens in the phone's maps app; null on
+      #   @param location [Sentdm::Models::MessageButton::Location, nil] The place a view_location button shows: its coordinates, and the label on the pi
       #
       #   @param postback_data [String, nil]
       #
@@ -62,92 +62,62 @@ module Sentdm
       #
       #   @param webview [String, nil] A url button whose page RCS opens inside the chat: FULL, HALF or TALL, as Google
 
-      # A calendar button's event, which RCS adds to the phone's calendar; null on every
-      # other button.
-      #
       # @see Sentdm::Models::MessageButton#event
-      module Event
-        extend Sentdm::Internal::Type::Union
+      class Event < Sentdm::Internal::Type::BaseModel
+        # @!attribute description
+        #
+        #   @return [String, nil]
+        optional :description, String, nil?: true
 
-        # The event a calendar button adds: title, start and end as ISO 8601 date-times, and a description.
-        variant -> { Sentdm::MessageButton::Event::SentDmServicesCommonEntitiesMessageButtonEvent }
+        # @!attribute end_
+        #
+        #   @return [String, nil]
+        optional :end_, String, api_name: :end
 
-        variant Sentdm::Internal::Type::Unknown
+        # @!attribute start
+        #
+        #   @return [String, nil]
+        optional :start, String
 
-        class SentDmServicesCommonEntitiesMessageButtonEvent < Sentdm::Internal::Type::BaseModel
-          # @!attribute description
-          #
-          #   @return [String, nil]
-          optional :description, String, nil?: true
+        # @!attribute title
+        #
+        #   @return [String, nil]
+        optional :title, String
 
-          # @!attribute end_
-          #
-          #   @return [String, nil]
-          optional :end_, String, api_name: :end
-
-          # @!attribute start
-          #
-          #   @return [String, nil]
-          optional :start, String
-
-          # @!attribute title
-          #
-          #   @return [String, nil]
-          optional :title, String
-
-          # @!method initialize(description: nil, end_: nil, start: nil, title: nil)
-          #   The event a calendar button adds: title, start and end as ISO 8601 date-times,
-          #   and a description.
-          #
-          #   @param description [String, nil]
-          #   @param end_ [String]
-          #   @param start [String]
-          #   @param title [String]
-        end
-
-        # @!method self.variants
-        #   @return [Array(Sentdm::Models::MessageButton::Event::SentDmServicesCommonEntitiesMessageButtonEvent, Object)]
+        # @!method initialize(description: nil, end_: nil, start: nil, title: nil)
+        #   The event a calendar button adds: title, start and end as ISO 8601 date-times,
+        #   and a description.
+        #
+        #   @param description [String, nil]
+        #   @param end_ [String]
+        #   @param start [String]
+        #   @param title [String]
       end
 
-      # A view_location button's place, which RCS opens in the phone's maps app; null on
-      # every other button.
-      #
       # @see Sentdm::Models::MessageButton#location
-      module Location
-        extend Sentdm::Internal::Type::Union
+      class Location < Sentdm::Internal::Type::BaseModel
+        # @!attribute label
+        #
+        #   @return [String, nil]
+        optional :label, String, nil?: true
 
-        # The place a view_location button shows: its coordinates, and the label on the pin.
-        variant -> { Sentdm::MessageButton::Location::SentDmServicesCommonEntitiesMessageButtonLocation }
+        # @!attribute latitude
+        #
+        #   @return [String, nil]
+        optional :latitude, String
 
-        variant Sentdm::Internal::Type::Unknown
+        # @!attribute longitude
+        #
+        #   @return [String, nil]
+        optional :longitude, String
 
-        class SentDmServicesCommonEntitiesMessageButtonLocation < Sentdm::Internal::Type::BaseModel
-          # @!attribute label
-          #
-          #   @return [String, nil]
-          optional :label, String, nil?: true
-
-          # @!attribute latitude
-          #
-          #   @return [String, nil]
-          optional :latitude, String
-
-          # @!attribute longitude
-          #
-          #   @return [String, nil]
-          optional :longitude, String
-
-          # @!method initialize(label: nil, latitude: nil, longitude: nil)
-          #   The place a view_location button shows: its coordinates, and the label on the
-          #   pin.
-          #
-          #   @param label [String, nil]
-          #   @param latitude [String]
-          #   @param longitude [String]
-        end
-
-        # @!method self.variants
-        #   @return [Array(Sentdm::Models::MessageButton::Location::SentDmServicesCommonEntitiesMessageButtonLocation, Object)]
+        # @!method initialize(label: nil, latitude: nil, longitude: nil)
+        #   The place a view_location button shows: its coordinates, and the label on the
+        #   pin.
+        #
+        #   @param label [String, nil]
+        #   @param latitude [String]
+        #   @param longitude [String]
       end
     end
   end

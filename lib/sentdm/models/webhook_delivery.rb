@@ -51,7 +51,7 @@ module Sentdm
       #   than ignore it.
       #
       #   @return [Sentdm::Models::MessageEvent, Sentdm::Models::InboundMessageEvent, Sentdm::Models::TemplateEvent, Sentdm::Models::ChannelEvent, Sentdm::Models::ContactEvent, Sentdm::Models::LinkEvent, Sentdm::Models::CallEvent, Sentdm::Models::AgentEvent, nil]
-      optional :event_data, union: -> { Sentdm::WebhookDelivery::EventData }
+      optional :event_data, union: -> { Sentdm::WebhookDelivery::EventData }, nil?: true
 
       # @!attribute event_type
       #
@@ -92,7 +92,7 @@ module Sentdm
       #
       #   @param error_message [String, nil]
       #
-      #   @param event_data [Sentdm::Models::MessageEvent, Sentdm::Models::InboundMessageEvent, Sentdm::Models::TemplateEvent, Sentdm::Models::ChannelEvent, Sentdm::Models::ContactEvent, Sentdm::Models::LinkEvent, Sentdm::Models::CallEvent, Sentdm::Models::AgentEvent] The original event body, or null when the delivery provider no longer has it. On
+      #   @param event_data [Sentdm::Models::MessageEvent, Sentdm::Models::InboundMessageEvent, Sentdm::Models::TemplateEvent, Sentdm::Models::ChannelEvent, Sentdm::Models::ContactEvent, Sentdm::Models::LinkEvent, Sentdm::Models::CallEvent, Sentdm::Models::AgentEvent, nil] The original event body, or null when the delivery provider no longer has it. On
       #
       #   @param event_type [String]
       #

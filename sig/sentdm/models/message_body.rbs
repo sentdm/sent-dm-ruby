@@ -5,7 +5,7 @@ module Sentdm
       card_count: Integer?,
       card_media: ::Array[Sentdm::MessageMedia]?,
       content: String,
-      flow_response: Sentdm::Models::MessageBody::flow_response?,
+      flow_response: Sentdm::MessageBody::FlowResponse?,
       footer: String?,
       header: String?,
       header_media: Sentdm::MessageHeaderMedia?,
@@ -24,7 +24,7 @@ module Sentdm
 
       def content=: (String) -> String
 
-      attr_accessor flow_response: Sentdm::Models::MessageBody::flow_response?
+      attr_accessor flow_response: Sentdm::MessageBody::FlowResponse?
 
       attr_accessor footer: String?
 
@@ -36,14 +36,14 @@ module Sentdm
 
       attr_accessor subject: String?
 
-      def initialize: (?buttons: ::Array[Sentdm::MessageButton]?, ?card_count: Integer?, ?card_media: ::Array[Sentdm::MessageMedia]?, ?content: String, ?flow_response: Sentdm::Models::MessageBody::flow_response?, ?footer: String?, ?header: String?, ?header_media: Sentdm::MessageHeaderMedia?, ?media: ::Array[Sentdm::MessageMedia]?, ?subject: String?) -> void
+      def initialize: (?buttons: ::Array[Sentdm::MessageButton]?, ?card_count: Integer?, ?card_media: ::Array[Sentdm::MessageMedia]?, ?content: String, ?flow_response: Sentdm::MessageBody::FlowResponse?, ?footer: String?, ?header: String?, ?header_media: Sentdm::MessageHeaderMedia?, ?media: ::Array[Sentdm::MessageMedia]?, ?subject: String?) -> void
 
       def to_hash: () -> {
         buttons: ::Array[Sentdm::MessageButton]?,
         card_count: Integer?,
         card_media: ::Array[Sentdm::MessageMedia]?,
         content: String,
-        flow_response: Sentdm::Models::MessageBody::flow_response?,
+        flow_response: Sentdm::MessageBody::FlowResponse?,
         footer: String?,
         header: String?,
         header_media: Sentdm::MessageHeaderMedia?,
@@ -51,30 +51,22 @@ module Sentdm
         subject: String?
       }
 
-      type flow_response = (Sentdm::MessageBody::FlowResponse::SentDmServicesCommonEntitiesMessageFlowResponse | top)?
+      type flow_response = {answers: top, flow_id: String?, in_reply_to: String?, template_id: String?}
 
-      module FlowResponse
-        extend Sentdm::Internal::Type::Union
+      class FlowResponse < Sentdm::Internal::Type::BaseModel
+        attr_reader answers: top?
 
-        type sent_dm_services_common_entities_message_flow_response = {answers: top, flow_id: String?, in_reply_to: String?, template_id: String?}
+        def answers=: (top) -> top
 
-        class SentDmServicesCommonEntitiesMessageFlowResponse < Sentdm::Internal::Type::BaseModel
-          attr_reader answers: top?
+        attr_accessor flow_id: String?
 
-          def answers=: (top) -> top
+        attr_accessor in_reply_to: String?
 
-          attr_accessor flow_id: String?
+        attr_accessor template_id: String?
 
-          attr_accessor in_reply_to: String?
+        def initialize: (?answers: top, ?flow_id: String?, ?in_reply_to: String?, ?template_id: String?) -> void
 
-          attr_accessor template_id: String?
-
-          def initialize: (?answers: top, ?flow_id: String?, ?in_reply_to: String?, ?template_id: String?) -> void
-
-          def to_hash: () -> {answers: top, flow_id: String?, in_reply_to: String?, template_id: String?}
-        end
-
-        def self?.variants: () -> ::Array[Sentdm::Models::MessageBody::flow_response]
+        def to_hash: () -> {answers: top, flow_id: String?, in_reply_to: String?, template_id: String?}
       end
     end
   end
