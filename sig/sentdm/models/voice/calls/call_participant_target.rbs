@@ -1,23 +1,68 @@
 module Sentdm
   module Models
     module Voice
-      class CallParticipantTarget = Calls::CallParticipantTarget
+      module CallParticipantTarget = Calls::CallParticipantTarget
 
       module Calls
-        type call_participant_target = { kind: String, value: String }
+        type call_participant_target = (Sentdm::Voice::Calls::CallParticipantTarget::UnionMember0 | Sentdm::Voice::Calls::CallParticipantTarget::UnionMember1)
 
-        class CallParticipantTarget < Sentdm::Internal::Type::BaseModel
-          attr_reader kind: String?
+        module CallParticipantTarget
+          extend Sentdm::Internal::Type::Union
 
-          def kind=: (String) -> String
+          type union_member0 = {kind: Sentdm::Models::Voice::Calls::CallParticipantTarget::UnionMember0::kind, value: String}
 
-          attr_reader value: String?
+          class UnionMember0 < Sentdm::Internal::Type::BaseModel
+            attr_reader kind: Sentdm::Models::Voice::Calls::CallParticipantTarget::UnionMember0::kind?
 
-          def value=: (String) -> String
+            def kind=: (Sentdm::Models::Voice::Calls::CallParticipantTarget::UnionMember0::kind) -> Sentdm::Models::Voice::Calls::CallParticipantTarget::UnionMember0::kind
 
-          def initialize: (?kind: String, ?value: String) -> void
+            attr_reader value: String?
 
-          def to_hash: -> { kind: String, value: String }
+            def value=: (String) -> String
+
+            def initialize: (?kind: Sentdm::Models::Voice::Calls::CallParticipantTarget::UnionMember0::kind, ?value: String) -> void
+
+            def to_hash: () -> {kind: Sentdm::Models::Voice::Calls::CallParticipantTarget::UnionMember0::kind, value: String}
+
+            type kind = :number
+
+            module Kind
+              extend Sentdm::Internal::Type::Enum
+
+              NUMBER: :number
+
+              def self?.values: () -> ::Array[Sentdm::Models::Voice::Calls::CallParticipantTarget::UnionMember0::kind]
+            end
+          end
+
+          type union_member1 = {kind: Sentdm::Models::Voice::Calls::CallParticipantTarget::UnionMember1::kind, value: String}
+
+          class UnionMember1 < Sentdm::Internal::Type::BaseModel
+            attr_reader kind: Sentdm::Models::Voice::Calls::CallParticipantTarget::UnionMember1::kind?
+
+            def kind=: (Sentdm::Models::Voice::Calls::CallParticipantTarget::UnionMember1::kind) -> Sentdm::Models::Voice::Calls::CallParticipantTarget::UnionMember1::kind
+
+            attr_reader value: String?
+
+            def value=: (String) -> String
+
+            def initialize: (?kind: Sentdm::Models::Voice::Calls::CallParticipantTarget::UnionMember1::kind, ?value: String) -> void
+
+            def to_hash: () -> {kind: Sentdm::Models::Voice::Calls::CallParticipantTarget::UnionMember1::kind, value: String}
+
+            type kind = (:user | :number)
+
+            module Kind
+              extend Sentdm::Internal::Type::Enum
+
+              USER: :user
+              NUMBER: :number
+
+              def self?.values: () -> ::Array[Sentdm::Models::Voice::Calls::CallParticipantTarget::UnionMember1::kind]
+            end
+          end
+
+          def self?.variants: () -> ::Array[Sentdm::Models::Voice::Calls::call_participant_target]
         end
       end
     end

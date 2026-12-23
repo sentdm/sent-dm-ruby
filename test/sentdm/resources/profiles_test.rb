@@ -14,8 +14,8 @@ class Sentdm::Test::Resources::ProfilesTest < Sentdm::Test::ResourceTest
 
     assert_pattern do
       response => {
-        data: Sentdm::ProfileDetail | nil,
-        error: Sentdm::ErrorDetail | nil,
+        data: Sentdm::APIResponseOfProfileDetail::Data | nil,
+        error: Sentdm::APIResponseOfProfileDetail::Error | nil,
         meta: Sentdm::APIMeta | nil,
         success: Sentdm::Internal::Type::Boolean | nil
       }
@@ -33,8 +33,8 @@ class Sentdm::Test::Resources::ProfilesTest < Sentdm::Test::ResourceTest
 
     assert_pattern do
       response => {
-        data: Sentdm::ProfileDetail | nil,
-        error: Sentdm::ErrorDetail | nil,
+        data: Sentdm::APIResponseOfProfileDetail::Data | nil,
+        error: Sentdm::APIResponseOfProfileDetail::Error | nil,
         meta: Sentdm::APIMeta | nil,
         success: Sentdm::Internal::Type::Boolean | nil
       }
@@ -52,8 +52,8 @@ class Sentdm::Test::Resources::ProfilesTest < Sentdm::Test::ResourceTest
 
     assert_pattern do
       response => {
-        data: Sentdm::ProfileDetail | nil,
-        error: Sentdm::ErrorDetail | nil,
+        data: Sentdm::APIResponseOfProfileDetail::Data | nil,
+        error: Sentdm::APIResponseOfProfileDetail::Error | nil,
         meta: Sentdm::APIMeta | nil,
         success: Sentdm::Internal::Type::Boolean | nil
       }
@@ -71,8 +71,8 @@ class Sentdm::Test::Resources::ProfilesTest < Sentdm::Test::ResourceTest
 
     assert_pattern do
       response => {
-        data: Sentdm::ProfilesList | nil,
-        error: Sentdm::ErrorDetail | nil,
+        data: Sentdm::APIResponseOfProfilesList::Data | nil,
+        error: Sentdm::APIResponseOfProfilesList::Error | nil,
         meta: Sentdm::APIMeta | nil,
         success: Sentdm::Internal::Type::Boolean | nil
       }
@@ -104,8 +104,8 @@ class Sentdm::Test::Resources::ProfilesTest < Sentdm::Test::ResourceTest
 
     assert_pattern do
       response => {
-        data: Sentdm::ProfileCompletionResult | nil,
-        error: Sentdm::ErrorDetail | nil,
+        data: Sentdm::APIResponseOfProfileCompletionResult::Data | nil,
+        error: Sentdm::APIResponseOfProfileCompletionResult::Error | nil,
         meta: Sentdm::APIMeta | nil,
         success: Sentdm::Internal::Type::Boolean | nil
       }

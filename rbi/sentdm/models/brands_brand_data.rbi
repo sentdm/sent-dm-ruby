@@ -3,10 +3,7 @@
 module Sentdm
   module Models
     class BrandsBrandData < Sentdm::Internal::Type::BaseModel
-      OrHash =
-        T.type_alias do
-          T.any(Sentdm::BrandsBrandData, Sentdm::Internal::AnyHash)
-        end
+      OrHash = T.type_alias { T.any(Sentdm::BrandsBrandData, Sentdm::Internal::AnyHash) }
 
       # Compliance and TCR information for brand registration
       sig { returns(Sentdm::BrandComplianceInfo) }
@@ -22,43 +19,48 @@ module Sentdm
       sig { params(contact: Sentdm::BrandContactInfo::OrHash).void }
       attr_writer :contact
 
-      # Business details and address for brand KYC
-      sig { returns(T.nilable(Sentdm::BrandBusinessInfo)) }
-      attr_reader :business
-
-      sig do
-        params(business: T.nilable(Sentdm::BrandBusinessInfo::OrHash)).void
-      end
-      attr_writer :business
+      # Business details and address information
+      sig { returns(T.nilable(T.any(Sentdm::BrandBusinessInfo, T.anything))) }
+      attr_accessor :business
 
       # Brand and KYC data grouped into contact, business, and compliance sections
       sig do
         params(
           compliance: Sentdm::BrandComplianceInfo::OrHash,
           contact: Sentdm::BrandContactInfo::OrHash,
-          business: T.nilable(Sentdm::BrandBusinessInfo::OrHash)
-        ).returns(T.attached_class)
+          business: T.nilable(T.any(Sentdm::BrandBusinessInfo::OrHash, T.anything))
+        )
+          .returns(T.attached_class)
       end
       def self.new(
         # Compliance and TCR information for brand registration
-        compliance:,
+      compliance:,
         # Contact information for brand KYC
-        contact:,
-        # Business details and address for brand KYC
-        business: nil
-      )
-      end
+      contact:,
+        # Business details and address information
+      business: nil
+      ); end
 
       sig do
-        override.returns(
-          {
-            compliance: Sentdm::BrandComplianceInfo,
-            contact: Sentdm::BrandContactInfo,
-            business: T.nilable(Sentdm::BrandBusinessInfo)
-          }
-        )
+        override
+          .returns(
+            {
+              compliance: Sentdm::BrandComplianceInfo,
+              contact: Sentdm::BrandContactInfo,
+              business: T.nilable(T.any(Sentdm::BrandBusinessInfo, T.anything))
+            }
+          )
       end
-      def to_hash
+      def to_hash; end
+
+      # Business details and address information
+      module Business
+        extend Sentdm::Internal::Type::Union
+
+        Variants = T.type_alias { T.nilable(T.any(Sentdm::BrandBusinessInfo, T.anything)) }
+
+        sig { override.returns(T::Array[Sentdm::BrandsBrandData::Business::Variants]) }
+        def self.variants; end
       end
     end
   end

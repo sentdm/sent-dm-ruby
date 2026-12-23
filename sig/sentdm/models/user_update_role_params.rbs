@@ -1,14 +1,12 @@
 module Sentdm
   module Models
-    type user_update_role_params =
-      {
-        user_id: String,
-        role: String,
-        sandbox: bool,
-        idempotency_key: String,
-        x_profile_id: String
-      }
-      & Sentdm::Internal::Type::request_parameters
+    type user_update_role_params = ({
+      user_id: String,
+      role: Sentdm::Models::UserUpdateRoleParams::role,
+      sandbox: bool,
+      idempotency_key: String,
+      x_profile_id: String
+    } & Sentdm::Internal::Type::request_parameters)
 
     class UserUpdateRoleParams < Sentdm::Internal::Type::BaseModel
       extend Sentdm::Internal::Type::RequestParameters::Converter
@@ -16,9 +14,9 @@ module Sentdm
 
       attr_accessor user_id: String
 
-      attr_reader role: String?
+      attr_reader role: Sentdm::Models::UserUpdateRoleParams::role?
 
-      def role=: (String) -> String
+      def role=: (Sentdm::Models::UserUpdateRoleParams::role) -> Sentdm::Models::UserUpdateRoleParams::role
 
       attr_reader sandbox: bool?
 
@@ -32,23 +30,28 @@ module Sentdm
 
       def x_profile_id=: (String) -> String
 
-      def initialize: (
-        user_id: String,
-        ?role: String,
-        ?sandbox: bool,
-        ?idempotency_key: String,
-        ?x_profile_id: String,
-        ?request_options: Sentdm::request_opts
-      ) -> void
+      def initialize: (user_id: String, ?role: Sentdm::Models::UserUpdateRoleParams::role, ?sandbox: bool, ?idempotency_key: String, ?x_profile_id: String, ?request_options: Sentdm::request_opts) -> void
 
-      def to_hash: -> {
+      def to_hash: () -> {
         user_id: String,
-        role: String,
+        role: Sentdm::Models::UserUpdateRoleParams::role,
         sandbox: bool,
         idempotency_key: String,
         x_profile_id: String,
         request_options: Sentdm::RequestOptions
       }
+
+      type role = (:admin | :billing | :developer)
+
+      module Role
+        extend Sentdm::Internal::Type::Enum
+
+        ADMIN: :admin
+        BILLING: :billing
+        DEVELOPER: :developer
+
+        def self?.values: () -> ::Array[Sentdm::Models::UserUpdateRoleParams::role]
+      end
     end
   end
 end

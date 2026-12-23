@@ -3,18 +3,13 @@
 module Sentdm
   module Models
     class WebhookEventTypesList < Sentdm::Internal::Type::BaseModel
-      OrHash =
-        T.type_alias do
-          T.any(Sentdm::WebhookEventTypesList, Sentdm::Internal::AnyHash)
-        end
+      OrHash = T.type_alias { T.any(Sentdm::WebhookEventTypesList, Sentdm::Internal::AnyHash) }
 
       # The event_types on this page.
       sig { returns(T.nilable(T::Array[Sentdm::WebhookEventType])) }
       attr_reader :event_types
 
-      sig do
-        params(event_types: T::Array[Sentdm::WebhookEventType::OrHash]).void
-      end
+      sig { params(event_types: T::Array[Sentdm::WebhookEventType::OrHash]).void }
       attr_writer :event_types
 
       # Pagination metadata for list responses
@@ -29,26 +24,18 @@ module Sentdm
         params(
           event_types: T::Array[Sentdm::WebhookEventType::OrHash],
           pagination: Sentdm::PaginationMeta::OrHash
-        ).returns(T.attached_class)
+        )
+          .returns(T.attached_class)
       end
       def self.new(
         # The event_types on this page.
-        event_types: nil,
+      event_types: nil,
         # Pagination metadata for list responses
-        pagination: nil
-      )
-      end
+      pagination: nil
+      ); end
 
-      sig do
-        override.returns(
-          {
-            event_types: T::Array[Sentdm::WebhookEventType],
-            pagination: Sentdm::PaginationMeta
-          }
-        )
-      end
-      def to_hash
-      end
+      sig { override.returns({event_types: T::Array[Sentdm::WebhookEventType], pagination: Sentdm::PaginationMeta}) }
+      def to_hash; end
     end
   end
 end

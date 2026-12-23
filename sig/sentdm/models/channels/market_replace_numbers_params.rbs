@@ -1,30 +1,28 @@
 module Sentdm
   module Models
     module Channels
-      type market_replace_numbers_params =
-        {
-          channel: String,
-          country: String,
-          type: String,
-          numbers: ::Array[Sentdm::Channels::SMSNumberRequest?],
-          campaign_id: String?,
-          sandbox: bool,
-          idempotency_key: String,
-          x_profile_id: String
-        }
-        & Sentdm::Internal::Type::request_parameters
+      type market_replace_numbers_params = ({
+        channel: Sentdm::Models::Channels::MarketReplaceNumbersParams::channel,
+        country: String,
+        type: Sentdm::Models::Channels::MarketReplaceNumbersParams::type_,
+        numbers: ::Array[Sentdm::Channels::SMSNumberRequest],
+        campaign_id: String?,
+        sandbox: bool,
+        idempotency_key: String,
+        x_profile_id: String
+      } & Sentdm::Internal::Type::request_parameters)
 
       class MarketReplaceNumbersParams < Sentdm::Internal::Type::BaseModel
         extend Sentdm::Internal::Type::RequestParameters::Converter
         include Sentdm::Internal::Type::RequestParameters
 
-        attr_accessor channel: String
+        attr_accessor channel: Sentdm::Models::Channels::MarketReplaceNumbersParams::channel
 
         attr_accessor country: String
 
-        attr_accessor type: String
+        attr_accessor type: Sentdm::Models::Channels::MarketReplaceNumbersParams::type_
 
-        attr_accessor numbers: ::Array[Sentdm::Channels::SMSNumberRequest?]
+        attr_accessor numbers: ::Array[Sentdm::Channels::SMSNumberRequest]
 
         attr_accessor campaign_id: String?
 
@@ -40,29 +38,45 @@ module Sentdm
 
         def x_profile_id=: (String) -> String
 
-        def initialize: (
-          channel: String,
-          country: String,
-          type: String,
-          numbers: ::Array[Sentdm::Channels::SMSNumberRequest?],
-          ?campaign_id: String?,
-          ?sandbox: bool,
-          ?idempotency_key: String,
-          ?x_profile_id: String,
-          ?request_options: Sentdm::request_opts
-        ) -> void
+        def initialize: (channel: Sentdm::Models::Channels::MarketReplaceNumbersParams::channel, country: String, type: Sentdm::Models::Channels::MarketReplaceNumbersParams::type_, numbers: ::Array[Sentdm::Channels::SMSNumberRequest], ?campaign_id: String?, ?sandbox: bool, ?idempotency_key: String, ?x_profile_id: String, ?request_options: Sentdm::request_opts) -> void
 
-        def to_hash: -> {
-          channel: String,
+        def to_hash: () -> {
+          channel: Sentdm::Models::Channels::MarketReplaceNumbersParams::channel,
           country: String,
-          type: String,
-          numbers: ::Array[Sentdm::Channels::SMSNumberRequest?],
+          type: Sentdm::Models::Channels::MarketReplaceNumbersParams::type_,
+          numbers: ::Array[Sentdm::Channels::SMSNumberRequest],
           campaign_id: String?,
           sandbox: bool,
           idempotency_key: String,
           x_profile_id: String,
           request_options: Sentdm::RequestOptions
         }
+
+        type type_ = (:LOCAL | :TOLL_FREE | :SHORT_CODE | :ALPHANUMERIC | :TEN_DLC | :MOBILE | :"10DLC")
+
+        module Type
+          extend Sentdm::Internal::Type::Enum
+
+          LOCAL: :LOCAL
+          TOLL_FREE: :TOLL_FREE
+          SHORT_CODE: :SHORT_CODE
+          ALPHANUMERIC: :ALPHANUMERIC
+          TEN_DLC: :TEN_DLC
+          MOBILE: :MOBILE
+          TYPE_10_DLC: :"10DLC"
+
+          def self?.values: () -> ::Array[Sentdm::Models::Channels::MarketReplaceNumbersParams::type_]
+        end
+
+        type channel = :sms
+
+        module Channel
+          extend Sentdm::Internal::Type::Enum
+
+          SMS: :sms
+
+          def self?.values: () -> ::Array[Sentdm::Models::Channels::MarketReplaceNumbersParams::channel]
+        end
       end
     end
   end

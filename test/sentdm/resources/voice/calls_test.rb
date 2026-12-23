@@ -14,8 +14,8 @@ class Sentdm::Test::Resources::Voice::CallsTest < Sentdm::Test::ResourceTest
 
     assert_pattern do
       response => {
-        data: Sentdm::Voice::Call | nil,
-        error: Sentdm::ErrorDetail | nil,
+        data: Sentdm::Voice::APIResponseOfCall::Data | nil,
+        error: Sentdm::Voice::APIResponseOfCall::Error | nil,
         meta: Sentdm::APIMeta | nil,
         success: Sentdm::Internal::Type::Boolean | nil
       }
@@ -84,8 +84,8 @@ class Sentdm::Test::Resources::Voice::CallsTest < Sentdm::Test::ResourceTest
 
     assert_pattern do
       response => {
-        data: Sentdm::Voice::CallRecordings | nil,
-        error: Sentdm::ErrorDetail | nil,
+        data: Sentdm::Voice::APIResponseOfCallRecordings::Data | nil,
+        error: Sentdm::Voice::APIResponseOfCallRecordings::Error | nil,
         meta: Sentdm::APIMeta | nil,
         success: Sentdm::Internal::Type::Boolean | nil
       }

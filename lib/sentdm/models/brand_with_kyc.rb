@@ -12,20 +12,20 @@ module Sentdm
       # @!attribute business
       #   Business details and address information
       #
-      #   @return [Sentdm::Models::BrandBusiness, nil]
-      optional :business, -> { Sentdm::BrandBusiness }, nil?: true
+      #   @return [Sentdm::Models::BrandBusiness, Object, nil]
+      optional :business, union: -> { Sentdm::BrandWithKYC::Business }, nil?: true
 
       # @!attribute compliance
       #   Compliance and TCR-related information
       #
-      #   @return [Sentdm::Models::BrandCompliance, nil]
-      optional :compliance, -> { Sentdm::BrandCompliance }, nil?: true
+      #   @return [Sentdm::Models::BrandCompliance, Object, nil]
+      optional :compliance, union: -> { Sentdm::BrandWithKYC::Compliance }, nil?: true
 
       # @!attribute contact
       #   Contact information for the brand
       #
-      #   @return [Sentdm::Models::BrandContact, nil]
-      optional :contact, -> { Sentdm::BrandContact }, nil?: true
+      #   @return [Sentdm::Models::BrandContact, Object, nil]
+      optional :contact, union: -> { Sentdm::BrandWithKYC::Contact }, nil?: true
 
       # @!attribute created_at
       #   When the brand was created
@@ -45,9 +45,10 @@ module Sentdm
       optional :csp_id, String, nil?: true
 
       # @!attribute identity_status
+      #   TCR brand identity verification status
       #
-      #   @return [Symbol, Sentdm::Models::TcrBrandIdentityStatus, nil]
-      optional :identity_status, enum: -> { Sentdm::TcrBrandIdentityStatus }, nil?: true
+      #   @return [Symbol, Sentdm::Models::BrandWithKYC::IdentityStatus, nil]
+      optional :identity_status, enum: -> { Sentdm::BrandWithKYC::IdentityStatus }, nil?: true
 
       # @!attribute is_inherited
       #   Whether this brand is inherited from the parent organization
@@ -56,9 +57,10 @@ module Sentdm
       optional :is_inherited, Sentdm::Internal::Type::Boolean
 
       # @!attribute status
+      #   TCR brand status
       #
-      #   @return [Symbol, Sentdm::Models::TcrBrandStatus, nil]
-      optional :status, enum: -> { Sentdm::TcrBrandStatus }, nil?: true
+      #   @return [Symbol, Sentdm::Models::BrandWithKYC::Status, nil]
+      optional :status, enum: -> { Sentdm::BrandWithKYC::Status }, nil?: true
 
       # @!attribute submitted_at
       #   When the brand was submitted to TCR
@@ -99,21 +101,21 @@ module Sentdm
       #
       #   @param id [String] Unique identifier for the brand
       #
-      #   @param business [Sentdm::Models::BrandBusiness, nil] Business details and address information
+      #   @param business [Sentdm::Models::BrandBusiness, Object, nil] Business details and address information
       #
-      #   @param compliance [Sentdm::Models::BrandCompliance, nil] Compliance and TCR-related information
+      #   @param compliance [Sentdm::Models::BrandCompliance, Object, nil] Compliance and TCR-related information
       #
-      #   @param contact [Sentdm::Models::BrandContact, nil] Contact information for the brand
+      #   @param contact [Sentdm::Models::BrandContact, Object, nil] Contact information for the brand
       #
       #   @param created_at [Time] When the brand was created
       #
       #   @param csp_id [String, nil] Deprecated and scheduled for removal. Identifies the Campaign Service Provider t
       #
-      #   @param identity_status [Symbol, Sentdm::Models::TcrBrandIdentityStatus, nil]
+      #   @param identity_status [Symbol, Sentdm::Models::BrandWithKYC::IdentityStatus, nil] TCR brand identity verification status
       #
       #   @param is_inherited [Boolean] Whether this brand is inherited from the parent organization
       #
-      #   @param status [Symbol, Sentdm::Models::TcrBrandStatus, nil]
+      #   @param status [Symbol, Sentdm::Models::BrandWithKYC::Status, nil] TCR brand status
       #
       #   @param submitted_at [Time, nil] When the brand was submitted to TCR
       #
@@ -124,6 +126,77 @@ module Sentdm
       #   @param universal_ein [String, nil] Universal EIN from TCR
       #
       #   @param updated_at [Time, nil] When the brand was last updated
+
+      # Business details and address information
+      #
+      # @see Sentdm::Models::BrandWithKYC#business
+      module Business
+        extend Sentdm::Internal::Type::Union
+
+        variant -> { Sentdm::BrandBusiness }
+
+        variant Sentdm::Internal::Type::Unknown
+
+        # @!method self.variants
+        #   @return [Array(Sentdm::Models::BrandBusiness, Object)]
+      end
+
+      # Compliance and TCR-related information
+      #
+      # @see Sentdm::Models::BrandWithKYC#compliance
+      module Compliance
+        extend Sentdm::Internal::Type::Union
+
+        variant -> { Sentdm::BrandCompliance }
+
+        variant Sentdm::Internal::Type::Unknown
+
+        # @!method self.variants
+        #   @return [Array(Sentdm::Models::BrandCompliance, Object)]
+      end
+
+      # Contact information for the brand
+      #
+      # @see Sentdm::Models::BrandWithKYC#contact
+      module Contact
+        extend Sentdm::Internal::Type::Union
+
+        variant -> { Sentdm::BrandContact }
+
+        variant Sentdm::Internal::Type::Unknown
+
+        # @!method self.variants
+        #   @return [Array(Sentdm::Models::BrandContact, Object)]
+      end
+
+      # TCR brand identity verification status
+      #
+      # @see Sentdm::Models::BrandWithKYC#identity_status
+      module IdentityStatus
+        extend Sentdm::Internal::Type::Enum
+
+        SELF_DECLARED = :SELF_DECLARED
+        UNVERIFIED = :UNVERIFIED
+        VERIFIED = :VERIFIED
+        VETTED_VERIFIED = :VETTED_VERIFIED
+
+        # @!method self.values
+        #   @return [Array<Symbol>]
+      end
+
+      # TCR brand status
+      #
+      # @see Sentdm::Models::BrandWithKYC#status
+      module Status
+        extend Sentdm::Internal::Type::Enum
+
+        ACTIVE = :ACTIVE
+        INACTIVE = :INACTIVE
+        SUSPENDED = :SUSPENDED
+
+        # @!method self.values
+        #   @return [Array<Symbol>]
+      end
     end
   end
 end

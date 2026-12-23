@@ -257,7 +257,7 @@ module Sentdm
 
   class SenderProfileListParams = Sentdm::Models::SenderProfileListParams
 
-  class SenderProfileRcs = Sentdm::Models::SenderProfileRcs
+  module SenderProfileRcs = Sentdm::Models::SenderProfileRcs
 
   class SenderProfileRetrieveParams = Sentdm::Models::SenderProfileRetrieveParams
 
@@ -285,7 +285,7 @@ module Sentdm
 
   class TemplateBodyContent = Sentdm::Models::TemplateBodyContent
 
-  class TemplateButton = Sentdm::Models::TemplateButton
+  module TemplateButton = Sentdm::Models::TemplateButton
 
   class TemplateButtonProps = Sentdm::Models::TemplateButtonProps
 
@@ -319,7 +319,7 @@ module Sentdm
 
   class TemplateUpdateParams = Sentdm::Models::TemplateUpdateParams
 
-  class TemplateVariable = Sentdm::Models::TemplateVariable
+  module TemplateVariable = Sentdm::Models::TemplateVariable
 
   class TemplateVariableProps = Sentdm::Models::TemplateVariableProps
 

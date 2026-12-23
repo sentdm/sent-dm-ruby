@@ -6,25 +6,15 @@ module Sentdm
       module Calls
         class APIResponseOfListOfCallParticipant < Sentdm::Internal::Type::BaseModel
           OrHash =
-            T.type_alias do
-              T.any(
-                Sentdm::Voice::Calls::APIResponseOfListOfCallParticipant,
-                Sentdm::Internal::AnyHash
-              )
-            end
+            T.type_alias { T.any(Sentdm::Voice::Calls::APIResponseOfListOfCallParticipant, Sentdm::Internal::AnyHash) }
 
           # The response data (null if error)
-          sig do
-            returns(T.nilable(T::Array[Sentdm::Voice::Calls::CallParticipant]))
-          end
+          sig { returns(T.nilable(T::Array[Sentdm::Voice::Calls::CallParticipant])) }
           attr_accessor :data
 
-          # Error information
-          sig { returns(T.nilable(Sentdm::ErrorDetail)) }
-          attr_reader :error
-
-          sig { params(error: T.nilable(Sentdm::ErrorDetail::OrHash)).void }
-          attr_writer :error
+          # Error details. Omitted on success.
+          sig { returns(T.nilable(Sentdm::Voice::Calls::APIResponseOfListOfCallParticipant::Error::Variants)) }
+          attr_accessor :error
 
           # Request and response metadata
           sig { returns(T.nilable(Sentdm::APIMeta)) }
@@ -43,39 +33,45 @@ module Sentdm
           # Standard API response envelope for all v3 endpoints
           sig do
             params(
-              data:
-                T.nilable(
-                  T::Array[Sentdm::Voice::Calls::CallParticipant::OrHash]
-                ),
-              error: T.nilable(Sentdm::ErrorDetail::OrHash),
+              data: T.nilable(T::Array[Sentdm::Voice::Calls::CallParticipant::OrHash]),
+              error: T.nilable(T.any(Sentdm::ErrorDetail::OrHash, T.anything)),
               meta: Sentdm::APIMeta::OrHash,
               success: T::Boolean
-            ).returns(T.attached_class)
+            )
+              .returns(T.attached_class)
           end
           def self.new(
             # The response data (null if error)
-            data: nil,
-            # Error information
-            error: nil,
+          data: nil,
+            # Error details. Omitted on success.
+          error: nil,
             # Request and response metadata
-            meta: nil,
+          meta: nil,
             # Indicates whether the request was successful
-            success: nil
-          )
-          end
+          success: nil
+          ); end
 
           sig do
-            override.returns(
-              {
-                data:
-                  T.nilable(T::Array[Sentdm::Voice::Calls::CallParticipant]),
-                error: T.nilable(Sentdm::ErrorDetail),
-                meta: Sentdm::APIMeta,
-                success: T::Boolean
-              }
-            )
+            override
+              .returns(
+                {
+                  data: T.nilable(T::Array[Sentdm::Voice::Calls::CallParticipant]),
+                  error: T.nilable(Sentdm::Voice::Calls::APIResponseOfListOfCallParticipant::Error::Variants),
+                  meta: Sentdm::APIMeta,
+                  success: T::Boolean
+                }
+              )
           end
-          def to_hash
+          def to_hash; end
+
+          # Error details. Omitted on success.
+          module Error
+            extend Sentdm::Internal::Type::Union
+
+            Variants = T.type_alias { T.nilable(T.any(Sentdm::ErrorDetail, T.anything)) }
+
+            sig { override.returns(T::Array[Sentdm::Voice::Calls::APIResponseOfListOfCallParticipant::Error::Variants]) }
+            def self.variants; end
           end
         end
       end

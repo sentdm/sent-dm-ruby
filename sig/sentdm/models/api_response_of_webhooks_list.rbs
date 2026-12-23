@@ -1,17 +1,16 @@
 module Sentdm
   module Models
-    type api_response_of_webhooks_list =
-      {
-        data: Sentdm::WebhooksList?,
-        error: Sentdm::ErrorDetail?,
-        meta: Sentdm::APIMeta,
-        success: bool
-      }
+    type api_response_of_webhooks_list = {
+      data: Sentdm::Models::APIResponseOfWebhooksList::data?,
+      error: Sentdm::Models::APIResponseOfWebhooksList::error?,
+      meta: Sentdm::APIMeta,
+      success: bool
+    }
 
     class APIResponseOfWebhooksList < Sentdm::Internal::Type::BaseModel
-      attr_accessor data: Sentdm::WebhooksList?
+      attr_accessor data: Sentdm::Models::APIResponseOfWebhooksList::data?
 
-      attr_accessor error: Sentdm::ErrorDetail?
+      attr_accessor error: Sentdm::Models::APIResponseOfWebhooksList::error?
 
       attr_reader meta: Sentdm::APIMeta?
 
@@ -21,19 +20,30 @@ module Sentdm
 
       def success=: (bool) -> bool
 
-      def initialize: (
-        ?data: Sentdm::WebhooksList?,
-        ?error: Sentdm::ErrorDetail?,
-        ?meta: Sentdm::APIMeta,
-        ?success: bool
-      ) -> void
+      def initialize: (?data: Sentdm::Models::APIResponseOfWebhooksList::data?, ?error: Sentdm::Models::APIResponseOfWebhooksList::error?, ?meta: Sentdm::APIMeta, ?success: bool) -> void
 
-      def to_hash: -> {
-        data: Sentdm::WebhooksList?,
-        error: Sentdm::ErrorDetail?,
+      def to_hash: () -> {
+        data: Sentdm::Models::APIResponseOfWebhooksList::data?,
+        error: Sentdm::Models::APIResponseOfWebhooksList::error?,
         meta: Sentdm::APIMeta,
         success: bool
       }
+
+      type data = (Sentdm::WebhooksList | top)?
+
+      module Data
+        extend Sentdm::Internal::Type::Union
+
+        def self?.variants: () -> ::Array[Sentdm::Models::APIResponseOfWebhooksList::data]
+      end
+
+      type error = (Sentdm::ErrorDetail | top)?
+
+      module Error
+        extend Sentdm::Internal::Type::Union
+
+        def self?.variants: () -> ::Array[Sentdm::Models::APIResponseOfWebhooksList::error]
+      end
     end
   end
 end

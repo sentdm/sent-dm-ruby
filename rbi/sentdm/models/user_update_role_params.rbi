@@ -6,23 +6,20 @@ module Sentdm
       extend Sentdm::Internal::Type::RequestParameters::Converter
       include Sentdm::Internal::Type::RequestParameters
 
-      OrHash =
-        T.type_alias do
-          T.any(Sentdm::UserUpdateRoleParams, Sentdm::Internal::AnyHash)
-        end
+      OrHash = T.type_alias { T.any(Sentdm::UserUpdateRoleParams, Sentdm::Internal::AnyHash) }
 
       sig { returns(String) }
       attr_accessor :user_id
 
       # User role: admin, billing, or developer (required)
-      sig { returns(T.nilable(String)) }
+      sig { returns(T.nilable(Sentdm::UserUpdateRoleParams::Role::OrSymbol)) }
       attr_reader :role
 
-      sig { params(role: String).void }
+      sig { params(role: Sentdm::UserUpdateRoleParams::Role::OrSymbol).void }
       attr_writer :role
 
-      # Sandbox flag - when true, the operation is simulated without side effects Useful
-      # for testing integrations without actual execution
+      # Set to true to simulate this change. Validation can read live data. Rate limits
+      # and replay handling still apply.
       sig { returns(T.nilable(T::Boolean)) }
       attr_reader :sandbox
 
@@ -44,39 +41,54 @@ module Sentdm
       sig do
         params(
           user_id: String,
-          role: String,
+          role: Sentdm::UserUpdateRoleParams::Role::OrSymbol,
           sandbox: T::Boolean,
           idempotency_key: String,
           x_profile_id: String,
           request_options: Sentdm::RequestOptions::OrHash
-        ).returns(T.attached_class)
+        )
+          .returns(T.attached_class)
       end
       def self.new(
         user_id:,
         # User role: admin, billing, or developer (required)
-        role: nil,
-        # Sandbox flag - when true, the operation is simulated without side effects Useful
-        # for testing integrations without actual execution
-        sandbox: nil,
+      role: nil,
+        # Set to true to simulate this change. Validation can read live data. Rate limits
+      # and replay handling still apply.
+      sandbox: nil,
         idempotency_key: nil,
         x_profile_id: nil,
         request_options: {}
-      )
-      end
+      ); end
 
       sig do
-        override.returns(
-          {
-            user_id: String,
-            role: String,
-            sandbox: T::Boolean,
-            idempotency_key: String,
-            x_profile_id: String,
-            request_options: Sentdm::RequestOptions
-          }
-        )
+        override
+          .returns(
+            {
+              user_id: String,
+              role: Sentdm::UserUpdateRoleParams::Role::OrSymbol,
+              sandbox: T::Boolean,
+              idempotency_key: String,
+              x_profile_id: String,
+              request_options: Sentdm::RequestOptions
+            }
+          )
       end
-      def to_hash
+      def to_hash; end
+
+      # User role: admin, billing, or developer (required)
+      module Role
+        extend Sentdm::Internal::Type::Enum
+
+        TaggedSymbol = T.type_alias { T.all(Symbol, Sentdm::UserUpdateRoleParams::Role) }
+        OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+        ADMIN = T.let(:admin, Sentdm::UserUpdateRoleParams::Role::TaggedSymbol)
+        BILLING = T.let(:billing, Sentdm::UserUpdateRoleParams::Role::TaggedSymbol)
+        DEVELOPER = T.let(:developer, Sentdm::UserUpdateRoleParams::Role::TaggedSymbol)
+
+        sig { override.returns(T::Array[Sentdm::UserUpdateRoleParams::Role::TaggedSymbol]) }
+        def self.values; end
       end
     end
   end

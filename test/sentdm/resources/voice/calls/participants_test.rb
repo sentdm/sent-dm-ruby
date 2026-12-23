@@ -29,7 +29,7 @@ class Sentdm::Test::Resources::Voice::Calls::ParticipantsTest < Sentdm::Test::Re
     assert_pattern do
       response => {
         data: ^(Sentdm::Internal::Type::ArrayOf[Sentdm::Voice::Calls::CallParticipant]) | nil,
-        error: Sentdm::ErrorDetail | nil,
+        error: Sentdm::Voice::Calls::APIResponseOfListOfCallParticipant::Error | nil,
         meta: Sentdm::APIMeta | nil,
         success: Sentdm::Internal::Type::Boolean | nil
       }
@@ -47,8 +47,8 @@ class Sentdm::Test::Resources::Voice::Calls::ParticipantsTest < Sentdm::Test::Re
 
     assert_pattern do
       response => {
-        data: Sentdm::Voice::Call | nil,
-        error: Sentdm::ErrorDetail | nil,
+        data: Sentdm::Voice::APIResponseOfCall::Data | nil,
+        error: Sentdm::Voice::APIResponseOfCall::Error | nil,
         meta: Sentdm::APIMeta | nil,
         success: Sentdm::Internal::Type::Boolean | nil
       }

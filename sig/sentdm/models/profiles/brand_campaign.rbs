@@ -1,39 +1,38 @@
 module Sentdm
   module Models
     module Profiles
-      type brand_campaign =
-        {
-          id: String,
-          billed_date: Time?,
-          brand_id: String?,
-          cost: Float?,
-          created_at: Time,
-          customer_id: String,
-          dca_elections_complete: bool?,
-          dca_elections_completed_at: Time?,
-          description: String,
-          has_submission_transaction: bool,
-          help_keywords: String?,
-          help_message: String?,
-          is_inherited: bool,
-          message_flow: String?,
-          name: String,
-          optin_keywords: String?,
-          optin_message: String?,
-          optout_keywords: String?,
-          optout_message: String?,
-          privacy_policy_link: String?,
-          status: Sentdm::Models::tcr_campaign_status?,
-          submitted_at: Time?,
-          submitted_to_tcr: bool,
-          tcr_campaign_id: String?,
-          tcr_sync_error: String?,
-          terms_and_conditions_link: String?,
-          type: String,
-          updated_at: Time?,
-          use_cases: ::Array[Sentdm::Profiles::CampaignUseCase],
-          volume: String?
-        }
+      type brand_campaign = {
+        id: String,
+        billed_date: Time?,
+        brand_id: String?,
+        cost: Float?,
+        created_at: Time,
+        customer_id: String,
+        dca_elections_complete: bool?,
+        dca_elections_completed_at: Time?,
+        description: String,
+        has_submission_transaction: bool,
+        help_keywords: String?,
+        help_message: String?,
+        is_inherited: bool,
+        message_flow: String?,
+        name: String,
+        optin_keywords: String?,
+        optin_message: String?,
+        optout_keywords: String?,
+        optout_message: String?,
+        privacy_policy_link: String?,
+        status: Sentdm::Models::Profiles::BrandCampaign::status?,
+        submitted_at: Time?,
+        submitted_to_tcr: bool,
+        tcr_campaign_id: String?,
+        tcr_sync_error: String?,
+        terms_and_conditions_link: String?,
+        type: String,
+        updated_at: Time?,
+        use_cases: ::Array[Sentdm::Profiles::CampaignUseCase],
+        volume: String?
+      }
 
       class BrandCampaign < Sentdm::Internal::Type::BaseModel
         attr_reader id: String?
@@ -90,7 +89,7 @@ module Sentdm
 
         attr_accessor privacy_policy_link: String?
 
-        attr_accessor status: Sentdm::Models::tcr_campaign_status?
+        attr_accessor status: Sentdm::Models::Profiles::BrandCampaign::status?
 
         attr_accessor submitted_at: Time?
 
@@ -112,46 +111,13 @@ module Sentdm
 
         attr_reader use_cases: ::Array[Sentdm::Profiles::CampaignUseCase]?
 
-        def use_cases=: (
-          ::Array[Sentdm::Profiles::CampaignUseCase]
-        ) -> ::Array[Sentdm::Profiles::CampaignUseCase]
+        def use_cases=: (::Array[Sentdm::Profiles::CampaignUseCase]) -> ::Array[Sentdm::Profiles::CampaignUseCase]
 
         attr_accessor volume: String?
 
-        def initialize: (
-          ?id: String,
-          ?billed_date: Time?,
-          ?brand_id: String?,
-          ?cost: Float?,
-          ?created_at: Time,
-          ?customer_id: String,
-          ?dca_elections_complete: bool?,
-          ?dca_elections_completed_at: Time?,
-          ?description: String,
-          ?has_submission_transaction: bool,
-          ?help_keywords: String?,
-          ?help_message: String?,
-          ?is_inherited: bool,
-          ?message_flow: String?,
-          ?name: String,
-          ?optin_keywords: String?,
-          ?optin_message: String?,
-          ?optout_keywords: String?,
-          ?optout_message: String?,
-          ?privacy_policy_link: String?,
-          ?status: Sentdm::Models::tcr_campaign_status?,
-          ?submitted_at: Time?,
-          ?submitted_to_tcr: bool,
-          ?tcr_campaign_id: String?,
-          ?tcr_sync_error: String?,
-          ?terms_and_conditions_link: String?,
-          ?type: String,
-          ?updated_at: Time?,
-          ?use_cases: ::Array[Sentdm::Profiles::CampaignUseCase],
-          ?volume: String?
-        ) -> void
+        def initialize: (?id: String, ?billed_date: Time?, ?brand_id: String?, ?cost: Float?, ?created_at: Time, ?customer_id: String, ?dca_elections_complete: bool?, ?dca_elections_completed_at: Time?, ?description: String, ?has_submission_transaction: bool, ?help_keywords: String?, ?help_message: String?, ?is_inherited: bool, ?message_flow: String?, ?name: String, ?optin_keywords: String?, ?optin_message: String?, ?optout_keywords: String?, ?optout_message: String?, ?privacy_policy_link: String?, ?status: Sentdm::Models::Profiles::BrandCampaign::status?, ?submitted_at: Time?, ?submitted_to_tcr: bool, ?tcr_campaign_id: String?, ?tcr_sync_error: String?, ?terms_and_conditions_link: String?, ?type: String, ?updated_at: Time?, ?use_cases: ::Array[Sentdm::Profiles::CampaignUseCase], ?volume: String?) -> void
 
-        def to_hash: -> {
+        def to_hash: () -> {
           id: String,
           billed_date: Time?,
           brand_id: String?,
@@ -172,7 +138,7 @@ module Sentdm
           optout_keywords: String?,
           optout_message: String?,
           privacy_policy_link: String?,
-          status: Sentdm::Models::tcr_campaign_status?,
+          status: Sentdm::Models::Profiles::BrandCampaign::status?,
           submitted_at: Time?,
           submitted_to_tcr: bool,
           tcr_campaign_id: String?,
@@ -183,6 +149,18 @@ module Sentdm
           use_cases: ::Array[Sentdm::Profiles::CampaignUseCase],
           volume: String?
         }
+
+        type status = (:SENT_CREATED | :ACTIVE | :EXPIRED)
+
+        module Status
+          extend Sentdm::Internal::Type::Enum
+
+          SENT_CREATED: :SENT_CREATED
+          ACTIVE: :ACTIVE
+          EXPIRED: :EXPIRED
+
+          def self?.values: () -> ::Array[Sentdm::Models::Profiles::BrandCampaign::status]
+        end
       end
     end
   end

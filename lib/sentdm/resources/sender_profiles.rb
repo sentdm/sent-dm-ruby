@@ -244,9 +244,9 @@ module Sentdm
       #
       # @param agent_template_id [String, nil] Body param: One of the organization's agent templates (GET /v3/agents/templates
       #
-      # @param billing [Sentdm::Models::SenderProfileBillingRequest, nil] Body param: Who pays for what a sender profile sends.
+      # @param billing [Sentdm::Models::SenderProfileBillingRequest, Object, nil] Body param: Who pays for what this profile sends.
       #
-      # @param channels [Sentdm::Models::SenderProfileChannels, nil] Body param: The channels the profile sends on. Each is independently the profile
+      # @param channels [Sentdm::Models::SenderProfileChannels, Object, nil] Body param: The channels the profile sends on. Each is independently the profile
       #
       # @param compliance [Sentdm::Models::Channels::MarketCompliance] Body param: The compliance values a market registers with. `brand` and `campaign
       #
@@ -254,13 +254,13 @@ module Sentdm
       #
       # @param name [String] Body param: Display name for the profile. Required.
       #
-      # @param notifications [String, nil] Body param: Who is notified about this profile's events: ORGANIZATION, SENDER_PR
+      # @param notifications [Symbol, Sentdm::Models::SenderProfileCreateParams::Notifications, nil] Body param: Who is notified about this profile's events: ORGANIZATION, SENDER_PR
       #
-      # @param sandbox [Boolean] Body param: Sandbox flag - when true, the operation is simulated without side ef
+      # @param sandbox [Boolean] Body param: Set to true to simulate this change. Validation can read live data.
       #
       # @param short_name [String] Body param: Short name, which is also the SMS sender id — required. 3–11 charact
       #
-      # @param idempotency_key [String] Header param: Unique key to ensure idempotent request processing. Must be 1-255
+      # @param idempotency_key [String] Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
       #
       # @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -302,10 +302,9 @@ module Sentdm
       # a vet that has none yet. A profile on your organization's brand reads your
       # organization's vetting.
       #
-      # **There is no `campaigns` array.** Brand, campaign, and compliance documents are
-      # reported at the profile root in `compliance`. A profile running on your
-      # organization's campaign is asked for none of the campaign fields, so
-      # `compliance.campaign` carries `{ "inherit": true }` with no campaign data.
+      # Read the brand, documents and `campaigns` array under the profile's `compliance`
+      # object. Inherited campaigns can include a description, message flow and use
+      # cases from the organization.
       #
       # `api_key` is **never** returned here. It is shown once, by create.
       #
@@ -343,47 +342,35 @@ module Sentdm
       # provisions a sender. Folding them in here would give those fields two writers
       # and no way to say which one wins.
       #
-      # Omitting a field leaves it alone; sending `null` clears it. Those are different
-      # requests, so `{}` changes nothing and is refused rather than silently accepted —
-      # a caller who misspelt every field would otherwise get a `200` and an unchanged
-      # profile.
-      #
-      # `name` and `short_name` cannot be cleared: `short_name` is the SMS sender id, so
-      # a supplied value must be 3–11 characters of letters, numbers and spaces with at
-      # least one letter.
+      # Supply at least one change. Omitted fields keep their values. Only `description`
+      # can be cleared with `null`. A supplied `name` must be nonblank and at most 200
+      # characters. `notifications` cannot be cleared. `short_name` is the SMS sender
+      # ID, so a supplied value must be 3–11 characters of letters, numbers and spaces
+      # with at least one letter.
       #
       # Returns the profile as `GET /v3/sender-profiles/{id}` would, so the result of
       # the change needs no second call to see.
       #
-      # @overload update(id, description: nil, name: nil, notifications: nil, sandbox: nil, short_name: nil, idempotency_key: nil, request_options: {})
+      # @overload update(id, body:, idempotency_key: nil, request_options: {})
       #
       # @param id [String] Path param
       #
-      # @param description [String, nil] Body param
+      # @param body [Sentdm::Models::SenderProfileUpdateParams::Body] Body param: Changes a sender profile's own attributes.
       #
-      # @param name [String] Body param
-      #
-      # @param notifications [String, nil] Body param: Who is notified about this profile's events: ORGANIZATION, SENDER_PR
-      #
-      # @param sandbox [Boolean] Body param: Sandbox flag - when true, the operation is simulated without side ef
-      #
-      # @param short_name [String, nil] Body param
-      #
-      # @param idempotency_key [String] Header param: Unique key to ensure idempotent request processing. Must be 1-255
+      # @param idempotency_key [String] Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
       #
       # @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}, nil]
       #
       # @return [Sentdm::Models::APIResponseOfSenderProfile]
       #
       # @see Sentdm::Models::SenderProfileUpdateParams
-      def update(id, params = {})
+      def update(id, params)
         parsed, options = Sentdm::SenderProfileUpdateParams.dump_request(params)
-        header_params = {idempotency_key: "idempotency-key"}
         @client.request(
           method: :patch,
           path: ["v3/sender-profiles/%1$s", id],
-          headers: parsed.slice(*header_params.keys).transform_keys(header_params),
-          body: parsed.except(*header_params.keys),
+          headers: parsed.except(:body).transform_keys(idempotency_key: "idempotency-key"),
+          body: parsed[:body],
           model: Sentdm::APIResponseOfSenderProfile,
           options: options
         )
@@ -429,6 +416,9 @@ module Sentdm
         )
       end
 
+      # Some parameter documentations has been truncated, see
+      # {Sentdm::Models::SenderProfileDeleteParams} for more details.
+      #
       # Deletes one of your sender profiles and returns `204`.
       #
       # The delete is **soft**: the profile stops being usable and stops appearing in
@@ -437,12 +427,11 @@ module Sentdm
       #
       # ## What it releases
       #
-      # Anything the profile still held goes with it. A **phone number** returns to our
-      # inventory and can be given to whoever asks next — it does not stay reserved for
-      # you, and getting the same number back afterwards is not something we can
-      # promise. A **WhatsApp account of its own** is deregistered from Meta. Its
-      # routing rules stop being used, so nothing sends through the profile after this
-      # call.
+      # Resource cleanup is best effort. Released numbers can be reassigned. A number
+      # can stay assigned if cleanup fails. WhatsApp deregistration at Meta is attempted
+      # only for the last live account using the number and can fail independently. With
+      # `sandbox: true`, the API checks profile ownership and skips deletion and
+      # cleanup.
       #
       # A profile that only inherits from its organization holds nothing of its own and
       # releases nothing.
@@ -457,9 +446,11 @@ module Sentdm
       # A `409 CONFLICT_013` means we could not read the account, so we cannot tell
       # either way.
       #
-      # @overload delete(id, request_options: {})
+      # @overload delete(id, sandbox: nil, request_options: {})
       #
       # @param id [String] Identifier of the profile.
+      #
+      # @param sandbox [Boolean] Set to true to simulate this change. Validation can read live data. Rate limits
       #
       # @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -467,11 +458,13 @@ module Sentdm
       #
       # @see Sentdm::Models::SenderProfileDeleteParams
       def delete(id, params = {})
+        parsed, options = Sentdm::SenderProfileDeleteParams.dump_request(params)
         @client.request(
           method: :delete,
           path: ["v3/sender-profiles/%1$s", id],
+          body: parsed,
           model: NilClass,
-          options: params[:request_options]
+          options: options
         )
       end
 

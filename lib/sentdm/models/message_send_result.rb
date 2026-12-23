@@ -8,6 +8,12 @@ module Sentdm
       #   @return [Array<Sentdm::Models::MessageRecipient>, nil]
       optional :recipients, -> { Sentdm::Internal::Type::ArrayOf[Sentdm::MessageRecipient] }
 
+      # @!attribute scheduled_at
+      #   UTC release time when the message was scheduled. Omitted for immediate sends.
+      #
+      #   @return [Time, nil]
+      optional :scheduled_at, Time
+
       # @!attribute status
       #   QUEUED: the batch is accepted. A request that carried scheduled_at is QUEUED
       #   here too; each message moves to SCHEDULED once it is held, as GET
@@ -26,7 +32,7 @@ module Sentdm
       #   @return [String, nil]
       optional :template_name, String
 
-      # @!method initialize(recipients: nil, status: nil, template_id: nil, template_name: nil)
+      # @!method initialize(recipients: nil, scheduled_at: nil, status: nil, template_id: nil, template_name: nil)
       #   Some parameter documentations has been truncated, see
       #   {Sentdm::Models::MessageSendResult} for more details.
       #
@@ -44,6 +50,8 @@ module Sentdm
       #   which of the two to answer with. From always returns this type.
       #
       #   @param recipients [Array<Sentdm::Models::MessageRecipient>]
+      #
+      #   @param scheduled_at [Time] UTC release time when the message was scheduled. Omitted for immediate sends.
       #
       #   @param status [String] QUEUED: the batch is accepted. A request that carried scheduled_at is QUEUED
       #

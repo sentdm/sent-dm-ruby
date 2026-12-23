@@ -12,60 +12,51 @@ module Sentdm
       #   @return [String]
       required :id, String
 
-      # @!attribute description
+      # @!attribute body
+      #   Changes a sender profile's own attributes.
       #
-      #   @return [String, nil]
-      optional :description, String, nil?: true
-
-      # @!attribute name
+      #   Only the profile's own attributes. Its identity, its markets and its compliance
+      #   each get a sub-resource of their own; accepting them here as well would give
+      #   every one of those fields two writers with different validation, and no way to
+      #   say which won.
       #
-      #   @return [String, nil]
-      optional :name, String
-
-      # @!attribute notifications
-      #   Who is notified about this profile's events: ORGANIZATION, SENDER_PROFILE, or
-      #   ORGANIZATION_AND_SENDER_PROFILE. Cannot be cleared — a supplied value must be
-      #   one of those.
+      #   Supply at least one change. Omitted fields keep their values. Only description
+      #   can be cleared with null. Name, short_name and notifications must have a value
+      #   when supplied.
       #
-      #   @return [String, nil]
-      optional :notifications, String, nil?: true
-
-      # @!attribute sandbox
-      #   Sandbox flag - when true, the operation is simulated without side effects Useful
-      #   for testing integrations without actual execution
-      #
-      #   @return [Boolean, nil]
-      optional :sandbox, Sentdm::Internal::Type::Boolean
-
-      # @!attribute short_name
-      #
-      #   @return [String, nil]
-      optional :short_name, String, nil?: true
+      #   @return [Sentdm::Models::SenderProfileUpdateParams::Body]
+      required :body, -> { Sentdm::SenderProfileUpdateParams::Body }
 
       # @!attribute idempotency_key
       #
       #   @return [String, nil]
       optional :idempotency_key, String
 
-      # @!method initialize(id:, description: nil, name: nil, notifications: nil, sandbox: nil, short_name: nil, idempotency_key: nil, request_options: {})
+      # @!method initialize(id:, body:, idempotency_key: nil, request_options: {})
       #   Some parameter documentations has been truncated, see
       #   {Sentdm::Models::SenderProfileUpdateParams} for more details.
       #
       #   @param id [String]
       #
-      #   @param description [String, nil]
-      #
-      #   @param name [String]
-      #
-      #   @param notifications [String, nil] Who is notified about this profile's events: ORGANIZATION, SENDER_PROFILE, or
-      #
-      #   @param sandbox [Boolean] Sandbox flag - when true, the operation is simulated without side effects
-      #
-      #   @param short_name [String, nil]
+      #   @param body [Sentdm::Models::SenderProfileUpdateParams::Body] Changes a sender profile's own attributes.
       #
       #   @param idempotency_key [String]
       #
       #   @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}]
+
+      class Body < Sentdm::Models::MutationRequest
+        # @!method initialize
+        #   Changes a sender profile's own attributes.
+        #
+        #   Only the profile's own attributes. Its identity, its markets and its compliance
+        #   each get a sub-resource of their own; accepting them here as well would give
+        #   every one of those fields two writers with different validation, and no way to
+        #   say which won.
+        #
+        #   Supply at least one change. Omitted fields keep their values. Only description
+        #   can be cleared with null. Name, short_name and notifications must have a value
+        #   when supplied.
+      end
     end
   end
 end

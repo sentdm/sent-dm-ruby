@@ -14,8 +14,8 @@ class Sentdm::Test::Resources::ContactsTest < Sentdm::Test::ResourceTest
 
     assert_pattern do
       response => {
-        data: Sentdm::ContactResponse | nil,
-        error: Sentdm::ErrorDetail | nil,
+        data: Sentdm::APIResponseOfContact::Data | nil,
+        error: Sentdm::APIResponseOfContact::Error | nil,
         meta: Sentdm::APIMeta | nil,
         success: Sentdm::Internal::Type::Boolean | nil
       }
@@ -33,8 +33,8 @@ class Sentdm::Test::Resources::ContactsTest < Sentdm::Test::ResourceTest
 
     assert_pattern do
       response => {
-        data: Sentdm::ContactResponse | nil,
-        error: Sentdm::ErrorDetail | nil,
+        data: Sentdm::APIResponseOfContact::Data | nil,
+        error: Sentdm::APIResponseOfContact::Error | nil,
         meta: Sentdm::APIMeta | nil,
         success: Sentdm::Internal::Type::Boolean | nil
       }
@@ -52,8 +52,8 @@ class Sentdm::Test::Resources::ContactsTest < Sentdm::Test::ResourceTest
 
     assert_pattern do
       response => {
-        data: Sentdm::ContactResponse | nil,
-        error: Sentdm::ErrorDetail | nil,
+        data: Sentdm::APIResponseOfContact::Data | nil,
+        error: Sentdm::APIResponseOfContact::Error | nil,
         meta: Sentdm::APIMeta | nil,
         success: Sentdm::Internal::Type::Boolean | nil
       }
@@ -118,8 +118,8 @@ class Sentdm::Test::Resources::ContactsTest < Sentdm::Test::ResourceTest
 
     assert_pattern do
       response => {
-        data: Sentdm::ContactMessageSummary | nil,
-        error: Sentdm::ErrorDetail | nil,
+        data: Sentdm::APIResponseOfContactMessageSummary::Data | nil,
+        error: Sentdm::APIResponseOfContactMessageSummary::Error | nil,
         meta: Sentdm::APIMeta | nil,
         success: Sentdm::Internal::Type::Boolean | nil
       }

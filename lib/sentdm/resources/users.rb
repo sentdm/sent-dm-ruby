@@ -13,13 +13,14 @@ module Sentdm
       # {Sentdm::Models::UserRetrieveParams} for more details.
       #
       # Retrieves detailed information about a specific user in an organization or
-      # profile. Requires developer role or higher.
+      # profile. Any account role can read a member. The owner entry in the list uses
+      # the account ID and has no membership record here.
       #
       # @overload retrieve(user_id, x_profile_id: nil, request_options: {})
       #
       # @param user_id [String] User ID from route parameter
       #
-      # @param x_profile_id [String] Profile UUID to scope the request to a child profile. Only organization API keys
+      # @param x_profile_id [String] An organization can select one of its profiles. The caller's own UUID leaves sco
       #
       # @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -40,13 +41,13 @@ module Sentdm
       # Some parameter documentations has been truncated, see
       # {Sentdm::Models::UserListParams} for more details.
       #
-      # Retrieves all users who have access to the organization or profile identified by
-      # the API key, including their roles and status. Shows invited users (pending
-      # acceptance) and active users. Requires developer role or higher.
+      # Lists users of the selected account, including pending invitations. Any account
+      # role can read the list. The first entry represents the owner and uses the
+      # account ID. It cannot be managed through the individual user routes.
       #
       # @overload list(x_profile_id: nil, request_options: {})
       #
-      # @param x_profile_id [String] Profile UUID to scope the request to a child profile. Only organization API keys
+      # @param x_profile_id [String] An organization can select one of its profiles. The caller's own UUID leaves sco
       #
       # @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -68,8 +69,12 @@ module Sentdm
       # {Sentdm::Models::UserInviteParams} for more details.
       #
       # Sends an invitation to a user to join the organization or profile with a
-      # specific role. Requires admin role. The user will receive an invitation email
-      # with a token to accept. Invitation tokens expire after 7 days.
+      # specific role. Requires an owner, an admin or an admin API key. A successful
+      # response records the invitation; email delivery is asynchronous. Tokens expire
+      # after 7 days. Reinviting a pending member replaces the token and updates the
+      # role, keeping the original ID and creation time. An email that is already an
+      # active member is refused with 409, and their role is changed with PATCH
+      # /v3/users/{userId}.
       #
       # @overload invite(email: nil, name: nil, role: nil, sandbox: nil, idempotency_key: nil, x_profile_id: nil, request_options: {})
       #
@@ -77,13 +82,13 @@ module Sentdm
       #
       # @param name [String] Body param: User full name (required)
       #
-      # @param role [String] Body param: User role: admin, billing, or developer (required)
+      # @param role [Symbol, Sentdm::Models::UserInviteParams::Role] Body param: User role: admin, billing, or developer (required)
       #
-      # @param sandbox [Boolean] Body param: Sandbox flag - when true, the operation is simulated without side ef
+      # @param sandbox [Boolean] Body param: Set to true to simulate this change. Validation can read live data.
       #
-      # @param idempotency_key [String] Header param: Unique key to ensure idempotent request processing. Must be 1-255
+      # @param idempotency_key [String] Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
       #
-      # @param x_profile_id [String] Header param: Profile UUID to scope the request to a child profile. Only organiz
+      # @param x_profile_id [String] Header param: An organization can select one of its profiles. The caller's own U
       #
       # @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -106,16 +111,17 @@ module Sentdm
       # Some parameter documentations has been truncated, see
       # {Sentdm::Models::UserRemoveParams} for more details.
       #
-      # Removes a user's access to an organization or profile. Requires admin role. You
-      # cannot remove yourself or remove the last admin.
+      # Removes a user's access to an organization or profile. Requires admin role: a
+      # signed-in admin, or an API key issued with the admin role. You cannot remove
+      # yourself or remove the last admin.
       #
       # @overload remove(user_id, sandbox: nil, x_profile_id: nil, request_options: {})
       #
       # @param user_id [String] Path param: User ID from route parameter
       #
-      # @param sandbox [Boolean] Body param: Sandbox flag - when true, the operation is simulated without side ef
+      # @param sandbox [Boolean] Body param: Set to true to simulate this change. Validation can read live data.
       #
-      # @param x_profile_id [String] Header param: Profile UUID to scope the request to a child profile. Only organiz
+      # @param x_profile_id [String] Header param: An organization can select one of its profiles. The caller's own U
       #
       # @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -138,20 +144,21 @@ module Sentdm
       # Some parameter documentations has been truncated, see
       # {Sentdm::Models::UserUpdateRoleParams} for more details.
       #
-      # Updates a user's role in the organization or profile. Requires admin role. You
-      # cannot change your own role or demote the last admin.
+      # Updates a user's role in the organization or profile. Requires admin role: a
+      # signed-in admin, or an API key issued with the admin role. You cannot change
+      # your own role or demote the last admin.
       #
       # @overload update_role(user_id, role: nil, sandbox: nil, idempotency_key: nil, x_profile_id: nil, request_options: {})
       #
       # @param user_id [String] Path param: User ID from route parameter
       #
-      # @param role [String] Body param: User role: admin, billing, or developer (required)
+      # @param role [Symbol, Sentdm::Models::UserUpdateRoleParams::Role] Body param: User role: admin, billing, or developer (required)
       #
-      # @param sandbox [Boolean] Body param: Sandbox flag - when true, the operation is simulated without side ef
+      # @param sandbox [Boolean] Body param: Set to true to simulate this change. Validation can read live data.
       #
-      # @param idempotency_key [String] Header param: Unique key to ensure idempotent request processing. Must be 1-255
+      # @param idempotency_key [String] Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
       #
-      # @param x_profile_id [String] Header param: Profile UUID to scope the request to a child profile. Only organiz
+      # @param x_profile_id [String] Header param: An organization can select one of its profiles. The caller's own U
       #
       # @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}, nil]
       #

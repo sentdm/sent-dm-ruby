@@ -1,27 +1,25 @@
 module Sentdm
   module Models
-    type profile_create_params =
-      {
-        allow_contact_sharing: bool?,
-        allow_template_sharing: bool?,
-        billing_contact: Sentdm::BillingContactInfo?,
-        billing_model: String?,
-        brand: Sentdm::BrandsBrandData?,
-        description: String?,
-        icon: String?,
-        inherit_contacts: bool?,
-        inherit_tcr_brand: bool?,
-        inherit_tcr_campaign: bool?,
-        inherit_templates: bool?,
-        name: String,
-        payment_details: Sentdm::PaymentDetails?,
-        sandbox: bool,
-        short_name: String?,
-        whatsapp_business_account: Sentdm::ProfileCreateParams::WhatsappBusinessAccount?,
-        idempotency_key: String,
-        x_profile_id: String
-      }
-      & Sentdm::Internal::Type::request_parameters
+    type profile_create_params = ({
+      allow_contact_sharing: bool?,
+      allow_template_sharing: bool?,
+      billing_contact: Sentdm::Models::ProfileCreateParams::billing_contact?,
+      billing_model: Sentdm::Models::ProfileCreateParams::billing_model?,
+      brand: Sentdm::Models::ProfileCreateParams::brand?,
+      description: String?,
+      icon: String?,
+      inherit_contacts: bool?,
+      inherit_tcr_brand: bool?,
+      inherit_tcr_campaign: bool?,
+      inherit_templates: bool?,
+      name: String,
+      payment_details: Sentdm::Models::ProfileCreateParams::payment_details?,
+      sandbox: bool,
+      short_name: String?,
+      whatsapp_business_account: Sentdm::Models::ProfileCreateParams::whatsapp_business_account?,
+      idempotency_key: String,
+      x_profile_id: String
+    } & Sentdm::Internal::Type::request_parameters)
 
     class ProfileCreateParams < Sentdm::Internal::Type::BaseModel
       extend Sentdm::Internal::Type::RequestParameters::Converter
@@ -31,11 +29,11 @@ module Sentdm
 
       attr_accessor allow_template_sharing: bool?
 
-      attr_accessor billing_contact: Sentdm::BillingContactInfo?
+      attr_accessor billing_contact: Sentdm::Models::ProfileCreateParams::billing_contact?
 
-      attr_accessor billing_model: String?
+      attr_accessor billing_model: Sentdm::Models::ProfileCreateParams::billing_model?
 
-      attr_accessor brand: Sentdm::BrandsBrandData?
+      attr_accessor brand: Sentdm::Models::ProfileCreateParams::brand?
 
       attr_accessor description: String?
 
@@ -53,7 +51,7 @@ module Sentdm
 
       def name=: (String) -> String
 
-      attr_accessor payment_details: Sentdm::PaymentDetails?
+      attr_accessor payment_details: Sentdm::Models::ProfileCreateParams::payment_details?
 
       attr_reader sandbox: bool?
 
@@ -61,7 +59,7 @@ module Sentdm
 
       attr_accessor short_name: String?
 
-      attr_accessor whatsapp_business_account: Sentdm::ProfileCreateParams::WhatsappBusinessAccount?
+      attr_accessor whatsapp_business_account: Sentdm::Models::ProfileCreateParams::whatsapp_business_account?
 
       attr_reader idempotency_key: String?
 
@@ -71,34 +69,14 @@ module Sentdm
 
       def x_profile_id=: (String) -> String
 
-      def initialize: (
-        ?allow_contact_sharing: bool?,
-        ?allow_template_sharing: bool?,
-        ?billing_contact: Sentdm::BillingContactInfo?,
-        ?billing_model: String?,
-        ?brand: Sentdm::BrandsBrandData?,
-        ?description: String?,
-        ?icon: String?,
-        ?inherit_contacts: bool?,
-        ?inherit_tcr_brand: bool?,
-        ?inherit_tcr_campaign: bool?,
-        ?inherit_templates: bool?,
-        ?name: String,
-        ?payment_details: Sentdm::PaymentDetails?,
-        ?sandbox: bool,
-        ?short_name: String?,
-        ?whatsapp_business_account: Sentdm::ProfileCreateParams::WhatsappBusinessAccount?,
-        ?idempotency_key: String,
-        ?x_profile_id: String,
-        ?request_options: Sentdm::request_opts
-      ) -> void
+      def initialize: (?allow_contact_sharing: bool?, ?allow_template_sharing: bool?, ?billing_contact: Sentdm::Models::ProfileCreateParams::billing_contact?, ?billing_model: Sentdm::Models::ProfileCreateParams::billing_model?, ?brand: Sentdm::Models::ProfileCreateParams::brand?, ?description: String?, ?icon: String?, ?inherit_contacts: bool?, ?inherit_tcr_brand: bool?, ?inherit_tcr_campaign: bool?, ?inherit_templates: bool?, ?name: String, ?payment_details: Sentdm::Models::ProfileCreateParams::payment_details?, ?sandbox: bool, ?short_name: String?, ?whatsapp_business_account: Sentdm::Models::ProfileCreateParams::whatsapp_business_account?, ?idempotency_key: String, ?x_profile_id: String, ?request_options: Sentdm::request_opts) -> void
 
-      def to_hash: -> {
+      def to_hash: () -> {
         allow_contact_sharing: bool?,
         allow_template_sharing: bool?,
-        billing_contact: Sentdm::BillingContactInfo?,
-        billing_model: String?,
-        brand: Sentdm::BrandsBrandData?,
+        billing_contact: Sentdm::Models::ProfileCreateParams::billing_contact?,
+        billing_model: Sentdm::Models::ProfileCreateParams::billing_model?,
+        brand: Sentdm::Models::ProfileCreateParams::brand?,
         description: String?,
         icon: String?,
         inherit_contacts: bool?,
@@ -106,36 +84,71 @@ module Sentdm
         inherit_tcr_campaign: bool?,
         inherit_templates: bool?,
         name: String,
-        payment_details: Sentdm::PaymentDetails?,
+        payment_details: Sentdm::Models::ProfileCreateParams::payment_details?,
         sandbox: bool,
         short_name: String?,
-        whatsapp_business_account: Sentdm::ProfileCreateParams::WhatsappBusinessAccount?,
+        whatsapp_business_account: Sentdm::Models::ProfileCreateParams::whatsapp_business_account?,
         idempotency_key: String,
         x_profile_id: String,
         request_options: Sentdm::RequestOptions
       }
 
-      type whatsapp_business_account =
-        { access_token: String, waba_id: String, phone_number_id: String? }
+      type billing_contact = (Sentdm::BillingContactInfo | top)?
 
-      class WhatsappBusinessAccount < Sentdm::Internal::Type::BaseModel
-        attr_accessor access_token: String
+      module BillingContact
+        extend Sentdm::Internal::Type::Union
 
-        attr_accessor waba_id: String
+        def self?.variants: () -> ::Array[Sentdm::Models::ProfileCreateParams::billing_contact]
+      end
 
-        attr_accessor phone_number_id: String?
+      type billing_model = (:profile | :organization | :profile_and_organization)
 
-        def initialize: (
-          access_token: String,
-          waba_id: String,
-          ?phone_number_id: String?
-        ) -> void
+      module BillingModel
+        extend Sentdm::Internal::Type::Enum
 
-        def to_hash: -> {
-          access_token: String,
-          waba_id: String,
-          phone_number_id: String?
-        }
+        PROFILE: :profile
+        ORGANIZATION: :organization
+        PROFILE_AND_ORGANIZATION: :profile_and_organization
+
+        def self?.values: () -> ::Array[Sentdm::Models::ProfileCreateParams::billing_model]
+      end
+
+      type brand = (Sentdm::BrandsBrandData | top)?
+
+      module Brand
+        extend Sentdm::Internal::Type::Union
+
+        def self?.variants: () -> ::Array[Sentdm::Models::ProfileCreateParams::brand]
+      end
+
+      type payment_details = (Sentdm::PaymentDetails | top)?
+
+      module PaymentDetails
+        extend Sentdm::Internal::Type::Union
+
+        def self?.variants: () -> ::Array[Sentdm::Models::ProfileCreateParams::payment_details]
+      end
+
+      type whatsapp_business_account = (Sentdm::ProfileCreateParams::WhatsappBusinessAccount::SentDmServicesEndpointsCustomerApIv3ProfilesRequestsWhatsappBusinessAccountCredentials | top)?
+
+      module WhatsappBusinessAccount
+        extend Sentdm::Internal::Type::Union
+
+        type sent_dm_services_endpoints_customer_ap_iv3_profiles_requests_whatsapp_business_account_credentials = {access_token: String, waba_id: String, phone_number_id: String?}
+
+        class SentDmServicesEndpointsCustomerApIv3ProfilesRequestsWhatsappBusinessAccountCredentials < Sentdm::Internal::Type::BaseModel
+          attr_accessor waba_id: String
+
+          attr_accessor phone_number_id: String?
+
+          attr_accessor access_token: String
+
+          def initialize: (access_token: String, waba_id: String, ?phone_number_id: String?) -> void
+
+          def to_hash: () -> {access_token: String, waba_id: String, phone_number_id: String?}
+        end
+
+        def self?.variants: () -> ::Array[Sentdm::Models::ProfileCreateParams::whatsapp_business_account]
       end
     end
   end

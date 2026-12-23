@@ -1,20 +1,18 @@
 module Sentdm
   module Models
     module Voice
-      type call_list_params =
-        {
-          agent_id: String?,
-          direction: String?,
-          from: Time?,
-          mode: String?,
-          number: String?,
-          page: Integer,
-          page_size: Integer,
-          status: String?,
-          to: Time?,
-          x_profile_id: String
-        }
-        & Sentdm::Internal::Type::request_parameters
+      type call_list_params = ({
+        agent_id: String?,
+        direction: Sentdm::Models::Voice::CallListParams::direction,
+        from: Time?,
+        mode: Sentdm::Models::Voice::CallListParams::mode,
+        number: String?,
+        page: Integer,
+        page_size: Integer,
+        status: Sentdm::Models::Voice::CallListParams::status,
+        to: Time?,
+        x_profile_id: String
+      } & Sentdm::Internal::Type::request_parameters)
 
       class CallListParams < Sentdm::Internal::Type::BaseModel
         extend Sentdm::Internal::Type::RequestParameters::Converter
@@ -22,11 +20,15 @@ module Sentdm
 
         attr_accessor agent_id: String?
 
-        attr_accessor direction: String?
+        attr_reader direction: Sentdm::Models::Voice::CallListParams::direction?
+
+        def direction=: (Sentdm::Models::Voice::CallListParams::direction) -> Sentdm::Models::Voice::CallListParams::direction
 
         attr_accessor from: Time?
 
-        attr_accessor mode: String?
+        attr_reader mode: Sentdm::Models::Voice::CallListParams::mode?
+
+        def mode=: (Sentdm::Models::Voice::CallListParams::mode) -> Sentdm::Models::Voice::CallListParams::mode
 
         attr_accessor number: String?
 
@@ -38,7 +40,9 @@ module Sentdm
 
         def page_size=: (Integer) -> Integer
 
-        attr_accessor status: String?
+        attr_reader status: Sentdm::Models::Voice::CallListParams::status?
+
+        def status=: (Sentdm::Models::Voice::CallListParams::status) -> Sentdm::Models::Voice::CallListParams::status
 
         attr_accessor to: Time?
 
@@ -46,33 +50,59 @@ module Sentdm
 
         def x_profile_id=: (String) -> String
 
-        def initialize: (
-          ?agent_id: String?,
-          ?direction: String?,
-          ?from: Time?,
-          ?mode: String?,
-          ?number: String?,
-          ?page: Integer,
-          ?page_size: Integer,
-          ?status: String?,
-          ?to: Time?,
-          ?x_profile_id: String,
-          ?request_options: Sentdm::request_opts
-        ) -> void
+        def initialize: (?agent_id: String?, ?direction: Sentdm::Models::Voice::CallListParams::direction, ?from: Time?, ?mode: Sentdm::Models::Voice::CallListParams::mode, ?number: String?, ?page: Integer, ?page_size: Integer, ?status: Sentdm::Models::Voice::CallListParams::status, ?to: Time?, ?x_profile_id: String, ?request_options: Sentdm::request_opts) -> void
 
-        def to_hash: -> {
+        def to_hash: () -> {
           agent_id: String?,
-          direction: String?,
+          direction: Sentdm::Models::Voice::CallListParams::direction,
           from: Time?,
-          mode: String?,
+          mode: Sentdm::Models::Voice::CallListParams::mode,
           number: String?,
           page: Integer,
           page_size: Integer,
-          status: String?,
+          status: Sentdm::Models::Voice::CallListParams::status,
           to: Time?,
           x_profile_id: String,
           request_options: Sentdm::RequestOptions
         }
+
+        type direction = (:outbound | :inbound)
+
+        module Direction
+          extend Sentdm::Internal::Type::Enum
+
+          OUTBOUND: :outbound
+          INBOUND: :inbound
+
+          def self?.values: () -> ::Array[Sentdm::Models::Voice::CallListParams::direction]
+        end
+
+        type mode = (:inapp | :agent)
+
+        module Mode
+          extend Sentdm::Internal::Type::Enum
+
+          INAPP: :inapp
+          AGENT: :agent
+
+          def self?.values: () -> ::Array[Sentdm::Models::Voice::CallListParams::mode]
+        end
+
+        type status = (:INITIATED | :RINGING | :ANSWERED | :COMPLETED | :FAILED | :NO_ANSWER | :REJECTED)
+
+        module Status
+          extend Sentdm::Internal::Type::Enum
+
+          INITIATED: :INITIATED
+          RINGING: :RINGING
+          ANSWERED: :ANSWERED
+          COMPLETED: :COMPLETED
+          FAILED: :FAILED
+          NO_ANSWER: :NO_ANSWER
+          REJECTED: :REJECTED
+
+          def self?.values: () -> ::Array[Sentdm::Models::Voice::CallListParams::status]
+        end
       end
     end
   end

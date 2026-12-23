@@ -44,8 +44,8 @@ module Sentdm
         optional :brand_name, String
 
         # @!attribute brand_phone_number
-        #   The brand's own number. Also becomes the agent's canonical sending number for
-        #   routing, which is why it is normalised to E.164 rather than stored as sent.
+        #   Brand number with surrounding whitespace trimmed. The routing phone_number also
+        #   gets a leading plus when missing. Embedded spaces and punctuation are preserved.
         #
         #   @return [String, nil]
         optional :brand_phone_number, String
@@ -135,8 +135,8 @@ module Sentdm
         optional :sample_messages, Sentdm::Internal::Type::ArrayOf[String]
 
         # @!attribute sandbox
-        #   Sandbox flag - when true, the operation is simulated without side effects Useful
-        #   for testing integrations without actual execution
+        #   Set to true to simulate this change. Validation can read live data. Rate limits
+        #   and replay handling still apply.
         #
         #   @return [Boolean, nil]
         optional :sandbox, Sentdm::Internal::Type::Boolean
@@ -186,7 +186,7 @@ module Sentdm
         #
         #   @param brand_name [String] The brand this agent presents over RCS.
         #
-        #   @param brand_phone_number [String] The brand's own number. Also becomes the agent's canonical sending number for ro
+        #   @param brand_phone_number [String] Brand number with surrounding whitespace trimmed. The routing phone_number also
         #
         #   @param brief_company_description [String]
         #
@@ -218,7 +218,7 @@ module Sentdm
         #
         #   @param sample_messages [Array<String>] Examples of what the agent will send, for the review.
         #
-        #   @param sandbox [Boolean] Sandbox flag - when true, the operation is simulated without side effects
+        #   @param sandbox [Boolean] Set to true to simulate this change. Validation can read live data. Rate limits
         #
         #   @param start_message [String]
         #

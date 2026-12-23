@@ -7,13 +7,29 @@ module Sentdm
       extend Sentdm::Internal::Type::RequestParameters::Converter
       include Sentdm::Internal::Type::RequestParameters
 
+      # @!attribute agent_id
+      #   Optional Sent Agent ID to hand this conversation off to. The agent must belong
+      #   to your account and must not be stopped or archived. Each recipient is enrolled
+      #   with the agent asynchronously once their message is accepted by the provider
+      #   (SENT), including when a scheduled message is released, and the agent's
+      #   configured mode governs routing and wakes. Cancelled, blocked, or failed sends
+      #   (including carrier failures received before enrollment runs) are not enrolled,
+      #   and a carrier failure arriving after enrollment ends the newly created instance
+      #   if no turn has started yet. Transactional sends with agent_id do not count
+      #   against the agent's spend cap or billing.
+      #
+      #   @return [String, nil]
+      optional :agent_id, String, nil?: true
+
       # @!attribute channel
       #   Channels to broadcast on, e.g. ["whatsapp", "sms"]. Each channel produces a
       #   separate message per recipient. "sent" = auto-detect. Defaults to ["sent"]
       #   (auto-detect) if omitted.
       #
-      #   @return [Array<String>, nil]
-      optional :channel, Sentdm::Internal::Type::ArrayOf[String], nil?: true
+      #   @return [Array<Symbol, Sentdm::Models::MessageSendParams::Channel>, nil]
+      optional :channel,
+               -> { Sentdm::Internal::Type::ArrayOf[enum: Sentdm::MessageSendParams::Channel] },
+               nil?: true
 
       # @!attribute channels
       #   Which of your own numbers to send from, keyed by channel, each channel holding a
@@ -42,9 +58,7 @@ module Sentdm
       #
       #   @return [Hash{Symbol=>Array<Sentdm::Models::MessageChannelOptions>}, nil]
       optional :channels,
-               -> {
-                 Sentdm::Internal::Type::HashOf[Sentdm::Internal::Type::ArrayOf[Sentdm::MessageChannelOptions]]
-               },
+               -> { Sentdm::Internal::Type::HashOf[Sentdm::Internal::Type::ArrayOf[Sentdm::MessageChannelOptions]] },
                nil?: true
 
       # @!attribute media_urls
@@ -69,8 +83,8 @@ module Sentdm
       optional :media_urls, Sentdm::Internal::Type::ArrayOf[String], nil?: true
 
       # @!attribute sandbox
-      #   Sandbox flag - when true, the operation is simulated without side effects Useful
-      #   for testing integrations without actual execution
+      #   Set to true to simulate this change. Validation can read live data. Rate limits
+      #   and replay handling still apply.
       #
       #   @return [Boolean, nil]
       optional :sandbox, Sentdm::Internal::Type::Boolean
@@ -80,12 +94,12 @@ module Sentdm
       #   e.g. 2026-10-01T09:00:00+02:00 or 2026-10-01T07:00:00Z. A value without an
       #   offset is rejected (400) rather than read in the server's zone. The offset only
       #   fixes the instant: it is stored and echoed in UTC as scheduled_at. Omit to send
-      #   now. Must be at least one minute ahead and at most 30 days ahead. Accepted
-      #   messages report SCHEDULED and are released for delivery at this time. Quiet
-      #   hours, balance and template approval are evaluated at release, not at
-      #   acceptance: a message whose time falls inside a recipient's protected
-      #   quiet-hours window is moved to the next allowed time and a second
-      #   message.scheduled webhook reports the new scheduled_at.
+      #   now. Must be at least one minute ahead and at most 30 days ahead. The initial
+      #   response is QUEUED. A held message becomes SCHEDULED and eligible for
+      #   asynchronous release at that time. Quiet hours, balance and template approval
+      #   are evaluated at release, not at acceptance: a message whose time falls inside a
+      #   recipient's protected quiet-hours window is moved to the next allowed time and a
+      #   second message.scheduled webhook reports the new scheduled_at.
       #
       #   @return [Time, nil]
       optional :scheduled_at, Time, nil?: true
@@ -99,11 +113,11 @@ module Sentdm
       optional :subject, String, nil?: true
 
       # @!attribute template
-      #   SDK-style template reference: resolve by id, by slug or by name (exactly one),
-      #   with optional parameters.
+      #   Supply exactly one of template and text. Identify a template by exactly one of
+      #   id, slug or name.
       #
-      #   @return [Sentdm::Models::TemplateRef, nil]
-      optional :template, -> { Sentdm::TemplateRef }, nil?: true
+      #   @return [Sentdm::Models::TemplateRef, Object, nil]
+      optional :template, union: -> { Sentdm::MessageSendParams::Template }, nil?: true
 
       # @!attribute text
       #   Plain-text (free-form) message body. Provide either Template or this.
@@ -112,7 +126,8 @@ module Sentdm
       optional :text, String, nil?: true
 
       # @!attribute to
-      #   List of recipient phone numbers in E.164 format (multi-recipient fan-out)
+      #   Recipient numbers that can be normalized to E.164. Responses can echo the input
+      #   without a leading plus.
       #
       #   @return [Array<String>, nil]
       optional :to, Sentdm::Internal::Type::ArrayOf[String]
@@ -127,33 +142,62 @@ module Sentdm
       #   @return [String, nil]
       optional :x_profile_id, String
 
-      # @!method initialize(channel: nil, channels: nil, media_urls: nil, sandbox: nil, scheduled_at: nil, subject: nil, template: nil, text: nil, to: nil, idempotency_key: nil, x_profile_id: nil, request_options: {})
+      # @!method initialize(agent_id: nil, channel: nil, channels: nil, media_urls: nil, sandbox: nil, scheduled_at: nil, subject: nil, template: nil, text: nil, to: nil, idempotency_key: nil, x_profile_id: nil, request_options: {})
       #   Some parameter documentations has been truncated, see
       #   {Sentdm::Models::MessageSendParams} for more details.
       #
-      #   @param channel [Array<String>, nil] Channels to broadcast on, e.g. ["whatsapp", "sms"].
+      #   @param agent_id [String, nil] Optional Sent Agent ID to hand this conversation off to. The agent must belong t
+      #
+      #   @param channel [Array<Symbol, Sentdm::Models::MessageSendParams::Channel>, nil] Channels to broadcast on, e.g. ["whatsapp", "sms"].
       #
       #   @param channels [Hash{Symbol=>Array<Sentdm::Models::MessageChannelOptions>}, nil] Which of your own numbers to send from, keyed by channel, each channel holding a
       #
       #   @param media_urls [Array<String>, nil] Attachments for this send, as publicly fetchable https URLs. Used by the MMS cha
       #
-      #   @param sandbox [Boolean] Sandbox flag - when true, the operation is simulated without side effects
+      #   @param sandbox [Boolean] Set to true to simulate this change. Validation can read live data. Rate limits
       #
       #   @param scheduled_at [Time, nil] Optional future send time as an ISO-8601 timestamp with an explicit UTC offset,
       #
       #   @param subject [String, nil] Subject line for this send, overriding the template's. MMS only; ignored on ever
       #
-      #   @param template [Sentdm::Models::TemplateRef, nil] SDK-style template reference: resolve by id, by slug or by name (exactly one), w
+      #   @param template [Sentdm::Models::TemplateRef, Object, nil] Supply exactly one of template and text. Identify a template by exactly one of i
       #
       #   @param text [String, nil] Plain-text (free-form) message body. Provide either Template or this.
       #
-      #   @param to [Array<String>] List of recipient phone numbers in E.164 format (multi-recipient fan-out)
+      #   @param to [Array<String>] Recipient numbers that can be normalized to E.164. Responses can echo the input
       #
       #   @param idempotency_key [String]
       #
       #   @param x_profile_id [String]
       #
       #   @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}]
+
+      module Channel
+        extend Sentdm::Internal::Type::Enum
+
+        SENT = :sent
+        SMS = :sms
+        WHATSAPP = :whatsapp
+        RCS = :rcs
+        MMS = :mms
+
+        # @!method self.values
+        #   @return [Array<Symbol>]
+      end
+
+      # Supply exactly one of template and text. Identify a template by exactly one of
+      # id, slug or name.
+      module Template
+        extend Sentdm::Internal::Type::Union
+
+        # SDK-style template reference: resolve by id, by slug or by name (exactly one), with optional parameters.
+        variant -> { Sentdm::TemplateRef }
+
+        variant Sentdm::Internal::Type::Unknown
+
+        # @!method self.variants
+        #   @return [Array(Sentdm::Models::TemplateRef, Object)]
+      end
     end
   end
 end

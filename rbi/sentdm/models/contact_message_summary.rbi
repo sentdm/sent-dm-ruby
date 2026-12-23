@@ -3,17 +3,12 @@
 module Sentdm
   module Models
     class ContactMessageSummary < Sentdm::Internal::Type::BaseModel
-      OrHash =
-        T.type_alias do
-          T.any(Sentdm::ContactMessageSummary, Sentdm::Internal::AnyHash)
-        end
+      OrHash = T.type_alias { T.any(Sentdm::ContactMessageSummary, Sentdm::Internal::AnyHash) }
 
       sig { returns(T.nilable(T::Array[Sentdm::ChannelScore])) }
       attr_reader :channel_scores
 
-      sig do
-        params(channel_scores: T::Array[Sentdm::ChannelScore::OrHash]).void
-      end
+      sig { params(channel_scores: T::Array[Sentdm::ChannelScore::OrHash]).void }
       attr_writer :channel_scores
 
       sig { returns(T.nilable(T::Array[String])) }
@@ -48,7 +43,8 @@ module Sentdm
           first_message_at: T.nilable(Time),
           last_message_at: T.nilable(Time),
           message_count: Integer
-        ).returns(T.attached_class)
+        )
+          .returns(T.attached_class)
       end
       def self.new(
         channel_scores: nil,
@@ -57,23 +53,22 @@ module Sentdm
         first_message_at: nil,
         last_message_at: nil,
         message_count: nil
-      )
-      end
+      ); end
 
       sig do
-        override.returns(
-          {
-            channel_scores: T::Array[Sentdm::ChannelScore],
-            channels_used: T::Array[String],
-            contact_id: String,
-            first_message_at: T.nilable(Time),
-            last_message_at: T.nilable(Time),
-            message_count: Integer
-          }
-        )
+        override
+          .returns(
+            {
+              channel_scores: T::Array[Sentdm::ChannelScore],
+              channels_used: T::Array[String],
+              contact_id: String,
+              first_message_at: T.nilable(Time),
+              last_message_at: T.nilable(Time),
+              message_count: Integer
+            }
+          )
       end
-      def to_hash
-      end
+      def to_hash; end
     end
   end
 end

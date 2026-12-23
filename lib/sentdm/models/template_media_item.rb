@@ -3,32 +3,39 @@
 module Sentdm
   module Models
     class TemplateMediaItem < Sentdm::Internal::Type::BaseModel
-      # @!attribute media_type
-      #   One of MmsMediaTypes. Advisory: the carrier reads the Content-Type off the
-      #   fetched object, not this field. It exists so an authoring UI can render the
-      #   right preview and so a reviewer can see what was intended.
-      #
-      #   @return [String, nil]
-      optional :media_type, String, api_name: :mediaType, nil?: true
-
       # @!attribute url
-      #   Publicly fetchable https URL. The carrier's MMSC fetches this at send time, so
-      #   it has to stay reachable and unauthenticated for the life of the send —
-      #   including retries and a DLQ replay — which is why a presigned URL is not a valid
-      #   value here.
+      #   Public HTTPS URL with a DNS hostname. IP literals are refused.
       #
-      #   @return [String, nil]
-      optional :url, String
+      #   @return [String]
+      required :url, String
 
-      # @!method initialize(media_type: nil, url: nil)
-      #   Some parameter documentations has been truncated, see
-      #   {Sentdm::Models::TemplateMediaItem} for more details.
+      # @!attribute media_type
+      #   Optional, case-insensitive: image, video, document or contact.
       #
+      #   @return [Symbol, Sentdm::Models::TemplateMediaItem::MediaType, nil]
+      optional :media_type, enum: -> { Sentdm::TemplateMediaItem::MediaType }, api_name: :mediaType, nil?: true
+
+      # @!method initialize(url:, media_type: nil)
       #   One attachment on an MMS template body.
       #
-      #   @param media_type [String, nil] One of MmsMediaTypes. Advisory: the carrier reads the Content-Type off the
+      #   @param url [String] Public HTTPS URL with a DNS hostname. IP literals are refused.
       #
-      #   @param url [String] Publicly fetchable https URL. The carrier's MMSC fetches this at send time, so i
+      #   @param media_type [Symbol, Sentdm::Models::TemplateMediaItem::MediaType, nil] Optional, case-insensitive: image, video, document or contact.
+
+      # Optional, case-insensitive: image, video, document or contact.
+      #
+      # @see Sentdm::Models::TemplateMediaItem#media_type
+      module MediaType
+        extend Sentdm::Internal::Type::Enum
+
+        IMAGE = :image
+        VIDEO = :video
+        DOCUMENT = :document
+        CONTACT = :contact
+
+        # @!method self.values
+        #   @return [Array<Symbol>]
+      end
     end
   end
 end

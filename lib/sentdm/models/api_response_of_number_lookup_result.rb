@@ -7,14 +7,14 @@ module Sentdm
       # @!attribute data
       #   The response data (null if error)
       #
-      #   @return [Sentdm::Models::NumberLookupResult, nil]
-      optional :data, -> { Sentdm::NumberLookupResult }, nil?: true
+      #   @return [Sentdm::Models::NumberLookupResult, Object, nil]
+      optional :data, union: -> { Sentdm::APIResponseOfNumberLookupResult::Data }, nil?: true
 
       # @!attribute error
-      #   Error information
+      #   Error details. Omitted on success.
       #
-      #   @return [Sentdm::Models::ErrorDetail, nil]
-      optional :error, -> { Sentdm::ErrorDetail }, nil?: true
+      #   @return [Sentdm::Models::ErrorDetail, Object, nil]
+      optional :error, union: -> { Sentdm::APIResponseOfNumberLookupResult::Error }, nil?: true
 
       # @!attribute meta
       #   Request and response metadata
@@ -31,13 +31,42 @@ module Sentdm
       # @!method initialize(data: nil, error: nil, meta: nil, success: nil)
       #   Standard API response envelope for all v3 endpoints
       #
-      #   @param data [Sentdm::Models::NumberLookupResult, nil] The response data (null if error)
+      #   @param data [Sentdm::Models::NumberLookupResult, Object, nil] The response data (null if error)
       #
-      #   @param error [Sentdm::Models::ErrorDetail, nil] Error information
+      #   @param error [Sentdm::Models::ErrorDetail, Object, nil] Error details. Omitted on success.
       #
       #   @param meta [Sentdm::Models::APIMeta] Request and response metadata
       #
       #   @param success [Boolean] Indicates whether the request was successful
+
+      # The response data (null if error)
+      #
+      # @see Sentdm::Models::APIResponseOfNumberLookupResult#data
+      module Data
+        extend Sentdm::Internal::Type::Union
+
+        variant -> { Sentdm::NumberLookupResult }
+
+        variant Sentdm::Internal::Type::Unknown
+
+        # @!method self.variants
+        #   @return [Array(Sentdm::Models::NumberLookupResult, Object)]
+      end
+
+      # Error details. Omitted on success.
+      #
+      # @see Sentdm::Models::APIResponseOfNumberLookupResult#error
+      module Error
+        extend Sentdm::Internal::Type::Union
+
+        # Error information
+        variant -> { Sentdm::ErrorDetail }
+
+        variant Sentdm::Internal::Type::Unknown
+
+        # @!method self.variants
+        #   @return [Array(Sentdm::Models::ErrorDetail, Object)]
+      end
     end
   end
 end

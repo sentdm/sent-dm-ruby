@@ -11,8 +11,8 @@ module Sentdm
           #   five across the campaign, and at least two when a high-volume campaign has a
           #   single use case.
           #
-          #   @return [Array<Object>]
-          required :sample_messages, Sentdm::Internal::Type::ArrayOf[Sentdm::Internal::Type::Unknown]
+          #   @return [Array<String>]
+          required :sample_messages, Sentdm::Internal::Type::ArrayOf[String]
 
           # @!attribute use_case
           #   Use case. What this entry sends. MIXED and LOW_VOLUME are refused — volume
@@ -25,7 +25,7 @@ module Sentdm
           #   Some parameter documentations has been truncated, see
           #   {Sentdm::Models::Channels::SMS::TenDlcCampaignUseCase} for more details.
           #
-          #   @param sample_messages [Array<Object>] Sample messages. TCR sample1..sample5 for this use case. One to five, each 20 to
+          #   @param sample_messages [Array<String>] Sample messages. TCR sample1..sample5 for this use case. One to five, each 20 to
           #
           #   @param use_case [Symbol, Sentdm::Models::Channels::SMS::TenDlcCampaignUseCase::UseCase] Use case. What this entry sends. MIXED and LOW_VOLUME are refused — volume decid
 

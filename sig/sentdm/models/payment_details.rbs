@@ -1,7 +1,6 @@
 module Sentdm
   module Models
-    type payment_details =
-      { card_number: String, cvc: String, expiry: String, zip_code: String }
+    type payment_details = {card_number: String, cvc: String, expiry: String, zip_code: String}
 
     class PaymentDetails < Sentdm::Internal::Type::BaseModel
       attr_accessor card_number: String
@@ -12,19 +11,9 @@ module Sentdm
 
       attr_accessor zip_code: String
 
-      def initialize: (
-        card_number: String,
-        cvc: String,
-        expiry: String,
-        zip_code: String
-      ) -> void
+      def initialize: (card_number: String, cvc: String, expiry: String, zip_code: String) -> void
 
-      def to_hash: -> {
-        card_number: String,
-        cvc: String,
-        expiry: String,
-        zip_code: String
-      }
+      def to_hash: () -> {card_number: String, cvc: String, expiry: String, zip_code: String}
     end
   end
 end

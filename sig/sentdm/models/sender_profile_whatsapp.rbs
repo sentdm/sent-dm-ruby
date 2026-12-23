@@ -1,16 +1,15 @@
 module Sentdm
   module Models
-    type sender_profile_whatsapp =
-      { phone_number_id: String?, waba_id: String? }
+    type sender_profile_whatsapp = {waba_id: String, phone_number_id: String?}
 
     class SenderProfileWhatsapp < Sentdm::Internal::Type::BaseModel
+      attr_accessor waba_id: String
+
       attr_accessor phone_number_id: String?
 
-      attr_accessor waba_id: String?
+      def initialize: (waba_id: String, ?phone_number_id: String?) -> void
 
-      def initialize: (?phone_number_id: String?, ?waba_id: String?) -> void
-
-      def to_hash: -> { phone_number_id: String?, waba_id: String? }
+      def to_hash: () -> {waba_id: String, phone_number_id: String?}
     end
   end
 end

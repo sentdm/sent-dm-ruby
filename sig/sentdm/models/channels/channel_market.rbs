@@ -3,19 +3,18 @@ module Sentdm
     class ChannelMarket = Channels::ChannelMarket
 
     module Channels
-      type channel_market =
-        {
-          compliance: Sentdm::Channels::SuppliedCompliance?,
-          country: String?,
-          number_type: String?,
-          numbers: ::Array[Sentdm::Channels::SMSNumber],
-          reason: String?,
-          reason_code: String?,
-          status: Sentdm::Models::Channels::ChannelMarket::status?
-        }
+      type channel_market = {
+        compliance: Sentdm::Models::Channels::ChannelMarket::compliance?,
+        country: String?,
+        number_type: String?,
+        numbers: ::Array[Sentdm::Channels::SMSNumber],
+        reason: String?,
+        reason_code: String?,
+        status: Sentdm::Models::Channels::ChannelMarket::status?
+      }
 
       class ChannelMarket < Sentdm::Internal::Type::BaseModel
-        attr_accessor compliance: Sentdm::Channels::SuppliedCompliance?
+        attr_accessor compliance: Sentdm::Models::Channels::ChannelMarket::compliance?
 
         attr_accessor country: String?
 
@@ -23,9 +22,7 @@ module Sentdm
 
         attr_reader numbers: ::Array[Sentdm::Channels::SMSNumber]?
 
-        def numbers=: (
-          ::Array[Sentdm::Channels::SMSNumber]
-        ) -> ::Array[Sentdm::Channels::SMSNumber]
+        def numbers=: (::Array[Sentdm::Channels::SMSNumber]) -> ::Array[Sentdm::Channels::SMSNumber]
 
         attr_accessor reason: String?
 
@@ -33,18 +30,10 @@ module Sentdm
 
         attr_accessor status: Sentdm::Models::Channels::ChannelMarket::status?
 
-        def initialize: (
-          ?compliance: Sentdm::Channels::SuppliedCompliance?,
-          ?country: String?,
-          ?number_type: String?,
-          ?numbers: ::Array[Sentdm::Channels::SMSNumber],
-          ?reason: String?,
-          ?reason_code: String?,
-          ?status: Sentdm::Models::Channels::ChannelMarket::status?
-        ) -> void
+        def initialize: (?compliance: Sentdm::Models::Channels::ChannelMarket::compliance?, ?country: String?, ?number_type: String?, ?numbers: ::Array[Sentdm::Channels::SMSNumber], ?reason: String?, ?reason_code: String?, ?status: Sentdm::Models::Channels::ChannelMarket::status?) -> void
 
-        def to_hash: -> {
-          compliance: Sentdm::Channels::SuppliedCompliance?,
+        def to_hash: () -> {
+          compliance: Sentdm::Models::Channels::ChannelMarket::compliance?,
           country: String?,
           number_type: String?,
           numbers: ::Array[Sentdm::Channels::SMSNumber],
@@ -53,8 +42,15 @@ module Sentdm
           status: Sentdm::Models::Channels::ChannelMarket::status?
         }
 
-        type status =
-          :PROVISIONING | :ACTION_NEEDED | :PENDING_REVIEW | :ACTIVE | :INACTIVE
+        type compliance = (Sentdm::Channels::SuppliedCompliance | top)?
+
+        module Compliance
+          extend Sentdm::Internal::Type::Union
+
+          def self?.variants: () -> ::Array[Sentdm::Models::Channels::ChannelMarket::compliance]
+        end
+
+        type status = (:PROVISIONING | :ACTION_NEEDED | :PENDING_REVIEW | :ACTIVE | :INACTIVE)
 
         module Status
           extend Sentdm::Internal::Type::Enum
@@ -74,7 +70,7 @@ module Sentdm
           # **It had a working sender and no longer does** — the number was released, or the campaign it carried lapsed. Distinct from `PROVISIONING`, which means it has never sent yet: the same absence of a sender, opposite news. Sends will fail until it returns to `ACTIVE`.
           INACTIVE: :INACTIVE
 
-          def self?.values: -> ::Array[Sentdm::Models::Channels::ChannelMarket::status]
+          def self?.values: () -> ::Array[Sentdm::Models::Channels::ChannelMarket::status]
         end
       end
     end

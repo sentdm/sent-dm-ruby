@@ -14,8 +14,8 @@ class Sentdm::Test::Resources::UsersTest < Sentdm::Test::ResourceTest
 
     assert_pattern do
       response => {
-        data: Sentdm::UserResponse | nil,
-        error: Sentdm::ErrorDetail | nil,
+        data: Sentdm::APIResponseOfUser::Data | nil,
+        error: Sentdm::APIResponseOfUser::Error | nil,
         meta: Sentdm::APIMeta | nil,
         success: Sentdm::Internal::Type::Boolean | nil
       }
@@ -33,8 +33,8 @@ class Sentdm::Test::Resources::UsersTest < Sentdm::Test::ResourceTest
 
     assert_pattern do
       response => {
-        data: Sentdm::UsersList | nil,
-        error: Sentdm::ErrorDetail | nil,
+        data: Sentdm::APIResponseOfUsersList::Data | nil,
+        error: Sentdm::APIResponseOfUsersList::Error | nil,
         meta: Sentdm::APIMeta | nil,
         success: Sentdm::Internal::Type::Boolean | nil
       }
@@ -52,8 +52,8 @@ class Sentdm::Test::Resources::UsersTest < Sentdm::Test::ResourceTest
 
     assert_pattern do
       response => {
-        data: Sentdm::UserResponse | nil,
-        error: Sentdm::ErrorDetail | nil,
+        data: Sentdm::APIResponseOfUser::Data | nil,
+        error: Sentdm::APIResponseOfUser::Error | nil,
         meta: Sentdm::APIMeta | nil,
         success: Sentdm::Internal::Type::Boolean | nil
       }
@@ -81,8 +81,8 @@ class Sentdm::Test::Resources::UsersTest < Sentdm::Test::ResourceTest
 
     assert_pattern do
       response => {
-        data: Sentdm::UserResponse | nil,
-        error: Sentdm::ErrorDetail | nil,
+        data: Sentdm::APIResponseOfUser::Data | nil,
+        error: Sentdm::APIResponseOfUser::Error | nil,
         meta: Sentdm::APIMeta | nil,
         success: Sentdm::Internal::Type::Boolean | nil
       }

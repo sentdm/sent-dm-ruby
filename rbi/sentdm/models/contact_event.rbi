@@ -3,8 +3,7 @@
 module Sentdm
   module Models
     class ContactEvent < Sentdm::Internal::Type::BaseModel
-      OrHash =
-        T.type_alias { T.any(Sentdm::ContactEvent, Sentdm::Internal::AnyHash) }
+      OrHash = T.type_alias { T.any(Sentdm::ContactEvent, Sentdm::Internal::AnyHash) }
 
       # The specific event within the family, for example message.delivered,
       # message.received or contact.opt_out. Absent on events that have no subtype, so
@@ -20,34 +19,13 @@ module Sentdm
       sig { params(field: String).void }
       attr_writer :field
 
-      # Body of a contact.opt_in, contact.opt_out, contact.help or
-      # contact.custom_keyword event. Delivered when a contact signals a consent change,
-      # asks for help, or sends one of your own auto-reply keywords.
-      #
-      # These events state the signal outright, so you do not have to recognise keywords
-      # in the text of a message.received event. They also cover cases that produce no
-      # inbound message at all, such as a network handling an opt-out on your behalf.
-      #
-      # Two of the four change consent and two do not: contact.help and
-      # contact.custom_keyword report the state the contact already had. Read opt_out
-      # for the state and the envelope's event for what happened, rather than inferring
-      # one from the other.
-      #
-      # Fields are ordered identity → resulting state → provenance → join keys. The two
-      # parties are from and to. Note that the message family has not moved to those
-      # names yet — message.received still calls the same two parties inbound_number and
-      # outbound_number. Nothing here restates the envelope: which signal occurred is
-      # the envelope's event, and when it was emitted is its timestamp. Retries carry
-      # the same X-Webhook-Event-ID header, which is what to deduplicate on.
-      sig { returns(T.nilable(Sentdm::ContactEventPayload)) }
-      attr_reader :payload
-
-      sig do
-        params(payload: T.nilable(Sentdm::ContactEventPayload::OrHash)).void
-      end
-      attr_writer :payload
-
       # The event-specific body.
+      sig { returns(T.nilable(Sentdm::ContactEvent::Payload::Variants)) }
+      attr_accessor :payload
+
+      # Groups every delivery that came from one action, so a subscriber can batch
+      # without the feed having to send an aggregate event that averages several states.
+      # Omitted on families that do not set it.
       sig { returns(T.nilable(String)) }
       attr_accessor :request_id
 
@@ -66,60 +44,54 @@ module Sentdm
         params(
           event: T.nilable(String),
           field: String,
-          payload: T.nilable(Sentdm::ContactEventPayload::OrHash),
+          payload: T.nilable(T.any(Sentdm::ContactEventPayload::OrHash, T.anything)),
           request_id: T.nilable(String),
           timestamp: String
-        ).returns(T.attached_class)
+        )
+          .returns(T.attached_class)
       end
       def self.new(
         # The specific event within the family, for example message.delivered,
-        # message.received or contact.opt_out. Absent on events that have no subtype, so
-        # treat it as optional.
-        event: nil,
+      # message.received or contact.opt_out. Absent on events that have no subtype, so
+      # treat it as optional.
+      event: nil,
         # The event family, for example message, templates or contact. Route on this
-        # first, then on event for the specific change.
-        field: nil,
-        # Body of a contact.opt_in, contact.opt_out, contact.help or
-        # contact.custom_keyword event. Delivered when a contact signals a consent change,
-        # asks for help, or sends one of your own auto-reply keywords.
-        #
-        # These events state the signal outright, so you do not have to recognise keywords
-        # in the text of a message.received event. They also cover cases that produce no
-        # inbound message at all, such as a network handling an opt-out on your behalf.
-        #
-        # Two of the four change consent and two do not: contact.help and
-        # contact.custom_keyword report the state the contact already had. Read opt_out
-        # for the state and the envelope's event for what happened, rather than inferring
-        # one from the other.
-        #
-        # Fields are ordered identity → resulting state → provenance → join keys. The two
-        # parties are from and to. Note that the message family has not moved to those
-        # names yet — message.received still calls the same two parties inbound_number and
-        # outbound_number. Nothing here restates the envelope: which signal occurred is
-        # the envelope's event, and when it was emitted is its timestamp. Retries carry
-        # the same X-Webhook-Event-ID header, which is what to deduplicate on.
-        payload: nil,
+      # first, then on event for the specific change.
+      field: nil,
         # The event-specific body.
-        request_id: nil,
+      payload: nil,
+        # Groups every delivery that came from one action, so a subscriber can batch
+      # without the feed having to send an aggregate event that averages several states.
+      # Omitted on families that do not set it.
+      request_id: nil,
         # When Sent emitted the event, in UTC (yyyy-MM-ddTHH:mm:ssZ). This is the emission
-        # time, not the time the underlying change happened. Use the timestamp inside the
-        # payload for the latter.
-        timestamp: nil
-      )
-      end
+      # time, not the time the underlying change happened. Use the timestamp inside the
+      # payload for the latter.
+      timestamp: nil
+      ); end
 
       sig do
-        override.returns(
-          {
-            event: T.nilable(String),
-            field: String,
-            payload: T.nilable(Sentdm::ContactEventPayload),
-            request_id: T.nilable(String),
-            timestamp: String
-          }
-        )
+        override
+          .returns(
+            {
+              event: T.nilable(String),
+              field: String,
+              payload: T.nilable(Sentdm::ContactEvent::Payload::Variants),
+              request_id: T.nilable(String),
+              timestamp: String
+            }
+          )
       end
-      def to_hash
+      def to_hash; end
+
+      # The event-specific body.
+      module Payload
+        extend Sentdm::Internal::Type::Union
+
+        Variants = T.type_alias { T.nilable(T.any(Sentdm::ContactEventPayload, T.anything)) }
+
+        sig { override.returns(T::Array[Sentdm::ContactEvent::Payload::Variants]) }
+        def self.variants; end
       end
     end
   end

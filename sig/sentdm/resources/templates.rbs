@@ -1,57 +1,15 @@
 module Sentdm
   module Resources
     class Templates
-      def create: (
-        ?auto_create_for_sp: bool,
-        ?category: String?,
-        ?creation_source: String?,
-        ?definition: Sentdm::TemplateDefinition,
-        ?language: String?,
-        ?name: String?,
-        ?sandbox: bool,
-        ?submit_for_review: bool,
-        ?idempotency_key: String,
-        ?x_profile_id: String,
-        ?request_options: Sentdm::request_opts
-      ) -> Sentdm::APIResponseTemplate
+      def create: (?auto_create_for_sp: bool, ?category: Sentdm::Models::TemplateCreateParams::category?, ?creation_source: String?, ?definition: Sentdm::TemplateDefinition, ?language: String?, ?name: String?, ?sandbox: bool, ?submit_for_review: bool, ?idempotency_key: String, ?x_profile_id: String, ?request_options: Sentdm::request_opts) -> Sentdm::APIResponseTemplate
 
-      def retrieve: (
-        String id,
-        ?x_profile_id: String,
-        ?request_options: Sentdm::request_opts
-      ) -> Sentdm::APIResponseTemplate
+      def retrieve: (String id, ?x_profile_id: String, ?request_options: Sentdm::request_opts) -> Sentdm::APIResponseTemplate
 
-      def update: (
-        String id,
-        ?category: String?,
-        ?definition: Sentdm::TemplateDefinition?,
-        ?language: String?,
-        ?name: String?,
-        ?sandbox: bool,
-        ?submit_for_review: bool,
-        ?idempotency_key: String,
-        ?x_profile_id: String,
-        ?request_options: Sentdm::request_opts
-      ) -> Sentdm::APIResponseTemplate
+      def update: (String id, ?category: Sentdm::Models::TemplateUpdateParams::category?, ?definition: Sentdm::Models::TemplateUpdateParams::definition?, ?language: String?, ?name: String?, ?sandbox: bool, ?submit_for_review: bool, ?idempotency_key: String, ?x_profile_id: String, ?request_options: Sentdm::request_opts) -> Sentdm::APIResponseTemplate
 
-      def list: (
-        ?category: String?,
-        ?is_welcome_playground: bool?,
-        ?page: Integer,
-        ?page_size: Integer,
-        ?search: String?,
-        ?status: String?,
-        ?x_profile_id: String,
-        ?request_options: Sentdm::request_opts
-      ) -> Sentdm::Internal::TemplatesPage[Sentdm::Template]
+      def list: (?category: String?, ?is_welcome_playground: bool?, ?page: Integer, ?page_size: Integer, ?search: String?, ?status: String?, ?x_profile_id: String, ?request_options: Sentdm::request_opts) -> Sentdm::Internal::TemplatesPage[Sentdm::Template]
 
-      def delete: (
-        String id,
-        ?delete_from_meta: bool?,
-        ?sandbox: bool,
-        ?x_profile_id: String,
-        ?request_options: Sentdm::request_opts
-      ) -> nil
+      def delete: (String id, ?delete_from_meta: bool?, ?sandbox: bool, ?x_profile_id: String, ?request_options: Sentdm::request_opts) -> nil
 
       def initialize: (client: Sentdm::Client) -> void
     end

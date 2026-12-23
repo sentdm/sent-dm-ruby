@@ -1,33 +1,32 @@
 module Sentdm
   module Models
-    type brand_with_kyc =
-      {
-        id: String,
-        business: Sentdm::BrandBusiness?,
-        compliance: Sentdm::BrandCompliance?,
-        contact: Sentdm::BrandContact?,
-        created_at: Time,
-        csp_id: String?,
-        identity_status: Sentdm::Models::tcr_brand_identity_status?,
-        is_inherited: bool,
-        status: Sentdm::Models::tcr_brand_status?,
-        submitted_at: Time?,
-        submitted_to_tcr: bool,
-        tcr_brand_id: String?,
-        universal_ein: String?,
-        updated_at: Time?
-      }
+    type brand_with_kyc = {
+      id: String,
+      business: Sentdm::Models::BrandWithKYC::business?,
+      compliance: Sentdm::Models::BrandWithKYC::compliance?,
+      contact: Sentdm::Models::BrandWithKYC::contact?,
+      created_at: Time,
+      csp_id: String?,
+      identity_status: Sentdm::Models::BrandWithKYC::identity_status?,
+      is_inherited: bool,
+      status: Sentdm::Models::BrandWithKYC::status?,
+      submitted_at: Time?,
+      submitted_to_tcr: bool,
+      tcr_brand_id: String?,
+      universal_ein: String?,
+      updated_at: Time?
+    }
 
     class BrandWithKYC < Sentdm::Internal::Type::BaseModel
       attr_reader id: String?
 
       def id=: (String) -> String
 
-      attr_accessor business: Sentdm::BrandBusiness?
+      attr_accessor business: Sentdm::Models::BrandWithKYC::business?
 
-      attr_accessor compliance: Sentdm::BrandCompliance?
+      attr_accessor compliance: Sentdm::Models::BrandWithKYC::compliance?
 
-      attr_accessor contact: Sentdm::BrandContact?
+      attr_accessor contact: Sentdm::Models::BrandWithKYC::contact?
 
       attr_reader created_at: Time?
 
@@ -35,13 +34,13 @@ module Sentdm
 
       attr_accessor csp_id: String?
 
-      attr_accessor identity_status: Sentdm::Models::tcr_brand_identity_status?
+      attr_accessor identity_status: Sentdm::Models::BrandWithKYC::identity_status?
 
       attr_reader is_inherited: bool?
 
       def is_inherited=: (bool) -> bool
 
-      attr_accessor status: Sentdm::Models::tcr_brand_status?
+      attr_accessor status: Sentdm::Models::BrandWithKYC::status?
 
       attr_accessor submitted_at: Time?
 
@@ -55,39 +54,73 @@ module Sentdm
 
       attr_accessor updated_at: Time?
 
-      def initialize: (
-        ?id: String,
-        ?business: Sentdm::BrandBusiness?,
-        ?compliance: Sentdm::BrandCompliance?,
-        ?contact: Sentdm::BrandContact?,
-        ?created_at: Time,
-        ?csp_id: String?,
-        ?identity_status: Sentdm::Models::tcr_brand_identity_status?,
-        ?is_inherited: bool,
-        ?status: Sentdm::Models::tcr_brand_status?,
-        ?submitted_at: Time?,
-        ?submitted_to_tcr: bool,
-        ?tcr_brand_id: String?,
-        ?universal_ein: String?,
-        ?updated_at: Time?
-      ) -> void
+      def initialize: (?id: String, ?business: Sentdm::Models::BrandWithKYC::business?, ?compliance: Sentdm::Models::BrandWithKYC::compliance?, ?contact: Sentdm::Models::BrandWithKYC::contact?, ?created_at: Time, ?csp_id: String?, ?identity_status: Sentdm::Models::BrandWithKYC::identity_status?, ?is_inherited: bool, ?status: Sentdm::Models::BrandWithKYC::status?, ?submitted_at: Time?, ?submitted_to_tcr: bool, ?tcr_brand_id: String?, ?universal_ein: String?, ?updated_at: Time?) -> void
 
-      def to_hash: -> {
+      def to_hash: () -> {
         id: String,
-        business: Sentdm::BrandBusiness?,
-        compliance: Sentdm::BrandCompliance?,
-        contact: Sentdm::BrandContact?,
+        business: Sentdm::Models::BrandWithKYC::business?,
+        compliance: Sentdm::Models::BrandWithKYC::compliance?,
+        contact: Sentdm::Models::BrandWithKYC::contact?,
         created_at: Time,
         csp_id: String?,
-        identity_status: Sentdm::Models::tcr_brand_identity_status?,
+        identity_status: Sentdm::Models::BrandWithKYC::identity_status?,
         is_inherited: bool,
-        status: Sentdm::Models::tcr_brand_status?,
+        status: Sentdm::Models::BrandWithKYC::status?,
         submitted_at: Time?,
         submitted_to_tcr: bool,
         tcr_brand_id: String?,
         universal_ein: String?,
         updated_at: Time?
       }
+
+      type business = (Sentdm::BrandBusiness | top)?
+
+      module Business
+        extend Sentdm::Internal::Type::Union
+
+        def self?.variants: () -> ::Array[Sentdm::Models::BrandWithKYC::business]
+      end
+
+      type compliance = (Sentdm::BrandCompliance | top)?
+
+      module Compliance
+        extend Sentdm::Internal::Type::Union
+
+        def self?.variants: () -> ::Array[Sentdm::Models::BrandWithKYC::compliance]
+      end
+
+      type contact = (Sentdm::BrandContact | top)?
+
+      module Contact
+        extend Sentdm::Internal::Type::Union
+
+        def self?.variants: () -> ::Array[Sentdm::Models::BrandWithKYC::contact]
+      end
+
+      type identity_status = (:SELF_DECLARED | :UNVERIFIED | :VERIFIED | :VETTED_VERIFIED)
+
+      module IdentityStatus
+        extend Sentdm::Internal::Type::Enum
+
+        SELF_DECLARED: :SELF_DECLARED
+        UNVERIFIED: :UNVERIFIED
+        VERIFIED: :VERIFIED
+        VETTED_VERIFIED: :VETTED_VERIFIED
+
+        def self?.values: () -> ::Array[Sentdm::Models::BrandWithKYC::identity_status]
+      end
+
+      type status = (:ACTIVE | :INACTIVE | :SUSPENDED)
+
+      module Status
+        extend Sentdm::Internal::Type::Enum
+
+        ACTIVE: :ACTIVE
+        INACTIVE: :INACTIVE
+        SUSPENDED: :SUSPENDED
+
+        def self?.values: () -> ::Array[Sentdm::Models::BrandWithKYC::status]
+      end
     end
   end
 end

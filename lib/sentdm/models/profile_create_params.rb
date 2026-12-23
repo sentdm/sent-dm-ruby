@@ -36,30 +36,34 @@ module Sentdm
       optional :allow_template_sharing, Sentdm::Internal::Type::Boolean, nil?: true
 
       # @!attribute billing_contact
-      #   Billing contact information for a profile. Required when billing_model is
-      #   "profile" or "profile_and_organization".
+      #   Required for validation when explicitly selecting profile or
+      #   profile_and_organization. This legacy field does not change the invoice
+      #   recipient.
       #
-      #   @return [Sentdm::Models::BillingContactInfo, nil]
-      optional :billing_contact, -> { Sentdm::BillingContactInfo }, nil?: true
+      #   @return [Sentdm::Models::BillingContactInfo, Object, nil]
+      optional :billing_contact, union: -> { Sentdm::ProfileCreateParams::BillingContact }, nil?: true
 
       # @!attribute billing_model
       #   Billing model: profile, organization, or profile_and_organization (default:
-      #   profile).
+      #   profile). Explicitly selecting either profile billing model requires
+      #   billing_contact. Omitting the model does not.
       #
       #   - "organization": the organization's billing details are used; no profile-level
       #     billing info needed.
-      #   - "profile": the profile is billed independently; billing_contact is required.
+      #   - "profile": the profile is billed independently.
       #   - "profile_and_organization": the profile is billed first with the organization
-      #     as fallback; billing_contact is required.
+      #     as fallback.
       #
-      #   @return [String, nil]
-      optional :billing_model, String, nil?: true
+      #   @return [Symbol, Sentdm::Models::ProfileCreateParams::BillingModel, nil]
+      optional :billing_model, enum: -> { Sentdm::ProfileCreateParams::BillingModel }, nil?: true
 
       # @!attribute brand
-      #   Brand and KYC data grouped into contact, business, and compliance sections
+      #   Brand and KYC information for this profile (optional). When provided, creates
+      #   the brand associated with this profile. Cannot be set when inherit_tcr_brand is
+      #   true.
       #
-      #   @return [Sentdm::Models::BrandsBrandData, nil]
-      optional :brand, -> { Sentdm::BrandsBrandData }, nil?: true
+      #   @return [Sentdm::Models::BrandsBrandData, Object, nil]
+      optional :brand, union: -> { Sentdm::ProfileCreateParams::Brand }, nil?: true
 
       # @!attribute description
       #   Profile description (optional)
@@ -104,16 +108,17 @@ module Sentdm
       optional :name, String
 
       # @!attribute payment_details
-      #   Payment card details for this profile (optional). Accepted when billing_model is
-      #   "profile" or "profile_and_organization". Not persisted on our servers —
-      #   forwarded to the payment processor.
+      #   @deprecated
       #
-      #   @return [Sentdm::Models::PaymentDetails, nil]
-      optional :payment_details, -> { Sentdm::PaymentDetails }, nil?: true
+      #   Deprecated. Omit this field. No card is registered or forwarded to a payment
+      #   processor.
+      #
+      #   @return [Sentdm::Models::PaymentDetails, Object, nil]
+      optional :payment_details, union: -> { Sentdm::ProfileCreateParams::PaymentDetails }, nil?: true
 
       # @!attribute sandbox
-      #   Sandbox flag - when true, the operation is simulated without side effects Useful
-      #   for testing integrations without actual execution
+      #   Set to true to simulate this change. Validation can read live data. Rate limits
+      #   and replay handling still apply.
       #
       #   @return [Boolean, nil]
       optional :sandbox, Sentdm::Internal::Type::Boolean
@@ -127,15 +132,12 @@ module Sentdm
       optional :short_name, String, nil?: true
 
       # @!attribute whatsapp_business_account
-      #   Direct WhatsApp Business Account credentials for a profile. Use this when the
-      #   profile should have its own WhatsApp Business Account instead of inheriting from
-      #   the organization. Credentials must be obtained from Meta Business Manager by
-      #   creating a System User with whatsapp_business_messaging and
-      #   whatsapp_business_management scopes.
+      #   Direct WhatsApp Business Account credentials for this profile. When omitted, the
+      #   profile is created without a WhatsApp account.
       #
-      #   @return [Sentdm::Models::ProfileCreateParams::WhatsappBusinessAccount, nil]
+      #   @return [Sentdm::Models::ProfileCreateParams::WhatsappBusinessAccount::SentDmServicesEndpointsCustomerApIv3ProfilesRequestsWhatsappBusinessAccountCredentials, Object, nil]
       optional :whatsapp_business_account,
-               -> { Sentdm::ProfileCreateParams::WhatsappBusinessAccount },
+               union: -> { Sentdm::ProfileCreateParams::WhatsappBusinessAccount },
                nil?: true
 
       # @!attribute idempotency_key
@@ -156,11 +158,11 @@ module Sentdm
       #
       #   @param allow_template_sharing [Boolean, nil]
       #
-      #   @param billing_contact [Sentdm::Models::BillingContactInfo, nil] Billing contact information for a profile.
+      #   @param billing_contact [Sentdm::Models::BillingContactInfo, Object, nil] Required for validation when explicitly selecting profile or profile_and_organiz
       #
-      #   @param billing_model [String, nil] Billing model: profile, organization, or profile_and_organization (default: prof
+      #   @param billing_model [Symbol, Sentdm::Models::ProfileCreateParams::BillingModel, nil] Billing model: profile, organization, or profile_and_organization (default: prof
       #
-      #   @param brand [Sentdm::Models::BrandsBrandData, nil] Brand and KYC data grouped into contact, business, and compliance sections
+      #   @param brand [Sentdm::Models::BrandsBrandData, Object, nil] Brand and KYC information for this profile (optional).
       #
       #   @param description [String, nil] Profile description (optional)
       #
@@ -176,13 +178,13 @@ module Sentdm
       #
       #   @param name [String] Profile name (required)
       #
-      #   @param payment_details [Sentdm::Models::PaymentDetails, nil] Payment card details for this profile (optional).
+      #   @param payment_details [Sentdm::Models::PaymentDetails, Object, nil] Deprecated. Omit this field. No card is registered or forwarded to a payment pro
       #
-      #   @param sandbox [Boolean] Sandbox flag - when true, the operation is simulated without side effects
+      #   @param sandbox [Boolean] Set to true to simulate this change. Validation can read live data. Rate limits
       #
       #   @param short_name [String, nil] Profile short name/abbreviation (optional). Must be 3–11 characters, contain onl
       #
-      #   @param whatsapp_business_account [Sentdm::Models::ProfileCreateParams::WhatsappBusinessAccount, nil] Direct WhatsApp Business Account credentials for a profile.
+      #   @param whatsapp_business_account [Sentdm::Models::ProfileCreateParams::WhatsappBusinessAccount::SentDmServicesEndpointsCustomerApIv3ProfilesRequestsWhatsappBusinessAccountCredentials, Object, nil] Direct WhatsApp Business Account credentials for this profile.
       #
       #   @param idempotency_key [String]
       #
@@ -190,45 +192,130 @@ module Sentdm
       #
       #   @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}]
 
-      class WhatsappBusinessAccount < Sentdm::Internal::Type::BaseModel
-        # @!attribute access_token
-        #   System User access token with whatsapp_business_messaging and
-        #   whatsapp_business_management permissions. This value is stored securely and
-        #   never returned in API responses.
-        #
-        #   @return [String]
-        required :access_token, String
+      # Required for validation when explicitly selecting profile or
+      # profile_and_organization. This legacy field does not change the invoice
+      # recipient.
+      module BillingContact
+        extend Sentdm::Internal::Type::Union
 
-        # @!attribute waba_id
-        #   WhatsApp Business Account ID from Meta Business Manager
-        #
-        #   @return [String]
-        required :waba_id, String
+        # Legacy contact validated on explicit profile billing selections at creation and on
+        # switches to profile billing. Supplying a contact does not update invoice delivery.
+        variant -> { Sentdm::BillingContactInfo }
 
-        # @!attribute phone_number_id
-        #   Phone Number ID of an existing number already registered under this WABA in Meta
-        #   Business Manager. Optional — when omitted, a number will be provisioned from our
-        #   pool and registered in the WABA during the onboarding flow. When provided, the
-        #   number must already exist in the WABA.
-        #
-        #   @return [String, nil]
-        optional :phone_number_id, String, nil?: true
+        variant Sentdm::Internal::Type::Unknown
 
-        # @!method initialize(access_token:, waba_id:, phone_number_id: nil)
-        #   Some parameter documentations has been truncated, see
-        #   {Sentdm::Models::ProfileCreateParams::WhatsappBusinessAccount} for more details.
-        #
-        #   Direct WhatsApp Business Account credentials for a profile. Use this when the
-        #   profile should have its own WhatsApp Business Account instead of inheriting from
-        #   the organization. Credentials must be obtained from Meta Business Manager by
-        #   creating a System User with whatsapp_business_messaging and
-        #   whatsapp_business_management scopes.
-        #
-        #   @param access_token [String] System User access token with whatsapp_business_messaging and
-        #
-        #   @param waba_id [String] WhatsApp Business Account ID from Meta Business Manager
-        #
-        #   @param phone_number_id [String, nil] Phone Number ID of an existing number already registered under this WABA in Meta
+        # @!method self.variants
+        #   @return [Array(Sentdm::Models::BillingContactInfo, Object)]
+      end
+
+      # Billing model: profile, organization, or profile_and_organization (default:
+      # profile). Explicitly selecting either profile billing model requires
+      # billing_contact. Omitting the model does not.
+      #
+      # - "organization": the organization's billing details are used; no profile-level
+      #   billing info needed.
+      # - "profile": the profile is billed independently.
+      # - "profile_and_organization": the profile is billed first with the organization
+      #   as fallback.
+      module BillingModel
+        extend Sentdm::Internal::Type::Enum
+
+        PROFILE = :profile
+        ORGANIZATION = :organization
+        PROFILE_AND_ORGANIZATION = :profile_and_organization
+
+        # @!method self.values
+        #   @return [Array<Symbol>]
+      end
+
+      # Brand and KYC information for this profile (optional). When provided, creates
+      # the brand associated with this profile. Cannot be set when inherit_tcr_brand is
+      # true.
+      module Brand
+        extend Sentdm::Internal::Type::Union
+
+        # Brand and KYC data grouped into contact, business, and compliance sections
+        variant -> { Sentdm::BrandsBrandData }
+
+        variant Sentdm::Internal::Type::Unknown
+
+        # @!method self.variants
+        #   @return [Array(Sentdm::Models::BrandsBrandData, Object)]
+      end
+
+      # @deprecated
+      #
+      # Deprecated. Omit this field. No card is registered or forwarded to a payment
+      # processor.
+      module PaymentDetails
+        extend Sentdm::Internal::Type::Union
+
+        variant -> { Sentdm::PaymentDetails }
+
+        variant Sentdm::Internal::Type::Unknown
+
+        # @!method self.variants
+        #   @return [Array(Sentdm::Models::PaymentDetails, Object)]
+      end
+
+      # Direct WhatsApp Business Account credentials for this profile. When omitted, the
+      # profile is created without a WhatsApp account.
+      module WhatsappBusinessAccount
+        extend Sentdm::Internal::Type::Union
+
+        # Direct WhatsApp Business Account credentials for a profile.
+        # An omitted account leaves WhatsApp unconfigured; it is never inherited.
+        # Credentials must be obtained from Meta Business Manager by creating a System User with
+        # whatsapp_business_messaging and whatsapp_business_management scopes.
+        variant -> { Sentdm::ProfileCreateParams::WhatsappBusinessAccount::SentDmServicesEndpointsCustomerApIv3ProfilesRequestsWhatsappBusinessAccountCredentials }
+
+        variant Sentdm::Internal::Type::Unknown
+
+        class SentDmServicesEndpointsCustomerApIv3ProfilesRequestsWhatsappBusinessAccountCredentials < Sentdm::Internal::Type::BaseModel
+          # @!attribute waba_id
+          #   WhatsApp Business Account ID from Meta Business Manager
+          #
+          #   @return [String]
+          required :waba_id, String
+
+          # @!attribute phone_number_id
+          #   Phone Number ID of an existing number already registered under this WABA in Meta
+          #   Business Manager. Optional — when omitted, a number will be provisioned from our
+          #   pool and registered in the WABA during the onboarding flow. When provided, the
+          #   number must already exist in the WABA.
+          #
+          #   @return [String, nil]
+          optional :phone_number_id, String, nil?: true
+
+          request_only do
+            # @!attribute access_token
+            #   System User access token with whatsapp_business_messaging and
+            #   whatsapp_business_management permissions. This value is stored securely and
+            #   never returned in API responses.
+            #
+            #   @return [String]
+            required :access_token, String
+          end
+
+          # @!method initialize(access_token:, waba_id:, phone_number_id: nil)
+          #   Some parameter documentations has been truncated, see
+          #   {Sentdm::Models::ProfileCreateParams::WhatsappBusinessAccount::SentDmServicesEndpointsCustomerApIv3ProfilesRequestsWhatsappBusinessAccountCredentials}
+          #   for more details.
+          #
+          #   Direct WhatsApp Business Account credentials for a profile. An omitted account
+          #   leaves WhatsApp unconfigured; it is never inherited. Credentials must be
+          #   obtained from Meta Business Manager by creating a System User with
+          #   whatsapp_business_messaging and whatsapp_business_management scopes.
+          #
+          #   @param access_token [String] System User access token with whatsapp_business_messaging and
+          #
+          #   @param waba_id [String] WhatsApp Business Account ID from Meta Business Manager
+          #
+          #   @param phone_number_id [String, nil] Phone Number ID of an existing number already registered under this WABA in Meta
+        end
+
+        # @!method self.variants
+        #   @return [Array(Sentdm::Models::ProfileCreateParams::WhatsappBusinessAccount::SentDmServicesEndpointsCustomerApIv3ProfilesRequestsWhatsappBusinessAccountCredentials, Object)]
       end
     end
   end

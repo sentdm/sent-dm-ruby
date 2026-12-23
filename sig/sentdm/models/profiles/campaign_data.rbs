@@ -1,23 +1,22 @@
 module Sentdm
   module Models
     module Profiles
-      type campaign_data =
-        {
-          description: String,
-          name: String,
-          type: String,
-          use_cases: ::Array[Sentdm::Profiles::CampaignUseCaseData],
-          help_keywords: String?,
-          help_message: String?,
-          message_flow: String?,
-          optin_keywords: String?,
-          optin_message: String?,
-          optout_keywords: String?,
-          optout_message: String?,
-          privacy_policy_link: String?,
-          terms_and_conditions_link: String?,
-          volume: String?
-        }
+      type campaign_data = {
+        description: String,
+        name: String,
+        type: String,
+        use_cases: ::Array[Sentdm::Profiles::CampaignUseCaseData],
+        help_keywords: String?,
+        help_message: String?,
+        message_flow: String?,
+        optin_keywords: String?,
+        optin_message: String?,
+        optout_keywords: String?,
+        optout_message: String?,
+        privacy_policy_link: String?,
+        terms_and_conditions_link: String?,
+        volume: String?
+      }
 
       class CampaignData < Sentdm::Internal::Type::BaseModel
         attr_accessor description: String
@@ -48,24 +47,9 @@ module Sentdm
 
         attr_accessor volume: String?
 
-        def initialize: (
-          description: String,
-          name: String,
-          type: String,
-          use_cases: ::Array[Sentdm::Profiles::CampaignUseCaseData],
-          ?help_keywords: String?,
-          ?help_message: String?,
-          ?message_flow: String?,
-          ?optin_keywords: String?,
-          ?optin_message: String?,
-          ?optout_keywords: String?,
-          ?optout_message: String?,
-          ?privacy_policy_link: String?,
-          ?terms_and_conditions_link: String?,
-          ?volume: String?
-        ) -> void
+        def initialize: (description: String, name: String, type: String, use_cases: ::Array[Sentdm::Profiles::CampaignUseCaseData], ?help_keywords: String?, ?help_message: String?, ?message_flow: String?, ?optin_keywords: String?, ?optin_message: String?, ?optout_keywords: String?, ?optout_message: String?, ?privacy_policy_link: String?, ?terms_and_conditions_link: String?, ?volume: String?) -> void
 
-        def to_hash: -> {
+        def to_hash: () -> {
           description: String,
           name: String,
           type: String,

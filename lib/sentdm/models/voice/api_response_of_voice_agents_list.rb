@@ -5,17 +5,16 @@ module Sentdm
     module Voice
       class APIResponseOfVoiceAgentsList < Sentdm::Internal::Type::BaseModel
         # @!attribute data
-        #   A page of the account's agents. The agent itself is VoiceAgentResponse, shared
-        #   with the admin API.
+        #   The response data (null if error)
         #
-        #   @return [Sentdm::Models::Voice::VoiceAgentsList, nil]
-        optional :data, -> { Sentdm::Voice::VoiceAgentsList }, nil?: true
+        #   @return [Sentdm::Models::Voice::VoiceAgentsList, Object, nil]
+        optional :data, union: -> { Sentdm::Voice::APIResponseOfVoiceAgentsList::Data }, nil?: true
 
         # @!attribute error
-        #   Error information
+        #   Error details. Omitted on success.
         #
-        #   @return [Sentdm::Models::ErrorDetail, nil]
-        optional :error, -> { Sentdm::ErrorDetail }, nil?: true
+        #   @return [Sentdm::Models::ErrorDetail, Object, nil]
+        optional :error, union: -> { Sentdm::Voice::APIResponseOfVoiceAgentsList::Error }, nil?: true
 
         # @!attribute meta
         #   Request and response metadata
@@ -30,18 +29,45 @@ module Sentdm
         optional :success, Sentdm::Internal::Type::Boolean
 
         # @!method initialize(data: nil, error: nil, meta: nil, success: nil)
-        #   Some parameter documentations has been truncated, see
-        #   {Sentdm::Models::Voice::APIResponseOfVoiceAgentsList} for more details.
-        #
         #   Standard API response envelope for all v3 endpoints
         #
-        #   @param data [Sentdm::Models::Voice::VoiceAgentsList, nil] A page of the account's agents. The agent itself is VoiceAgentResponse, shared w
+        #   @param data [Sentdm::Models::Voice::VoiceAgentsList, Object, nil] The response data (null if error)
         #
-        #   @param error [Sentdm::Models::ErrorDetail, nil] Error information
+        #   @param error [Sentdm::Models::ErrorDetail, Object, nil] Error details. Omitted on success.
         #
         #   @param meta [Sentdm::Models::APIMeta] Request and response metadata
         #
         #   @param success [Boolean] Indicates whether the request was successful
+
+        # The response data (null if error)
+        #
+        # @see Sentdm::Models::Voice::APIResponseOfVoiceAgentsList#data
+        module Data
+          extend Sentdm::Internal::Type::Union
+
+          # A page of the account's agents. The agent itself is VoiceAgentResponse, shared with the admin API.
+          variant -> { Sentdm::Voice::VoiceAgentsList }
+
+          variant Sentdm::Internal::Type::Unknown
+
+          # @!method self.variants
+          #   @return [Array(Sentdm::Models::Voice::VoiceAgentsList, Object)]
+        end
+
+        # Error details. Omitted on success.
+        #
+        # @see Sentdm::Models::Voice::APIResponseOfVoiceAgentsList#error
+        module Error
+          extend Sentdm::Internal::Type::Union
+
+          # Error information
+          variant -> { Sentdm::ErrorDetail }
+
+          variant Sentdm::Internal::Type::Unknown
+
+          # @!method self.variants
+          #   @return [Array(Sentdm::Models::ErrorDetail, Object)]
+        end
       end
     end
   end

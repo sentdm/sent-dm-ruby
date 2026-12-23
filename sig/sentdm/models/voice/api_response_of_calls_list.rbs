@@ -1,18 +1,17 @@
 module Sentdm
   module Models
     module Voice
-      type api_response_of_calls_list =
-        {
-          data: Sentdm::Voice::CallsList?,
-          error: Sentdm::ErrorDetail?,
-          meta: Sentdm::APIMeta,
-          success: bool
-        }
+      type api_response_of_calls_list = {
+        data: Sentdm::Models::Voice::APIResponseOfCallsList::data?,
+        error: Sentdm::Models::Voice::APIResponseOfCallsList::error?,
+        meta: Sentdm::APIMeta,
+        success: bool
+      }
 
       class APIResponseOfCallsList < Sentdm::Internal::Type::BaseModel
-        attr_accessor data: Sentdm::Voice::CallsList?
+        attr_accessor data: Sentdm::Models::Voice::APIResponseOfCallsList::data?
 
-        attr_accessor error: Sentdm::ErrorDetail?
+        attr_accessor error: Sentdm::Models::Voice::APIResponseOfCallsList::error?
 
         attr_reader meta: Sentdm::APIMeta?
 
@@ -22,19 +21,30 @@ module Sentdm
 
         def success=: (bool) -> bool
 
-        def initialize: (
-          ?data: Sentdm::Voice::CallsList?,
-          ?error: Sentdm::ErrorDetail?,
-          ?meta: Sentdm::APIMeta,
-          ?success: bool
-        ) -> void
+        def initialize: (?data: Sentdm::Models::Voice::APIResponseOfCallsList::data?, ?error: Sentdm::Models::Voice::APIResponseOfCallsList::error?, ?meta: Sentdm::APIMeta, ?success: bool) -> void
 
-        def to_hash: -> {
-          data: Sentdm::Voice::CallsList?,
-          error: Sentdm::ErrorDetail?,
+        def to_hash: () -> {
+          data: Sentdm::Models::Voice::APIResponseOfCallsList::data?,
+          error: Sentdm::Models::Voice::APIResponseOfCallsList::error?,
           meta: Sentdm::APIMeta,
           success: bool
         }
+
+        type data = (Sentdm::Voice::CallsList | top)?
+
+        module Data
+          extend Sentdm::Internal::Type::Union
+
+          def self?.variants: () -> ::Array[Sentdm::Models::Voice::APIResponseOfCallsList::data]
+        end
+
+        type error = (Sentdm::ErrorDetail | top)?
+
+        module Error
+          extend Sentdm::Internal::Type::Union
+
+          def self?.variants: () -> ::Array[Sentdm::Models::Voice::APIResponseOfCallsList::error]
+        end
       end
     end
   end

@@ -1,14 +1,13 @@
 module Sentdm
   module Models
-    type webhook_event_type =
-      {
-        description: String?,
-        display_name: String,
-        event_type: String?,
-        is_active: bool,
-        name: String,
-        sub_types: ::Array[Sentdm::WebhookEventType]?
-      }
+    type webhook_event_type = {
+      description: String?,
+      display_name: String,
+      event_type: String?,
+      is_active: bool,
+      name: String,
+      sub_types: ::Array[Sentdm::WebhookEventType]?
+    }
 
     class WebhookEventType < Sentdm::Internal::Type::BaseModel
       attr_accessor description: String?
@@ -29,16 +28,9 @@ module Sentdm
 
       attr_accessor sub_types: ::Array[Sentdm::WebhookEventType]?
 
-      def initialize: (
-        ?description: String?,
-        ?display_name: String,
-        ?event_type: String?,
-        ?is_active: bool,
-        ?name: String,
-        ?sub_types: ::Array[Sentdm::WebhookEventType]?
-      ) -> void
+      def initialize: (?description: String?, ?display_name: String, ?event_type: String?, ?is_active: bool, ?name: String, ?sub_types: ::Array[Sentdm::WebhookEventType]?) -> void
 
-      def to_hash: -> {
+      def to_hash: () -> {
         description: String?,
         display_name: String,
         event_type: String?,

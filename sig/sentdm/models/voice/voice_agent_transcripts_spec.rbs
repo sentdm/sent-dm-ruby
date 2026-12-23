@@ -3,8 +3,7 @@ module Sentdm
     class VoiceAgentTranscriptsSpec = Voice::VoiceAgentTranscriptsSpec
 
     module Voice
-      type voice_agent_transcripts_spec =
-        { retention_days: Integer?, store: bool? }
+      type voice_agent_transcripts_spec = {retention_days: Integer?, store: bool?}
 
       class VoiceAgentTranscriptsSpec < Sentdm::Internal::Type::BaseModel
         attr_accessor retention_days: Integer?
@@ -13,7 +12,7 @@ module Sentdm
 
         def initialize: (?retention_days: Integer?, ?store: bool?) -> void
 
-        def to_hash: -> { retention_days: Integer?, store: bool? }
+        def to_hash: () -> {retention_days: Integer?, store: bool?}
       end
     end
   end

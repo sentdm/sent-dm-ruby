@@ -1,6 +1,6 @@
 module Sentdm
   module Models
-    type profile_completion_accepted = { message: String }
+    type profile_completion_accepted = {message: String}
 
     class ProfileCompletionAccepted < Sentdm::Internal::Type::BaseModel
       attr_reader message: String?
@@ -9,7 +9,7 @@ module Sentdm
 
       def initialize: (?message: String) -> void
 
-      def to_hash: -> { message: String }
+      def to_hash: () -> {message: String}
     end
   end
 end

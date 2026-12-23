@@ -1,17 +1,16 @@
 module Sentdm
   module Models
-    type message_activity =
-      {
-        active_contact_price: String?,
-        description: String,
-        from: String?,
-        price: String?,
-        reason: String?,
-        reason_code: String?,
-        scheduled_at: Time?,
-        status: String,
-        timestamp: Time
-      }
+    type message_activity = {
+      active_contact_price: String?,
+      description: String,
+      from: String?,
+      price: String?,
+      reason: String?,
+      reason_code: String?,
+      scheduled_at: Time?,
+      status: String,
+      timestamp: Time
+    }
 
     class MessageActivity < Sentdm::Internal::Type::BaseModel
       attr_accessor active_contact_price: String?
@@ -38,19 +37,9 @@ module Sentdm
 
       def timestamp=: (Time) -> Time
 
-      def initialize: (
-        ?active_contact_price: String?,
-        ?description: String,
-        ?from: String?,
-        ?price: String?,
-        ?reason: String?,
-        ?reason_code: String?,
-        ?scheduled_at: Time?,
-        ?status: String,
-        ?timestamp: Time
-      ) -> void
+      def initialize: (?active_contact_price: String?, ?description: String, ?from: String?, ?price: String?, ?reason: String?, ?reason_code: String?, ?scheduled_at: Time?, ?status: String, ?timestamp: Time) -> void
 
-      def to_hash: -> {
+      def to_hash: () -> {
         active_contact_price: String?,
         description: String,
         from: String?,

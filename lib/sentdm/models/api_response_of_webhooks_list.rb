@@ -4,16 +4,16 @@ module Sentdm
   module Models
     class APIResponseOfWebhooksList < Sentdm::Internal::Type::BaseModel
       # @!attribute data
-      #   A paginated list of webhooks.
+      #   The response data (null if error)
       #
-      #   @return [Sentdm::Models::WebhooksList, nil]
-      optional :data, -> { Sentdm::WebhooksList }, nil?: true
+      #   @return [Sentdm::Models::WebhooksList, Object, nil]
+      optional :data, union: -> { Sentdm::APIResponseOfWebhooksList::Data }, nil?: true
 
       # @!attribute error
-      #   Error information
+      #   Error details. Omitted on success.
       #
-      #   @return [Sentdm::Models::ErrorDetail, nil]
-      optional :error, -> { Sentdm::ErrorDetail }, nil?: true
+      #   @return [Sentdm::Models::ErrorDetail, Object, nil]
+      optional :error, union: -> { Sentdm::APIResponseOfWebhooksList::Error }, nil?: true
 
       # @!attribute meta
       #   Request and response metadata
@@ -30,13 +30,43 @@ module Sentdm
       # @!method initialize(data: nil, error: nil, meta: nil, success: nil)
       #   Standard API response envelope for all v3 endpoints
       #
-      #   @param data [Sentdm::Models::WebhooksList, nil] A paginated list of webhooks.
+      #   @param data [Sentdm::Models::WebhooksList, Object, nil] The response data (null if error)
       #
-      #   @param error [Sentdm::Models::ErrorDetail, nil] Error information
+      #   @param error [Sentdm::Models::ErrorDetail, Object, nil] Error details. Omitted on success.
       #
       #   @param meta [Sentdm::Models::APIMeta] Request and response metadata
       #
       #   @param success [Boolean] Indicates whether the request was successful
+
+      # The response data (null if error)
+      #
+      # @see Sentdm::Models::APIResponseOfWebhooksList#data
+      module Data
+        extend Sentdm::Internal::Type::Union
+
+        # A paginated list of webhooks.
+        variant -> { Sentdm::WebhooksList }
+
+        variant Sentdm::Internal::Type::Unknown
+
+        # @!method self.variants
+        #   @return [Array(Sentdm::Models::WebhooksList, Object)]
+      end
+
+      # Error details. Omitted on success.
+      #
+      # @see Sentdm::Models::APIResponseOfWebhooksList#error
+      module Error
+        extend Sentdm::Internal::Type::Union
+
+        # Error information
+        variant -> { Sentdm::ErrorDetail }
+
+        variant Sentdm::Internal::Type::Unknown
+
+        # @!method self.variants
+        #   @return [Array(Sentdm::Models::ErrorDetail, Object)]
+      end
     end
   end
 end

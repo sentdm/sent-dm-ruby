@@ -1,31 +1,35 @@
 module Sentdm
   module Models
     module Channels
-      type market_list_params =
-        { channel: String, x_profile_id: String }
-        & Sentdm::Internal::Type::request_parameters
+      type market_list_params = ({channel: Sentdm::Models::Channels::MarketListParams::channel, x_profile_id: String} & Sentdm::Internal::Type::request_parameters)
 
       class MarketListParams < Sentdm::Internal::Type::BaseModel
         extend Sentdm::Internal::Type::RequestParameters::Converter
         include Sentdm::Internal::Type::RequestParameters
 
-        attr_accessor channel: String
+        attr_accessor channel: Sentdm::Models::Channels::MarketListParams::channel
 
         attr_reader x_profile_id: String?
 
         def x_profile_id=: (String) -> String
 
-        def initialize: (
-          channel: String,
-          ?x_profile_id: String,
-          ?request_options: Sentdm::request_opts
-        ) -> void
+        def initialize: (channel: Sentdm::Models::Channels::MarketListParams::channel, ?x_profile_id: String, ?request_options: Sentdm::request_opts) -> void
 
-        def to_hash: -> {
-          channel: String,
+        def to_hash: () -> {
+          channel: Sentdm::Models::Channels::MarketListParams::channel,
           x_profile_id: String,
           request_options: Sentdm::RequestOptions
         }
+
+        type channel = :sms
+
+        module Channel
+          extend Sentdm::Internal::Type::Enum
+
+          SMS: :sms
+
+          def self?.values: () -> ::Array[Sentdm::Models::Channels::MarketListParams::channel]
+        end
       end
     end
   end

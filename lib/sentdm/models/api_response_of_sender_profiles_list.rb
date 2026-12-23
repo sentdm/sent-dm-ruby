@@ -4,16 +4,16 @@ module Sentdm
   module Models
     class APIResponseOfSenderProfilesList < Sentdm::Internal::Type::BaseModel
       # @!attribute data
-      #   A paginated list of sender profiles.
+      #   The response data (null if error)
       #
-      #   @return [Sentdm::Models::SenderProfilesList, nil]
-      optional :data, -> { Sentdm::SenderProfilesList }, nil?: true
+      #   @return [Sentdm::Models::SenderProfilesList, Object, nil]
+      optional :data, union: -> { Sentdm::APIResponseOfSenderProfilesList::Data }, nil?: true
 
       # @!attribute error
-      #   Error information
+      #   Error details. Omitted on success.
       #
-      #   @return [Sentdm::Models::ErrorDetail, nil]
-      optional :error, -> { Sentdm::ErrorDetail }, nil?: true
+      #   @return [Sentdm::Models::ErrorDetail, Object, nil]
+      optional :error, union: -> { Sentdm::APIResponseOfSenderProfilesList::Error }, nil?: true
 
       # @!attribute meta
       #   Request and response metadata
@@ -30,13 +30,43 @@ module Sentdm
       # @!method initialize(data: nil, error: nil, meta: nil, success: nil)
       #   Standard API response envelope for all v3 endpoints
       #
-      #   @param data [Sentdm::Models::SenderProfilesList, nil] A paginated list of sender profiles.
+      #   @param data [Sentdm::Models::SenderProfilesList, Object, nil] The response data (null if error)
       #
-      #   @param error [Sentdm::Models::ErrorDetail, nil] Error information
+      #   @param error [Sentdm::Models::ErrorDetail, Object, nil] Error details. Omitted on success.
       #
       #   @param meta [Sentdm::Models::APIMeta] Request and response metadata
       #
       #   @param success [Boolean] Indicates whether the request was successful
+
+      # The response data (null if error)
+      #
+      # @see Sentdm::Models::APIResponseOfSenderProfilesList#data
+      module Data
+        extend Sentdm::Internal::Type::Union
+
+        # A paginated list of sender profiles.
+        variant -> { Sentdm::SenderProfilesList }
+
+        variant Sentdm::Internal::Type::Unknown
+
+        # @!method self.variants
+        #   @return [Array(Sentdm::Models::SenderProfilesList, Object)]
+      end
+
+      # Error details. Omitted on success.
+      #
+      # @see Sentdm::Models::APIResponseOfSenderProfilesList#error
+      module Error
+        extend Sentdm::Internal::Type::Union
+
+        # Error information
+        variant -> { Sentdm::ErrorDetail }
+
+        variant Sentdm::Internal::Type::Unknown
+
+        # @!method self.variants
+        #   @return [Array(Sentdm::Models::ErrorDetail, Object)]
+      end
     end
   end
 end

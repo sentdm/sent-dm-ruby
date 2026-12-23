@@ -3,6 +3,14 @@
 module Sentdm
   module Models
     class SenderProfileWhatsapp < Sentdm::Internal::Type::BaseModel
+      # @!attribute waba_id
+      #   WhatsApp Business Account id — one of the accounts shared into your
+      #   organization. Required: the organization holds one per client, and nothing but
+      #   the caller says which belongs to this profile.
+      #
+      #   @return [String]
+      required :waba_id, String
+
       # @!attribute phone_number_id
       #   The Meta phone-number id this profile sends from. Must already be registered
       #   under WabaId.
@@ -15,15 +23,7 @@ module Sentdm
       #   @return [String, nil]
       optional :phone_number_id, String, nil?: true
 
-      # @!attribute waba_id
-      #   WhatsApp Business Account id — one of the accounts shared into your
-      #   organization. Required: the organization holds one per client, and nothing but
-      #   the caller says which belongs to this profile.
-      #
-      #   @return [String, nil]
-      optional :waba_id, String, nil?: true
-
-      # @!method initialize(phone_number_id: nil, waba_id: nil)
+      # @!method initialize(waba_id:, phone_number_id: nil)
       #   Some parameter documentations has been truncated, see
       #   {Sentdm::Models::SenderProfileWhatsapp} for more details.
       #
@@ -53,9 +53,9 @@ module Sentdm
       #   it would say nothing about which solution the account came from or when it is
       #   revoked.
       #
-      #   @param phone_number_id [String, nil] The Meta phone-number id this profile sends from. Must already be registered und
+      #   @param waba_id [String] WhatsApp Business Account id — one of the accounts shared into your organization
       #
-      #   @param waba_id [String, nil] WhatsApp Business Account id — one of the accounts shared into your organization
+      #   @param phone_number_id [String, nil] The Meta phone-number id this profile sends from. Must already be registered und
     end
   end
 end

@@ -1,9 +1,7 @@
 module Sentdm
   module Models
     module Voice
-      type agent_list_params =
-        { page: Integer, page_size: Integer, x_profile_id: String }
-        & Sentdm::Internal::Type::request_parameters
+      type agent_list_params = ({page: Integer, page_size: Integer, x_profile_id: String} & Sentdm::Internal::Type::request_parameters)
 
       class AgentListParams < Sentdm::Internal::Type::BaseModel
         extend Sentdm::Internal::Type::RequestParameters::Converter
@@ -21,19 +19,9 @@ module Sentdm
 
         def x_profile_id=: (String) -> String
 
-        def initialize: (
-          ?page: Integer,
-          ?page_size: Integer,
-          ?x_profile_id: String,
-          ?request_options: Sentdm::request_opts
-        ) -> void
+        def initialize: (?page: Integer, ?page_size: Integer, ?x_profile_id: String, ?request_options: Sentdm::request_opts) -> void
 
-        def to_hash: -> {
-          page: Integer,
-          page_size: Integer,
-          x_profile_id: String,
-          request_options: Sentdm::RequestOptions
-        }
+        def to_hash: () -> {page: Integer, page_size: Integer, x_profile_id: String, request_options: Sentdm::RequestOptions}
       end
     end
   end

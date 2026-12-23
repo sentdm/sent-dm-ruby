@@ -1,9 +1,20 @@
 module Sentdm
   module Models
-    type message_button =
-      { postback_data: String?, text: String?, type: String, value: String }
+    type message_button = {
+      event: Sentdm::Models::MessageButton::event?,
+      location: Sentdm::Models::MessageButton::location?,
+      postback_data: String?,
+      text: String?,
+      type: String,
+      value: String,
+      webview: String?
+    }
 
     class MessageButton < Sentdm::Internal::Type::BaseModel
+      attr_accessor event: Sentdm::Models::MessageButton::event?
+
+      attr_accessor location: Sentdm::Models::MessageButton::location?
+
       attr_accessor postback_data: String?
 
       attr_accessor text: String?
@@ -16,19 +27,75 @@ module Sentdm
 
       def value=: (String) -> String
 
-      def initialize: (
-        ?postback_data: String?,
-        ?text: String?,
-        ?type: String,
-        ?value: String
-      ) -> void
+      attr_accessor webview: String?
 
-      def to_hash: -> {
+      def initialize: (?event: Sentdm::Models::MessageButton::event?, ?location: Sentdm::Models::MessageButton::location?, ?postback_data: String?, ?text: String?, ?type: String, ?value: String, ?webview: String?) -> void
+
+      def to_hash: () -> {
+        event: Sentdm::Models::MessageButton::event?,
+        location: Sentdm::Models::MessageButton::location?,
         postback_data: String?,
         text: String?,
         type: String,
-        value: String
+        value: String,
+        webview: String?
       }
+
+      type event = (Sentdm::MessageButton::Event::SentDmServicesCommonEntitiesMessageButtonEvent | top)?
+
+      module Event
+        extend Sentdm::Internal::Type::Union
+
+        type sent_dm_services_common_entities_message_button_event = {description: String?, end_: String, start: String, title: String}
+
+        class SentDmServicesCommonEntitiesMessageButtonEvent < Sentdm::Internal::Type::BaseModel
+          attr_accessor description: String?
+
+          attr_reader end_: String?
+
+          def end_=: (String) -> String
+
+          attr_reader start: String?
+
+          def start=: (String) -> String
+
+          attr_reader title: String?
+
+          def title=: (String) -> String
+
+          def initialize: (?description: String?, ?end_: String, ?start: String, ?title: String) -> void
+
+          def to_hash: () -> {description: String?, end_: String, start: String, title: String}
+        end
+
+        def self?.variants: () -> ::Array[Sentdm::Models::MessageButton::event]
+      end
+
+      type location = (Sentdm::MessageButton::Location::SentDmServicesCommonEntitiesMessageButtonLocation | top)?
+
+      module Location
+        extend Sentdm::Internal::Type::Union
+
+        type sent_dm_services_common_entities_message_button_location = {label: String?, latitude: String, longitude: String}
+
+        class SentDmServicesCommonEntitiesMessageButtonLocation < Sentdm::Internal::Type::BaseModel
+          attr_accessor label: String?
+
+          attr_reader latitude: String?
+
+          def latitude=: (String) -> String
+
+          attr_reader longitude: String?
+
+          def longitude=: (String) -> String
+
+          def initialize: (?label: String?, ?latitude: String, ?longitude: String) -> void
+
+          def to_hash: () -> {label: String?, latitude: String, longitude: String}
+        end
+
+        def self?.variants: () -> ::Array[Sentdm::Models::MessageButton::location]
+      end
     end
   end
 end

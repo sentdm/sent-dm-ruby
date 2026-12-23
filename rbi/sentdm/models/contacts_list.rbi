@@ -3,8 +3,7 @@
 module Sentdm
   module Models
     class ContactsList < Sentdm::Internal::Type::BaseModel
-      OrHash =
-        T.type_alias { T.any(Sentdm::ContactsList, Sentdm::Internal::AnyHash) }
+      OrHash = T.type_alias { T.any(Sentdm::ContactsList, Sentdm::Internal::AnyHash) }
 
       # The contacts on this page.
       sig { returns(T.nilable(T::Array[Sentdm::ContactResponse])) }
@@ -22,29 +21,18 @@ module Sentdm
 
       # A paginated list of contacts.
       sig do
-        params(
-          contacts: T::Array[Sentdm::ContactResponse::OrHash],
-          pagination: Sentdm::PaginationMeta::OrHash
-        ).returns(T.attached_class)
+        params(contacts: T::Array[Sentdm::ContactResponse::OrHash], pagination: Sentdm::PaginationMeta::OrHash)
+          .returns(T.attached_class)
       end
       def self.new(
         # The contacts on this page.
-        contacts: nil,
+      contacts: nil,
         # Pagination metadata for list responses
-        pagination: nil
-      )
-      end
+      pagination: nil
+      ); end
 
-      sig do
-        override.returns(
-          {
-            contacts: T::Array[Sentdm::ContactResponse],
-            pagination: Sentdm::PaginationMeta
-          }
-        )
-      end
-      def to_hash
-      end
+      sig { override.returns({contacts: T::Array[Sentdm::ContactResponse], pagination: Sentdm::PaginationMeta}) }
+      def to_hash; end
     end
   end
 end

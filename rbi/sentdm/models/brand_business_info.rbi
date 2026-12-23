@@ -3,10 +3,7 @@
 module Sentdm
   module Models
     class BrandBusinessInfo < Sentdm::Internal::Type::BaseModel
-      OrHash =
-        T.type_alias do
-          T.any(Sentdm::BrandBusinessInfo, Sentdm::Internal::AnyHash)
-        end
+      OrHash = T.type_alias { T.any(Sentdm::BrandBusinessInfo, Sentdm::Internal::AnyHash) }
 
       # City
       sig { returns(T.nilable(String)) }
@@ -20,7 +17,8 @@ module Sentdm
       sig { returns(T.nilable(String)) }
       attr_accessor :country_of_registration
 
-      sig { returns(T.nilable(Sentdm::EntityType::OrSymbol)) }
+      # Business entity type
+      sig { returns(T.nilable(Sentdm::BrandBusinessInfo::EntityType::OrSymbol)) }
       attr_accessor :entity_type
 
       # Legal business name
@@ -57,7 +55,7 @@ module Sentdm
           city: T.nilable(String),
           country: T.nilable(String),
           country_of_registration: T.nilable(String),
-          entity_type: T.nilable(Sentdm::EntityType::OrSymbol),
+          entity_type: T.nilable(Sentdm::BrandBusinessInfo::EntityType::OrSymbol),
           legal_name: T.nilable(String),
           postal_code: T.nilable(String),
           state: T.nilable(String),
@@ -65,51 +63,69 @@ module Sentdm
           tax_id: T.nilable(String),
           tax_id_type: T.nilable(String),
           url: T.nilable(String)
-        ).returns(T.attached_class)
+        )
+          .returns(T.attached_class)
       end
       def self.new(
         # City
-        city: nil,
+      city: nil,
         # Country code (e.g., US, CA)
-        country: nil,
+      country: nil,
         # Country where the business is registered
-        country_of_registration: nil,
-        entity_type: nil,
+      country_of_registration: nil,
+        # Business entity type
+      entity_type: nil,
         # Legal business name
-        legal_name: nil,
+      legal_name: nil,
         # Postal/ZIP code
-        postal_code: nil,
+      postal_code: nil,
         # State/province code
-        state: nil,
+      state: nil,
         # Street address
-        street: nil,
+      street: nil,
         # Tax ID/EIN number
-        tax_id: nil,
+      tax_id: nil,
         # Type of tax ID (e.g., us_ein, ca_bn)
-        tax_id_type: nil,
+      tax_id_type: nil,
         # Business website URL
-        url: nil
-      )
-      end
+      url: nil
+      ); end
 
       sig do
-        override.returns(
-          {
-            city: T.nilable(String),
-            country: T.nilable(String),
-            country_of_registration: T.nilable(String),
-            entity_type: T.nilable(Sentdm::EntityType::OrSymbol),
-            legal_name: T.nilable(String),
-            postal_code: T.nilable(String),
-            state: T.nilable(String),
-            street: T.nilable(String),
-            tax_id: T.nilable(String),
-            tax_id_type: T.nilable(String),
-            url: T.nilable(String)
-          }
-        )
+        override
+          .returns(
+            {
+              city: T.nilable(String),
+              country: T.nilable(String),
+              country_of_registration: T.nilable(String),
+              entity_type: T.nilable(Sentdm::BrandBusinessInfo::EntityType::OrSymbol),
+              legal_name: T.nilable(String),
+              postal_code: T.nilable(String),
+              state: T.nilable(String),
+              street: T.nilable(String),
+              tax_id: T.nilable(String),
+              tax_id_type: T.nilable(String),
+              url: T.nilable(String)
+            }
+          )
       end
-      def to_hash
+      def to_hash; end
+
+      # Business entity type
+      module EntityType
+        extend Sentdm::Internal::Type::Enum
+
+        TaggedSymbol = T.type_alias { T.all(Symbol, Sentdm::BrandBusinessInfo::EntityType) }
+        OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+        PRIVATE_PROFIT = T.let(:PRIVATE_PROFIT, Sentdm::BrandBusinessInfo::EntityType::TaggedSymbol)
+        PUBLIC_PROFIT = T.let(:PUBLIC_PROFIT, Sentdm::BrandBusinessInfo::EntityType::TaggedSymbol)
+        NON_PROFIT = T.let(:NON_PROFIT, Sentdm::BrandBusinessInfo::EntityType::TaggedSymbol)
+        SOLE_PROPRIETOR = T.let(:SOLE_PROPRIETOR, Sentdm::BrandBusinessInfo::EntityType::TaggedSymbol)
+        GOVERNMENT = T.let(:GOVERNMENT, Sentdm::BrandBusinessInfo::EntityType::TaggedSymbol)
+
+        sig { override.returns(T::Array[Sentdm::BrandBusinessInfo::EntityType::TaggedSymbol]) }
+        def self.values; end
       end
     end
   end

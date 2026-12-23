@@ -1,18 +1,17 @@
 module Sentdm
   module Models
     module Channels
-      type api_response_of_channel_market =
-        {
-          data: Sentdm::Channels::ChannelMarket?,
-          error: Sentdm::ErrorDetail?,
-          meta: Sentdm::APIMeta,
-          success: bool
-        }
+      type api_response_of_channel_market = {
+        data: Sentdm::Models::Channels::APIResponseOfChannelMarket::data?,
+        error: Sentdm::Models::Channels::APIResponseOfChannelMarket::error?,
+        meta: Sentdm::APIMeta,
+        success: bool
+      }
 
       class APIResponseOfChannelMarket < Sentdm::Internal::Type::BaseModel
-        attr_accessor data: Sentdm::Channels::ChannelMarket?
+        attr_accessor data: Sentdm::Models::Channels::APIResponseOfChannelMarket::data?
 
-        attr_accessor error: Sentdm::ErrorDetail?
+        attr_accessor error: Sentdm::Models::Channels::APIResponseOfChannelMarket::error?
 
         attr_reader meta: Sentdm::APIMeta?
 
@@ -22,19 +21,30 @@ module Sentdm
 
         def success=: (bool) -> bool
 
-        def initialize: (
-          ?data: Sentdm::Channels::ChannelMarket?,
-          ?error: Sentdm::ErrorDetail?,
-          ?meta: Sentdm::APIMeta,
-          ?success: bool
-        ) -> void
+        def initialize: (?data: Sentdm::Models::Channels::APIResponseOfChannelMarket::data?, ?error: Sentdm::Models::Channels::APIResponseOfChannelMarket::error?, ?meta: Sentdm::APIMeta, ?success: bool) -> void
 
-        def to_hash: -> {
-          data: Sentdm::Channels::ChannelMarket?,
-          error: Sentdm::ErrorDetail?,
+        def to_hash: () -> {
+          data: Sentdm::Models::Channels::APIResponseOfChannelMarket::data?,
+          error: Sentdm::Models::Channels::APIResponseOfChannelMarket::error?,
           meta: Sentdm::APIMeta,
           success: bool
         }
+
+        type data = (Sentdm::Channels::ChannelMarket | top)?
+
+        module Data
+          extend Sentdm::Internal::Type::Union
+
+          def self?.variants: () -> ::Array[Sentdm::Models::Channels::APIResponseOfChannelMarket::data]
+        end
+
+        type error = (Sentdm::ErrorDetail | top)?
+
+        module Error
+          extend Sentdm::Internal::Type::Union
+
+          def self?.variants: () -> ::Array[Sentdm::Models::Channels::APIResponseOfChannelMarket::error]
+        end
       end
     end
   end

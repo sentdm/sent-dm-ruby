@@ -1,17 +1,16 @@
 module Sentdm
   module Models
-    type api_response_of_contact =
-      {
-        data: Sentdm::ContactResponse?,
-        error: Sentdm::ErrorDetail?,
-        meta: Sentdm::APIMeta,
-        success: bool
-      }
+    type api_response_of_contact = {
+      data: Sentdm::Models::APIResponseOfContact::data?,
+      error: Sentdm::Models::APIResponseOfContact::error?,
+      meta: Sentdm::APIMeta,
+      success: bool
+    }
 
     class APIResponseOfContact < Sentdm::Internal::Type::BaseModel
-      attr_accessor data: Sentdm::ContactResponse?
+      attr_accessor data: Sentdm::Models::APIResponseOfContact::data?
 
-      attr_accessor error: Sentdm::ErrorDetail?
+      attr_accessor error: Sentdm::Models::APIResponseOfContact::error?
 
       attr_reader meta: Sentdm::APIMeta?
 
@@ -21,19 +20,30 @@ module Sentdm
 
       def success=: (bool) -> bool
 
-      def initialize: (
-        ?data: Sentdm::ContactResponse?,
-        ?error: Sentdm::ErrorDetail?,
-        ?meta: Sentdm::APIMeta,
-        ?success: bool
-      ) -> void
+      def initialize: (?data: Sentdm::Models::APIResponseOfContact::data?, ?error: Sentdm::Models::APIResponseOfContact::error?, ?meta: Sentdm::APIMeta, ?success: bool) -> void
 
-      def to_hash: -> {
-        data: Sentdm::ContactResponse?,
-        error: Sentdm::ErrorDetail?,
+      def to_hash: () -> {
+        data: Sentdm::Models::APIResponseOfContact::data?,
+        error: Sentdm::Models::APIResponseOfContact::error?,
         meta: Sentdm::APIMeta,
         success: bool
       }
+
+      type data = (Sentdm::ContactResponse | top)?
+
+      module Data
+        extend Sentdm::Internal::Type::Union
+
+        def self?.variants: () -> ::Array[Sentdm::Models::APIResponseOfContact::data]
+      end
+
+      type error = (Sentdm::ErrorDetail | top)?
+
+      module Error
+        extend Sentdm::Internal::Type::Union
+
+        def self?.variants: () -> ::Array[Sentdm::Models::APIResponseOfContact::error]
+      end
     end
   end
 end

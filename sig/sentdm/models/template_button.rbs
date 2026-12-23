@@ -1,28 +1,239 @@
 module Sentdm
   module Models
-    type template_button =
-      { props: Sentdm::TemplateButtonProps, type: String, id: Integer }
+    type template_button = (Sentdm::TemplateButton::UnionMember0 | Sentdm::TemplateButton::UnionMember1 | Sentdm::TemplateButton::UnionMember2 | Sentdm::TemplateButton::UnionMember3 | Sentdm::TemplateButton::UnionMember4 | Sentdm::TemplateButton::UnionMember5)
 
-    class TemplateButton < Sentdm::Internal::Type::BaseModel
-      attr_accessor props: Sentdm::TemplateButtonProps
+    module TemplateButton
+      extend Sentdm::Internal::Type::Union
 
-      attr_accessor type: String
+      type union_member0 = {props: top, type: Sentdm::Models::TemplateButton::UnionMember0::type_, id: Integer}
 
-      attr_reader id: Integer?
+      class UnionMember0 < Sentdm::Internal::Type::BaseModel
+        attr_accessor props: top
 
-      def id=: (Integer) -> Integer
+        attr_accessor type: Sentdm::Models::TemplateButton::UnionMember0::type_
 
-      def initialize: (
-        props: Sentdm::TemplateButtonProps,
-        type: String,
-        ?id: Integer
-      ) -> void
+        attr_reader id: Integer?
 
-      def to_hash: -> {
-        props: Sentdm::TemplateButtonProps,
-        type: String,
+        def id=: (Integer) -> Integer
+
+        def initialize: (props: top, type: Sentdm::Models::TemplateButton::UnionMember0::type_, ?id: Integer) -> void
+
+        def to_hash: () -> {props: top, type: Sentdm::Models::TemplateButton::UnionMember0::type_, id: Integer}
+
+        type type_ = :QUICK_REPLY
+
+        module Type
+          extend Sentdm::Internal::Type::Enum
+
+          QUICK_REPLY: :QUICK_REPLY
+
+          def self?.values: () -> ::Array[Sentdm::Models::TemplateButton::UnionMember0::type_]
+        end
+      end
+
+      type union_member1 = {props: top, type: Sentdm::Models::TemplateButton::UnionMember1::type_, id: Integer}
+
+      class UnionMember1 < Sentdm::Internal::Type::BaseModel
+        attr_accessor props: top
+
+        attr_accessor type: Sentdm::Models::TemplateButton::UnionMember1::type_
+
+        attr_reader id: Integer?
+
+        def id=: (Integer) -> Integer
+
+        def initialize: (props: top, type: Sentdm::Models::TemplateButton::UnionMember1::type_, ?id: Integer) -> void
+
+        def to_hash: () -> {props: top, type: Sentdm::Models::TemplateButton::UnionMember1::type_, id: Integer}
+
+        type type_ = :PHONE_NUMBER
+
+        module Type
+          extend Sentdm::Internal::Type::Enum
+
+          PHONE_NUMBER: :PHONE_NUMBER
+
+          def self?.values: () -> ::Array[Sentdm::Models::TemplateButton::UnionMember1::type_]
+        end
+      end
+
+      type union_member2 = {props: top, type: Sentdm::Models::TemplateButton::UnionMember2::type_, id: Integer}
+
+      class UnionMember2 < Sentdm::Internal::Type::BaseModel
+        attr_accessor props: top
+
+        attr_accessor type: Sentdm::Models::TemplateButton::UnionMember2::type_
+
+        attr_reader id: Integer?
+
+        def id=: (Integer) -> Integer
+
+        def initialize: (props: top, type: Sentdm::Models::TemplateButton::UnionMember2::type_, ?id: Integer) -> void
+
+        def to_hash: () -> {props: top, type: Sentdm::Models::TemplateButton::UnionMember2::type_, id: Integer}
+
+        type type_ = :COPY_CODE
+
+        module Type
+          extend Sentdm::Internal::Type::Enum
+
+          COPY_CODE: :COPY_CODE
+
+          def self?.values: () -> ::Array[Sentdm::Models::TemplateButton::UnionMember2::type_]
+        end
+      end
+
+      type union_member3 = {props: top, type: Sentdm::Models::TemplateButton::UnionMember3::type_, id: Integer}
+
+      class UnionMember3 < Sentdm::Internal::Type::BaseModel
+        attr_accessor props: top
+
+        attr_accessor type: Sentdm::Models::TemplateButton::UnionMember3::type_
+
+        attr_reader id: Integer?
+
+        def id=: (Integer) -> Integer
+
+        def initialize: (props: top, type: Sentdm::Models::TemplateButton::UnionMember3::type_, ?id: Integer) -> void
+
+        def to_hash: () -> {props: top, type: Sentdm::Models::TemplateButton::UnionMember3::type_, id: Integer}
+
+        type type_ = :VOICE_CALL
+
+        module Type
+          extend Sentdm::Internal::Type::Enum
+
+          VOICE_CALL: :VOICE_CALL
+
+          def self?.values: () -> ::Array[Sentdm::Models::TemplateButton::UnionMember3::type_]
+        end
+      end
+
+      type union_member4 = {props: top, type: Sentdm::Models::TemplateButton::UnionMember4::type_, id: Integer}
+
+      class UnionMember4 < Sentdm::Internal::Type::BaseModel
+        attr_accessor props: top
+
+        attr_accessor type: Sentdm::Models::TemplateButton::UnionMember4::type_
+
+        attr_reader id: Integer?
+
+        def id=: (Integer) -> Integer
+
+        def initialize: (props: top, type: Sentdm::Models::TemplateButton::UnionMember4::type_, ?id: Integer) -> void
+
+        def to_hash: () -> {props: top, type: Sentdm::Models::TemplateButton::UnionMember4::type_, id: Integer}
+
+        type type_ = :OTP
+
+        module Type
+          extend Sentdm::Internal::Type::Enum
+
+          OTP: :OTP
+
+          def self?.values: () -> ::Array[Sentdm::Models::TemplateButton::UnionMember4::type_]
+        end
+      end
+
+      type union_member5 = {
+        props: Sentdm::Models::TemplateButton::UnionMember5::props,
+        type: Sentdm::Models::TemplateButton::UnionMember5::type_,
         id: Integer
       }
+
+      class UnionMember5 < Sentdm::Internal::Type::BaseModel
+        attr_accessor props: Sentdm::Models::TemplateButton::UnionMember5::props
+
+        attr_accessor type: Sentdm::Models::TemplateButton::UnionMember5::type_
+
+        attr_reader id: Integer?
+
+        def id=: (Integer) -> Integer
+
+        def initialize: (props: Sentdm::Models::TemplateButton::UnionMember5::props, type: Sentdm::Models::TemplateButton::UnionMember5::type_, ?id: Integer) -> void
+
+        def to_hash: () -> {
+          props: Sentdm::Models::TemplateButton::UnionMember5::props,
+          type: Sentdm::Models::TemplateButton::UnionMember5::type_,
+          id: Integer
+        }
+
+        type props = (Sentdm::TemplateButton::UnionMember5::Props::URLType | Sentdm::TemplateButton::UnionMember5::Props::UnionMember1)
+
+        module Props
+          extend Sentdm::Internal::Type::Union
+
+          type url_type = {url_type: Sentdm::Models::TemplateButton::UnionMember5::Props::URLType::url_type}
+
+          class URLType < Sentdm::Internal::Type::BaseModel
+            attr_accessor url_type: Sentdm::Models::TemplateButton::UnionMember5::Props::URLType::url_type
+
+            def initialize: (url_type: Sentdm::Models::TemplateButton::UnionMember5::Props::URLType::url_type) -> void
+
+            def to_hash: () -> {url_type: Sentdm::Models::TemplateButton::UnionMember5::Props::URLType::url_type}
+
+            type url_type = :static
+
+            module URLType
+              extend Sentdm::Internal::Type::Enum
+
+              STATIC: :static
+
+              def self?.values: () -> ::Array[Sentdm::Models::TemplateButton::UnionMember5::Props::URLType::url_type]
+            end
+          end
+
+          type union_member1 = {
+            variables: ::Array[top],
+            url: String,
+            url_type: Sentdm::Models::TemplateButton::UnionMember5::Props::UnionMember1::url_type
+          }
+
+          class UnionMember1 < Sentdm::Internal::Type::BaseModel
+            attr_accessor variables: ::Array[top]
+
+            attr_reader url: String?
+
+            def url=: (String) -> String
+
+            attr_reader url_type: Sentdm::Models::TemplateButton::UnionMember5::Props::UnionMember1::url_type?
+
+            def url_type=: (Sentdm::Models::TemplateButton::UnionMember5::Props::UnionMember1::url_type) -> Sentdm::Models::TemplateButton::UnionMember5::Props::UnionMember1::url_type
+
+            def initialize: (variables: ::Array[top], ?url: String, ?url_type: Sentdm::Models::TemplateButton::UnionMember5::Props::UnionMember1::url_type) -> void
+
+            def to_hash: () -> {
+              variables: ::Array[top],
+              url: String,
+              url_type: Sentdm::Models::TemplateButton::UnionMember5::Props::UnionMember1::url_type
+            }
+
+            type url_type = :dynamic
+
+            module URLType
+              extend Sentdm::Internal::Type::Enum
+
+              DYNAMIC: :dynamic
+
+              def self?.values: () -> ::Array[Sentdm::Models::TemplateButton::UnionMember5::Props::UnionMember1::url_type]
+            end
+          end
+
+          def self?.variants: () -> ::Array[Sentdm::Models::TemplateButton::UnionMember5::props]
+        end
+
+        type type_ = :URL
+
+        module Type
+          extend Sentdm::Internal::Type::Enum
+
+          URL: :URL
+
+          def self?.values: () -> ::Array[Sentdm::Models::TemplateButton::UnionMember5::type_]
+        end
+      end
+
+      def self?.variants: () -> ::Array[Sentdm::Models::template_button]
     end
   end
 end

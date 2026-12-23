@@ -3,18 +3,17 @@ module Sentdm
     class APIResponseOfWhatsappChannel = Channels::APIResponseOfWhatsappChannel
 
     module Channels
-      type api_response_of_whatsapp_channel =
-        {
-          data: Sentdm::Channels::WhatsappChannel?,
-          error: Sentdm::ErrorDetail?,
-          meta: Sentdm::APIMeta,
-          success: bool
-        }
+      type api_response_of_whatsapp_channel = {
+        data: Sentdm::Models::Channels::APIResponseOfWhatsappChannel::data?,
+        error: Sentdm::Models::Channels::APIResponseOfWhatsappChannel::error?,
+        meta: Sentdm::APIMeta,
+        success: bool
+      }
 
       class APIResponseOfWhatsappChannel < Sentdm::Internal::Type::BaseModel
-        attr_accessor data: Sentdm::Channels::WhatsappChannel?
+        attr_accessor data: Sentdm::Models::Channels::APIResponseOfWhatsappChannel::data?
 
-        attr_accessor error: Sentdm::ErrorDetail?
+        attr_accessor error: Sentdm::Models::Channels::APIResponseOfWhatsappChannel::error?
 
         attr_reader meta: Sentdm::APIMeta?
 
@@ -24,19 +23,30 @@ module Sentdm
 
         def success=: (bool) -> bool
 
-        def initialize: (
-          ?data: Sentdm::Channels::WhatsappChannel?,
-          ?error: Sentdm::ErrorDetail?,
-          ?meta: Sentdm::APIMeta,
-          ?success: bool
-        ) -> void
+        def initialize: (?data: Sentdm::Models::Channels::APIResponseOfWhatsappChannel::data?, ?error: Sentdm::Models::Channels::APIResponseOfWhatsappChannel::error?, ?meta: Sentdm::APIMeta, ?success: bool) -> void
 
-        def to_hash: -> {
-          data: Sentdm::Channels::WhatsappChannel?,
-          error: Sentdm::ErrorDetail?,
+        def to_hash: () -> {
+          data: Sentdm::Models::Channels::APIResponseOfWhatsappChannel::data?,
+          error: Sentdm::Models::Channels::APIResponseOfWhatsappChannel::error?,
           meta: Sentdm::APIMeta,
           success: bool
         }
+
+        type data = (Sentdm::Channels::WhatsappChannel | top)?
+
+        module Data
+          extend Sentdm::Internal::Type::Union
+
+          def self?.variants: () -> ::Array[Sentdm::Models::Channels::APIResponseOfWhatsappChannel::data]
+        end
+
+        type error = (Sentdm::ErrorDetail | top)?
+
+        module Error
+          extend Sentdm::Internal::Type::Union
+
+          def self?.variants: () -> ::Array[Sentdm::Models::Channels::APIResponseOfWhatsappChannel::error]
+        end
       end
     end
   end

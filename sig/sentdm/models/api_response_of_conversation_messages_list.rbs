@@ -1,17 +1,16 @@
 module Sentdm
   module Models
-    type api_response_of_conversation_messages_list =
-      {
-        data: Sentdm::ConversationMessagesList?,
-        error: Sentdm::ErrorDetail?,
-        meta: Sentdm::APIMeta,
-        success: bool
-      }
+    type api_response_of_conversation_messages_list = {
+      data: Sentdm::Models::APIResponseOfConversationMessagesList::data?,
+      error: Sentdm::Models::APIResponseOfConversationMessagesList::error?,
+      meta: Sentdm::APIMeta,
+      success: bool
+    }
 
     class APIResponseOfConversationMessagesList < Sentdm::Internal::Type::BaseModel
-      attr_accessor data: Sentdm::ConversationMessagesList?
+      attr_accessor data: Sentdm::Models::APIResponseOfConversationMessagesList::data?
 
-      attr_accessor error: Sentdm::ErrorDetail?
+      attr_accessor error: Sentdm::Models::APIResponseOfConversationMessagesList::error?
 
       attr_reader meta: Sentdm::APIMeta?
 
@@ -21,19 +20,30 @@ module Sentdm
 
       def success=: (bool) -> bool
 
-      def initialize: (
-        ?data: Sentdm::ConversationMessagesList?,
-        ?error: Sentdm::ErrorDetail?,
-        ?meta: Sentdm::APIMeta,
-        ?success: bool
-      ) -> void
+      def initialize: (?data: Sentdm::Models::APIResponseOfConversationMessagesList::data?, ?error: Sentdm::Models::APIResponseOfConversationMessagesList::error?, ?meta: Sentdm::APIMeta, ?success: bool) -> void
 
-      def to_hash: -> {
-        data: Sentdm::ConversationMessagesList?,
-        error: Sentdm::ErrorDetail?,
+      def to_hash: () -> {
+        data: Sentdm::Models::APIResponseOfConversationMessagesList::data?,
+        error: Sentdm::Models::APIResponseOfConversationMessagesList::error?,
         meta: Sentdm::APIMeta,
         success: bool
       }
+
+      type data = (Sentdm::ConversationMessagesList | top)?
+
+      module Data
+        extend Sentdm::Internal::Type::Union
+
+        def self?.variants: () -> ::Array[Sentdm::Models::APIResponseOfConversationMessagesList::data]
+      end
+
+      type error = (Sentdm::ErrorDetail | top)?
+
+      module Error
+        extend Sentdm::Internal::Type::Union
+
+        def self?.variants: () -> ::Array[Sentdm::Models::APIResponseOfConversationMessagesList::error]
+      end
     end
   end
 end

@@ -1,30 +1,49 @@
 module Sentdm
   module Models
-    type sender_profile_channels =
-      {
-        rcs: Sentdm::SenderProfileRcs?,
-        sms: Sentdm::SenderProfileSMS?,
-        whatsapp: Sentdm::SenderProfileWhatsapp?
-      }
+    type sender_profile_channels = {
+      rcs: Sentdm::Models::SenderProfileChannels::rcs?,
+      sms: Sentdm::Models::SenderProfileChannels::sms?,
+      whatsapp: Sentdm::Models::SenderProfileChannels::whatsapp?
+    }
 
     class SenderProfileChannels < Sentdm::Internal::Type::BaseModel
-      attr_accessor rcs: Sentdm::SenderProfileRcs?
+      attr_accessor rcs: Sentdm::Models::SenderProfileChannels::rcs?
 
-      attr_accessor sms: Sentdm::SenderProfileSMS?
+      attr_accessor sms: Sentdm::Models::SenderProfileChannels::sms?
 
-      attr_accessor whatsapp: Sentdm::SenderProfileWhatsapp?
+      attr_accessor whatsapp: Sentdm::Models::SenderProfileChannels::whatsapp?
 
-      def initialize: (
-        ?rcs: Sentdm::SenderProfileRcs?,
-        ?sms: Sentdm::SenderProfileSMS?,
-        ?whatsapp: Sentdm::SenderProfileWhatsapp?
-      ) -> void
+      def initialize: (?rcs: Sentdm::Models::SenderProfileChannels::rcs?, ?sms: Sentdm::Models::SenderProfileChannels::sms?, ?whatsapp: Sentdm::Models::SenderProfileChannels::whatsapp?) -> void
 
-      def to_hash: -> {
-        rcs: Sentdm::SenderProfileRcs?,
-        sms: Sentdm::SenderProfileSMS?,
-        whatsapp: Sentdm::SenderProfileWhatsapp?
+      def to_hash: () -> {
+        rcs: Sentdm::Models::SenderProfileChannels::rcs?,
+        sms: Sentdm::Models::SenderProfileChannels::sms?,
+        whatsapp: Sentdm::Models::SenderProfileChannels::whatsapp?
       }
+
+      type rcs = top
+
+      module Rcs
+        extend Sentdm::Internal::Type::Union
+
+        def self?.variants: () -> ::Array[Sentdm::Models::SenderProfileChannels::rcs]
+      end
+
+      type sms = (Sentdm::SenderProfileSMS | top)?
+
+      module SMS
+        extend Sentdm::Internal::Type::Union
+
+        def self?.variants: () -> ::Array[Sentdm::Models::SenderProfileChannels::sms]
+      end
+
+      type whatsapp = (Sentdm::SenderProfileWhatsapp | top)?
+
+      module Whatsapp
+        extend Sentdm::Internal::Type::Union
+
+        def self?.variants: () -> ::Array[Sentdm::Models::SenderProfileChannels::whatsapp]
+      end
     end
   end
 end

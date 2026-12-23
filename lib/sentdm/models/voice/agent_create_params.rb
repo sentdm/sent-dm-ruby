@@ -11,15 +11,15 @@ module Sentdm
         # @!attribute audio
         #   Audio sessions only: the sound format.
         #
-        #   @return [Sentdm::Models::Voice::VoiceAgentAudioSpec, nil]
-        optional :audio, -> { Sentdm::Voice::VoiceAgentAudioSpec }, nil?: true
+        #   @return [Sentdm::Models::Voice::VoiceAgentAudioSpec, Object, nil]
+        optional :audio, union: -> { Sentdm::Voice::AgentCreateParams::Audio }, nil?: true
 
         # @!attribute fallback
         #   Who takes the call when the agent cannot: a phone number (kind: number). Omit it
         #   and such a call hangs up.
         #
-        #   @return [Sentdm::Models::Voice::VoiceAgentPartySpec, nil]
-        optional :fallback, -> { Sentdm::Voice::VoiceAgentPartySpec }, nil?: true
+        #   @return [Sentdm::Models::Voice::VoiceAgentPartySpec, Object, nil]
+        optional :fallback, union: -> { Sentdm::Voice::AgentCreateParams::Fallback }, nil?: true
 
         # @!attribute greeting
         #   Text sessions only: what the caller hears as soon as the call is answered,
@@ -31,18 +31,18 @@ module Sentdm
 
         # @!attribute limits
         #
-        #   @return [Sentdm::Models::Voice::VoiceAgentLimitsSpec, nil]
-        optional :limits, -> { Sentdm::Voice::VoiceAgentLimitsSpec }, nil?: true
+        #   @return [Sentdm::Models::Voice::VoiceAgentLimitsSpec, Object, nil]
+        optional :limits, union: -> { Sentdm::Voice::AgentCreateParams::Limits }, nil?: true
 
         # @!attribute name
         #   A name for your own reference, 1 to 100 characters.
         #
         #   @return [String, nil]
-        optional :name, String, nil?: true
+        optional :name, String
 
         # @!attribute sandbox
-        #   Sandbox flag - when true, the operation is simulated without side effects Useful
-        #   for testing integrations without actual execution
+        #   Set to true to simulate this change. Validation can read live data. Rate limits
+        #   and replay handling still apply.
         #
         #   @return [Boolean, nil]
         optional :sandbox, Sentdm::Internal::Type::Boolean
@@ -52,26 +52,27 @@ module Sentdm
         #   so the agent exchanges text frames. audio: the agent receives and sends the
         #   sound itself.
         #
-        #   @return [String, nil]
-        optional :session_type, String, nil?: true
+        #   @return [Symbol, Sentdm::Models::Voice::AgentCreateParams::SessionType, nil]
+        optional :session_type, enum: -> { Sentdm::Voice::AgentCreateParams::SessionType }
 
         # @!attribute speech
         #   Text sessions only: how the caller is spoken to and listened to.
         #
-        #   @return [Sentdm::Models::Voice::VoiceAgentSpeechSpec, nil]
-        optional :speech, -> { Sentdm::Voice::VoiceAgentSpeechSpec }, nil?: true
+        #   @return [Sentdm::Models::Voice::VoiceAgentSpeechSpec, Object, nil]
+        optional :speech, union: -> { Sentdm::Voice::AgentCreateParams::Speech }, nil?: true
 
         # @!attribute tools
         #   What the agent may do to the call: any of transfer, hangup, send_dtmf and hold.
-        #   Default ["hangup"]. transfer needs at least one transfer_targets entry.
+        #   Defaults to hangup and send_dtmf, plus transfer when transfer_targets has
+        #   entries.
         #
         #   @return [Array<String>, nil]
         optional :tools, Sentdm::Internal::Type::ArrayOf[String], nil?: true
 
         # @!attribute transcripts
         #
-        #   @return [Sentdm::Models::Voice::VoiceAgentTranscriptsSpec, nil]
-        optional :transcripts, -> { Sentdm::Voice::VoiceAgentTranscriptsSpec }, nil?: true
+        #   @return [Sentdm::Models::Voice::VoiceAgentTranscriptsSpec, Object, nil]
+        optional :transcripts, union: -> { Sentdm::Voice::AgentCreateParams::Transcripts }, nil?: true
 
         # @!attribute transfer_targets
         #   Where the agent may transfer a call to, up to 20 parties: a phone number (kind:
@@ -86,7 +87,8 @@ module Sentdm
 
         # @!attribute websocket_url
         #   Where the gateway connects to the agent for each call: an absolute wss:// URL on
-        #   a public host, at most 2,048 characters. The handshake is signed with the
+        #   a public host, at most 2,048 characters. The host is looked up when the agent is
+        #   saved and must resolve to a public address. The handshake is signed with the
         #   agent's signing_secret. Leave it out and the agent dials in instead, connecting
         #   to the gateway with your API key.
         #
@@ -107,25 +109,25 @@ module Sentdm
         #   Some parameter documentations has been truncated, see
         #   {Sentdm::Models::Voice::AgentCreateParams} for more details.
         #
-        #   @param audio [Sentdm::Models::Voice::VoiceAgentAudioSpec, nil] Audio sessions only: the sound format.
+        #   @param audio [Sentdm::Models::Voice::VoiceAgentAudioSpec, Object, nil] Audio sessions only: the sound format.
         #
-        #   @param fallback [Sentdm::Models::Voice::VoiceAgentPartySpec, nil] Who takes the call when the agent cannot: a phone number (kind: number). Omit it
+        #   @param fallback [Sentdm::Models::Voice::VoiceAgentPartySpec, Object, nil] Who takes the call when the agent cannot: a phone number (kind: number). Omit it
         #
         #   @param greeting [String, nil] Text sessions only: what the caller hears as soon as the call is answered, befor
         #
-        #   @param limits [Sentdm::Models::Voice::VoiceAgentLimitsSpec, nil]
+        #   @param limits [Sentdm::Models::Voice::VoiceAgentLimitsSpec, Object, nil]
         #
-        #   @param name [String, nil] A name for your own reference, 1 to 100 characters.
+        #   @param name [String] A name for your own reference, 1 to 100 characters.
         #
-        #   @param sandbox [Boolean] Sandbox flag - when true, the operation is simulated without side effects
+        #   @param sandbox [Boolean] Set to true to simulate this change. Validation can read live data. Rate limits
         #
-        #   @param session_type [String, nil] text: Sent turns the caller's speech into text and the agent's text into speech,
+        #   @param session_type [Symbol, Sentdm::Models::Voice::AgentCreateParams::SessionType] text: Sent turns the caller's speech into text and the agent's text into speech,
         #
-        #   @param speech [Sentdm::Models::Voice::VoiceAgentSpeechSpec, nil] Text sessions only: how the caller is spoken to and listened to.
+        #   @param speech [Sentdm::Models::Voice::VoiceAgentSpeechSpec, Object, nil] Text sessions only: how the caller is spoken to and listened to.
         #
         #   @param tools [Array<String>, nil] What the agent may do to the call: any of transfer, hangup, send_dtmf and
         #
-        #   @param transcripts [Sentdm::Models::Voice::VoiceAgentTranscriptsSpec, nil]
+        #   @param transcripts [Sentdm::Models::Voice::VoiceAgentTranscriptsSpec, Object, nil]
         #
         #   @param transfer_targets [Array<Sentdm::Models::Voice::VoiceAgentPartySpec>, nil] Where the agent may transfer a call to, up to 20 parties: a phone number (kind:
         #
@@ -136,6 +138,78 @@ module Sentdm
         #   @param x_profile_id [String]
         #
         #   @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}]
+
+        # Audio sessions only: the sound format.
+        module Audio
+          extend Sentdm::Internal::Type::Union
+
+          variant -> { Sentdm::Voice::VoiceAgentAudioSpec }
+
+          variant Sentdm::Internal::Type::Unknown
+
+          # @!method self.variants
+          #   @return [Array(Sentdm::Models::Voice::VoiceAgentAudioSpec, Object)]
+        end
+
+        # Who takes the call when the agent cannot: a phone number (kind: number). Omit it
+        # and such a call hangs up.
+        module Fallback
+          extend Sentdm::Internal::Type::Union
+
+          variant -> { Sentdm::Voice::VoiceAgentPartySpec }
+
+          variant Sentdm::Internal::Type::Unknown
+
+          # @!method self.variants
+          #   @return [Array(Sentdm::Models::Voice::VoiceAgentPartySpec, Object)]
+        end
+
+        module Limits
+          extend Sentdm::Internal::Type::Union
+
+          variant -> { Sentdm::Voice::VoiceAgentLimitsSpec }
+
+          variant Sentdm::Internal::Type::Unknown
+
+          # @!method self.variants
+          #   @return [Array(Sentdm::Models::Voice::VoiceAgentLimitsSpec, Object)]
+        end
+
+        # text: Sent turns the caller's speech into text and the agent's text into speech,
+        # so the agent exchanges text frames. audio: the agent receives and sends the
+        # sound itself.
+        module SessionType
+          extend Sentdm::Internal::Type::Enum
+
+          TEXT = :text
+          AUDIO = :audio
+
+          # @!method self.values
+          #   @return [Array<Symbol>]
+        end
+
+        # Text sessions only: how the caller is spoken to and listened to.
+        module Speech
+          extend Sentdm::Internal::Type::Union
+
+          variant -> { Sentdm::Voice::VoiceAgentSpeechSpec }
+
+          variant Sentdm::Internal::Type::Unknown
+
+          # @!method self.variants
+          #   @return [Array(Sentdm::Models::Voice::VoiceAgentSpeechSpec, Object)]
+        end
+
+        module Transcripts
+          extend Sentdm::Internal::Type::Union
+
+          variant -> { Sentdm::Voice::VoiceAgentTranscriptsSpec }
+
+          variant Sentdm::Internal::Type::Unknown
+
+          # @!method self.variants
+          #   @return [Array(Sentdm::Models::Voice::VoiceAgentTranscriptsSpec, Object)]
+        end
       end
     end
   end

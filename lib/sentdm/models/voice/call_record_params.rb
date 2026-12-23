@@ -14,14 +14,14 @@ module Sentdm
         required :id, String
 
         # @!attribute action
-        #   start to begin recording, stop to end it
+        #   start or stop, trimmed and matched ignoring case.
         #
-        #   @return [String, nil]
-        optional :action, String
+        #   @return [Symbol, Sentdm::Models::Voice::CallRecordParams::Action, nil]
+        optional :action, enum: -> { Sentdm::Voice::CallRecordParams::Action }
 
         # @!attribute sandbox
-        #   Sandbox flag - when true, the operation is simulated without side effects Useful
-        #   for testing integrations without actual execution
+        #   Set to true to simulate this change. Validation can read live data. Rate limits
+        #   and replay handling still apply.
         #
         #   @return [Boolean, nil]
         optional :sandbox, Sentdm::Internal::Type::Boolean
@@ -42,15 +42,26 @@ module Sentdm
         #
         #   @param id [String]
         #
-        #   @param action [String] start to begin recording, stop to end it
+        #   @param action [Symbol, Sentdm::Models::Voice::CallRecordParams::Action] start or stop, trimmed and matched ignoring case.
         #
-        #   @param sandbox [Boolean] Sandbox flag - when true, the operation is simulated without side effects
+        #   @param sandbox [Boolean] Set to true to simulate this change. Validation can read live data. Rate limits
         #
         #   @param idempotency_key [String]
         #
         #   @param x_profile_id [String]
         #
         #   @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}]
+
+        # start or stop, trimmed and matched ignoring case.
+        module Action
+          extend Sentdm::Internal::Type::Enum
+
+          START = :start
+          STOP = :stop
+
+          # @!method self.values
+          #   @return [Array<Symbol>]
+        end
       end
     end
   end
