@@ -8,7 +8,7 @@ module Sentdm
           T.any(Sentdm::SenderProfileRcs, Sentdm::Internal::AnyHash)
         end
 
-      sig { returns(T.nilable(String)) }
+      sig { returns(String) }
       attr_accessor :description
 
       # Use case after trimming, case-insensitive: VERIFICATION, NOTIFICATIONS,
@@ -110,7 +110,7 @@ module Sentdm
       # or HTTPS URLs and at least one sample message.
       sig do
         params(
-          description: T.nilable(String),
+          description: String,
           agent_use_case: T.nilable(String),
           banner_url: T.nilable(String),
           billing_category: T.nilable(String),
@@ -181,7 +181,7 @@ module Sentdm
       sig do
         override.returns(
           {
-            description: T.nilable(String),
+            description: String,
             agent_use_case: T.nilable(String),
             banner_url: T.nilable(String),
             billing_category: T.nilable(String),

@@ -2,7 +2,7 @@ module Sentdm
   module Models
     type sender_profile_rcs =
       {
-        description: String?,
+        description: String,
         agent_use_case: String?,
         banner_url: String?,
         billing_category: String?,
@@ -32,7 +32,7 @@ module Sentdm
       }
 
     class SenderProfileRcs < Sentdm::Internal::Type::BaseModel
-      attr_accessor description: String?
+      attr_accessor description: String
 
       attr_accessor agent_use_case: String?
 
@@ -87,7 +87,7 @@ module Sentdm
       attr_accessor website_url: String?
 
       def initialize: (
-        description: String?,
+        description: String,
         ?agent_use_case: String?,
         ?banner_url: String?,
         ?billing_category: String?,
@@ -117,7 +117,7 @@ module Sentdm
       ) -> void
 
       def to_hash: -> {
-        description: String?,
+        description: String,
         agent_use_case: String?,
         banner_url: String?,
         billing_category: String?,

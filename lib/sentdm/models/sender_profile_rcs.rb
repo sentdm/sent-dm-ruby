@@ -5,8 +5,8 @@ module Sentdm
     class SenderProfileRcs < Sentdm::Internal::Type::BaseModel
       # @!attribute description
       #
-      #   @return [String, nil]
-      required :description, String, nil?: true
+      #   @return [String]
+      required :description, String
 
       # @!attribute agent_use_case
       #   Use case after trimming, case-insensitive: VERIFICATION, NOTIFICATIONS,
@@ -155,7 +155,7 @@ module Sentdm
       #   opt_in_screenshot_url. Supply nonblank text, a complete official address, HTTP
       #   or HTTPS URLs and at least one sample message.
       #
-      #   @param description [String, nil]
+      #   @param description [String]
       #
       #   @param agent_use_case [String, nil] Use case after trimming, case-insensitive: VERIFICATION, NOTIFICATIONS, MARKETIN
       #
