@@ -1,7 +1,11 @@
 module Sentdm
   module Resources
     class Numbers
-      def lookup: (String phone_number, ?x_profile_id: String, ?request_options: Sentdm::request_opts) -> Sentdm::APIResponseOfNumberLookupResult
+      def lookup: (
+        String phone_number,
+        ?x_profile_id: String,
+        ?request_options: Sentdm::request_opts
+      ) -> Sentdm::APIResponseOfNumberLookupResult
 
       def initialize: (client: Sentdm::Client) -> void
     end

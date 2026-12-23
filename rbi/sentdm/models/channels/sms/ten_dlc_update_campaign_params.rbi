@@ -9,7 +9,12 @@ module Sentdm
           include Sentdm::Internal::Type::RequestParameters
 
           OrHash =
-            T.type_alias { T.any(Sentdm::Channels::SMS::TenDlcUpdateCampaignParams, Sentdm::Internal::AnyHash) }
+            T.type_alias do
+              T.any(
+                Sentdm::Channels::SMS::TenDlcUpdateCampaignParams,
+                Sentdm::Internal::AnyHash
+              )
+            end
 
           sig { returns(String) }
           attr_accessor :campaign_id
@@ -103,10 +108,19 @@ module Sentdm
 
           # Use cases. What the campaign sends, and an example of each. One to five entries;
           # how they register is decided by volume, never declared.
-          sig { returns(T.nilable(T::Array[Sentdm::Channels::SMS::TenDlcCampaignUseCase])) }
+          sig do
+            returns(
+              T.nilable(T::Array[Sentdm::Channels::SMS::TenDlcCampaignUseCase])
+            )
+          end
           attr_reader :use_cases
 
-          sig { params(use_cases: T::Array[Sentdm::Channels::SMS::TenDlcCampaignUseCase::OrHash]).void }
+          sig do
+            params(
+              use_cases:
+                T::Array[Sentdm::Channels::SMS::TenDlcCampaignUseCase::OrHash]
+            ).void
+          end
           attr_writer :use_cases
 
           # Expected monthly volume. Required when submitting a campaign. Omit on a partial
@@ -146,87 +160,89 @@ module Sentdm
               privacy_policy_link: String,
               sandbox: T::Boolean,
               terms_and_conditions_link: String,
-              use_cases: T::Array[Sentdm::Channels::SMS::TenDlcCampaignUseCase::OrHash],
+              use_cases:
+                T::Array[Sentdm::Channels::SMS::TenDlcCampaignUseCase::OrHash],
               volume: String,
               idempotency_key: String,
               x_profile_id: String,
               request_options: Sentdm::RequestOptions::OrHash
-            )
-              .returns(T.attached_class)
+            ).returns(T.attached_class)
           end
           def self.new(
             campaign_id:,
             # What this programme sends. TCR description: what recipients will get and why, in
-          # a sentence. The only one of these TCR takes verbatim as a description of the
-          # programme, which is why it is asked for rather than derived from the customer's
-          # name.
-          description: nil,
+            # a sentence. The only one of these TCR takes verbatim as a description of the
+            # programme, which is why it is asked for rather than derived from the customer's
+            # name.
+            description: nil,
             # Help keywords. TCR helpKeywords, comma separated, e.g. HELP,INFO.
-          help_keywords: nil,
+            help_keywords: nil,
             # Help reply. TCR helpMessage. Its presence is what sets subscriberHelp.
-          help_message: nil,
+            help_message: nil,
             # Consent narrative. TCR messageFlow: how recipients opt in, in prose. Under 40
-          # characters is refused, and carriers reject vague descriptions — say where opt-in
-          # happens, that the box is unchecked by default, and that consent is not a
-          # condition of purchase.
-          message_flow: nil,
+            # characters is refused, and carriers reject vague descriptions — say where opt-in
+            # happens, that the box is unchecked by default, and that consent is not a
+            # condition of purchase.
+            message_flow: nil,
             # Opt-in keywords. TCR optinKeywords, comma separated, e.g. START,YES.
-          opt_in_keywords: nil,
+            opt_in_keywords: nil,
             # Opt-in confirmation. TCR optinMessage. Should state message frequency and that
-          # rates may apply. Its presence is what sets subscriberOptin.
-          opt_in_message: nil,
+            # rates may apply. Its presence is what sets subscriberOptin.
+            opt_in_message: nil,
             # Opt-out keywords. TCR optoutKeywords, comma separated. STOP, END, CANCEL,
-          # UNSUBSCRIBE and QUIT are honoured regardless of what is declared.
-          opt_out_keywords: nil,
+            # UNSUBSCRIBE and QUIT are honoured regardless of what is declared.
+            opt_out_keywords: nil,
             # Opt-out confirmation. TCR optoutMessage. Its presence is what sets
-          # subscriberOptout.
-          opt_out_message: nil,
+            # subscriberOptout.
+            opt_out_message: nil,
             # Privacy policy URL. TCR privacyPolicyLink.
-          privacy_policy_link: nil,
+            privacy_policy_link: nil,
             # Set to true to simulate this change. Validation can read live data. Rate limits
-          # and replay handling still apply.
-          sandbox: nil,
+            # and replay handling still apply.
+            sandbox: nil,
             # Terms and conditions URL. TCR termsAndConditionsLink.
-          terms_and_conditions_link: nil,
+            terms_and_conditions_link: nil,
             # Use cases. What the campaign sends, and an example of each. One to five entries;
-          # how they register is decided by volume, never declared.
-          use_cases: nil,
+            # how they register is decided by volume, never declared.
+            use_cases: nil,
             # Expected monthly volume. Required when submitting a campaign. Omit on a partial
-          # update to keep the stored value. A whole number of messages, e.g. 1000 or 10000.
-          # Decides how the campaign registers and which fee tier applies: below the
-          # low-volume threshold it registers as LOW_VOLUME with sub-use-cases, above it as
-          # a single use case or MIXED.
-          volume: nil,
+            # update to keep the stored value. A whole number of messages, e.g. 1000 or 10000.
+            # Decides how the campaign registers and which fee tier applies: below the
+            # low-volume threshold it registers as LOW_VOLUME with sub-use-cases, above it as
+            # a single use case or MIXED.
+            volume: nil,
             idempotency_key: nil,
             x_profile_id: nil,
             request_options: {}
-          ); end
+          )
+          end
 
           sig do
-            override
-              .returns(
-                {
-                  campaign_id: String,
-                  description: String,
-                  help_keywords: String,
-                  help_message: String,
-                  message_flow: String,
-                  opt_in_keywords: String,
-                  opt_in_message: String,
-                  opt_out_keywords: String,
-                  opt_out_message: String,
-                  privacy_policy_link: String,
-                  sandbox: T::Boolean,
-                  terms_and_conditions_link: String,
-                  use_cases: T::Array[Sentdm::Channels::SMS::TenDlcCampaignUseCase],
-                  volume: String,
-                  idempotency_key: String,
-                  x_profile_id: String,
-                  request_options: Sentdm::RequestOptions
-                }
-              )
+            override.returns(
+              {
+                campaign_id: String,
+                description: String,
+                help_keywords: String,
+                help_message: String,
+                message_flow: String,
+                opt_in_keywords: String,
+                opt_in_message: String,
+                opt_out_keywords: String,
+                opt_out_message: String,
+                privacy_policy_link: String,
+                sandbox: T::Boolean,
+                terms_and_conditions_link: String,
+                use_cases:
+                  T::Array[Sentdm::Channels::SMS::TenDlcCampaignUseCase],
+                volume: String,
+                idempotency_key: String,
+                x_profile_id: String,
+                request_options: Sentdm::RequestOptions
+              }
+            )
           end
-          def to_hash; end
+          def to_hash
+          end
         end
       end
     end

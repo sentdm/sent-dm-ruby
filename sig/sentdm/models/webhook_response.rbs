@@ -1,26 +1,27 @@
 module Sentdm
   module Models
-    type webhook_response = {
-      id: String,
-      agent_id: String?,
-      consecutive_failures: Integer,
-      created_at: Time,
-      customer_id: String,
-      display_name: String,
-      endpoint_url: String,
-      event_filters: ::Hash[Symbol, ::Array[String]]?,
-      event_types: ::Array[String],
-      is_active: bool,
-      is_inheritable: bool,
-      last_delivery_attempt_at: Time?,
-      last_successful_delivery_at: Time?,
-      retry_count: Integer,
-      sender_profile: Sentdm::WebhookSenderProfile?,
-      signing_secret: String?,
-      timeout_seconds: Integer,
-      updated_at: Time?,
-      webhook_version: Integer
-    }
+    type webhook_response =
+      {
+        id: String,
+        agent_id: String?,
+        consecutive_failures: Integer,
+        created_at: Time,
+        customer_id: String,
+        display_name: String,
+        endpoint_url: String,
+        event_filters: ::Hash[Symbol, ::Array[String]]?,
+        event_types: ::Array[String],
+        is_active: bool,
+        is_inheritable: bool,
+        last_delivery_attempt_at: Time?,
+        last_successful_delivery_at: Time?,
+        retry_count: Integer,
+        sender_profile: Sentdm::WebhookSenderProfile?,
+        signing_secret: String?,
+        timeout_seconds: Integer,
+        updated_at: Time?,
+        webhook_version: Integer
+      }
 
     class WebhookResponse < Sentdm::Internal::Type::BaseModel
       attr_reader id: String?
@@ -85,9 +86,29 @@ module Sentdm
 
       def webhook_version=: (Integer) -> Integer
 
-      def initialize: (?id: String, ?agent_id: String?, ?consecutive_failures: Integer, ?created_at: Time, ?customer_id: String, ?display_name: String, ?endpoint_url: String, ?event_filters: ::Hash[Symbol, ::Array[String]]?, ?event_types: ::Array[String], ?is_active: bool, ?is_inheritable: bool, ?last_delivery_attempt_at: Time?, ?last_successful_delivery_at: Time?, ?retry_count: Integer, ?sender_profile: Sentdm::WebhookSenderProfile?, ?signing_secret: String?, ?timeout_seconds: Integer, ?updated_at: Time?, ?webhook_version: Integer) -> void
+      def initialize: (
+        ?id: String,
+        ?agent_id: String?,
+        ?consecutive_failures: Integer,
+        ?created_at: Time,
+        ?customer_id: String,
+        ?display_name: String,
+        ?endpoint_url: String,
+        ?event_filters: ::Hash[Symbol, ::Array[String]]?,
+        ?event_types: ::Array[String],
+        ?is_active: bool,
+        ?is_inheritable: bool,
+        ?last_delivery_attempt_at: Time?,
+        ?last_successful_delivery_at: Time?,
+        ?retry_count: Integer,
+        ?sender_profile: Sentdm::WebhookSenderProfile?,
+        ?signing_secret: String?,
+        ?timeout_seconds: Integer,
+        ?updated_at: Time?,
+        ?webhook_version: Integer
+      ) -> void
 
-      def to_hash: () -> {
+      def to_hash: -> {
         id: String,
         agent_id: String?,
         consecutive_failures: Integer,

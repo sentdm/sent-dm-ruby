@@ -7,7 +7,13 @@ module Sentdm
         extend Sentdm::Internal::Type::RequestParameters::Converter
         include Sentdm::Internal::Type::RequestParameters
 
-        OrHash = T.type_alias { T.any(Sentdm::Channels::WhatsappCreateParams, Sentdm::Internal::AnyHash) }
+        OrHash =
+          T.type_alias do
+            T.any(
+              Sentdm::Channels::WhatsappCreateParams,
+              Sentdm::Internal::AnyHash
+            )
+          end
 
         # The Meta phone-number id of the number on WabaId, which assigns it to this
         # profile as the number it sends from. It is not checked against the account here,
@@ -55,43 +61,43 @@ module Sentdm
             idempotency_key: String,
             x_profile_id: String,
             request_options: Sentdm::RequestOptions::OrHash
-          )
-            .returns(T.attached_class)
+          ).returns(T.attached_class)
         end
         def self.new(
           # The Meta phone-number id of the number on WabaId, which assigns it to this
-        # profile as the number it sends from. It is not checked against the account here,
-        # so name the account's number; it is refused if another profile already uses it.
-        #
-        # Optional: omit it to connect the account and settle the number later. Nothing
-        # picks one on your behalf.
-        phone_number_id: nil,
+          # profile as the number it sends from. It is not checked against the account here,
+          # so name the account's number; it is refused if another profile already uses it.
+          #
+          # Optional: omit it to connect the account and settle the number later. Nothing
+          # picks one on your behalf.
+          phone_number_id: nil,
           # Set to true to simulate this change. Validation can read live data. Rate limits
-        # and replay handling still apply.
-        sandbox: nil,
+          # and replay handling still apply.
+          sandbox: nil,
           # WhatsApp Business Account id — one of the accounts shared into your
-        # organization. Required: the organization holds one per client, and nothing but
-        # the caller says which is meant here.
-        waba_id: nil,
+          # organization. Required: the organization holds one per client, and nothing but
+          # the caller says which is meant here.
+          waba_id: nil,
           idempotency_key: nil,
           x_profile_id: nil,
           request_options: {}
-        ); end
+        )
+        end
 
         sig do
-          override
-            .returns(
-              {
-                phone_number_id: T.nilable(String),
-                sandbox: T::Boolean,
-                waba_id: String,
-                idempotency_key: String,
-                x_profile_id: String,
-                request_options: Sentdm::RequestOptions
-              }
-            )
+          override.returns(
+            {
+              phone_number_id: T.nilable(String),
+              sandbox: T::Boolean,
+              waba_id: String,
+              idempotency_key: String,
+              x_profile_id: String,
+              request_options: Sentdm::RequestOptions
+            }
+          )
         end
-        def to_hash; end
+        def to_hash
+        end
       end
     end
   end

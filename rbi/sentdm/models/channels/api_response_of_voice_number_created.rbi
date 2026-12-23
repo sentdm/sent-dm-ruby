@@ -5,13 +5,22 @@ module Sentdm
     module Channels
       class APIResponseOfVoiceNumberCreated < Sentdm::Internal::Type::BaseModel
         OrHash =
-          T.type_alias { T.any(Sentdm::Channels::APIResponseOfVoiceNumberCreated, Sentdm::Internal::AnyHash) }
+          T.type_alias do
+            T.any(
+              Sentdm::Channels::APIResponseOfVoiceNumberCreated,
+              Sentdm::Internal::AnyHash
+            )
+          end
 
         # The response data (null if error)
         sig { returns(T.nilable(Sentdm::Channels::VoiceNumberCreated)) }
         attr_reader :data
 
-        sig { params(data: T.nilable(Sentdm::Channels::VoiceNumberCreated::OrHash)).void }
+        sig do
+          params(
+            data: T.nilable(Sentdm::Channels::VoiceNumberCreated::OrHash)
+          ).void
+        end
         attr_writer :data
 
         # Error information
@@ -42,32 +51,32 @@ module Sentdm
             error: T.nilable(Sentdm::ErrorDetail::OrHash),
             meta: Sentdm::APIMeta::OrHash,
             success: T::Boolean
-          )
-            .returns(T.attached_class)
+          ).returns(T.attached_class)
         end
         def self.new(
           # The response data (null if error)
-        data: nil,
+          data: nil,
           # Error information
-        error: nil,
+          error: nil,
           # Request and response metadata
-        meta: nil,
+          meta: nil,
           # Indicates whether the request was successful
-        success: nil
-        ); end
+          success: nil
+        )
+        end
 
         sig do
-          override
-            .returns(
-              {
-                data: T.nilable(Sentdm::Channels::VoiceNumberCreated),
-                error: T.nilable(Sentdm::ErrorDetail),
-                meta: Sentdm::APIMeta,
-                success: T::Boolean
-              }
-            )
+          override.returns(
+            {
+              data: T.nilable(Sentdm::Channels::VoiceNumberCreated),
+              error: T.nilable(Sentdm::ErrorDetail),
+              meta: Sentdm::APIMeta,
+              success: T::Boolean
+            }
+          )
         end
-        def to_hash; end
+        def to_hash
+        end
       end
     end
   end

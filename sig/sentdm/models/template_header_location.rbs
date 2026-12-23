@@ -1,6 +1,7 @@
 module Sentdm
   module Models
-    type template_header_location = {address: String, latitude: String, longitude: String, name: String}
+    type template_header_location =
+      { address: String, latitude: String, longitude: String, name: String }
 
     class TemplateHeaderLocation < Sentdm::Internal::Type::BaseModel
       attr_accessor address: String
@@ -11,9 +12,19 @@ module Sentdm
 
       attr_accessor name: String
 
-      def initialize: (address: String, latitude: String, longitude: String, name: String) -> void
+      def initialize: (
+        address: String,
+        latitude: String,
+        longitude: String,
+        name: String
+      ) -> void
 
-      def to_hash: () -> {address: String, latitude: String, longitude: String, name: String}
+      def to_hash: -> {
+        address: String,
+        latitude: String,
+        longitude: String,
+        name: String
+      }
     end
   end
 end

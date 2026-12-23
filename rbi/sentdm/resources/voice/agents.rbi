@@ -58,79 +58,85 @@ module Sentdm
             session_type: T.nilable(String),
             speech: T.nilable(Sentdm::Voice::VoiceAgentSpeechSpec::OrHash),
             tools: T.nilable(T::Array[String]),
-            transcripts: T.nilable(Sentdm::Voice::VoiceAgentTranscriptsSpec::OrHash),
-            transfer_targets: T.nilable(T::Array[Sentdm::Voice::VoiceAgentPartySpec::OrHash]),
+            transcripts:
+              T.nilable(Sentdm::Voice::VoiceAgentTranscriptsSpec::OrHash),
+            transfer_targets:
+              T.nilable(T::Array[Sentdm::Voice::VoiceAgentPartySpec::OrHash]),
             websocket_url: T.nilable(String),
             idempotency_key: String,
             x_profile_id: String,
             request_options: Sentdm::RequestOptions::OrHash
-          )
-            .returns(Sentdm::Voice::APIResponseOfVoiceAgent)
+          ).returns(Sentdm::Voice::APIResponseOfVoiceAgent)
         end
         def create(
           # Body param: Audio sessions only: the sound format.
-        audio: nil,
+          audio: nil,
           # Body param: Who takes the call when the agent cannot: a phone number (kind:
-        # number). Omit it and such a call hangs up.
-        fallback: nil,
+          # number). Omit it and such a call hangs up.
+          fallback: nil,
           # Body param: Text sessions only: what the caller hears as soon as the call is
-        # answered, before the agent's first turn. 1 to 4,096 characters. Omit it and the
-        # agent speaks first.
-        greeting: nil,
+          # answered, before the agent's first turn. 1 to 4,096 characters. Omit it and the
+          # agent speaks first.
+          greeting: nil,
           # Body param
-        limits: nil,
+          limits: nil,
           # Body param: A name for your own reference, 1 to 100 characters.
-        name: nil,
+          name: nil,
           # Body param: Set to true to simulate this change. Validation can read live data.
-        # Rate limits and replay handling still apply.
-        sandbox: nil,
+          # Rate limits and replay handling still apply.
+          sandbox: nil,
           # Body param: text: Sent turns the caller's speech into text and the agent's text
-        # into speech, so the agent exchanges text frames. audio: the agent receives and
-        # sends the sound itself.
-        session_type: nil,
+          # into speech, so the agent exchanges text frames. audio: the agent receives and
+          # sends the sound itself.
+          session_type: nil,
           # Body param: Text sessions only: how the caller is spoken to and listened to.
-        speech: nil,
+          speech: nil,
           # Body param: What the agent may do to the call: any of transfer, hangup,
-        # send_dtmf and hold. Defaults to hangup and send_dtmf, plus transfer when
-        # transfer_targets has entries.
-        tools: nil,
+          # send_dtmf and hold. Defaults to hangup and send_dtmf, plus transfer when
+          # transfer_targets has entries.
+          tools: nil,
           # Body param
-        transcripts: nil,
+          transcripts: nil,
           # Body param: Where the agent may transfer a call to, up to 20 parties: a phone
-        # number (kind: number, E.164), one of your app users (kind: user, the identity)
-        # or another of your agents (kind: agent, its id). The agent can only transfer to
-        # a party listed here.
-        transfer_targets: nil,
+          # number (kind: number, E.164), one of your app users (kind: user, the identity)
+          # or another of your agents (kind: agent, its id). The agent can only transfer to
+          # a party listed here.
+          transfer_targets: nil,
           # Body param: Where the gateway connects to the agent for each call: an absolute
-        # wss:// URL on a public host, at most 2,048 characters. The host is looked up
-        # when the agent is saved and must resolve to a public address. The handshake is
-        # signed with the agent's signing_secret. Leave it out and the agent dials in
-        # instead, connecting to the gateway with your API key.
-        websocket_url: nil,
+          # wss:// URL on a public host, at most 2,048 characters. The host is looked up
+          # when the agent is saved and must resolve to a public address. The handshake is
+          # signed with the agent's signing_secret. Leave it out and the agent dials in
+          # instead, connecting to the gateway with your API key.
+          websocket_url: nil,
           # Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
-        # hyphens or underscores (ASCII recommended; the server also accepts Unicode
-        # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
-        # Eligible stored successes replay for 24 hours; see Idempotency.
-        idempotency_key: nil,
+          # hyphens or underscores (ASCII recommended; the server also accepts Unicode
+          # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
+          # Eligible stored successes replay for 24 hours; see Idempotency.
+          idempotency_key: nil,
           # Header param: An organization can select one of its profiles. The caller's own
-        # UUID leaves scope unchanged. A profile key cannot select another account.
-        x_profile_id: nil,
+          # UUID leaves scope unchanged. A profile key cannot select another account.
+          x_profile_id: nil,
           request_options: {}
-        ); end
+        )
+        end
 
         # The agent as stored, without its signing secret.
         sig do
-          params(id: String, x_profile_id: String, request_options: Sentdm::RequestOptions::OrHash)
-            .returns(Sentdm::Voice::APIResponseOfVoiceAgent)
+          params(
+            id: String,
+            x_profile_id: String,
+            request_options: Sentdm::RequestOptions::OrHash
+          ).returns(Sentdm::Voice::APIResponseOfVoiceAgent)
         end
         def retrieve(
           # The agent id, such as agent_9f2ab000-0000-4000-8000-000000000001
-        id,
+          id,
           # An organization can select one of its profiles. The caller's own UUID leaves
-        # scope unchanged. A profile key cannot select another account.
-        x_profile_id: nil,
+          # scope unchanged. A profile key cannot select another account.
+          x_profile_id: nil,
           request_options: {}
-        ); end
+        )
+        end
 
         # Changes the fields you name and answers with the agent as stored, the same shape
         # `GET` returns.
@@ -159,55 +165,57 @@ module Sentdm
             session_type: String,
             speech: T.nilable(Sentdm::Voice::VoiceAgentSpeechSpec::OrHash),
             tools: T.nilable(T::Array[String]),
-            transcripts: T.nilable(Sentdm::Voice::VoiceAgentTranscriptsSpec::OrHash),
-            transfer_targets: T.nilable(T::Array[Sentdm::Voice::VoiceAgentPartySpec::OrHash]),
+            transcripts:
+              T.nilable(Sentdm::Voice::VoiceAgentTranscriptsSpec::OrHash),
+            transfer_targets:
+              T.nilable(T::Array[Sentdm::Voice::VoiceAgentPartySpec::OrHash]),
             websocket_url: T.nilable(String),
             idempotency_key: String,
             x_profile_id: String,
             request_options: Sentdm::RequestOptions::OrHash
-          )
-            .returns(Sentdm::Voice::APIResponseOfVoiceAgent)
+          ).returns(Sentdm::Voice::APIResponseOfVoiceAgent)
         end
         def update(
           # Path param: The agent id, such as agent_9f2ab000-0000-4000-8000-000000000001
-        id,
+          id,
           # Body param: Audio sessions: { sample_rate }; null restores the default.
-        audio: nil,
+          audio: nil,
           # Body param: A new fallback party, or null for none.
-        fallback: nil,
+          fallback: nil,
           # Body param: A new greeting, or null for none.
-        greeting: nil,
+          greeting: nil,
           # Body param: The whole limits object; null restores the defaults.
-        limits: nil,
+          limits: nil,
           # Body param: A new name, 1 to 100 characters.
-        name: nil,
+          name: nil,
           # Body param: Set to true to simulate this change. Validation can read live data.
-        # Rate limits and replay handling still apply.
-        sandbox: nil,
+          # Rate limits and replay handling still apply.
+          sandbox: nil,
           # Body param: text or audio. Changing it drops the settings the other type cannot
-        # have (speech, audio, greeting) unless the body sends them.
-        session_type: nil,
+          # have (speech, audio, greeting) unless the body sends them.
+          session_type: nil,
           # Body param: Text sessions: { setting, voice, language }, replaced whole; null
-        # restores the defaults.
-        speech: nil,
+          # restores the defaults.
+          speech: nil,
           # Body param: The whole list of tools; null restores the default.
-        tools: nil,
+          tools: nil,
           # Body param: The whole transcripts object; null restores the defaults.
-        transcripts: nil,
+          transcripts: nil,
           # Body param: The whole list of parties; null clears it.
-        transfer_targets: nil,
+          transfer_targets: nil,
           # Body param: A new wss:// URL, or null for an agent that dials in.
-        websocket_url: nil,
+          websocket_url: nil,
           # Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
-        # hyphens or underscores (ASCII recommended; the server also accepts Unicode
-        # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
-        # Eligible stored successes replay for 24 hours; see Idempotency.
-        idempotency_key: nil,
+          # hyphens or underscores (ASCII recommended; the server also accepts Unicode
+          # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
+          # Eligible stored successes replay for 24 hours; see Idempotency.
+          idempotency_key: nil,
           # Header param: An organization can select one of its profiles. The caller's own
-        # UUID leaves scope unchanged. A profile key cannot select another account.
-        x_profile_id: nil,
+          # UUID leaves scope unchanged. A profile key cannot select another account.
+          x_profile_id: nil,
           request_options: {}
-        ); end
+        )
+        end
 
         # Your voice agents, newest first. `page` and `page_size` (1 to 100, default 20)
         # page the list. Signing secrets are never listed.
@@ -217,19 +225,21 @@ module Sentdm
             page_size: Integer,
             x_profile_id: String,
             request_options: Sentdm::RequestOptions::OrHash
+          ).returns(
+            Sentdm::Internal::VoiceAgentsPage[Sentdm::Voice::VoiceAgent]
           )
-            .returns(Sentdm::Internal::VoiceAgentsPage[Sentdm::Voice::VoiceAgent])
         end
         def list(
           # Query param: Page number, from 1
-        page: nil,
+          page: nil,
           # Query param
-        page_size: nil,
+          page_size: nil,
           # Header param: An organization can select one of its profiles. The caller's own
-        # UUID leaves scope unchanged. A profile key cannot select another account.
-        x_profile_id: nil,
+          # UUID leaves scope unchanged. A profile key cannot select another account.
+          x_profile_id: nil,
           request_options: {}
-        ); end
+        )
+        end
 
         # Removes the agent. Calls it already took keep their `agent_id`.
         #
@@ -247,20 +257,20 @@ module Sentdm
             sandbox: T::Boolean,
             x_profile_id: String,
             request_options: Sentdm::RequestOptions::OrHash
-          )
-            .void
+          ).void
         end
         def delete(
           # Path param: The agent id, such as agent_9f2ab000-0000-4000-8000-000000000001
-        id,
+          id,
           # Body param: Set to true to simulate this change. Validation can read live data.
-        # Rate limits and replay handling still apply.
-        sandbox: nil,
+          # Rate limits and replay handling still apply.
+          sandbox: nil,
           # Header param: An organization can select one of its profiles. The caller's own
-        # UUID leaves scope unchanged. A profile key cannot select another account.
-        x_profile_id: nil,
+          # UUID leaves scope unchanged. A profile key cannot select another account.
+          x_profile_id: nil,
           request_options: {}
-        ); end
+        )
+        end
 
         # Generates a new `signing_secret` for the agent and returns it. The previous
         # secret stops signing immediately, so update your agent before the next call
@@ -275,29 +285,30 @@ module Sentdm
             idempotency_key: String,
             x_profile_id: String,
             request_options: Sentdm::RequestOptions::OrHash
-          )
-            .returns(Sentdm::Voice::APIResponseOfVoiceAgentSecret)
+          ).returns(Sentdm::Voice::APIResponseOfVoiceAgentSecret)
         end
         def rotate_secret(
           # Path param: The agent id, such as agent_9f2ab000-0000-4000-8000-000000000001
-        id,
+          id,
           # Body param: Set to true to simulate this change. Validation can read live data.
-        # Rate limits and replay handling still apply.
-        sandbox: nil,
+          # Rate limits and replay handling still apply.
+          sandbox: nil,
           # Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
-        # hyphens or underscores (ASCII recommended; the server also accepts Unicode
-        # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
-        # Eligible stored successes replay for 24 hours; see Idempotency.
-        idempotency_key: nil,
+          # hyphens or underscores (ASCII recommended; the server also accepts Unicode
+          # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
+          # Eligible stored successes replay for 24 hours; see Idempotency.
+          idempotency_key: nil,
           # Header param: An organization can select one of its profiles. The caller's own
-        # UUID leaves scope unchanged. A profile key cannot select another account.
-        x_profile_id: nil,
+          # UUID leaves scope unchanged. A profile key cannot select another account.
+          x_profile_id: nil,
           request_options: {}
-        ); end
+        )
+        end
 
         # @api private
         sig { params(client: Sentdm::Client).returns(T.attached_class) }
-        def self.new(client:); end
+        def self.new(client:)
+        end
       end
     end
   end

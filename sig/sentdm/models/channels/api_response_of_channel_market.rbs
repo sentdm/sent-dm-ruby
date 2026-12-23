@@ -1,7 +1,13 @@
 module Sentdm
   module Models
     module Channels
-      type api_response_of_channel_market = {data: Sentdm::Channels::ChannelMarket?, error: Sentdm::ErrorDetail?, meta: Sentdm::APIMeta, success: bool}
+      type api_response_of_channel_market =
+        {
+          data: Sentdm::Channels::ChannelMarket?,
+          error: Sentdm::ErrorDetail?,
+          meta: Sentdm::APIMeta,
+          success: bool
+        }
 
       class APIResponseOfChannelMarket < Sentdm::Internal::Type::BaseModel
         attr_accessor data: Sentdm::Channels::ChannelMarket?
@@ -16,9 +22,19 @@ module Sentdm
 
         def success=: (bool) -> bool
 
-        def initialize: (?data: Sentdm::Channels::ChannelMarket?, ?error: Sentdm::ErrorDetail?, ?meta: Sentdm::APIMeta, ?success: bool) -> void
+        def initialize: (
+          ?data: Sentdm::Channels::ChannelMarket?,
+          ?error: Sentdm::ErrorDetail?,
+          ?meta: Sentdm::APIMeta,
+          ?success: bool
+        ) -> void
 
-        def to_hash: () -> {data: Sentdm::Channels::ChannelMarket?, error: Sentdm::ErrorDetail?, meta: Sentdm::APIMeta, success: bool}
+        def to_hash: -> {
+          data: Sentdm::Channels::ChannelMarket?,
+          error: Sentdm::ErrorDetail?,
+          meta: Sentdm::APIMeta,
+          success: bool
+        }
       end
     end
   end

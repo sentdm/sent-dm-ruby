@@ -95,7 +95,11 @@ module Sentdm
                 URI.join(url, response_headers["location"])
               rescue ArgumentError
                 message = "Server responded with status #{status} but no valid location header."
-                raise Sentdm::Errors::APIConnectionError.new(url: url, response: response_headers, message: message)
+                raise Sentdm::Errors::APIConnectionError.new(
+                  url: url,
+                  response: response_headers,
+                  message: message
+                )
               end
 
             request = {**request, url: location}
@@ -103,7 +107,11 @@ module Sentdm
             case [url.scheme, location.scheme]
             in ["https", "http"]
               message = "Tried to redirect to a insecure URL"
-              raise Sentdm::Errors::APIConnectionError.new(url: url, response: response_headers, message: message)
+              raise Sentdm::Errors::APIConnectionError.new(
+                url: url,
+                response: response_headers,
+                message: message
+              )
             else
               nil
             end
@@ -189,7 +197,15 @@ module Sentdm
           idempotency_header: nil
         )
           @requester = Sentdm::Internal::Transport::PooledNetRequester.new
-          @headers = Sentdm::Internal::Util.normalized_headers(self.class::PLATFORM_HEADERS, {"accept" => "application/json", "content-type" => "application/json", "user-agent" => user_agent}, headers)
+          @headers = Sentdm::Internal::Util.normalized_headers(
+            self.class::PLATFORM_HEADERS,
+            {
+              "accept" => "application/json",
+              "content-type" => "application/json",
+              "user-agent" => user_agent
+            },
+            headers
+          )
           @base_url_components = Sentdm::Internal::Util.parse_uri(base_url)
           @base_url = Sentdm::Internal::Util.unparse_uri(@base_url_components)
           @idempotency_header = idempotency_header&.to_s&.downcase
@@ -258,7 +274,12 @@ module Sentdm
 
           query = Sentdm::Internal::Util.deep_merge(req[:query].to_h, opts[:extra_query].to_h)
 
-          headers = Sentdm::Internal::Util.normalized_headers(@headers, auth_headers, req[:headers].to_h, opts[:extra_headers].to_h)
+          headers = Sentdm::Internal::Util.normalized_headers(
+            @headers,
+            auth_headers,
+            req[:headers].to_h,
+            opts[:extra_headers].to_h
+          )
 
           if @idempotency_header &&
              !headers.key?(@idempotency_header) &&
@@ -270,7 +291,7 @@ module Sentdm
             headers["x-stainless-retry-count"] = "0"
           end
 
-          timeout = opts.fetch(:timeout, @timeout).to_f.clamp((0..))
+          timeout = opts.fetch(:timeout, @timeout).to_f.clamp(0..)
           unless headers.key?("x-stainless-timeout") || timeout.zero?
             headers["x-stainless-timeout"] = timeout.to_s
           end
@@ -290,7 +311,10 @@ module Sentdm
           # has no body at all, not when an optional body param was omitted.
           headers.delete("content-type") if body.nil? && !req.key?(:body)
 
-          url = Sentdm::Internal::Util.join_parsed_uri(@base_url_components, {**req, path: path, query: query})
+          url = Sentdm::Internal::Util.join_parsed_uri(
+            @base_url_components,
+            {**req, path: path, query: query}
+          )
           headers, encoded = Sentdm::Internal::Util.encode_content(headers, body)
           {
             method: method,
@@ -383,7 +407,7 @@ module Sentdm
               request,
               redirect_count: redirect_count + 1,
               retry_count: retry_count,
-          send_retry_header: send_retry_header
+              send_retry_header: send_retry_header
             )
           in Sentdm::Errors::APIConnectionError if retry_count >= max_retries
             raise status
@@ -412,7 +436,7 @@ module Sentdm
               request,
               redirect_count: redirect_count,
               retry_count: retry_count + 1,
-          send_retry_header: send_retry_header
+              send_retry_header: send_retry_header
             )
           end
         end
@@ -471,14 +495,22 @@ module Sentdm
             request,
             redirect_count: 0,
             retry_count: 0,
-          send_retry_header: send_retry_header
+            send_retry_header: send_retry_header
           )
 
           headers = Sentdm::Internal::Util.normalized_headers(response.each_header.to_h)
           decoded = Sentdm::Internal::Util.decode_content(headers, stream: stream)
           case req
           in {stream: Class => st}
-            st.new(model: model, url: url, status: status, headers: headers, response: response, unwrap: unwrap, stream: decoded)
+            st.new(
+              model: model,
+              url: url,
+              status: status,
+              headers: headers,
+              response: response,
+              unwrap: unwrap,
+              stream: decoded
+            )
           in {page: Class => page}
             page.new(client: self, req: req, headers: headers, page_data: decoded)
           else
@@ -502,7 +534,16 @@ module Sentdm
               method: Symbol,
               path: T.any(String, T::Array[String]),
               query: T.nilable(T::Hash[String, T.nilable(T.any(T::Array[String], String))]),
-              headers: T.nilable(T::Hash[String, T.nilable(T.any(String, Integer, T::Array[T.nilable(T.any(String, Integer))]))]),
+              headers: T.nilable(
+                T::Hash[String,
+                        T.nilable(
+                          T.any(
+                            String,
+                            Integer,
+                            T::Array[T.nilable(T.any(String, Integer))]
+                          )
+                        )]
+              ),
               body: T.nilable(T.anything),
               unwrap: T.nilable(
                 T.any(

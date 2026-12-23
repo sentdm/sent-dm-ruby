@@ -1,15 +1,16 @@
 module Sentdm
   module Models
     module Profiles
-      type campaign_use_case = {
-        id: String,
-        campaign_id: String,
-        created_at: Time,
-        customer_id: String,
-        messaging_use_case_us: Sentdm::Models::Profiles::messaging_use_case_us,
-        sample_messages: ::Array[String],
-        updated_at: Time?
-      }
+      type campaign_use_case =
+        {
+          id: String,
+          campaign_id: String,
+          created_at: Time,
+          customer_id: String,
+          messaging_use_case_us: Sentdm::Models::Profiles::messaging_use_case_us,
+          sample_messages: ::Array[String],
+          updated_at: Time?
+        }
 
       class CampaignUseCase < Sentdm::Internal::Type::BaseModel
         attr_reader id: String?
@@ -30,7 +31,9 @@ module Sentdm
 
         attr_reader messaging_use_case_us: Sentdm::Models::Profiles::messaging_use_case_us?
 
-        def messaging_use_case_us=: (Sentdm::Models::Profiles::messaging_use_case_us) -> Sentdm::Models::Profiles::messaging_use_case_us
+        def messaging_use_case_us=: (
+          Sentdm::Models::Profiles::messaging_use_case_us
+        ) -> Sentdm::Models::Profiles::messaging_use_case_us
 
         attr_reader sample_messages: ::Array[String]?
 
@@ -38,9 +41,17 @@ module Sentdm
 
         attr_accessor updated_at: Time?
 
-        def initialize: (?id: String, ?campaign_id: String, ?created_at: Time, ?customer_id: String, ?messaging_use_case_us: Sentdm::Models::Profiles::messaging_use_case_us, ?sample_messages: ::Array[String], ?updated_at: Time?) -> void
+        def initialize: (
+          ?id: String,
+          ?campaign_id: String,
+          ?created_at: Time,
+          ?customer_id: String,
+          ?messaging_use_case_us: Sentdm::Models::Profiles::messaging_use_case_us,
+          ?sample_messages: ::Array[String],
+          ?updated_at: Time?
+        ) -> void
 
-        def to_hash: () -> {
+        def to_hash: -> {
           id: String,
           campaign_id: String,
           created_at: Time,

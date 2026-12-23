@@ -3,12 +3,17 @@
 module Sentdm
   module Models
     class MessageSendResult < Sentdm::Internal::Type::BaseModel
-      OrHash = T.type_alias { T.any(Sentdm::MessageSendResult, Sentdm::Internal::AnyHash) }
+      OrHash =
+        T.type_alias do
+          T.any(Sentdm::MessageSendResult, Sentdm::Internal::AnyHash)
+        end
 
       sig { returns(T.nilable(T::Array[Sentdm::MessageRecipient])) }
       attr_reader :recipients
 
-      sig { params(recipients: T::Array[Sentdm::MessageRecipient::OrHash]).void }
+      sig do
+        params(recipients: T::Array[Sentdm::MessageRecipient::OrHash]).void
+      end
       attr_writer :recipients
 
       # UTC release time when the message was scheduled. Omitted for immediate sends.
@@ -58,34 +63,34 @@ module Sentdm
           status: String,
           template_id: String,
           template_name: String
-        )
-          .returns(T.attached_class)
+        ).returns(T.attached_class)
       end
       def self.new(
         recipients: nil,
         # UTC release time when the message was scheduled. Omitted for immediate sends.
-      scheduled_at: nil,
+        scheduled_at: nil,
         # QUEUED: the batch is accepted. A request that carried scheduled_at is QUEUED
-      # here too; each message moves to SCHEDULED once it is held, as GET
-      # /v3/messages/{id} and the message.scheduled webhook report.
-      status: nil,
+        # here too; each message moves to SCHEDULED once it is held, as GET
+        # /v3/messages/{id} and the message.scheduled webhook report.
+        status: nil,
         template_id: nil,
         template_name: nil
-      ); end
+      )
+      end
 
       sig do
-        override
-          .returns(
-            {
-              recipients: T::Array[Sentdm::MessageRecipient],
-              scheduled_at: Time,
-              status: String,
-              template_id: String,
-              template_name: String
-            }
-          )
+        override.returns(
+          {
+            recipients: T::Array[Sentdm::MessageRecipient],
+            scheduled_at: Time,
+            status: String,
+            template_id: String,
+            template_name: String
+          }
+        )
       end
-      def to_hash; end
+      def to_hash
+      end
     end
   end
 end

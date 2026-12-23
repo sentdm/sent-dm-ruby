@@ -1,24 +1,25 @@
 module Sentdm
   module Models
-    type link_event_payload = {
-      record_id: String,
-      access_country: String?,
-      access_outcome: String?,
-      browser: String?,
-      bytes_served: Integer?,
-      channel: String?,
-      customer_id: String,
-      device: String?,
-      link_kind: String,
-      message_id: String?,
-      occurred_at: String,
-      reference_key: String?,
-      referrer_host: String?,
-      request_method: String?,
-      sender_profile_id: String?,
-      status_code: Integer?,
-      traffic_class: String?
-    }
+    type link_event_payload =
+      {
+        record_id: String,
+        access_country: String?,
+        access_outcome: String?,
+        browser: String?,
+        bytes_served: Integer?,
+        channel: String?,
+        customer_id: String,
+        device: String?,
+        link_kind: String,
+        message_id: String?,
+        occurred_at: String,
+        reference_key: String?,
+        referrer_host: String?,
+        request_method: String?,
+        sender_profile_id: String?,
+        status_code: Integer?,
+        traffic_class: String?
+      }
 
     class LinkEventPayload < Sentdm::Internal::Type::BaseModel
       attr_accessor record_id: String
@@ -61,9 +62,27 @@ module Sentdm
 
       attr_accessor traffic_class: String?
 
-      def initialize: (record_id: String, ?access_country: String?, ?access_outcome: String?, ?browser: String?, ?bytes_served: Integer?, ?channel: String?, ?customer_id: String, ?device: String?, ?link_kind: String, ?message_id: String?, ?occurred_at: String, ?reference_key: String?, ?referrer_host: String?, ?request_method: String?, ?sender_profile_id: String?, ?status_code: Integer?, ?traffic_class: String?) -> void
+      def initialize: (
+        record_id: String,
+        ?access_country: String?,
+        ?access_outcome: String?,
+        ?browser: String?,
+        ?bytes_served: Integer?,
+        ?channel: String?,
+        ?customer_id: String,
+        ?device: String?,
+        ?link_kind: String,
+        ?message_id: String?,
+        ?occurred_at: String,
+        ?reference_key: String?,
+        ?referrer_host: String?,
+        ?request_method: String?,
+        ?sender_profile_id: String?,
+        ?status_code: Integer?,
+        ?traffic_class: String?
+      ) -> void
 
-      def to_hash: () -> {
+      def to_hash: -> {
         record_id: String,
         access_country: String?,
         access_outcome: String?,

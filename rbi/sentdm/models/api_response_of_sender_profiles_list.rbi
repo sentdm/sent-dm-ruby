@@ -3,7 +3,13 @@
 module Sentdm
   module Models
     class APIResponseOfSenderProfilesList < Sentdm::Internal::Type::BaseModel
-      OrHash = T.type_alias { T.any(Sentdm::APIResponseOfSenderProfilesList, Sentdm::Internal::AnyHash) }
+      OrHash =
+        T.type_alias do
+          T.any(
+            Sentdm::APIResponseOfSenderProfilesList,
+            Sentdm::Internal::AnyHash
+          )
+        end
 
       # A paginated list of sender profiles.
       sig { returns(T.nilable(Sentdm::SenderProfilesList)) }
@@ -40,32 +46,32 @@ module Sentdm
           error: T.nilable(Sentdm::ErrorDetail::OrHash),
           meta: Sentdm::APIMeta::OrHash,
           success: T::Boolean
-        )
-          .returns(T.attached_class)
+        ).returns(T.attached_class)
       end
       def self.new(
         # A paginated list of sender profiles.
-      data: nil,
+        data: nil,
         # Error information
-      error: nil,
+        error: nil,
         # Request and response metadata
-      meta: nil,
+        meta: nil,
         # Indicates whether the request was successful
-      success: nil
-      ); end
+        success: nil
+      )
+      end
 
       sig do
-        override
-          .returns(
-            {
-              data: T.nilable(Sentdm::SenderProfilesList),
-              error: T.nilable(Sentdm::ErrorDetail),
-              meta: Sentdm::APIMeta,
-              success: T::Boolean
-            }
-          )
+        override.returns(
+          {
+            data: T.nilable(Sentdm::SenderProfilesList),
+            error: T.nilable(Sentdm::ErrorDetail),
+            meta: Sentdm::APIMeta,
+            success: T::Boolean
+          }
+        )
       end
-      def to_hash; end
+      def to_hash
+      end
     end
   end
 end

@@ -64,9 +64,7 @@ module Sentdm
         #
         # @return [String]
         def inspect(depth: 0)
-          # rubocop:disable Layout/LineLength
           super()
-          # rubocop:enable Layout/LineLength
         end
 
         # rubocop:enable Lint/UnusedMethodArgument
@@ -187,7 +185,6 @@ module Sentdm
           #
           # @return [Object]
           def coerce(target, value, state: Sentdm::Internal::Type::Converter.new_coerce_state)
-            # rubocop:disable Lint/SuppressedException
             # rubocop:disable Metrics/BlockNesting
             exactness = state.fetch(:exactness)
 
@@ -269,7 +266,6 @@ module Sentdm
             exactness[:no] += 1
             value
             # rubocop:enable Metrics/BlockNesting
-            # rubocop:enable Lint/SuppressedException
           end
 
           # @api private

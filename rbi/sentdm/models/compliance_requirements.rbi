@@ -3,7 +3,10 @@
 module Sentdm
   module Models
     class ComplianceRequirements < Sentdm::Internal::Type::BaseModel
-      OrHash = T.type_alias { T.any(Sentdm::ComplianceRequirements, Sentdm::Internal::AnyHash) }
+      OrHash =
+        T.type_alias do
+          T.any(Sentdm::ComplianceRequirements, Sentdm::Internal::AnyHash)
+        end
 
       # Channel the requirements apply to — sms, whatsapp or rcs.
       #
@@ -38,7 +41,11 @@ module Sentdm
       sig { returns(T.nilable(T::Array[Sentdm::ComplianceRequirement])) }
       attr_reader :requirements
 
-      sig { params(requirements: T::Array[Sentdm::ComplianceRequirement::OrHash]).void }
+      sig do
+        params(
+          requirements: T::Array[Sentdm::ComplianceRequirement::OrHash]
+        ).void
+      end
       attr_writer :requirements
 
       # Pattern the sender's own value must match, where the market dictates one —
@@ -79,58 +86,58 @@ module Sentdm
           sender_id_pattern: T.nilable(String),
           setup: T::Array[Sentdm::ComplianceSetupStep::OrHash],
           type: String
-        )
-          .returns(T.attached_class)
+        ).returns(T.attached_class)
       end
       def self.new(
         # Channel the requirements apply to — sms, whatsapp or rcs.
-      #
-      # Echoed so the document says which channel it describes. It always described one:
-      # setup's last step is a specific channel path, and every type is an SMS sender
-      # type — but a caller reading the payload had to infer that from the path to know
-      # it.
-      channel: nil,
+        #
+        # Echoed so the document says which channel it describes. It always described one:
+        # setup's last step is a specific channel path, and every type is an SMS sender
+        # type — but a caller reading the payload had to infer that from the path to know
+        # it.
+        channel: nil,
         # ISO 3166-1 alpha-2 country the requirements apply to.
-      country: nil,
+        country: nil,
         # True when the requirements list is nonempty, even if every entry is optional.
-      # Supply answers in a compliance object keyed by requirement name.
-      required: nil,
+        # Supply answers in a compliance object keyed by requirement name.
+        required: nil,
         # Values to supply in compliance. Empty when the market demands nothing. Values
-      # Sent supplies on your behalf are never listed, and neither are ones it derives
-      # from what you send.
-      requirements: nil,
+        # Sent supplies on your behalf are never listed, and neither are ones it derives
+        # from what you send.
+        requirements: nil,
         # Pattern the sender's own value must match, where the market dictates one —
-      # alphanumeric sender ids and short codes. Null when the value is
-      # carrier-assigned.
-      sender_id_pattern: nil,
+        # alphanumeric sender ids and short codes. Null when the value is
+        # carrier-assigned.
+        sender_id_pattern: nil,
         # One channel step. Fill in the required values and POST to /v3/channels/sms.
-      # Include brand identity under compliance.brand in the same request when needed.
-      setup: nil,
+        # Include brand identity under compliance.brand in the same request when needed.
+        setup: nil,
         # Sender type the requirements apply to.
-      #
-      # Non-nullable while sms is the only channel answered here, because it is the only
-      # channel whose senders have a type — the day another one is answered, this
-      # becomes nullable along with it. Not nullable in advance: nothing can emit null
-      # today, and publishing a shape the API never sends is the same mistake as
-      # publishing a field it does not have.
-      type: nil
-      ); end
+        #
+        # Non-nullable while sms is the only channel answered here, because it is the only
+        # channel whose senders have a type — the day another one is answered, this
+        # becomes nullable along with it. Not nullable in advance: nothing can emit null
+        # today, and publishing a shape the API never sends is the same mistake as
+        # publishing a field it does not have.
+        type: nil
+      )
+      end
 
       sig do
-        override
-          .returns(
-            {
-              channel: String,
-              country: String,
-              required: T::Boolean,
-              requirements: T::Array[Sentdm::ComplianceRequirement],
-              sender_id_pattern: T.nilable(String),
-              setup: T::Array[Sentdm::ComplianceSetupStep],
-              type: String
-            }
-          )
+        override.returns(
+          {
+            channel: String,
+            country: String,
+            required: T::Boolean,
+            requirements: T::Array[Sentdm::ComplianceRequirement],
+            sender_id_pattern: T.nilable(String),
+            setup: T::Array[Sentdm::ComplianceSetupStep],
+            type: String
+          }
+        )
       end
-      def to_hash; end
+      def to_hash
+      end
     end
   end
 end

@@ -3,7 +3,8 @@
 module Sentdm
   module Models
     class ErrorDetail < Sentdm::Internal::Type::BaseModel
-      OrHash = T.type_alias { T.any(Sentdm::ErrorDetail, Sentdm::Internal::AnyHash) }
+      OrHash =
+        T.type_alias { T.any(Sentdm::ErrorDetail, Sentdm::Internal::AnyHash) }
 
       # Machine-readable error code (e.g., "RESOURCE_001")
       sig { returns(T.nilable(String)) }
@@ -34,27 +35,32 @@ module Sentdm
           details: T.nilable(T::Hash[Symbol, T::Array[String]]),
           doc_url: T.nilable(String),
           message: String
-        )
-          .returns(T.attached_class)
+        ).returns(T.attached_class)
       end
       def self.new(
         # Machine-readable error code (e.g., "RESOURCE_001")
-      code: nil,
+        code: nil,
         # Additional validation error details (field-level errors)
-      details: nil,
+        details: nil,
         # URL to documentation about this error
-      doc_url: nil,
+        doc_url: nil,
         # Human-readable error message
-      message: nil
-      ); end
+        message: nil
+      )
+      end
 
       sig do
-        override
-          .returns(
-            {code: String, details: T.nilable(T::Hash[Symbol, T::Array[String]]), doc_url: T.nilable(String), message: String}
-          )
+        override.returns(
+          {
+            code: String,
+            details: T.nilable(T::Hash[Symbol, T::Array[String]]),
+            doc_url: T.nilable(String),
+            message: String
+          }
+        )
       end
-      def to_hash; end
+      def to_hash
+      end
     end
   end
 end

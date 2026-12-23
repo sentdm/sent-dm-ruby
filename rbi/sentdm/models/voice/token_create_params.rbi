@@ -7,7 +7,10 @@ module Sentdm
         extend Sentdm::Internal::Type::RequestParameters::Converter
         include Sentdm::Internal::Type::RequestParameters
 
-        OrHash = T.type_alias { T.any(Sentdm::Voice::TokenCreateParams, Sentdm::Internal::AnyHash) }
+        OrHash =
+          T.type_alias do
+            T.any(Sentdm::Voice::TokenCreateParams, Sentdm::Internal::AnyHash)
+          end
 
         # Your identifier for the app user, such as an agent or account id. Letters,
         # digits, hyphens and underscores only, up to 200 characters.
@@ -56,42 +59,42 @@ module Sentdm
             idempotency_key: String,
             x_profile_id: String,
             request_options: Sentdm::RequestOptions::OrHash
-          )
-            .returns(T.attached_class)
+          ).returns(T.attached_class)
         end
         def self.new(
           # Your identifier for the app user, such as an agent or account id. Letters,
-        # digits, hyphens and underscores only, up to 200 characters.
-        identity: nil,
+          # digits, hyphens and underscores only, up to 200 characters.
+          identity: nil,
           # One of your voice-enabled phone numbers in E.164 format. Calls placed by this
-        # identity are routed through that number. Omit to use your default app-call
-        # number.
-        number: nil,
+          # identity are routed through that number. Omit to use your default app-call
+          # number.
+          number: nil,
           # Set to true to simulate this change. Validation can read live data. Rate limits
-        # and replay handling still apply.
-        sandbox: nil,
+          # and replay handling still apply.
+          sandbox: nil,
           # Token lifetime in seconds. Defaults to 600 and cannot exceed 3600.
-        ttl: nil,
+          ttl: nil,
           idempotency_key: nil,
           x_profile_id: nil,
           request_options: {}
-        ); end
+        )
+        end
 
         sig do
-          override
-            .returns(
-              {
-                identity: String,
-                number: T.nilable(String),
-                sandbox: T::Boolean,
-                ttl: T.nilable(Integer),
-                idempotency_key: String,
-                x_profile_id: String,
-                request_options: Sentdm::RequestOptions
-              }
-            )
+          override.returns(
+            {
+              identity: String,
+              number: T.nilable(String),
+              sandbox: T::Boolean,
+              ttl: T.nilable(Integer),
+              idempotency_key: String,
+              x_profile_id: String,
+              request_options: Sentdm::RequestOptions
+            }
+          )
         end
-        def to_hash; end
+        def to_hash
+        end
       end
     end
   end

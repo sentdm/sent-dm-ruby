@@ -1,7 +1,13 @@
 module Sentdm
   module Models
     module Voice
-      type api_response_of_voice_agents_list = {data: Sentdm::Voice::VoiceAgentsList?, error: Sentdm::ErrorDetail?, meta: Sentdm::APIMeta, success: bool}
+      type api_response_of_voice_agents_list =
+        {
+          data: Sentdm::Voice::VoiceAgentsList?,
+          error: Sentdm::ErrorDetail?,
+          meta: Sentdm::APIMeta,
+          success: bool
+        }
 
       class APIResponseOfVoiceAgentsList < Sentdm::Internal::Type::BaseModel
         attr_accessor data: Sentdm::Voice::VoiceAgentsList?
@@ -16,9 +22,19 @@ module Sentdm
 
         def success=: (bool) -> bool
 
-        def initialize: (?data: Sentdm::Voice::VoiceAgentsList?, ?error: Sentdm::ErrorDetail?, ?meta: Sentdm::APIMeta, ?success: bool) -> void
+        def initialize: (
+          ?data: Sentdm::Voice::VoiceAgentsList?,
+          ?error: Sentdm::ErrorDetail?,
+          ?meta: Sentdm::APIMeta,
+          ?success: bool
+        ) -> void
 
-        def to_hash: () -> {data: Sentdm::Voice::VoiceAgentsList?, error: Sentdm::ErrorDetail?, meta: Sentdm::APIMeta, success: bool}
+        def to_hash: -> {
+          data: Sentdm::Voice::VoiceAgentsList?,
+          error: Sentdm::ErrorDetail?,
+          meta: Sentdm::APIMeta,
+          success: bool
+        }
       end
     end
   end

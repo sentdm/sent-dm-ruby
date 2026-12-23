@@ -2,7 +2,15 @@ module Sentdm
   module Resources
     class Voice
       class Tokens
-        def create: (?identity: String, ?number: String?, ?sandbox: bool, ?ttl: Integer?, ?idempotency_key: String, ?x_profile_id: String, ?request_options: Sentdm::request_opts) -> Sentdm::Voice::APIResponseOfVoiceToken
+        def create: (
+          ?identity: String,
+          ?number: String?,
+          ?sandbox: bool,
+          ?ttl: Integer?,
+          ?idempotency_key: String,
+          ?x_profile_id: String,
+          ?request_options: Sentdm::request_opts
+        ) -> Sentdm::Voice::APIResponseOfVoiceToken
 
         def initialize: (client: Sentdm::Client) -> void
       end

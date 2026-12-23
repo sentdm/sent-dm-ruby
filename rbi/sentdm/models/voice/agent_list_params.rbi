@@ -7,7 +7,10 @@ module Sentdm
         extend Sentdm::Internal::Type::RequestParameters::Converter
         include Sentdm::Internal::Type::RequestParameters
 
-        OrHash = T.type_alias { T.any(Sentdm::Voice::AgentListParams, Sentdm::Internal::AnyHash) }
+        OrHash =
+          T.type_alias do
+            T.any(Sentdm::Voice::AgentListParams, Sentdm::Internal::AnyHash)
+          end
 
         # Page number, from 1
         sig { returns(T.nilable(Integer)) }
@@ -34,24 +37,29 @@ module Sentdm
             page_size: Integer,
             x_profile_id: String,
             request_options: Sentdm::RequestOptions::OrHash
-          )
-            .returns(T.attached_class)
+          ).returns(T.attached_class)
         end
         def self.new(
           # Page number, from 1
-        page: nil,
+          page: nil,
           page_size: nil,
           x_profile_id: nil,
           request_options: {}
-        ); end
+        )
+        end
 
         sig do
-          override
-            .returns(
-              {page: Integer, page_size: Integer, x_profile_id: String, request_options: Sentdm::RequestOptions}
-            )
+          override.returns(
+            {
+              page: Integer,
+              page_size: Integer,
+              x_profile_id: String,
+              request_options: Sentdm::RequestOptions
+            }
+          )
         end
-        def to_hash; end
+        def to_hash
+        end
       end
     end
   end

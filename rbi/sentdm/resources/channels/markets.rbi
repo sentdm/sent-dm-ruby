@@ -83,22 +83,22 @@ module Sentdm
             country: String,
             x_profile_id: String,
             request_options: Sentdm::RequestOptions::OrHash
-          )
-            .returns(Sentdm::Channels::APIResponseOfChannelMarket)
+          ).returns(Sentdm::Channels::APIResponseOfChannelMarket)
         end
         def retrieve(
           # Path param: Sender type: local, mobile, 10dlc (or ten_dlc), toll_free,
-        # short_code, alphanumeric. Matched ignoring case.
-        type,
+          # short_code, alphanumeric. Matched ignoring case.
+          type,
           # Path param: The channel: `sms`. Other channels are `501` until they have markets
-        channel:,
+          channel:,
           # Path param: ISO 3166-1 alpha-2 country code, e.g. us
-        country:,
+          country:,
           # Header param: An organization can select one of its profiles. The caller's own
-        # UUID leaves scope unchanged. A profile key cannot select another account.
-        x_profile_id: nil,
+          # UUID leaves scope unchanged. A profile key cannot select another account.
+          x_profile_id: nil,
           request_options: {}
-        ); end
+        )
+        end
 
         # Supplies the market's identity or its answers, and its documents, and answers
         # with the market as stored — the same shape `GET` on this path returns.
@@ -186,33 +186,33 @@ module Sentdm
             idempotency_key: String,
             x_profile_id: String,
             request_options: Sentdm::RequestOptions::OrHash
-          )
-            .returns(Sentdm::Channels::APIResponseOfChannelMarket)
+          ).returns(Sentdm::Channels::APIResponseOfChannelMarket)
         end
         def update(
           # Path param: Sender type, e.g. 10dlc (or ten_dlc), local or alphanumeric. Only
-        # 10dlc in us declares a brand; every market takes its answers.
-        type,
+          # 10dlc in us declares a brand; every market takes its answers.
+          type,
           # Path param: The channel: `sms`. Other channels are `501` until they have markets
-        channel:,
+          channel:,
           # Path param: ISO 3166-1 alpha-2 country code, e.g. us
-        country:,
+          country:,
           # Body param: The compliance values a market registers with. `brand` and
-        # `campaign` apply to US `TEN_DLC`; other markets use keys from their own
-        # requirements for answers. Upload files separately.
-        compliance: nil,
+          # `campaign` apply to US `TEN_DLC`; other markets use keys from their own
+          # requirements for answers. Upload files separately.
+          compliance: nil,
           # Body param
-        sandbox: nil,
+          sandbox: nil,
           # Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
-        # hyphens or underscores (ASCII recommended; the server also accepts Unicode
-        # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
-        # Eligible stored successes replay for 24 hours; see Idempotency.
-        idempotency_key: nil,
+          # hyphens or underscores (ASCII recommended; the server also accepts Unicode
+          # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
+          # Eligible stored successes replay for 24 hours; see Idempotency.
+          idempotency_key: nil,
           # Header param: An organization can select one of its profiles. The caller's own
-        # UUID leaves scope unchanged. A profile key cannot select another account.
-        x_profile_id: nil,
+          # UUID leaves scope unchanged. A profile key cannot select another account.
+          x_profile_id: nil,
           request_options: {}
-        ); end
+        )
+        end
 
         # Every market you send SMS in, each with its sender, where that sender stands,
         # and what its compliance holds.
@@ -224,17 +224,21 @@ module Sentdm
         # Send `x-profile-id` with an organization key to list one of your profiles'
         # markets.
         sig do
-          params(channel: String, x_profile_id: String, request_options: Sentdm::RequestOptions::OrHash)
-            .returns(Sentdm::Channels::APIResponseOfListOfChannelMarket)
+          params(
+            channel: String,
+            x_profile_id: String,
+            request_options: Sentdm::RequestOptions::OrHash
+          ).returns(Sentdm::Channels::APIResponseOfListOfChannelMarket)
         end
         def list(
           # The channel: `sms`. Other channels are `501` until they have markets
-        channel,
+          channel,
           # An organization can select one of its profiles. The caller's own UUID leaves
-        # scope unchanged. A profile key cannot select another account.
-        x_profile_id: nil,
+          # scope unchanged. A profile key cannot select another account.
+          x_profile_id: nil,
           request_options: {}
-        ); end
+        )
+        end
 
         # Adds numbers to a market you hold. They are **added** to what it already asks
         # for, never replacing it — with one exception: a US `TEN_DLC` campaign opened
@@ -276,42 +280,42 @@ module Sentdm
             sandbox: T::Boolean,
             x_profile_id: String,
             request_options: Sentdm::RequestOptions::OrHash
-          )
-            .returns(Sentdm::Channels::APIResponseOfChannelMarket)
+          ).returns(Sentdm::Channels::APIResponseOfChannelMarket)
         end
         def add_numbers(
           # Path param: Sender type: `ten_dlc` (or `10dlc`) or `local`
-        type,
+          type,
           # Path param: The channel: `sms`. Other channels are `501` until their numbers are
-        # available
-        channel:,
+          # available
+          channel:,
           # Path param: ISO 3166-1 alpha-2 country code, e.g. `US`
-        country:,
+          country:,
           # Body param: The numbers, one entry per area code, e.g. [{"area_code": "415",
-        # "quantity": 2}, {"quantity": 1}]. quantity defaults to 1, and an entry without
-        # area_code means any area code. Required.
-        #
-        # POST adds them to what the market or campaign already asks for; PATCH replaces
-        # that list with them, and has to cover every number already held, since none is
-        # ever released. The sum of all quantities must not exceed 49.
-        numbers:,
+          # "quantity": 2}, {"quantity": 1}]. quantity defaults to 1, and an entry without
+          # area_code means any area code. Required.
+          #
+          # POST adds them to what the market or campaign already asks for; PATCH replaces
+          # that list with them, and has to cover every number already held, since none is
+          # ever released. The sum of all quantities must not exceed 49.
+          numbers:,
           # Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
-        # hyphens or underscores (ASCII recommended; the server also accepts Unicode
-        # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
-        # Eligible stored successes replay for 24 hours; see Idempotency.
-        idempotency_key:,
+          # hyphens or underscores (ASCII recommended; the server also accepts Unicode
+          # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
+          # Eligible stored successes replay for 24 hours; see Idempotency.
+          idempotency_key:,
           # Body param: The campaign to add the numbers to, as campaigns[].id reports it.
-        # Required on SMS US TEN_DLC, where every number belongs to a campaign; refused on
-        # a market without campaigns.
-        campaign_id: nil,
+          # Required on SMS US TEN_DLC, where every number belongs to a campaign; refused on
+          # a market without campaigns.
+          campaign_id: nil,
           # Body param: Set to true to simulate this change. Validation can read live data.
-        # Rate limits and replay handling still apply.
-        sandbox: nil,
+          # Rate limits and replay handling still apply.
+          sandbox: nil,
           # Header param: An organization can select one of its profiles. The caller's own
-        # UUID leaves scope unchanged. A profile key cannot select another account.
-        x_profile_id: nil,
+          # UUID leaves scope unchanged. A profile key cannot select another account.
+          x_profile_id: nil,
           request_options: {}
-        ); end
+        )
+        end
 
         # Every number you hold in one market (country and sender type): `ACTIVE` once it
         # can send, `PROVISIONING` while it is still to be assigned (it then has no
@@ -328,26 +332,26 @@ module Sentdm
             campaign_id: T.nilable(String),
             x_profile_id: String,
             request_options: Sentdm::RequestOptions::OrHash
-          )
-            .returns(Sentdm::Channels::APIResponseOfMarketNumbers)
+          ).returns(Sentdm::Channels::APIResponseOfMarketNumbers)
         end
         def list_numbers(
           # Path param: Sender type: `ten_dlc` (or `10dlc`), `local`, `mobile`, `toll_free`,
-        # `short_code`, `alphanumeric`
-        type,
+          # `short_code`, `alphanumeric`
+          type,
           # Path param: The channel: `sms`. Other channels are `501` until their numbers are
-        # available
-        channel:,
+          # available
+          channel:,
           # Path param: ISO 3166-1 country code, e.g. `US`
-        country:,
+          country:,
           # Query param: Only the numbers of this campaign (US TEN_DLC); all of the market's
-        # when absent.
-        campaign_id: nil,
+          # when absent.
+          campaign_id: nil,
           # Header param: An organization can select one of its profiles. The caller's own
-        # UUID leaves scope unchanged. A profile key cannot select another account.
-        x_profile_id: nil,
+          # UUID leaves scope unchanged. A profile key cannot select another account.
+          x_profile_id: nil,
           request_options: {}
-        ); end
+        )
+        end
 
         # Replaces the numbers a market you hold asks for — their area codes and counts —
         # with the list you send. To add to them instead, use `POST` on this path.
@@ -387,46 +391,47 @@ module Sentdm
             idempotency_key: String,
             x_profile_id: String,
             request_options: Sentdm::RequestOptions::OrHash
-          )
-            .returns(Sentdm::Channels::APIResponseOfChannelMarket)
+          ).returns(Sentdm::Channels::APIResponseOfChannelMarket)
         end
         def replace_numbers(
           # Path param: Sender type: `ten_dlc` (or `10dlc`) or `local`
-        type,
+          type,
           # Path param: The channel: `sms`. Other channels are `501` until their numbers are
-        # available
-        channel:,
+          # available
+          channel:,
           # Path param: ISO 3166-1 alpha-2 country code, e.g. `US`
-        country:,
+          country:,
           # Body param: The numbers, one entry per area code, e.g. [{"area_code": "415",
-        # "quantity": 2}, {"quantity": 1}]. quantity defaults to 1, and an entry without
-        # area_code means any area code. Required.
-        #
-        # POST adds them to what the market or campaign already asks for; PATCH replaces
-        # that list with them, and has to cover every number already held, since none is
-        # ever released. The sum of all quantities must not exceed 49.
-        numbers:,
+          # "quantity": 2}, {"quantity": 1}]. quantity defaults to 1, and an entry without
+          # area_code means any area code. Required.
+          #
+          # POST adds them to what the market or campaign already asks for; PATCH replaces
+          # that list with them, and has to cover every number already held, since none is
+          # ever released. The sum of all quantities must not exceed 49.
+          numbers:,
           # Body param: The campaign to add the numbers to, as campaigns[].id reports it.
-        # Required on SMS US TEN_DLC, where every number belongs to a campaign; refused on
-        # a market without campaigns.
-        campaign_id: nil,
+          # Required on SMS US TEN_DLC, where every number belongs to a campaign; refused on
+          # a market without campaigns.
+          campaign_id: nil,
           # Body param: Set to true to simulate this change. Validation can read live data.
-        # Rate limits and replay handling still apply.
-        sandbox: nil,
+          # Rate limits and replay handling still apply.
+          sandbox: nil,
           # Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
-        # hyphens or underscores (ASCII recommended; the server also accepts Unicode
-        # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
-        # Eligible stored successes replay for 24 hours; see Idempotency.
-        idempotency_key: nil,
+          # hyphens or underscores (ASCII recommended; the server also accepts Unicode
+          # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
+          # Eligible stored successes replay for 24 hours; see Idempotency.
+          idempotency_key: nil,
           # Header param: An organization can select one of its profiles. The caller's own
-        # UUID leaves scope unchanged. A profile key cannot select another account.
-        x_profile_id: nil,
+          # UUID leaves scope unchanged. A profile key cannot select another account.
+          x_profile_id: nil,
           request_options: {}
-        ); end
+        )
+        end
 
         # @api private
         sig { params(client: Sentdm::Client).returns(T.attached_class) }
-        def self.new(client:); end
+        def self.new(client:)
+        end
       end
     end
   end

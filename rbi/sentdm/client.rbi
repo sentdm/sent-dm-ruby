@@ -197,7 +197,8 @@ module Sentdm
 
     # @api private
     sig { override.returns(T::Hash[String, String]) }
-    private def auth_headers; end
+    private def auth_headers
+    end
 
     # Creates and returns a new client for interacting with the API.
     sig do
@@ -208,22 +209,22 @@ module Sentdm
         timeout: Float,
         initial_retry_delay: Float,
         max_retry_delay: Float
-      )
-        .returns(T.attached_class)
+      ).returns(T.attached_class)
     end
     def self.new(
       # Customer API key for authentication. Use `sk_live_*` keys for production and
-    # `sk_test_*` keys for sandbox/testing. Pass via the `x-api-key` header. Defaults
-    # to `ENV["SENT_DM_API_KEY"]`
-    api_key: ENV["SENT_DM_API_KEY"],
+      # `sk_test_*` keys for sandbox/testing. Pass via the `x-api-key` header. Defaults
+      # to `ENV["SENT_DM_API_KEY"]`
+      api_key: ENV["SENT_DM_API_KEY"],
       # Override the default base URL for the API, e.g.,
-    # `"https://api.example.com/v2/"`. Defaults to `ENV["SENT_BASE_URL"]`
-    base_url: ENV["SENT_BASE_URL"],
+      # `"https://api.example.com/v2/"`. Defaults to `ENV["SENT_BASE_URL"]`
+      base_url: ENV["SENT_BASE_URL"],
       # Max number of retries to attempt after a failed retryable request.
-    max_retries: Sentdm::Client::DEFAULT_MAX_RETRIES,
+      max_retries: Sentdm::Client::DEFAULT_MAX_RETRIES,
       timeout: Sentdm::Client::DEFAULT_TIMEOUT_IN_SECONDS,
       initial_retry_delay: Sentdm::Client::DEFAULT_INITIAL_RETRY_DELAY,
       max_retry_delay: Sentdm::Client::DEFAULT_MAX_RETRY_DELAY
-    ); end
+    )
+    end
   end
 end

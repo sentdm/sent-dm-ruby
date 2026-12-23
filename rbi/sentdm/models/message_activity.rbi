@@ -3,7 +3,10 @@
 module Sentdm
   module Models
     class MessageActivity < Sentdm::Internal::Type::BaseModel
-      OrHash = T.type_alias { T.any(Sentdm::MessageActivity, Sentdm::Internal::AnyHash) }
+      OrHash =
+        T.type_alias do
+          T.any(Sentdm::MessageActivity, Sentdm::Internal::AnyHash)
+        end
 
       # Total active contact markup for the message, repeated on each activity to four
       # decimal places.
@@ -76,59 +79,59 @@ module Sentdm
           scheduled_at: T.nilable(Time),
           status: String,
           timestamp: Time
-        )
-          .returns(T.attached_class)
+        ).returns(T.attached_class)
       end
       def self.new(
         # Total active contact markup for the message, repeated on each activity to four
-      # decimal places.
-      active_contact_price: nil,
+        # decimal places.
+        active_contact_price: nil,
         # Human-readable description of the activity
-      description: nil,
+        description: nil,
         # Sender phone number for this activity (the customer's sending number for
-      # outbound, the external sender for inbound). Null when not reported by the
-      # provider.
-      from: nil,
+        # outbound, the external sender for inbound). Null when not reported by the
+        # provider.
+        from: nil,
         # Total channel cost for the message, repeated on each activity to four decimal
-      # places.
-      price: nil,
+        # places.
+        price: nil,
         # A human-readable sentence for reason_code, for example "The recipient is not
-      # registered on this channel" Omitted whenever reason_code is.
-      reason: nil,
+        # registered on this channel" Omitted whenever reason_code is.
+        reason: nil,
         # Why the message reached this status, as a stable platform code such as
-      # DELIVERY_007 or BUSINESS_003. Present on FAILED, FILTERED and BLOCKED
-      # activities; omitted on every status that needs no explanation. Switch on this
-      # rather than on reason: the code is stable, the wording may be improved. Same
-      # wire name and vocabulary as on the message and the webhook.
-      reason_code: nil,
+        # DELIVERY_007 or BUSINESS_003. Present on FAILED, FILTERED and BLOCKED
+        # activities; omitted on every status that needs no explanation. Switch on this
+        # rather than on reason: the code is stable, the wording may be improved. Same
+        # wire name and vocabulary as on the message and the webhook.
+        reason_code: nil,
         # Due time in UTC on SCHEDULED or the time called off on CANCELLED. If quiet hours
-      # move the hold, the timeline returns only the later SCHEDULED entry.
-      scheduled_at: nil,
+        # move the hold, the timeline returns only the later SCHEDULED entry.
+        scheduled_at: nil,
         # Activity status. Outbound: QUEUED, PROCESSED, ROUTED, SCHEDULED, SENT,
-      # DELIVERED, READ, FAILED, CANCELLED, FILTERED, BLOCKED. Inbound (from contact):
-      # RECEIVED (terminal).
-      status: nil,
+        # DELIVERED, READ, FAILED, CANCELLED, FILTERED, BLOCKED. Inbound (from contact):
+        # RECEIVED (terminal).
+        status: nil,
         # When this activity occurred
-      timestamp: nil
-      ); end
+        timestamp: nil
+      )
+      end
 
       sig do
-        override
-          .returns(
-            {
-              active_contact_price: T.nilable(String),
-              description: String,
-              from: T.nilable(String),
-              price: T.nilable(String),
-              reason: T.nilable(String),
-              reason_code: T.nilable(String),
-              scheduled_at: T.nilable(Time),
-              status: String,
-              timestamp: Time
-            }
-          )
+        override.returns(
+          {
+            active_contact_price: T.nilable(String),
+            description: String,
+            from: T.nilable(String),
+            price: T.nilable(String),
+            reason: T.nilable(String),
+            reason_code: T.nilable(String),
+            scheduled_at: T.nilable(Time),
+            status: String,
+            timestamp: Time
+          }
+        )
       end
-      def to_hash; end
+      def to_hash
+      end
     end
   end
 end

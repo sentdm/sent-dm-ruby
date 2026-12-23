@@ -40,7 +40,7 @@ class SentdmTest < Minitest::Test
     sent = Sentdm::Client.new(base_url: "http://localhost", api_key: "My API Key")
 
     assert_raises(Sentdm::Errors::InternalServerError) do
-      sent.messages.send_ 
+      sent.messages.send_
     end
 
     assert_requested(:any, /./, times: 3)
@@ -52,7 +52,7 @@ class SentdmTest < Minitest::Test
     sent = Sentdm::Client.new(base_url: "http://localhost", api_key: "My API Key", max_retries: 3)
 
     assert_raises(Sentdm::Errors::InternalServerError) do
-      sent.messages.send_ 
+      sent.messages.send_
     end
 
     assert_requested(:any, /./, times: 4)
@@ -92,7 +92,7 @@ class SentdmTest < Minitest::Test
     sent = Sentdm::Client.new(base_url: "http://localhost", api_key: "My API Key", max_retries: 1)
 
     assert_raises(Sentdm::Errors::InternalServerError) do
-      sent.messages.send_ 
+      sent.messages.send_
     end
 
     assert_requested(:any, /./, times: 2)
@@ -112,7 +112,7 @@ class SentdmTest < Minitest::Test
 
     Thread.current.thread_variable_set(:time_now, time_now)
     assert_raises(Sentdm::Errors::InternalServerError) do
-      sent.messages.send_ 
+      sent.messages.send_
     end
     Thread.current.thread_variable_set(:time_now, nil)
 
@@ -130,7 +130,7 @@ class SentdmTest < Minitest::Test
     sent = Sentdm::Client.new(base_url: "http://localhost", api_key: "My API Key", max_retries: 1)
 
     assert_raises(Sentdm::Errors::InternalServerError) do
-      sent.messages.send_ 
+      sent.messages.send_
     end
 
     assert_requested(:any, /./, times: 2)
@@ -143,7 +143,7 @@ class SentdmTest < Minitest::Test
     sent = Sentdm::Client.new(base_url: "http://localhost", api_key: "My API Key")
 
     assert_raises(Sentdm::Errors::InternalServerError) do
-      sent.messages.send_ 
+      sent.messages.send_
     end
 
     3.times do
@@ -289,7 +289,7 @@ class SentdmTest < Minitest::Test
 
     assert_requested(:any, /./) do |req|
       headers = req.headers.transform_keys(&:downcase)
-      expected = req.body.nil? ? ["accept"] : ["accept", "content-type"]
+      expected = req.body.nil? ? ["accept"] : %w[accept content-type]
       headers.fetch_values(*expected).each { refute_empty(_1) }
     end
   end

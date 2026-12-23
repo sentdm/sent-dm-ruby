@@ -2,7 +2,9 @@ module Sentdm
   module Models
     module Voice
       module Calls
-        type participant_list_params = ({id: String, x_profile_id: String} & Sentdm::Internal::Type::request_parameters)
+        type participant_list_params =
+          { id: String, x_profile_id: String }
+          & Sentdm::Internal::Type::request_parameters
 
         class ParticipantListParams < Sentdm::Internal::Type::BaseModel
           extend Sentdm::Internal::Type::RequestParameters::Converter
@@ -14,9 +16,17 @@ module Sentdm
 
           def x_profile_id=: (String) -> String
 
-          def initialize: (id: String, ?x_profile_id: String, ?request_options: Sentdm::request_opts) -> void
+          def initialize: (
+            id: String,
+            ?x_profile_id: String,
+            ?request_options: Sentdm::request_opts
+          ) -> void
 
-          def to_hash: () -> {id: String, x_profile_id: String, request_options: Sentdm::RequestOptions}
+          def to_hash: -> {
+            id: String,
+            x_profile_id: String,
+            request_options: Sentdm::RequestOptions
+          }
         end
       end
     end

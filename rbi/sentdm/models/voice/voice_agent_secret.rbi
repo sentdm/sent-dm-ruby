@@ -6,7 +6,10 @@ module Sentdm
 
     module Voice
       class VoiceAgentSecret < Sentdm::Internal::Type::BaseModel
-        OrHash = T.type_alias { T.any(Sentdm::Voice::VoiceAgentSecret, Sentdm::Internal::AnyHash) }
+        OrHash =
+          T.type_alias do
+            T.any(Sentdm::Voice::VoiceAgentSecret, Sentdm::Internal::AnyHash)
+          end
 
         # The new whsec\_ secret. The previous one stopped signing the moment this was
         # returned. Shown once.
@@ -20,12 +23,14 @@ module Sentdm
         sig { params(signing_secret: String).returns(T.attached_class) }
         def self.new(
           # The new whsec\_ secret. The previous one stopped signing the moment this was
-        # returned. Shown once.
-        signing_secret: nil
-        ); end
+          # returned. Shown once.
+          signing_secret: nil
+        )
+        end
 
-        sig { override.returns({signing_secret: String}) }
-        def to_hash; end
+        sig { override.returns({ signing_secret: String }) }
+        def to_hash
+        end
       end
     end
   end

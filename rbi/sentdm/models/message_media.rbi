@@ -3,7 +3,8 @@
 module Sentdm
   module Models
     class MessageMedia < Sentdm::Internal::Type::BaseModel
-      OrHash = T.type_alias { T.any(Sentdm::MessageMedia, Sentdm::Internal::AnyHash) }
+      OrHash =
+        T.type_alias { T.any(Sentdm::MessageMedia, Sentdm::Internal::AnyHash) }
 
       # One of MmsMediaTypes when the content type is known. Advisory — a reader should
       # trust the fetched object's own Content-Type.
@@ -60,45 +61,45 @@ module Sentdm
           source_hash_sha256: T.nilable(String),
           thumbnail_url: T.nilable(String),
           url: T.nilable(String)
-        )
-          .returns(T.attached_class)
+        ).returns(T.attached_class)
       end
       def self.new(
         # One of MmsMediaTypes when the content type is known. Advisory — a reader should
-      # trust the fetched object's own Content-Type.
-      media_type: nil,
+        # trust the fetched object's own Content-Type.
+        media_type: nil,
         # Content type as the provider declared it. Null when it declared none.
-      mime_type: nil,
+        mime_type: nil,
         # Size as the provider declared it. Never measured here — nothing downloads the
-      # file.
-      size_bytes: nil,
+        # file.
+        size_bytes: nil,
         # Inbound only: the SHA-256 the provider declared alongside the attachment, when
-      # it declared one. Relayed to the customer so they can verify what they fetch
-      # matches what the carrier said it sent. It is the only integrity signal available
-      # on an attachment nobody here has read.
-      source_hash_sha256: nil,
+        # it declared one. Relayed to the customer so they can verify what they fetch
+        # matches what the carrier said it sent. It is the only integrity signal available
+        # on an attachment nobody here has read.
+        source_hash_sha256: nil,
         # Outbound RCS only: the picture the phone shows while the file loads. Null when
-      # none was given.
-      thumbnail_url: nil,
+        # none was given.
+        thumbnail_url: nil,
         # Where the file lives. Outbound: the URL the customer gave us and the carrier
-      # fetched. Inbound: the URL the carrier hosts it at, relayed unchanged.
-      url: nil
-      ); end
+        # fetched. Inbound: the URL the carrier hosts it at, relayed unchanged.
+        url: nil
+      )
+      end
 
       sig do
-        override
-          .returns(
-            {
-              media_type: T.nilable(String),
-              mime_type: T.nilable(String),
-              size_bytes: T.nilable(Integer),
-              source_hash_sha256: T.nilable(String),
-              thumbnail_url: T.nilable(String),
-              url: T.nilable(String)
-            }
-          )
+        override.returns(
+          {
+            media_type: T.nilable(String),
+            mime_type: T.nilable(String),
+            size_bytes: T.nilable(Integer),
+            source_hash_sha256: T.nilable(String),
+            thumbnail_url: T.nilable(String),
+            url: T.nilable(String)
+          }
+        )
       end
-      def to_hash; end
+      def to_hash
+      end
     end
   end
 end

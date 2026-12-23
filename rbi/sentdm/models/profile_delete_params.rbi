@@ -6,7 +6,10 @@ module Sentdm
       extend Sentdm::Internal::Type::RequestParameters::Converter
       include Sentdm::Internal::Type::RequestParameters
 
-      OrHash = T.type_alias { T.any(Sentdm::ProfileDeleteParams, Sentdm::Internal::AnyHash) }
+      OrHash =
+        T.type_alias do
+          T.any(Sentdm::ProfileDeleteParams, Sentdm::Internal::AnyHash)
+        end
 
       sig { returns(String) }
       attr_accessor :profile_id
@@ -18,13 +21,26 @@ module Sentdm
       attr_writer :x_profile_id
 
       sig do
-        params(profile_id: String, x_profile_id: String, request_options: Sentdm::RequestOptions::OrHash)
-          .returns(T.attached_class)
+        params(
+          profile_id: String,
+          x_profile_id: String,
+          request_options: Sentdm::RequestOptions::OrHash
+        ).returns(T.attached_class)
       end
-      def self.new(profile_id:, x_profile_id: nil, request_options: {}); end
+      def self.new(profile_id:, x_profile_id: nil, request_options: {})
+      end
 
-      sig { override.returns({profile_id: String, x_profile_id: String, request_options: Sentdm::RequestOptions}) }
-      def to_hash; end
+      sig do
+        override.returns(
+          {
+            profile_id: String,
+            x_profile_id: String,
+            request_options: Sentdm::RequestOptions
+          }
+        )
+      end
+      def to_hash
+      end
     end
   end
 end

@@ -3,7 +3,10 @@
 module Sentdm
   module Models
     class APIResponseOfChannelsState < Sentdm::Internal::Type::BaseModel
-      OrHash = T.type_alias { T.any(Sentdm::APIResponseOfChannelsState, Sentdm::Internal::AnyHash) }
+      OrHash =
+        T.type_alias do
+          T.any(Sentdm::APIResponseOfChannelsState, Sentdm::Internal::AnyHash)
+        end
 
       # The channels a profile sends on. SMS is a list because a profile can send in
       # several markets; WhatsApp and RCS are single, because a profile has one business
@@ -42,34 +45,34 @@ module Sentdm
           error: T.nilable(Sentdm::ErrorDetail::OrHash),
           meta: Sentdm::APIMeta::OrHash,
           success: T::Boolean
-        )
-          .returns(T.attached_class)
+        ).returns(T.attached_class)
       end
       def self.new(
         # The channels a profile sends on. SMS is a list because a profile can send in
-      # several markets; WhatsApp and RCS are single, because a profile has one business
-      # account and one agent.
-      data: nil,
+        # several markets; WhatsApp and RCS are single, because a profile has one business
+        # account and one agent.
+        data: nil,
         # Error information
-      error: nil,
+        error: nil,
         # Request and response metadata
-      meta: nil,
+        meta: nil,
         # Indicates whether the request was successful
-      success: nil
-      ); end
+        success: nil
+      )
+      end
 
       sig do
-        override
-          .returns(
-            {
-              data: T.nilable(Sentdm::ChannelsState),
-              error: T.nilable(Sentdm::ErrorDetail),
-              meta: Sentdm::APIMeta,
-              success: T::Boolean
-            }
-          )
+        override.returns(
+          {
+            data: T.nilable(Sentdm::ChannelsState),
+            error: T.nilable(Sentdm::ErrorDetail),
+            meta: Sentdm::APIMeta,
+            success: T::Boolean
+          }
+        )
       end
-      def to_hash; end
+      def to_hash
+      end
     end
   end
 end

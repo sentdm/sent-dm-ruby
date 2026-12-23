@@ -1,7 +1,15 @@
 module Sentdm
   module Models
     module Channels
-      type whatsapp_create_params = ({phone_number_id: String?, sandbox: bool, waba_id: String, idempotency_key: String, x_profile_id: String} & Sentdm::Internal::Type::request_parameters)
+      type whatsapp_create_params =
+        {
+          phone_number_id: String?,
+          sandbox: bool,
+          waba_id: String,
+          idempotency_key: String,
+          x_profile_id: String
+        }
+        & Sentdm::Internal::Type::request_parameters
 
       class WhatsappCreateParams < Sentdm::Internal::Type::BaseModel
         extend Sentdm::Internal::Type::RequestParameters::Converter
@@ -25,9 +33,16 @@ module Sentdm
 
         def x_profile_id=: (String) -> String
 
-        def initialize: (?phone_number_id: String?, ?sandbox: bool, ?waba_id: String, ?idempotency_key: String, ?x_profile_id: String, ?request_options: Sentdm::request_opts) -> void
+        def initialize: (
+          ?phone_number_id: String?,
+          ?sandbox: bool,
+          ?waba_id: String,
+          ?idempotency_key: String,
+          ?x_profile_id: String,
+          ?request_options: Sentdm::request_opts
+        ) -> void
 
-        def to_hash: () -> {
+        def to_hash: -> {
           phone_number_id: String?,
           sandbox: bool,
           waba_id: String,

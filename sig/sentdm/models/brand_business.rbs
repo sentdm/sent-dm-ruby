@@ -1,18 +1,19 @@
 module Sentdm
   module Models
-    type brand_business = {
-      city: String?,
-      country: String?,
-      country_of_registration: String?,
-      entity_type: String?,
-      legal_name: String?,
-      postal_code: String?,
-      state: String?,
-      street: String?,
-      tax_id: String?,
-      tax_id_type: String?,
-      url: String?
-    }
+    type brand_business =
+      {
+        city: String?,
+        country: String?,
+        country_of_registration: String?,
+        entity_type: String?,
+        legal_name: String?,
+        postal_code: String?,
+        state: String?,
+        street: String?,
+        tax_id: String?,
+        tax_id_type: String?,
+        url: String?
+      }
 
     class BrandBusiness < Sentdm::Internal::Type::BaseModel
       attr_accessor city: String?
@@ -37,9 +38,21 @@ module Sentdm
 
       attr_accessor url: String?
 
-      def initialize: (?city: String?, ?country: String?, ?country_of_registration: String?, ?entity_type: String?, ?legal_name: String?, ?postal_code: String?, ?state: String?, ?street: String?, ?tax_id: String?, ?tax_id_type: String?, ?url: String?) -> void
+      def initialize: (
+        ?city: String?,
+        ?country: String?,
+        ?country_of_registration: String?,
+        ?entity_type: String?,
+        ?legal_name: String?,
+        ?postal_code: String?,
+        ?state: String?,
+        ?street: String?,
+        ?tax_id: String?,
+        ?tax_id_type: String?,
+        ?url: String?
+      ) -> void
 
-      def to_hash: () -> {
+      def to_hash: -> {
         city: String?,
         country: String?,
         country_of_registration: String?,

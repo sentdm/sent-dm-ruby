@@ -6,7 +6,10 @@ module Sentdm
       extend Sentdm::Internal::Type::RequestParameters::Converter
       include Sentdm::Internal::Type::RequestParameters
 
-      OrHash = T.type_alias { T.any(Sentdm::ContactUpdateParams, Sentdm::Internal::AnyHash) }
+      OrHash =
+        T.type_alias do
+          T.any(Sentdm::ContactUpdateParams, Sentdm::Internal::AnyHash)
+        end
 
       sig { returns(String) }
       attr_accessor :id
@@ -50,40 +53,40 @@ module Sentdm
           idempotency_key: String,
           x_profile_id: String,
           request_options: Sentdm::RequestOptions::OrHash
-        )
-          .returns(T.attached_class)
+        ).returns(T.attached_class)
       end
       def self.new(
         id:,
         # Default messaging channel, such as sms, whatsapp or rcs. The channel must be
-      # available for this contact.
-      default_channel: nil,
+        # available for this contact.
+        default_channel: nil,
         # Whether the contact has opted out of messaging. Single source of truth — opt-out
-      # is per-contact, not per-channel.
-      opt_out: nil,
+        # is per-contact, not per-channel.
+        opt_out: nil,
         # Set to true to simulate this change. Validation can read live data. Rate limits
-      # and replay handling still apply.
-      sandbox: nil,
+        # and replay handling still apply.
+        sandbox: nil,
         idempotency_key: nil,
         x_profile_id: nil,
         request_options: {}
-      ); end
+      )
+      end
 
       sig do
-        override
-          .returns(
-            {
-              id: String,
-              default_channel: T.nilable(String),
-              opt_out: T.nilable(T::Boolean),
-              sandbox: T::Boolean,
-              idempotency_key: String,
-              x_profile_id: String,
-              request_options: Sentdm::RequestOptions
-            }
-          )
+        override.returns(
+          {
+            id: String,
+            default_channel: T.nilable(String),
+            opt_out: T.nilable(T::Boolean),
+            sandbox: T::Boolean,
+            idempotency_key: String,
+            x_profile_id: String,
+            request_options: Sentdm::RequestOptions
+          }
+        )
       end
-      def to_hash; end
+      def to_hash
+      end
     end
   end
 end

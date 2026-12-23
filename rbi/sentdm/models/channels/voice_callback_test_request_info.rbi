@@ -5,7 +5,12 @@ module Sentdm
     module Channels
       class VoiceCallbackTestRequestInfo < Sentdm::Internal::Type::BaseModel
         OrHash =
-          T.type_alias { T.any(Sentdm::Channels::VoiceCallbackTestRequestInfo, Sentdm::Internal::AnyHash) }
+          T.type_alias do
+            T.any(
+              Sentdm::Channels::VoiceCallbackTestRequestInfo,
+              Sentdm::Internal::AnyHash
+            )
+          end
 
         # The request body byte for byte. This is what the signature covers.
         sig { returns(T.nilable(String)) }
@@ -30,19 +35,31 @@ module Sentdm
         attr_writer :url
 
         # The test question exactly as it was sent
-        sig { params(body: String, headers: T::Hash[Symbol, String], url: String).returns(T.attached_class) }
+        sig do
+          params(
+            body: String,
+            headers: T::Hash[Symbol, String],
+            url: String
+          ).returns(T.attached_class)
+        end
         def self.new(
           # The request body byte for byte. This is what the signature covers.
-        body: nil,
+          body: nil,
           # Every header Sent added, the signature included, so you can compare against what
-        # your endpoint verified. The signing secret itself is never included.
-        headers: nil,
+          # your endpoint verified. The signing secret itself is never included.
+          headers: nil,
           # The callback URL that was called
-        url: nil
-        ); end
+          url: nil
+        )
+        end
 
-        sig { override.returns({body: String, headers: T::Hash[Symbol, String], url: String}) }
-        def to_hash; end
+        sig do
+          override.returns(
+            { body: String, headers: T::Hash[Symbol, String], url: String }
+          )
+        end
+        def to_hash
+        end
       end
     end
   end

@@ -25,25 +25,32 @@ module Sentdm
 
   APIResponseOfChannelsState = Sentdm::Models::APIResponseOfChannelsState
 
-  APIResponseOfComplianceRequirements = Sentdm::Models::APIResponseOfComplianceRequirements
+  APIResponseOfComplianceRequirements =
+    Sentdm::Models::APIResponseOfComplianceRequirements
 
   APIResponseOfContact = Sentdm::Models::APIResponseOfContact
 
-  APIResponseOfContactMessageSummary = Sentdm::Models::APIResponseOfContactMessageSummary
+  APIResponseOfContactMessageSummary =
+    Sentdm::Models::APIResponseOfContactMessageSummary
 
   APIResponseOfContactsList = Sentdm::Models::APIResponseOfContactsList
 
-  APIResponseOfConversationMessagesList = Sentdm::Models::APIResponseOfConversationMessagesList
+  APIResponseOfConversationMessagesList =
+    Sentdm::Models::APIResponseOfConversationMessagesList
 
   APIResponseOfMessage = Sentdm::Models::APIResponseOfMessage
 
-  APIResponseOfMessageActivities = Sentdm::Models::APIResponseOfMessageActivities
+  APIResponseOfMessageActivities =
+    Sentdm::Models::APIResponseOfMessageActivities
 
-  APIResponseOfNumberLookupResult = Sentdm::Models::APIResponseOfNumberLookupResult
+  APIResponseOfNumberLookupResult =
+    Sentdm::Models::APIResponseOfNumberLookupResult
 
-  APIResponseOfProfileCompletionAccepted = Sentdm::Models::APIResponseOfProfileCompletionAccepted
+  APIResponseOfProfileCompletionAccepted =
+    Sentdm::Models::APIResponseOfProfileCompletionAccepted
 
-  APIResponseOfProfileCompletionResult = Sentdm::Models::APIResponseOfProfileCompletionResult
+  APIResponseOfProfileCompletionResult =
+    Sentdm::Models::APIResponseOfProfileCompletionResult
 
   APIResponseOfProfileDetail = Sentdm::Models::APIResponseOfProfileDetail
 
@@ -51,7 +58,8 @@ module Sentdm
 
   APIResponseOfSenderProfile = Sentdm::Models::APIResponseOfSenderProfile
 
-  APIResponseOfSenderProfilesList = Sentdm::Models::APIResponseOfSenderProfilesList
+  APIResponseOfSenderProfilesList =
+    Sentdm::Models::APIResponseOfSenderProfilesList
 
   APIResponseOfTemplatesList = Sentdm::Models::APIResponseOfTemplatesList
 
@@ -59,9 +67,11 @@ module Sentdm
 
   APIResponseOfUsersList = Sentdm::Models::APIResponseOfUsersList
 
-  APIResponseOfWebhookEventsList = Sentdm::Models::APIResponseOfWebhookEventsList
+  APIResponseOfWebhookEventsList =
+    Sentdm::Models::APIResponseOfWebhookEventsList
 
-  APIResponseOfWebhookEventTypesList = Sentdm::Models::APIResponseOfWebhookEventTypesList
+  APIResponseOfWebhookEventTypesList =
+    Sentdm::Models::APIResponseOfWebhookEventTypesList
 
   APIResponseOfWebhookSecret = Sentdm::Models::APIResponseOfWebhookSecret
 
@@ -119,7 +129,8 @@ module Sentdm
 
   ComplianceRequirements = Sentdm::Models::ComplianceRequirements
 
-  ComplianceRetrieveRequirementsParams = Sentdm::Models::ComplianceRetrieveRequirementsParams
+  ComplianceRetrieveRequirementsParams =
+    Sentdm::Models::ComplianceRetrieveRequirementsParams
 
   ComplianceSetupStep = Sentdm::Models::ComplianceSetupStep
 
@@ -137,7 +148,8 @@ module Sentdm
 
   ContactResponse = Sentdm::Models::ContactResponse
 
-  ContactRetrieveMessageSummaryParams = Sentdm::Models::ContactRetrieveMessageSummaryParams
+  ContactRetrieveMessageSummaryParams =
+    Sentdm::Models::ContactRetrieveMessageSummaryParams
 
   ContactRetrieveParams = Sentdm::Models::ContactRetrieveParams
 
@@ -145,7 +157,8 @@ module Sentdm
 
   ContactUpdateParams = Sentdm::Models::ContactUpdateParams
 
-  ConversationListMessagesParams = Sentdm::Models::ConversationListMessagesParams
+  ConversationListMessagesParams =
+    Sentdm::Models::ConversationListMessagesParams
 
   ConversationListParams = Sentdm::Models::ConversationListParams
 
@@ -195,7 +208,8 @@ module Sentdm
 
   MessageResendParams = Sentdm::Models::MessageResendParams
 
-  MessageRetrieveActivitiesParams = Sentdm::Models::MessageRetrieveActivitiesParams
+  MessageRetrieveActivitiesParams =
+    Sentdm::Models::MessageRetrieveActivitiesParams
 
   MessageRetrieveStatusParams = Sentdm::Models::MessageRetrieveStatusParams
 

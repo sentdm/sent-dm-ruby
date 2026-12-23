@@ -1,6 +1,6 @@
 module Sentdm
   module Models
-    type sender_profile_billing = {inherit: bool}
+    type sender_profile_billing = { inherit: bool }
 
     class SenderProfileBilling < Sentdm::Internal::Type::BaseModel
       attr_reader inherit: bool?
@@ -9,7 +9,7 @@ module Sentdm
 
       def initialize: (?inherit: bool) -> void
 
-      def to_hash: () -> {inherit: bool}
+      def to_hash: -> { inherit: bool }
     end
   end
 end

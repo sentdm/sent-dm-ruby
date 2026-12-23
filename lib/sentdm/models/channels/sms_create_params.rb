@@ -78,7 +78,11 @@ module Sentdm
         #   the organization's campaign. The sum of all quantities must not exceed 49.
         #
         #   @return [Array<Sentdm::Models::Channels::SMSNumberRequest>, nil]
-        optional :numbers, -> { Sentdm::Internal::Type::ArrayOf[Sentdm::Channels::SMSNumberRequest] }, nil?: true
+        optional :numbers,
+                 -> {
+                   Sentdm::Internal::Type::ArrayOf[Sentdm::Channels::SMSNumberRequest]
+                 },
+                 nil?: true
 
         # @!attribute sandbox
         #   Set to true to simulate this change. Validation can read live data. Rate limits

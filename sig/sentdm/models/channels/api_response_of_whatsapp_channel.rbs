@@ -3,7 +3,13 @@ module Sentdm
     class APIResponseOfWhatsappChannel = Channels::APIResponseOfWhatsappChannel
 
     module Channels
-      type api_response_of_whatsapp_channel = {data: Sentdm::Channels::WhatsappChannel?, error: Sentdm::ErrorDetail?, meta: Sentdm::APIMeta, success: bool}
+      type api_response_of_whatsapp_channel =
+        {
+          data: Sentdm::Channels::WhatsappChannel?,
+          error: Sentdm::ErrorDetail?,
+          meta: Sentdm::APIMeta,
+          success: bool
+        }
 
       class APIResponseOfWhatsappChannel < Sentdm::Internal::Type::BaseModel
         attr_accessor data: Sentdm::Channels::WhatsappChannel?
@@ -18,9 +24,19 @@ module Sentdm
 
         def success=: (bool) -> bool
 
-        def initialize: (?data: Sentdm::Channels::WhatsappChannel?, ?error: Sentdm::ErrorDetail?, ?meta: Sentdm::APIMeta, ?success: bool) -> void
+        def initialize: (
+          ?data: Sentdm::Channels::WhatsappChannel?,
+          ?error: Sentdm::ErrorDetail?,
+          ?meta: Sentdm::APIMeta,
+          ?success: bool
+        ) -> void
 
-        def to_hash: () -> {data: Sentdm::Channels::WhatsappChannel?, error: Sentdm::ErrorDetail?, meta: Sentdm::APIMeta, success: bool}
+        def to_hash: -> {
+          data: Sentdm::Channels::WhatsappChannel?,
+          error: Sentdm::ErrorDetail?,
+          meta: Sentdm::APIMeta,
+          success: bool
+        }
       end
     end
   end

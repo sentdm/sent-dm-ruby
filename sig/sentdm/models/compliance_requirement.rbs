@@ -1,22 +1,23 @@
 module Sentdm
   module Models
-    type compliance_requirement = {
-      format_: String?,
-      item_fields: ::Array[Sentdm::ComplianceRequirement]?,
-      key: String,
-      label: String?,
-      max_items: Integer?,
-      max_length: Integer?,
-      min_items: Integer?,
-      min_length: Integer?,
-      notes: String?,
-      options: ::Array[String]?,
-      pattern: String?,
-      pattern_message: String?,
-      required: bool,
-      required_when: String?,
-      type: String
-    }
+    type compliance_requirement =
+      {
+        format_: String?,
+        item_fields: ::Array[Sentdm::ComplianceRequirement]?,
+        key: String,
+        label: String?,
+        max_items: Integer?,
+        max_length: Integer?,
+        min_items: Integer?,
+        min_length: Integer?,
+        notes: String?,
+        options: ::Array[String]?,
+        pattern: String?,
+        pattern_message: String?,
+        required: bool,
+        required_when: String?,
+        type: String
+      }
 
     class ComplianceRequirement < Sentdm::Internal::Type::BaseModel
       attr_accessor format_: String?
@@ -55,9 +56,25 @@ module Sentdm
 
       def type=: (String) -> String
 
-      def initialize: (?format_: String?, ?item_fields: ::Array[Sentdm::ComplianceRequirement]?, ?key: String, ?label: String?, ?max_items: Integer?, ?max_length: Integer?, ?min_items: Integer?, ?min_length: Integer?, ?notes: String?, ?options: ::Array[String]?, ?pattern: String?, ?pattern_message: String?, ?required: bool, ?required_when: String?, ?type: String) -> void
+      def initialize: (
+        ?format_: String?,
+        ?item_fields: ::Array[Sentdm::ComplianceRequirement]?,
+        ?key: String,
+        ?label: String?,
+        ?max_items: Integer?,
+        ?max_length: Integer?,
+        ?min_items: Integer?,
+        ?min_length: Integer?,
+        ?notes: String?,
+        ?options: ::Array[String]?,
+        ?pattern: String?,
+        ?pattern_message: String?,
+        ?required: bool,
+        ?required_when: String?,
+        ?type: String
+      ) -> void
 
-      def to_hash: () -> {
+      def to_hash: -> {
         format_: String?,
         item_fields: ::Array[Sentdm::ComplianceRequirement]?,
         key: String,

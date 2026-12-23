@@ -4,14 +4,19 @@ module Sentdm
   module Models
     module Channels
       class MarketCompliance < Sentdm::Internal::Type::BaseModel
-        OrHash = T.type_alias { T.any(Sentdm::Channels::MarketCompliance, Sentdm::Internal::AnyHash) }
+        OrHash =
+          T.type_alias do
+            T.any(Sentdm::Channels::MarketCompliance, Sentdm::Internal::AnyHash)
+          end
 
         # Business identity. The identity the registration is filed against. Omit to have
         # none; { "inherit": true } to register under your organization's.
         sig { returns(T.nilable(Sentdm::Channels::MarketCompliance::Brand)) }
         attr_reader :brand
 
-        sig { params(brand: Sentdm::Channels::MarketCompliance::Brand::OrHash).void }
+        sig do
+          params(brand: Sentdm::Channels::MarketCompliance::Brand::OrHash).void
+        end
         attr_writer :brand
 
         # Messaging campaign. What the programme sends and how recipients consented. Omit
@@ -20,7 +25,11 @@ module Sentdm
         sig { returns(T.nilable(Sentdm::Channels::MarketCompliance::Campaign)) }
         attr_reader :campaign
 
-        sig { params(campaign: Sentdm::Channels::MarketCompliance::Campaign::OrHash).void }
+        sig do
+          params(
+            campaign: Sentdm::Channels::MarketCompliance::Campaign::OrHash
+          ).void
+        end
         attr_writer :campaign
 
         # The compliance values a market registers with. `brand` and `campaign` apply to
@@ -30,29 +39,38 @@ module Sentdm
           params(
             brand: Sentdm::Channels::MarketCompliance::Brand::OrHash,
             campaign: Sentdm::Channels::MarketCompliance::Campaign::OrHash
-          )
-            .returns(T.attached_class)
+          ).returns(T.attached_class)
         end
         def self.new(
           # Business identity. The identity the registration is filed against. Omit to have
-        # none; { "inherit": true } to register under your organization's.
-        brand: nil,
+          # none; { "inherit": true } to register under your organization's.
+          brand: nil,
           # Messaging campaign. What the programme sends and how recipients consented. Omit
-        # to run on your organization's; supplying it takes one of your own. { "inherit":
-        # true } says so outright. Required when `compliance.campaign.inherit != true`.
-        campaign: nil
-        ); end
+          # to run on your organization's; supplying it takes one of your own. { "inherit":
+          # true } says so outright. Required when `compliance.campaign.inherit != true`.
+          campaign: nil
+        )
+        end
 
         sig do
-          override
-            .returns(
-              {brand: Sentdm::Channels::MarketCompliance::Brand, campaign: Sentdm::Channels::MarketCompliance::Campaign}
-            )
+          override.returns(
+            {
+              brand: Sentdm::Channels::MarketCompliance::Brand,
+              campaign: Sentdm::Channels::MarketCompliance::Campaign
+            }
+          )
         end
-        def to_hash; end
+        def to_hash
+        end
 
         class Brand < Sentdm::Internal::Type::BaseModel
-          OrHash = T.type_alias { T.any(Sentdm::Channels::MarketCompliance::Brand, Sentdm::Internal::AnyHash) }
+          OrHash =
+            T.type_alias do
+              T.any(
+                Sentdm::Channels::MarketCompliance::Brand,
+                Sentdm::Internal::AnyHash
+              )
+            end
 
           # Public-facing name. TCR displayName — the name recipients would recognise. Named
           # for what it holds rather than for TCR's field, which is why it is not
@@ -119,10 +137,21 @@ module Sentdm
           # Entity type. TCR entityType. Decides which vetting TCR applies and, for
           # SOLE_PROPRIETOR, fixes the campaign fee regardless of volume. Also refused at
           # submission if absent. Required when `compliance.brand.inherit != true`.
-          sig { returns(T.nilable(Sentdm::Channels::MarketCompliance::Brand::EntityType::OrSymbol)) }
+          sig do
+            returns(
+              T.nilable(
+                Sentdm::Channels::MarketCompliance::Brand::EntityType::OrSymbol
+              )
+            )
+          end
           attr_reader :entity_type
 
-          sig { params(entity_type: Sentdm::Channels::MarketCompliance::Brand::EntityType::OrSymbol).void }
+          sig do
+            params(
+              entity_type:
+                Sentdm::Channels::MarketCompliance::Brand::EntityType::OrSymbol
+            ).void
+          end
           attr_writer :entity_type
 
           # Run on the organization's brand. True to register under the parent
@@ -208,7 +237,8 @@ module Sentdm
               contact_phone: String,
               country: String,
               ein_issuing_country: String,
-              entity_type: Sentdm::Channels::MarketCompliance::Brand::EntityType::OrSymbol,
+              entity_type:
+                Sentdm::Channels::MarketCompliance::Brand::EntityType::OrSymbol,
               inherit: T::Boolean,
               legal_name: String,
               postal_code: String,
@@ -217,99 +247,100 @@ module Sentdm
               tax_id: String,
               tax_id_type: String,
               website: String
-            )
-              .returns(T.attached_class)
+            ).returns(T.attached_class)
           end
           def self.new(
             # Public-facing name. TCR displayName — the name recipients would recognise. Named
-          # for what it holds rather than for TCR's field, which is why it is not
-          # `display_name`. Required when `compliance.brand.inherit != true`.
-          business_name: nil,
+            # for what it holds rather than for TCR's field, which is why it is not
+            # `display_name`. Required when `compliance.brand.inherit != true`.
+            business_name: nil,
             # City. Required when `compliance.brand.inherit != true`.
-          city: nil,
+            city: nil,
             # Contact email. TCR email. Required when `compliance.brand.inherit != true`.
-          contact_email: nil,
+            contact_email: nil,
             # Responsible contact. Split into TCR's firstName/lastName on submission.
-          # BrandService refuses a blank one, so a missing name is reported here rather than
-          # thrown after the profile was written. Required when
-          # `compliance.brand.inherit != true`.
-          contact_name: nil,
+            # BrandService refuses a blank one, so a missing name is reported here rather than
+            # thrown after the profile was written. Required when
+            # `compliance.brand.inherit != true`.
+            contact_name: nil,
             # Contact phone. TCR sends it as both phone and mobilePhone, so it is asked for
-          # once. Named for the contact it belongs to rather than as a bare `phone` on a
-          # block that also carries an address. Required when
-          # `compliance.brand.inherit != true`.
-          contact_phone: nil,
+            # once. Named for the contact it belongs to rather than as a bare `phone` on a
+            # block that also carries an address. Required when
+            # `compliance.brand.inherit != true`.
+            contact_phone: nil,
             # Country of registration. Two letters — US. The country spelled out in full is
-          # accepted too and stored as its code, which is what a read answers with and what
-          # is filed. Required when `compliance.brand.inherit != true`.
-          country: nil,
+            # accepted too and stored as its code, which is what a read answers with and what
+            # is filed. Required when `compliance.brand.inherit != true`.
+            country: nil,
             # Country that issued the tax id. TCR einIssuingCountry — where the tax id was
-          # issued, which is not always where the business trades. Defaults to `country`
-          # when omitted, which is right for most. Takes the code or the country spelled
-          # out, as `country` does.
-          ein_issuing_country: nil,
+            # issued, which is not always where the business trades. Defaults to `country`
+            # when omitted, which is right for most. Takes the code or the country spelled
+            # out, as `country` does.
+            ein_issuing_country: nil,
             # Entity type. TCR entityType. Decides which vetting TCR applies and, for
-          # SOLE_PROPRIETOR, fixes the campaign fee regardless of volume. Also refused at
-          # submission if absent. Required when `compliance.brand.inherit != true`.
-          entity_type: nil,
+            # SOLE_PROPRIETOR, fixes the campaign fee regardless of volume. Also refused at
+            # submission if absent. Required when `compliance.brand.inherit != true`.
+            entity_type: nil,
             # Run on the organization's brand. True to register under the parent
-          # organization's identity rather than one of this profile's own; every field below
-          # is then neither asked for nor accepted. Omitted, the brand is the organization's
-          # unless this block supplies identity fields, which says plainly enough that it
-          # wants one of its own.
-          inherit: nil,
+            # organization's identity rather than one of this profile's own; every field below
+            # is then neither asked for nor accepted. Omitted, the brand is the organization's
+            # unless this block supplies identity fields, which says plainly enough that it
+            # wants one of its own.
+            inherit: nil,
             # Registered legal name. TCR companyName — the name on the incorporation
-          # documents, which is often not the name recipients would recognise. Required when
-          # `compliance.brand.inherit != true`.
-          legal_name: nil,
+            # documents, which is often not the name recipients would recognise. Required when
+            # `compliance.brand.inherit != true`.
+            legal_name: nil,
             # Postal code. Five digits for a US registration. Required when
-          # `compliance.brand.inherit != true`.
-          postal_code: nil,
+            # `compliance.brand.inherit != true`.
+            postal_code: nil,
             # State or region. TCR state. Two letters for a US registration. Required when
-          # `compliance.brand.inherit != true`.
-          state: nil,
+            # `compliance.brand.inherit != true`.
+            state: nil,
             # Street address. Required when `compliance.brand.inherit != true`.
-          street: nil,
+            street: nil,
             # Tax identifier. TCR ein. TcrBrandSubmissionValidator refuses a submission
-          # without one, so it is wanted here rather than discovered at filing time.
-          # Required when `compliance.brand.inherit != true`.
-          tax_id: nil,
+            # without one, so it is wanted here rather than discovered at filing time.
+            # Required when `compliance.brand.inherit != true`.
+            tax_id: nil,
             # Kind of tax identifier. Which kind of identifier `tax_id` is, e.g. us_ein.
-          # Derived onto the brand form, and not itself sent to TCR. Required when
-          # `compliance.brand.inherit != true`.
-          tax_id_type: nil,
+            # Derived onto the brand form, and not itself sent to TCR. Required when
+            # `compliance.brand.inherit != true`.
+            tax_id_type: nil,
             # Website. TCR website. Required whenever the identity's fields are sent, as the
-          # dashboard requires it: carriers weigh it when vetting. Not reported as
-          # outstanding on an identity already stored without one, which may be filed and no
-          # longer changeable. Required when `compliance.brand.inherit != true`, whenever
-          # its block is written.
-          website: nil
-          ); end
+            # dashboard requires it: carriers weigh it when vetting. Not reported as
+            # outstanding on an identity already stored without one, which may be filed and no
+            # longer changeable. Required when `compliance.brand.inherit != true`, whenever
+            # its block is written.
+            website: nil
+          )
+          end
 
           sig do
-            override
-              .returns(
-                {
-                  business_name: String,
-                  city: String,
-                  contact_email: String,
-                  contact_name: String,
-                  contact_phone: String,
-                  country: String,
-                  ein_issuing_country: String,
-                  entity_type: Sentdm::Channels::MarketCompliance::Brand::EntityType::OrSymbol,
-                  inherit: T::Boolean,
-                  legal_name: String,
-                  postal_code: String,
-                  state: String,
-                  street: String,
-                  tax_id: String,
-                  tax_id_type: String,
-                  website: String
-                }
-              )
+            override.returns(
+              {
+                business_name: String,
+                city: String,
+                contact_email: String,
+                contact_name: String,
+                contact_phone: String,
+                country: String,
+                ein_issuing_country: String,
+                entity_type:
+                  Sentdm::Channels::MarketCompliance::Brand::EntityType::OrSymbol,
+                inherit: T::Boolean,
+                legal_name: String,
+                postal_code: String,
+                state: String,
+                street: String,
+                tax_id: String,
+                tax_id_type: String,
+                website: String
+              }
+            )
           end
-          def to_hash; end
+          def to_hash
+          end
 
           # Entity type. TCR entityType. Decides which vetting TCR applies and, for
           # SOLE_PROPRIETOR, fixes the campaign fee regardless of volume. Also refused at
@@ -317,25 +348,61 @@ module Sentdm
           module EntityType
             extend Sentdm::Internal::Type::Enum
 
-            TaggedSymbol = T.type_alias { T.all(Symbol, Sentdm::Channels::MarketCompliance::Brand::EntityType) }
+            TaggedSymbol =
+              T.type_alias do
+                T.all(
+                  Symbol,
+                  Sentdm::Channels::MarketCompliance::Brand::EntityType
+                )
+              end
             OrSymbol = T.type_alias { T.any(Symbol, String) }
 
             PRIVATE_PROFIT =
-              T.let(:PRIVATE_PROFIT, Sentdm::Channels::MarketCompliance::Brand::EntityType::TaggedSymbol)
+              T.let(
+                :PRIVATE_PROFIT,
+                Sentdm::Channels::MarketCompliance::Brand::EntityType::TaggedSymbol
+              )
             PUBLIC_PROFIT =
-              T.let(:PUBLIC_PROFIT, Sentdm::Channels::MarketCompliance::Brand::EntityType::TaggedSymbol)
-            NON_PROFIT = T.let(:NON_PROFIT, Sentdm::Channels::MarketCompliance::Brand::EntityType::TaggedSymbol)
+              T.let(
+                :PUBLIC_PROFIT,
+                Sentdm::Channels::MarketCompliance::Brand::EntityType::TaggedSymbol
+              )
+            NON_PROFIT =
+              T.let(
+                :NON_PROFIT,
+                Sentdm::Channels::MarketCompliance::Brand::EntityType::TaggedSymbol
+              )
             SOLE_PROPRIETOR =
-              T.let(:SOLE_PROPRIETOR, Sentdm::Channels::MarketCompliance::Brand::EntityType::TaggedSymbol)
-            GOVERNMENT = T.let(:GOVERNMENT, Sentdm::Channels::MarketCompliance::Brand::EntityType::TaggedSymbol)
+              T.let(
+                :SOLE_PROPRIETOR,
+                Sentdm::Channels::MarketCompliance::Brand::EntityType::TaggedSymbol
+              )
+            GOVERNMENT =
+              T.let(
+                :GOVERNMENT,
+                Sentdm::Channels::MarketCompliance::Brand::EntityType::TaggedSymbol
+              )
 
-            sig { override.returns(T::Array[Sentdm::Channels::MarketCompliance::Brand::EntityType::TaggedSymbol]) }
-            def self.values; end
+            sig do
+              override.returns(
+                T::Array[
+                  Sentdm::Channels::MarketCompliance::Brand::EntityType::TaggedSymbol
+                ]
+              )
+            end
+            def self.values
+            end
           end
         end
 
         class Campaign < Sentdm::Internal::Type::BaseModel
-          OrHash = T.type_alias { T.any(Sentdm::Channels::MarketCompliance::Campaign, Sentdm::Internal::AnyHash) }
+          OrHash =
+            T.type_alias do
+              T.any(
+                Sentdm::Channels::MarketCompliance::Campaign,
+                Sentdm::Internal::AnyHash
+              )
+            end
 
           # What this programme sends. TCR description: what recipients will get and why, in
           # a sentence. The only one of these TCR takes verbatim as a description of the
@@ -437,10 +504,23 @@ module Sentdm
           # Use cases. What the campaign sends, and an example of each. One to five entries;
           # how they register is decided by volume, never declared. Required when
           # `compliance.campaign.inherit != true`.
-          sig { returns(T.nilable(T::Array[Sentdm::Channels::MarketCompliance::Campaign::UseCase])) }
+          sig do
+            returns(
+              T.nilable(
+                T::Array[Sentdm::Channels::MarketCompliance::Campaign::UseCase]
+              )
+            )
+          end
           attr_reader :use_cases
 
-          sig { params(use_cases: T::Array[Sentdm::Channels::MarketCompliance::Campaign::UseCase::OrHash]).void }
+          sig do
+            params(
+              use_cases:
+                T::Array[
+                  Sentdm::Channels::MarketCompliance::Campaign::UseCase::OrHash
+                ]
+            ).void
+          end
           attr_writer :use_cases
 
           # Expected monthly volume. Required when submitting a campaign. Omit on a partial
@@ -471,92 +551,103 @@ module Sentdm
               opt_out_message: String,
               privacy_policy_link: String,
               terms_and_conditions_link: String,
-              use_cases: T::Array[Sentdm::Channels::MarketCompliance::Campaign::UseCase::OrHash],
+              use_cases:
+                T::Array[
+                  Sentdm::Channels::MarketCompliance::Campaign::UseCase::OrHash
+                ],
               volume: String
-            )
-              .returns(T.attached_class)
+            ).returns(T.attached_class)
           end
           def self.new(
             # What this programme sends. TCR description: what recipients will get and why, in
-          # a sentence. The only one of these TCR takes verbatim as a description of the
-          # programme, which is why it is asked for rather than derived from the customer's
-          # name. Required when `compliance.campaign.inherit != true`.
-          description: nil,
+            # a sentence. The only one of these TCR takes verbatim as a description of the
+            # programme, which is why it is asked for rather than derived from the customer's
+            # name. Required when `compliance.campaign.inherit != true`.
+            description: nil,
             # Help keywords. TCR helpKeywords, comma separated, e.g. HELP,INFO. Required when
-          # `compliance.campaign.inherit != true`.
-          help_keywords: nil,
+            # `compliance.campaign.inherit != true`.
+            help_keywords: nil,
             # Help reply. TCR helpMessage. Its presence is what sets subscriberHelp. Required
-          # when `compliance.campaign.inherit != true`.
-          help_message: nil,
+            # when `compliance.campaign.inherit != true`.
+            help_message: nil,
             # Run on the organization's campaign. True to register under the parent
-          # organization's programme rather than one of this profile's own; every field
-          # below is then neither asked for nor accepted. Owning the identity and inheriting
-          # the campaign is refused — a campaign is filed against an identity registration,
-          # and chk_tcr_inheritance forbids that pairing outright.
-          inherit: nil,
+            # organization's programme rather than one of this profile's own; every field
+            # below is then neither asked for nor accepted. Owning the identity and inheriting
+            # the campaign is refused — a campaign is filed against an identity registration,
+            # and chk_tcr_inheritance forbids that pairing outright.
+            inherit: nil,
             # Consent narrative. TCR messageFlow: how recipients opt in, in prose. Under 40
-          # characters is refused, and carriers reject vague descriptions — say where opt-in
-          # happens, that the box is unchecked by default, and that consent is not a
-          # condition of purchase. Required when `compliance.campaign.inherit != true`.
-          message_flow: nil,
+            # characters is refused, and carriers reject vague descriptions — say where opt-in
+            # happens, that the box is unchecked by default, and that consent is not a
+            # condition of purchase. Required when `compliance.campaign.inherit != true`.
+            message_flow: nil,
             # Opt-in keywords. TCR optinKeywords, comma separated, e.g. START,YES. Required
-          # when `compliance.campaign.inherit != true`.
-          opt_in_keywords: nil,
+            # when `compliance.campaign.inherit != true`.
+            opt_in_keywords: nil,
             # Opt-in confirmation. TCR optinMessage. Should state message frequency and that
-          # rates may apply. Its presence is what sets subscriberOptin. Required when
-          # `compliance.campaign.inherit != true`.
-          opt_in_message: nil,
+            # rates may apply. Its presence is what sets subscriberOptin. Required when
+            # `compliance.campaign.inherit != true`.
+            opt_in_message: nil,
             # Opt-out keywords. TCR optoutKeywords, comma separated. STOP, END, CANCEL,
-          # UNSUBSCRIBE and QUIT are honoured regardless of what is declared. Required when
-          # `compliance.campaign.inherit != true`.
-          opt_out_keywords: nil,
+            # UNSUBSCRIBE and QUIT are honoured regardless of what is declared. Required when
+            # `compliance.campaign.inherit != true`.
+            opt_out_keywords: nil,
             # Opt-out confirmation. TCR optoutMessage. Its presence is what sets
-          # subscriberOptout. Required when `compliance.campaign.inherit != true`.
-          opt_out_message: nil,
+            # subscriberOptout. Required when `compliance.campaign.inherit != true`.
+            opt_out_message: nil,
             # Privacy policy URL. TCR privacyPolicyLink. Required when
-          # `compliance.campaign.inherit != true`.
-          privacy_policy_link: nil,
+            # `compliance.campaign.inherit != true`.
+            privacy_policy_link: nil,
             # Terms and conditions URL. TCR termsAndConditionsLink. Required when
-          # `compliance.campaign.inherit != true`.
-          terms_and_conditions_link: nil,
+            # `compliance.campaign.inherit != true`.
+            terms_and_conditions_link: nil,
             # Use cases. What the campaign sends, and an example of each. One to five entries;
-          # how they register is decided by volume, never declared. Required when
-          # `compliance.campaign.inherit != true`.
-          use_cases: nil,
+            # how they register is decided by volume, never declared. Required when
+            # `compliance.campaign.inherit != true`.
+            use_cases: nil,
             # Expected monthly volume. Required when submitting a campaign. Omit on a partial
-          # update to keep the stored value. A whole number of messages, e.g. 1000 or 10000.
-          # Decides how the campaign registers and which fee tier applies: below the
-          # low-volume threshold it registers as LOW_VOLUME with sub-use-cases, above it as
-          # a single use case or MIXED. Required when `compliance.campaign.inherit != true`,
-          # whenever its block is written.
-          volume: nil
-          ); end
+            # update to keep the stored value. A whole number of messages, e.g. 1000 or 10000.
+            # Decides how the campaign registers and which fee tier applies: below the
+            # low-volume threshold it registers as LOW_VOLUME with sub-use-cases, above it as
+            # a single use case or MIXED. Required when `compliance.campaign.inherit != true`,
+            # whenever its block is written.
+            volume: nil
+          )
+          end
 
           sig do
-            override
-              .returns(
-                {
-                  description: String,
-                  help_keywords: String,
-                  help_message: String,
-                  inherit: T::Boolean,
-                  message_flow: String,
-                  opt_in_keywords: String,
-                  opt_in_message: String,
-                  opt_out_keywords: String,
-                  opt_out_message: String,
-                  privacy_policy_link: String,
-                  terms_and_conditions_link: String,
-                  use_cases: T::Array[Sentdm::Channels::MarketCompliance::Campaign::UseCase],
-                  volume: String
-                }
-              )
+            override.returns(
+              {
+                description: String,
+                help_keywords: String,
+                help_message: String,
+                inherit: T::Boolean,
+                message_flow: String,
+                opt_in_keywords: String,
+                opt_in_message: String,
+                opt_out_keywords: String,
+                opt_out_message: String,
+                privacy_policy_link: String,
+                terms_and_conditions_link: String,
+                use_cases:
+                  T::Array[
+                    Sentdm::Channels::MarketCompliance::Campaign::UseCase
+                  ],
+                volume: String
+              }
+            )
           end
-          def to_hash; end
+          def to_hash
+          end
 
           class UseCase < Sentdm::Internal::Type::BaseModel
             OrHash =
-              T.type_alias { T.any(Sentdm::Channels::MarketCompliance::Campaign::UseCase, Sentdm::Internal::AnyHash) }
+              T.type_alias do
+                T.any(
+                  Sentdm::Channels::MarketCompliance::Campaign::UseCase,
+                  Sentdm::Internal::AnyHash
+                )
+              end
 
             # Sample messages. TCR sample1..sample5 for this use case. One to five, each 20 to
             # 1024 characters and carrying the brand name and an opt-out instruction. At most
@@ -567,37 +658,43 @@ module Sentdm
 
             # Use case. What this entry sends. MIXED and LOW_VOLUME are refused — volume
             # decides those.
-            sig { returns(Sentdm::Channels::MarketCompliance::Campaign::UseCase::UseCase::OrSymbol) }
+            sig do
+              returns(
+                Sentdm::Channels::MarketCompliance::Campaign::UseCase::UseCase::OrSymbol
+              )
+            end
             attr_accessor :use_case
 
             sig do
               params(
                 sample_messages: T::Array[T.anything],
-                use_case: Sentdm::Channels::MarketCompliance::Campaign::UseCase::UseCase::OrSymbol
-              )
-                .returns(T.attached_class)
+                use_case:
+                  Sentdm::Channels::MarketCompliance::Campaign::UseCase::UseCase::OrSymbol
+              ).returns(T.attached_class)
             end
             def self.new(
               # Sample messages. TCR sample1..sample5 for this use case. One to five, each 20 to
-            # 1024 characters and carrying the brand name and an opt-out instruction. At most
-            # five across the campaign, and at least two when a high-volume campaign has a
-            # single use case.
-            sample_messages:,
+              # 1024 characters and carrying the brand name and an opt-out instruction. At most
+              # five across the campaign, and at least two when a high-volume campaign has a
+              # single use case.
+              sample_messages:,
               # Use case. What this entry sends. MIXED and LOW_VOLUME are refused — volume
-            # decides those.
-            use_case:
-            ); end
+              # decides those.
+              use_case:
+            )
+            end
 
             sig do
-              override
-                .returns(
-                  {
-                    sample_messages: T::Array[T.anything],
-                    use_case: Sentdm::Channels::MarketCompliance::Campaign::UseCase::UseCase::OrSymbol
-                  }
-                )
+              override.returns(
+                {
+                  sample_messages: T::Array[T.anything],
+                  use_case:
+                    Sentdm::Channels::MarketCompliance::Campaign::UseCase::UseCase::OrSymbol
+                }
+              )
             end
-            def to_hash; end
+            def to_hash
+            end
 
             # Use case. What this entry sends. MIXED and LOW_VOLUME are refused — volume
             # decides those.
@@ -605,39 +702,79 @@ module Sentdm
               extend Sentdm::Internal::Type::Enum
 
               TaggedSymbol =
-                T.type_alias { T.all(Symbol, Sentdm::Channels::MarketCompliance::Campaign::UseCase::UseCase) }
+                T.type_alias do
+                  T.all(
+                    Symbol,
+                    Sentdm::Channels::MarketCompliance::Campaign::UseCase::UseCase
+                  )
+                end
               OrSymbol = T.type_alias { T.any(Symbol, String) }
 
               MARKETING =
-                T.let(:MARKETING, Sentdm::Channels::MarketCompliance::Campaign::UseCase::UseCase::TaggedSymbol)
+                T.let(
+                  :MARKETING,
+                  Sentdm::Channels::MarketCompliance::Campaign::UseCase::UseCase::TaggedSymbol
+                )
               ACCOUNT_NOTIFICATION =
-                T.let(:ACCOUNT_NOTIFICATION, Sentdm::Channels::MarketCompliance::Campaign::UseCase::UseCase::TaggedSymbol)
+                T.let(
+                  :ACCOUNT_NOTIFICATION,
+                  Sentdm::Channels::MarketCompliance::Campaign::UseCase::UseCase::TaggedSymbol
+                )
               CUSTOMER_CARE =
-                T.let(:CUSTOMER_CARE, Sentdm::Channels::MarketCompliance::Campaign::UseCase::UseCase::TaggedSymbol)
+                T.let(
+                  :CUSTOMER_CARE,
+                  Sentdm::Channels::MarketCompliance::Campaign::UseCase::UseCase::TaggedSymbol
+                )
               FRAUD_ALERT =
-                T.let(:FRAUD_ALERT, Sentdm::Channels::MarketCompliance::Campaign::UseCase::UseCase::TaggedSymbol)
+                T.let(
+                  :FRAUD_ALERT,
+                  Sentdm::Channels::MarketCompliance::Campaign::UseCase::UseCase::TaggedSymbol
+                )
               USE_CASE_2_FA =
-                T.let(:"2FA", Sentdm::Channels::MarketCompliance::Campaign::UseCase::UseCase::TaggedSymbol)
+                T.let(
+                  :"2FA",
+                  Sentdm::Channels::MarketCompliance::Campaign::UseCase::UseCase::TaggedSymbol
+                )
               DELIVERY_NOTIFICATION =
                 T.let(
                   :DELIVERY_NOTIFICATION,
                   Sentdm::Channels::MarketCompliance::Campaign::UseCase::UseCase::TaggedSymbol
                 )
               SECURITY_ALERT =
-                T.let(:SECURITY_ALERT, Sentdm::Channels::MarketCompliance::Campaign::UseCase::UseCase::TaggedSymbol)
-              M2_M = T.let(:M2M, Sentdm::Channels::MarketCompliance::Campaign::UseCase::UseCase::TaggedSymbol)
+                T.let(
+                  :SECURITY_ALERT,
+                  Sentdm::Channels::MarketCompliance::Campaign::UseCase::UseCase::TaggedSymbol
+                )
+              M2_M =
+                T.let(
+                  :M2M,
+                  Sentdm::Channels::MarketCompliance::Campaign::UseCase::UseCase::TaggedSymbol
+                )
               HIGHER_EDUCATION =
-                T.let(:HIGHER_EDUCATION, Sentdm::Channels::MarketCompliance::Campaign::UseCase::UseCase::TaggedSymbol)
+                T.let(
+                  :HIGHER_EDUCATION,
+                  Sentdm::Channels::MarketCompliance::Campaign::UseCase::UseCase::TaggedSymbol
+                )
               POLLING_VOTING =
-                T.let(:POLLING_VOTING, Sentdm::Channels::MarketCompliance::Campaign::UseCase::UseCase::TaggedSymbol)
+                T.let(
+                  :POLLING_VOTING,
+                  Sentdm::Channels::MarketCompliance::Campaign::UseCase::UseCase::TaggedSymbol
+                )
               PUBLIC_SERVICE_ANNOUNCEMENT =
                 T.let(
                   :PUBLIC_SERVICE_ANNOUNCEMENT,
                   Sentdm::Channels::MarketCompliance::Campaign::UseCase::UseCase::TaggedSymbol
                 )
 
-              sig { override.returns(T::Array[Sentdm::Channels::MarketCompliance::Campaign::UseCase::UseCase::TaggedSymbol]) }
-              def self.values; end
+              sig do
+                override.returns(
+                  T::Array[
+                    Sentdm::Channels::MarketCompliance::Campaign::UseCase::UseCase::TaggedSymbol
+                  ]
+                )
+              end
+              def self.values
+              end
             end
           end
         end

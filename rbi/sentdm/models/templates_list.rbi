@@ -3,7 +3,8 @@
 module Sentdm
   module Models
     class TemplatesList < Sentdm::Internal::Type::BaseModel
-      OrHash = T.type_alias { T.any(Sentdm::TemplatesList, Sentdm::Internal::AnyHash) }
+      OrHash =
+        T.type_alias { T.any(Sentdm::TemplatesList, Sentdm::Internal::AnyHash) }
 
       # Pagination metadata for list responses
       sig { returns(T.nilable(Sentdm::PaginationMeta)) }
@@ -21,18 +22,29 @@ module Sentdm
 
       # A paginated list of templates.
       sig do
-        params(pagination: Sentdm::PaginationMeta::OrHash, templates: T::Array[Sentdm::Template::OrHash])
-          .returns(T.attached_class)
+        params(
+          pagination: Sentdm::PaginationMeta::OrHash,
+          templates: T::Array[Sentdm::Template::OrHash]
+        ).returns(T.attached_class)
       end
       def self.new(
         # Pagination metadata for list responses
-      pagination: nil,
+        pagination: nil,
         # The templates on this page.
-      templates: nil
-      ); end
+        templates: nil
+      )
+      end
 
-      sig { override.returns({pagination: Sentdm::PaginationMeta, templates: T::Array[Sentdm::Template]}) }
-      def to_hash; end
+      sig do
+        override.returns(
+          {
+            pagination: Sentdm::PaginationMeta,
+            templates: T::Array[Sentdm::Template]
+          }
+        )
+      end
+      def to_hash
+      end
     end
   end
 end

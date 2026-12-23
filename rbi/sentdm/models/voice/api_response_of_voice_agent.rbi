@@ -4,7 +4,13 @@ module Sentdm
   module Models
     module Voice
       class APIResponseOfVoiceAgent < Sentdm::Internal::Type::BaseModel
-        OrHash = T.type_alias { T.any(Sentdm::Voice::APIResponseOfVoiceAgent, Sentdm::Internal::AnyHash) }
+        OrHash =
+          T.type_alias do
+            T.any(
+              Sentdm::Voice::APIResponseOfVoiceAgent,
+              Sentdm::Internal::AnyHash
+            )
+          end
 
         # A voice agent with defaults filled in and its signing secret on create only.
         # Shared by /v3/voice/agents and on the admin API the dashboard uses, so the two
@@ -43,34 +49,34 @@ module Sentdm
             error: T.nilable(Sentdm::ErrorDetail::OrHash),
             meta: Sentdm::APIMeta::OrHash,
             success: T::Boolean
-          )
-            .returns(T.attached_class)
+          ).returns(T.attached_class)
         end
         def self.new(
           # A voice agent with defaults filled in and its signing secret on create only.
-        # Shared by /v3/voice/agents and on the admin API the dashboard uses, so the two
-        # cannot drift.
-        data: nil,
+          # Shared by /v3/voice/agents and on the admin API the dashboard uses, so the two
+          # cannot drift.
+          data: nil,
           # Error information
-        error: nil,
+          error: nil,
           # Request and response metadata
-        meta: nil,
+          meta: nil,
           # Indicates whether the request was successful
-        success: nil
-        ); end
+          success: nil
+        )
+        end
 
         sig do
-          override
-            .returns(
-              {
-                data: T.nilable(Sentdm::Voice::VoiceAgent),
-                error: T.nilable(Sentdm::ErrorDetail),
-                meta: Sentdm::APIMeta,
-                success: T::Boolean
-              }
-            )
+          override.returns(
+            {
+              data: T.nilable(Sentdm::Voice::VoiceAgent),
+              error: T.nilable(Sentdm::ErrorDetail),
+              meta: Sentdm::APIMeta,
+              success: T::Boolean
+            }
+          )
         end
-        def to_hash; end
+        def to_hash
+        end
       end
     end
   end

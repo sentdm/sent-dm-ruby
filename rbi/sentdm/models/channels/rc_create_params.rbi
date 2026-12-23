@@ -7,14 +7,26 @@ module Sentdm
         extend Sentdm::Internal::Type::RequestParameters::Converter
         include Sentdm::Internal::Type::RequestParameters
 
-        OrHash = T.type_alias { T.any(Sentdm::Channels::RcCreateParams, Sentdm::Internal::AnyHash) }
+        OrHash =
+          T.type_alias do
+            T.any(Sentdm::Channels::RcCreateParams, Sentdm::Internal::AnyHash)
+          end
 
         # Which kind of traffic the agent carries. One of the accepted use cases; the
         # error names the set.
-        sig { returns(T.nilable(Sentdm::Channels::RcCreateParams::AgentUseCase::OrSymbol)) }
+        sig do
+          returns(
+            T.nilable(Sentdm::Channels::RcCreateParams::AgentUseCase::OrSymbol)
+          )
+        end
         attr_reader :agent_use_case
 
-        sig { params(agent_use_case: Sentdm::Channels::RcCreateParams::AgentUseCase::OrSymbol).void }
+        sig do
+          params(
+            agent_use_case:
+              Sentdm::Channels::RcCreateParams::AgentUseCase::OrSymbol
+          ).void
+        end
         attr_writer :agent_use_case
 
         sig { returns(T.nilable(String)) }
@@ -125,7 +137,9 @@ module Sentdm
         sig { returns(T.nilable(Sentdm::Channels::RcsAddress)) }
         attr_reader :official_address
 
-        sig { params(official_address: Sentdm::Channels::RcsAddress::OrHash).void }
+        sig do
+          params(official_address: Sentdm::Channels::RcsAddress::OrHash).void
+        end
         attr_writer :official_address
 
         # How recipients opt in, in prose. The carriers read this one.
@@ -200,7 +214,8 @@ module Sentdm
 
         sig do
           params(
-            agent_use_case: Sentdm::Channels::RcCreateParams::AgentUseCase::OrSymbol,
+            agent_use_case:
+              Sentdm::Channels::RcCreateParams::AgentUseCase::OrSymbol,
             banner_url: String,
             brand_color: String,
             brand_email: String,
@@ -229,125 +244,152 @@ module Sentdm
             idempotency_key: String,
             x_profile_id: String,
             request_options: Sentdm::RequestOptions::OrHash
-          )
-            .returns(T.attached_class)
+          ).returns(T.attached_class)
         end
         def self.new(
           # Which kind of traffic the agent carries. One of the accepted use cases; the
-        # error names the set.
-        agent_use_case: nil,
+          # error names the set.
+          agent_use_case: nil,
           banner_url: nil,
           # Primary brand colour, as #RRGGBB. Three-digit shorthand is refused: the value is
-        # submitted verbatim, so two spellings of one colour is only a way for the stored
-        # value to disagree with the form.
-        brand_color: nil,
+          # submitted verbatim, so two spellings of one colour is only a way for the stored
+          # value to disagree with the form.
+          brand_color: nil,
           brand_email: nil,
           # The brand this agent presents over RCS.
-        #
-        # Not taken from your compliance.brand: a business may present a different brand
-        # on RCS than the one its 10DLC registration is filed against, and the carriers
-        # vet this one.
-        brand_name: nil,
+          #
+          # Not taken from your compliance.brand: a business may present a different brand
+          # on RCS than the one its 10DLC registration is filed against, and the carriers
+          # vet this one.
+          brand_name: nil,
           # Brand number with surrounding whitespace trimmed. The routing phone_number also
-        # gets a leading plus when missing. Embedded spaces and punctuation are preserved.
-        brand_phone_number: nil,
+          # gets a leading plus when missing. Embedded spaces and punctuation are preserved.
+          brand_phone_number: nil,
           brief_company_description: nil,
           company_ein: nil,
           contact_name_and_title: nil,
           customer_support_email: nil,
           customer_support_phone_number: nil,
           # What the agent is for, shown to recipients. Capped by the carriers, not by us.
-        description: nil,
+          description: nil,
           # The name the agent shows in the messaging client.
-        display_name: nil,
+          display_name: nil,
           entity_type: nil,
           help_message: nil,
           # Publicly reachable logo. It has to be fetchable without authentication at review
-        # time, so a URL behind a login passes this call and fails the review.
-        logo_url: nil,
+          # time, so a URL behind a login passes this call and fails the review.
+          logo_url: nil,
           # The registered address of the company behind the agent.
-        official_address: nil,
+          official_address: nil,
           # How recipients opt in, in prose. The carriers read this one.
-        opt_in_process_description: nil,
+          opt_in_process_description: nil,
           # A screenshot of the opt-in, as a publicly fetchable URL.
-        opt_in_screenshot_url: nil,
+          opt_in_screenshot_url: nil,
           # Required by US carriers. Must be an absolute http(s) URL they can fetch.
-        privacy_policy_url: nil,
+          privacy_policy_url: nil,
           # Examples of what the agent will send, for the review.
-        sample_messages: nil,
+          sample_messages: nil,
           # Set to true to simulate this change. Validation can read live data. Rate limits
-        # and replay handling still apply.
-        sandbox: nil,
+          # and replay handling still apply.
+          sandbox: nil,
           start_message: nil,
           stop_message: nil,
           terms_and_conditions_url: nil,
           # The brand's own site.
-        website_url: nil,
+          website_url: nil,
           idempotency_key: nil,
           x_profile_id: nil,
           request_options: {}
-        ); end
+        )
+        end
 
         sig do
-          override
-            .returns(
-              {
-                agent_use_case: Sentdm::Channels::RcCreateParams::AgentUseCase::OrSymbol,
-                banner_url: String,
-                brand_color: String,
-                brand_email: String,
-                brand_name: String,
-                brand_phone_number: String,
-                brief_company_description: String,
-                company_ein: String,
-                contact_name_and_title: String,
-                customer_support_email: String,
-                customer_support_phone_number: String,
-                description: String,
-                display_name: String,
-                entity_type: String,
-                help_message: String,
-                logo_url: String,
-                official_address: Sentdm::Channels::RcsAddress,
-                opt_in_process_description: String,
-                opt_in_screenshot_url: T.nilable(String),
-                privacy_policy_url: String,
-                sample_messages: T::Array[String],
-                sandbox: T::Boolean,
-                start_message: String,
-                stop_message: String,
-                terms_and_conditions_url: String,
-                website_url: String,
-                idempotency_key: String,
-                x_profile_id: String,
-                request_options: Sentdm::RequestOptions
-              }
-            )
+          override.returns(
+            {
+              agent_use_case:
+                Sentdm::Channels::RcCreateParams::AgentUseCase::OrSymbol,
+              banner_url: String,
+              brand_color: String,
+              brand_email: String,
+              brand_name: String,
+              brand_phone_number: String,
+              brief_company_description: String,
+              company_ein: String,
+              contact_name_and_title: String,
+              customer_support_email: String,
+              customer_support_phone_number: String,
+              description: String,
+              display_name: String,
+              entity_type: String,
+              help_message: String,
+              logo_url: String,
+              official_address: Sentdm::Channels::RcsAddress,
+              opt_in_process_description: String,
+              opt_in_screenshot_url: T.nilable(String),
+              privacy_policy_url: String,
+              sample_messages: T::Array[String],
+              sandbox: T::Boolean,
+              start_message: String,
+              stop_message: String,
+              terms_and_conditions_url: String,
+              website_url: String,
+              idempotency_key: String,
+              x_profile_id: String,
+              request_options: Sentdm::RequestOptions
+            }
+          )
         end
-        def to_hash; end
+        def to_hash
+        end
 
         # Which kind of traffic the agent carries. One of the accepted use cases; the
         # error names the set.
         module AgentUseCase
           extend Sentdm::Internal::Type::Enum
 
-          TaggedSymbol = T.type_alias { T.all(Symbol, Sentdm::Channels::RcCreateParams::AgentUseCase) }
+          TaggedSymbol =
+            T.type_alias do
+              T.all(Symbol, Sentdm::Channels::RcCreateParams::AgentUseCase)
+            end
           OrSymbol = T.type_alias { T.any(Symbol, String) }
 
           # One-time passcodes and identity checks. Expects no reply, and is held to the strictest delivery review.
-          VERIFICATION = T.let(:VERIFICATION, Sentdm::Channels::RcCreateParams::AgentUseCase::TaggedSymbol)
+          VERIFICATION =
+            T.let(
+              :VERIFICATION,
+              Sentdm::Channels::RcCreateParams::AgentUseCase::TaggedSymbol
+            )
 
           # Transactional updates the recipient asked for — orders, deliveries, appointments, account activity.
-          NOTIFICATIONS = T.let(:NOTIFICATIONS, Sentdm::Channels::RcCreateParams::AgentUseCase::TaggedSymbol)
+          NOTIFICATIONS =
+            T.let(
+              :NOTIFICATIONS,
+              Sentdm::Channels::RcCreateParams::AgentUseCase::TaggedSymbol
+            )
 
           # Promotional content. Requires the clearest opt-in evidence of the four, because the carriers review consent hardest here.
-          MARKETING = T.let(:MARKETING, Sentdm::Channels::RcCreateParams::AgentUseCase::TaggedSymbol)
+          MARKETING =
+            T.let(
+              :MARKETING,
+              Sentdm::Channels::RcCreateParams::AgentUseCase::TaggedSymbol
+            )
 
           # More than one of the above from a single agent. Vetted against the strictest use case it covers, so declare it only if you genuinely need one agent to do several jobs.
-          MULTI_USE = T.let(:MULTI_USE, Sentdm::Channels::RcCreateParams::AgentUseCase::TaggedSymbol)
+          MULTI_USE =
+            T.let(
+              :MULTI_USE,
+              Sentdm::Channels::RcCreateParams::AgentUseCase::TaggedSymbol
+            )
 
-          sig { override.returns(T::Array[Sentdm::Channels::RcCreateParams::AgentUseCase::TaggedSymbol]) }
-          def self.values; end
+          sig do
+            override.returns(
+              T::Array[
+                Sentdm::Channels::RcCreateParams::AgentUseCase::TaggedSymbol
+              ]
+            )
+          end
+          def self.values
+          end
         end
       end
     end

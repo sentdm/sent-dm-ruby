@@ -1,34 +1,35 @@
 module Sentdm
   module Models
-    type sender_profile_rcs = {
-      description: String,
-      agent_use_case: String?,
-      banner_url: String?,
-      billing_category: String?,
-      brand_color: String?,
-      brand_email: String?,
-      brand_name: String?,
-      brand_phone_number: String?,
-      brief_company_description: String?,
-      company_ein: String?,
-      contact_name_and_title: String?,
-      customer_support_email: String?,
-      customer_support_phone_number: String?,
-      display_name: String?,
-      entity_type: String?,
-      help_message: String?,
-      hosting_region: String?,
-      logo_url: String?,
-      official_address: Sentdm::Channels::RcsAddress?,
-      opt_in_process_description: String?,
-      opt_in_screenshot_url: String?,
-      privacy_policy_url: String?,
-      sample_messages: ::Array[String]?,
-      start_message: String?,
-      stop_message: String?,
-      terms_and_conditions_url: String?,
-      website_url: String?
-    }
+    type sender_profile_rcs =
+      {
+        description: String,
+        agent_use_case: String?,
+        banner_url: String?,
+        billing_category: String?,
+        brand_color: String?,
+        brand_email: String?,
+        brand_name: String?,
+        brand_phone_number: String?,
+        brief_company_description: String?,
+        company_ein: String?,
+        contact_name_and_title: String?,
+        customer_support_email: String?,
+        customer_support_phone_number: String?,
+        display_name: String?,
+        entity_type: String?,
+        help_message: String?,
+        hosting_region: String?,
+        logo_url: String?,
+        official_address: Sentdm::Channels::RcsAddress?,
+        opt_in_process_description: String?,
+        opt_in_screenshot_url: String?,
+        privacy_policy_url: String?,
+        sample_messages: ::Array[String]?,
+        start_message: String?,
+        stop_message: String?,
+        terms_and_conditions_url: String?,
+        website_url: String?
+      }
 
     class SenderProfileRcs < Sentdm::Internal::Type::BaseModel
       attr_accessor description: String
@@ -85,9 +86,37 @@ module Sentdm
 
       attr_accessor website_url: String?
 
-      def initialize: (description: String, ?agent_use_case: String?, ?banner_url: String?, ?billing_category: String?, ?brand_color: String?, ?brand_email: String?, ?brand_name: String?, ?brand_phone_number: String?, ?brief_company_description: String?, ?company_ein: String?, ?contact_name_and_title: String?, ?customer_support_email: String?, ?customer_support_phone_number: String?, ?display_name: String?, ?entity_type: String?, ?help_message: String?, ?hosting_region: String?, ?logo_url: String?, ?official_address: Sentdm::Channels::RcsAddress?, ?opt_in_process_description: String?, ?opt_in_screenshot_url: String?, ?privacy_policy_url: String?, ?sample_messages: ::Array[String]?, ?start_message: String?, ?stop_message: String?, ?terms_and_conditions_url: String?, ?website_url: String?) -> void
+      def initialize: (
+        description: String,
+        ?agent_use_case: String?,
+        ?banner_url: String?,
+        ?billing_category: String?,
+        ?brand_color: String?,
+        ?brand_email: String?,
+        ?brand_name: String?,
+        ?brand_phone_number: String?,
+        ?brief_company_description: String?,
+        ?company_ein: String?,
+        ?contact_name_and_title: String?,
+        ?customer_support_email: String?,
+        ?customer_support_phone_number: String?,
+        ?display_name: String?,
+        ?entity_type: String?,
+        ?help_message: String?,
+        ?hosting_region: String?,
+        ?logo_url: String?,
+        ?official_address: Sentdm::Channels::RcsAddress?,
+        ?opt_in_process_description: String?,
+        ?opt_in_screenshot_url: String?,
+        ?privacy_policy_url: String?,
+        ?sample_messages: ::Array[String]?,
+        ?start_message: String?,
+        ?stop_message: String?,
+        ?terms_and_conditions_url: String?,
+        ?website_url: String?
+      ) -> void
 
-      def to_hash: () -> {
+      def to_hash: -> {
         description: String,
         agent_use_case: String?,
         banner_url: String?,

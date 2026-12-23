@@ -6,7 +6,10 @@ module Sentdm
       extend Sentdm::Internal::Type::RequestParameters::Converter
       include Sentdm::Internal::Type::RequestParameters
 
-      OrHash = T.type_alias { T.any(Sentdm::ContactCreateParams, Sentdm::Internal::AnyHash) }
+      OrHash =
+        T.type_alias do
+          T.any(Sentdm::ContactCreateParams, Sentdm::Internal::AnyHash)
+        end
 
       # Phone number of the contact to create
       sig { returns(String) }
@@ -39,33 +42,33 @@ module Sentdm
           idempotency_key: String,
           x_profile_id: String,
           request_options: Sentdm::RequestOptions::OrHash
-        )
-          .returns(T.attached_class)
+        ).returns(T.attached_class)
       end
       def self.new(
         # Phone number of the contact to create
-      phone_number:,
+        phone_number:,
         # Set to true to simulate this change. Validation can read live data. Rate limits
-      # and replay handling still apply.
-      sandbox: nil,
+        # and replay handling still apply.
+        sandbox: nil,
         idempotency_key: nil,
         x_profile_id: nil,
         request_options: {}
-      ); end
+      )
+      end
 
       sig do
-        override
-          .returns(
-            {
-              phone_number: String,
-              sandbox: T::Boolean,
-              idempotency_key: String,
-              x_profile_id: String,
-              request_options: Sentdm::RequestOptions
-            }
-          )
+        override.returns(
+          {
+            phone_number: String,
+            sandbox: T::Boolean,
+            idempotency_key: String,
+            x_profile_id: String,
+            request_options: Sentdm::RequestOptions
+          }
+        )
       end
-      def to_hash; end
+      def to_hash
+      end
     end
   end
 end

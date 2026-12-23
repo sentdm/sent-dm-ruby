@@ -3,7 +3,8 @@ module Sentdm
     class VoiceCatalogueVoice = Voice::VoiceCatalogueVoice
 
     module Voice
-      type voice_catalogue_voice = {default: bool, description: String, language: String, name: String}
+      type voice_catalogue_voice =
+        { default: bool, description: String, language: String, name: String }
 
       class VoiceCatalogueVoice < Sentdm::Internal::Type::BaseModel
         attr_reader default: bool?
@@ -22,9 +23,19 @@ module Sentdm
 
         def name=: (String) -> String
 
-        def initialize: (?default: bool, ?description: String, ?language: String, ?name: String) -> void
+        def initialize: (
+          ?default: bool,
+          ?description: String,
+          ?language: String,
+          ?name: String
+        ) -> void
 
-        def to_hash: () -> {default: bool, description: String, language: String, name: String}
+        def to_hash: -> {
+          default: bool,
+          description: String,
+          language: String,
+          name: String
+        }
       end
     end
   end

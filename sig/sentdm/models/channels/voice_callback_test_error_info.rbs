@@ -1,7 +1,8 @@
 module Sentdm
   module Models
     module Channels
-      type voice_callback_test_error_info = {message: String, path: String?, reason: String}
+      type voice_callback_test_error_info =
+        { message: String, path: String?, reason: String }
 
       class VoiceCallbackTestErrorInfo < Sentdm::Internal::Type::BaseModel
         attr_reader message: String?
@@ -14,9 +15,13 @@ module Sentdm
 
         def reason=: (String) -> String
 
-        def initialize: (?message: String, ?path: String?, ?reason: String) -> void
+        def initialize: (
+          ?message: String,
+          ?path: String?,
+          ?reason: String
+        ) -> void
 
-        def to_hash: () -> {message: String, path: String?, reason: String}
+        def to_hash: -> { message: String, path: String?, reason: String }
       end
     end
   end

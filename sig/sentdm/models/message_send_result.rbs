@@ -1,17 +1,20 @@
 module Sentdm
   module Models
-    type message_send_result = {
-      recipients: ::Array[Sentdm::MessageRecipient],
-      scheduled_at: Time,
-      status: String,
-      template_id: String,
-      template_name: String
-    }
+    type message_send_result =
+      {
+        recipients: ::Array[Sentdm::MessageRecipient],
+        scheduled_at: Time,
+        status: String,
+        template_id: String,
+        template_name: String
+      }
 
     class MessageSendResult < Sentdm::Internal::Type::BaseModel
       attr_reader recipients: ::Array[Sentdm::MessageRecipient]?
 
-      def recipients=: (::Array[Sentdm::MessageRecipient]) -> ::Array[Sentdm::MessageRecipient]
+      def recipients=: (
+        ::Array[Sentdm::MessageRecipient]
+      ) -> ::Array[Sentdm::MessageRecipient]
 
       attr_reader scheduled_at: Time?
 
@@ -29,9 +32,15 @@ module Sentdm
 
       def template_name=: (String) -> String
 
-      def initialize: (?recipients: ::Array[Sentdm::MessageRecipient], ?scheduled_at: Time, ?status: String, ?template_id: String, ?template_name: String) -> void
+      def initialize: (
+        ?recipients: ::Array[Sentdm::MessageRecipient],
+        ?scheduled_at: Time,
+        ?status: String,
+        ?template_id: String,
+        ?template_name: String
+      ) -> void
 
-      def to_hash: () -> {
+      def to_hash: -> {
         recipients: ::Array[Sentdm::MessageRecipient],
         scheduled_at: Time,
         status: String,

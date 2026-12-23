@@ -3,7 +3,10 @@
 module Sentdm
   module Models
     class MessageActivities < Sentdm::Internal::Type::BaseModel
-      OrHash = T.type_alias { T.any(Sentdm::MessageActivities, Sentdm::Internal::AnyHash) }
+      OrHash =
+        T.type_alias do
+          T.any(Sentdm::MessageActivities, Sentdm::Internal::AnyHash)
+        end
 
       # List of activity events ordered by most recent first
       sig { returns(T.nilable(T::Array[Sentdm::MessageActivity])) }
@@ -32,25 +35,29 @@ module Sentdm
           activities: T::Array[Sentdm::MessageActivity::OrHash],
           message_id: String,
           pagination: Sentdm::PaginationMeta::OrHash
-        )
-          .returns(T.attached_class)
+        ).returns(T.attached_class)
       end
       def self.new(
         # List of activity events ordered by most recent first
-      activities: nil,
+        activities: nil,
         # The message ID these activities belong to
-      message_id: nil,
+        message_id: nil,
         # Pagination metadata for list responses
-      pagination: nil
-      ); end
+        pagination: nil
+      )
+      end
 
       sig do
-        override
-          .returns(
-            {activities: T::Array[Sentdm::MessageActivity], message_id: String, pagination: Sentdm::PaginationMeta}
-          )
+        override.returns(
+          {
+            activities: T::Array[Sentdm::MessageActivity],
+            message_id: String,
+            pagination: Sentdm::PaginationMeta
+          }
+        )
       end
-      def to_hash; end
+      def to_hash
+      end
     end
   end
 end

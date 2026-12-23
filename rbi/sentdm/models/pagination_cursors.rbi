@@ -3,7 +3,10 @@
 module Sentdm
   module Models
     class PaginationCursors < Sentdm::Internal::Type::BaseModel
-      OrHash = T.type_alias { T.any(Sentdm::PaginationCursors, Sentdm::Internal::AnyHash) }
+      OrHash =
+        T.type_alias do
+          T.any(Sentdm::PaginationCursors, Sentdm::Internal::AnyHash)
+        end
 
       # Cursor to fetch the next page.
       sig { returns(T.nilable(String)) }
@@ -14,16 +17,26 @@ module Sentdm
       attr_accessor :before
 
       # Cursor-based pagination. Never populated — see Cursors.
-      sig { params(after: T.nilable(String), before: T.nilable(String)).returns(T.attached_class) }
+      sig do
+        params(after: T.nilable(String), before: T.nilable(String)).returns(
+          T.attached_class
+        )
+      end
       def self.new(
         # Cursor to fetch the next page.
-      after: nil,
+        after: nil,
         # Cursor to fetch the previous page.
-      before: nil
-      ); end
+        before: nil
+      )
+      end
 
-      sig { override.returns({after: T.nilable(String), before: T.nilable(String)}) }
-      def to_hash; end
+      sig do
+        override.returns(
+          { after: T.nilable(String), before: T.nilable(String) }
+        )
+      end
+      def to_hash
+      end
     end
   end
 end

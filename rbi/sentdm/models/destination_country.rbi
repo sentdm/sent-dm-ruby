@@ -3,7 +3,10 @@
 module Sentdm
   module Models
     class DestinationCountry < Sentdm::Internal::Type::BaseModel
-      OrHash = T.type_alias { T.any(Sentdm::DestinationCountry, Sentdm::Internal::AnyHash) }
+      OrHash =
+        T.type_alias do
+          T.any(Sentdm::DestinationCountry, Sentdm::Internal::AnyHash)
+        end
 
       sig { returns(T.nilable(String)) }
       attr_reader :id
@@ -18,10 +21,12 @@ module Sentdm
       attr_writer :is_main
 
       sig { params(id: String, is_main: T::Boolean).returns(T.attached_class) }
-      def self.new(id: nil, is_main: nil); end
+      def self.new(id: nil, is_main: nil)
+      end
 
-      sig { override.returns({id: String, is_main: T::Boolean}) }
-      def to_hash; end
+      sig { override.returns({ id: String, is_main: T::Boolean }) }
+      def to_hash
+      end
     end
   end
 end

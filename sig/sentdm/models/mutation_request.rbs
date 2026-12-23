@@ -1,6 +1,6 @@
 module Sentdm
   module Models
-    type mutation_request = {sandbox: bool}
+    type mutation_request = { sandbox: bool }
 
     class MutationRequest < Sentdm::Internal::Type::BaseModel
       attr_reader sandbox: bool?
@@ -9,7 +9,7 @@ module Sentdm
 
       def initialize: (?sandbox: bool) -> void
 
-      def to_hash: () -> {sandbox: bool}
+      def to_hash: -> { sandbox: bool }
     end
   end
 end

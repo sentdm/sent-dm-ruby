@@ -3,7 +3,8 @@
 module Sentdm
   module Models
     class MessageEvent < Sentdm::Internal::Type::BaseModel
-      OrHash = T.type_alias { T.any(Sentdm::MessageEvent, Sentdm::Internal::AnyHash) }
+      OrHash =
+        T.type_alias { T.any(Sentdm::MessageEvent, Sentdm::Internal::AnyHash) }
 
       # The specific event within the family, for example message.delivered,
       # message.received or contact.opt_out. Absent on events that have no subtype, so
@@ -24,7 +25,9 @@ module Sentdm
       sig { returns(T.nilable(Sentdm::MessageEventPayload)) }
       attr_reader :payload
 
-      sig { params(payload: T.nilable(Sentdm::MessageEventPayload::OrHash)).void }
+      sig do
+        params(payload: T.nilable(Sentdm::MessageEventPayload::OrHash)).void
+      end
       attr_writer :payload
 
       # Groups every delivery that came from one action, so a subscriber can batch
@@ -51,43 +54,43 @@ module Sentdm
           payload: T.nilable(Sentdm::MessageEventPayload::OrHash),
           request_id: T.nilable(String),
           timestamp: String
-        )
-          .returns(T.attached_class)
+        ).returns(T.attached_class)
       end
       def self.new(
         # The specific event within the family, for example message.delivered,
-      # message.received or contact.opt_out. Absent on events that have no subtype, so
-      # treat it as optional.
-      event: nil,
+        # message.received or contact.opt_out. Absent on events that have no subtype, so
+        # treat it as optional.
+        event: nil,
         # The event family, for example message, templates or contact. Route on this
-      # first, then on event for the specific change.
-      field: nil,
+        # first, then on event for the specific change.
+        field: nil,
         # Outbound lifecycle event or message charge. A positive inbound charge also
-      # generates message.charged with status RECEIVED.
-      payload: nil,
+        # generates message.charged with status RECEIVED.
+        payload: nil,
         # Groups every delivery that came from one action, so a subscriber can batch
-      # without the feed having to send an aggregate event that averages several states.
-      # Omitted on families that do not set it.
-      request_id: nil,
+        # without the feed having to send an aggregate event that averages several states.
+        # Omitted on families that do not set it.
+        request_id: nil,
         # When Sent emitted the event, in UTC (yyyy-MM-ddTHH:mm:ssZ). This is the emission
-      # time, not the time the underlying change happened. Use the timestamp inside the
-      # payload for the latter.
-      timestamp: nil
-      ); end
+        # time, not the time the underlying change happened. Use the timestamp inside the
+        # payload for the latter.
+        timestamp: nil
+      )
+      end
 
       sig do
-        override
-          .returns(
-            {
-              event: T.nilable(String),
-              field: String,
-              payload: T.nilable(Sentdm::MessageEventPayload),
-              request_id: T.nilable(String),
-              timestamp: String
-            }
-          )
+        override.returns(
+          {
+            event: T.nilable(String),
+            field: String,
+            payload: T.nilable(Sentdm::MessageEventPayload),
+            request_id: T.nilable(String),
+            timestamp: String
+          }
+        )
       end
-      def to_hash; end
+      def to_hash
+      end
     end
   end
 end

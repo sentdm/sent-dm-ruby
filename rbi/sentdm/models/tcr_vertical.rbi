@@ -11,7 +11,8 @@ module Sentdm
       PROFESSIONAL = T.let(:PROFESSIONAL, Sentdm::TcrVertical::TaggedSymbol)
       REAL_ESTATE = T.let(:REAL_ESTATE, Sentdm::TcrVertical::TaggedSymbol)
       HEALTHCARE = T.let(:HEALTHCARE, Sentdm::TcrVertical::TaggedSymbol)
-      HUMAN_RESOURCES = T.let(:HUMAN_RESOURCES, Sentdm::TcrVertical::TaggedSymbol)
+      HUMAN_RESOURCES =
+        T.let(:HUMAN_RESOURCES, Sentdm::TcrVertical::TaggedSymbol)
       ENERGY = T.let(:ENERGY, Sentdm::TcrVertical::TaggedSymbol)
       ENTERTAINMENT = T.let(:ENTERTAINMENT, Sentdm::TcrVertical::TaggedSymbol)
       RETAIL = T.let(:RETAIL, Sentdm::TcrVertical::TaggedSymbol)
@@ -33,7 +34,8 @@ module Sentdm
       COMMUNICATION = T.let(:COMMUNICATION, Sentdm::TcrVertical::TaggedSymbol)
 
       sig { override.returns(T::Array[Sentdm::TcrVertical::TaggedSymbol]) }
-      def self.values; end
+      def self.values
+      end
     end
   end
 end

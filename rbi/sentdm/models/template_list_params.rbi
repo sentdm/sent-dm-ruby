@@ -6,7 +6,10 @@ module Sentdm
       extend Sentdm::Internal::Type::RequestParameters::Converter
       include Sentdm::Internal::Type::RequestParameters
 
-      OrHash = T.type_alias { T.any(Sentdm::TemplateListParams, Sentdm::Internal::AnyHash) }
+      OrHash =
+        T.type_alias do
+          T.any(Sentdm::TemplateListParams, Sentdm::Internal::AnyHash)
+        end
 
       # Optional category filter: MARKETING, UTILITY, AUTHENTICATION
       sig { returns(T.nilable(String)) }
@@ -58,46 +61,46 @@ module Sentdm
           status: T.nilable(String),
           x_profile_id: String,
           request_options: Sentdm::RequestOptions::OrHash
-        )
-          .returns(T.attached_class)
+        ).returns(T.attached_class)
       end
       def self.new(
         # Optional category filter: MARKETING, UTILITY, AUTHENTICATION
-      category: nil,
+        category: nil,
         # Accepted and ignored. It used to filter on the welcome-playground marker inside
-      # a template's LOB details; that filter is gone and nothing reads this value, so
-      # sending it neither narrows nor widens the result. Retained only so a client
-      # still passing is_welcome_playground keeps binding instead of the request shape
-      # changing under it.
-      is_welcome_playground: nil,
+        # a template's LOB details; that filter is gone and nothing reads this value, so
+        # sending it neither narrows nor widens the result. Retained only so a client
+        # still passing is_welcome_playground keeps binding instead of the request shape
+        # changing under it.
+        is_welcome_playground: nil,
         # Page number (1-indexed)
-      page: nil,
+        page: nil,
         # Number of items per page
-      page_size: nil,
+        page_size: nil,
         # Optional search term for filtering templates
-      search: nil,
+        search: nil,
         # Optional status filter: APPROVED, PENDING, REJECTED
-      status: nil,
+        status: nil,
         x_profile_id: nil,
         request_options: {}
-      ); end
+      )
+      end
 
       sig do
-        override
-          .returns(
-            {
-              category: T.nilable(String),
-              is_welcome_playground: T.nilable(T::Boolean),
-              page: Integer,
-              page_size: Integer,
-              search: T.nilable(String),
-              status: T.nilable(String),
-              x_profile_id: String,
-              request_options: Sentdm::RequestOptions
-            }
-          )
+        override.returns(
+          {
+            category: T.nilable(String),
+            is_welcome_playground: T.nilable(T::Boolean),
+            page: Integer,
+            page_size: Integer,
+            search: T.nilable(String),
+            status: T.nilable(String),
+            x_profile_id: String,
+            request_options: Sentdm::RequestOptions
+          }
+        )
       end
-      def to_hash; end
+      def to_hash
+      end
     end
   end
 end

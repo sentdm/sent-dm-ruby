@@ -1,14 +1,15 @@
 module Sentdm
   module Models
-    type compliance_setup_step = {
-      attachments: ::Array[Sentdm::ComplianceAttachmentTemplate]?,
-      body: top,
-      method_: String,
-      path: String,
-      resource: String,
-      step: Integer,
-      why: String
-    }
+    type compliance_setup_step =
+      {
+        attachments: ::Array[Sentdm::ComplianceAttachmentTemplate]?,
+        body: top,
+        method_: String,
+        path: String,
+        resource: String,
+        step: Integer,
+        why: String
+      }
 
     class ComplianceSetupStep < Sentdm::Internal::Type::BaseModel
       attr_accessor attachments: ::Array[Sentdm::ComplianceAttachmentTemplate]?
@@ -37,9 +38,17 @@ module Sentdm
 
       def why=: (String) -> String
 
-      def initialize: (?attachments: ::Array[Sentdm::ComplianceAttachmentTemplate]?, ?body: top, ?method_: String, ?path: String, ?resource: String, ?step: Integer, ?why: String) -> void
+      def initialize: (
+        ?attachments: ::Array[Sentdm::ComplianceAttachmentTemplate]?,
+        ?body: top,
+        ?method_: String,
+        ?path: String,
+        ?resource: String,
+        ?step: Integer,
+        ?why: String
+      ) -> void
 
-      def to_hash: () -> {
+      def to_hash: -> {
         attachments: ::Array[Sentdm::ComplianceAttachmentTemplate]?,
         body: top,
         method_: String,

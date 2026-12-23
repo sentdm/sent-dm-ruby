@@ -1,7 +1,12 @@
 module Sentdm
   module Models
     module Channels
-      type market_numbers = {channel: String, country: String, numbers: ::Array[Sentdm::Channels::MarketNumber]}
+      type market_numbers =
+        {
+          channel: String,
+          country: String,
+          numbers: ::Array[Sentdm::Channels::MarketNumber]
+        }
 
       class MarketNumbers < Sentdm::Internal::Type::BaseModel
         attr_reader channel: String?
@@ -14,11 +19,21 @@ module Sentdm
 
         attr_reader numbers: ::Array[Sentdm::Channels::MarketNumber]?
 
-        def numbers=: (::Array[Sentdm::Channels::MarketNumber]) -> ::Array[Sentdm::Channels::MarketNumber]
+        def numbers=: (
+          ::Array[Sentdm::Channels::MarketNumber]
+        ) -> ::Array[Sentdm::Channels::MarketNumber]
 
-        def initialize: (?channel: String, ?country: String, ?numbers: ::Array[Sentdm::Channels::MarketNumber]) -> void
+        def initialize: (
+          ?channel: String,
+          ?country: String,
+          ?numbers: ::Array[Sentdm::Channels::MarketNumber]
+        ) -> void
 
-        def to_hash: () -> {channel: String, country: String, numbers: ::Array[Sentdm::Channels::MarketNumber]}
+        def to_hash: -> {
+          channel: String,
+          country: String,
+          numbers: ::Array[Sentdm::Channels::MarketNumber]
+        }
       end
     end
   end

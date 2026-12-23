@@ -3,7 +3,10 @@
 module Sentdm
   module Models
     class MutationRequest < Sentdm::Internal::Type::BaseModel
-      OrHash = T.type_alias { T.any(Sentdm::MutationRequest, Sentdm::Internal::AnyHash) }
+      OrHash =
+        T.type_alias do
+          T.any(Sentdm::MutationRequest, Sentdm::Internal::AnyHash)
+        end
 
       # Set to true to simulate this change. Validation can read live data. Rate limits
       # and replay handling still apply.
@@ -16,12 +19,14 @@ module Sentdm
       sig { params(sandbox: T::Boolean).returns(T.attached_class) }
       def self.new(
         # Set to true to simulate this change. Validation can read live data. Rate limits
-      # and replay handling still apply.
-      sandbox: nil
-      ); end
+        # and replay handling still apply.
+        sandbox: nil
+      )
+      end
 
-      sig { override.returns({sandbox: T::Boolean}) }
-      def to_hash; end
+      sig { override.returns({ sandbox: T::Boolean }) }
+      def to_hash
+      end
     end
   end
 end

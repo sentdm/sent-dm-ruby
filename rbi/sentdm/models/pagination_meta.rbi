@@ -3,7 +3,10 @@
 module Sentdm
   module Models
     class PaginationMeta < Sentdm::Internal::Type::BaseModel
-      OrHash = T.type_alias { T.any(Sentdm::PaginationMeta, Sentdm::Internal::AnyHash) }
+      OrHash =
+        T.type_alias do
+          T.any(Sentdm::PaginationMeta, Sentdm::Internal::AnyHash)
+        end
 
       # Cursor-based pagination. Never populated — see Cursors.
       sig { returns(T.nilable(Sentdm::PaginationCursors)) }
@@ -56,38 +59,38 @@ module Sentdm
           page_size: Integer,
           total_count: Integer,
           total_pages: Integer
-        )
-          .returns(T.attached_class)
+        ).returns(T.attached_class)
       end
       def self.new(
         # Cursor-based pagination. Never populated — see Cursors.
-      cursors: nil,
+        cursors: nil,
         # Whether there are more pages after this one
-      has_more: nil,
+        has_more: nil,
         # Current page number (1-indexed)
-      page: nil,
+        page: nil,
         # Number of items per page
-      page_size: nil,
+        page_size: nil,
         # Total number of items across all pages
-      total_count: nil,
+        total_count: nil,
         # Total number of pages
-      total_pages: nil
-      ); end
+        total_pages: nil
+      )
+      end
 
       sig do
-        override
-          .returns(
-            {
-              cursors: T.nilable(Sentdm::PaginationCursors),
-              has_more: T::Boolean,
-              page: Integer,
-              page_size: Integer,
-              total_count: Integer,
-              total_pages: Integer
-            }
-          )
+        override.returns(
+          {
+            cursors: T.nilable(Sentdm::PaginationCursors),
+            has_more: T::Boolean,
+            page: Integer,
+            page_size: Integer,
+            total_count: Integer,
+            total_pages: Integer
+          }
+        )
       end
-      def to_hash; end
+      def to_hash
+      end
     end
   end
 end

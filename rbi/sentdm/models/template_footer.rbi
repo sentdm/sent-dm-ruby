@@ -3,7 +3,10 @@
 module Sentdm
   module Models
     class TemplateFooter < Sentdm::Internal::Type::BaseModel
-      OrHash = T.type_alias { T.any(Sentdm::TemplateFooter, Sentdm::Internal::AnyHash) }
+      OrHash =
+        T.type_alias do
+          T.any(Sentdm::TemplateFooter, Sentdm::Internal::AnyHash)
+        end
 
       # Nonblank literal footer text. Placeholders are rejected.
       sig { returns(String) }
@@ -23,25 +26,29 @@ module Sentdm
           template: String,
           type: T.nilable(String),
           variables: T.nilable(T::Array[Sentdm::TemplateVariable::OrHash])
-        )
-          .returns(T.attached_class)
+        ).returns(T.attached_class)
       end
       def self.new(
         # Nonblank literal footer text. Placeholders are rejected.
-      template:,
+        template:,
         # The type of footer (typically "text")
-      type: nil,
+        type: nil,
         # Omit or pass an empty list. Footers do not support variables.
-      variables: nil
-      ); end
+        variables: nil
+      )
+      end
 
       sig do
-        override
-          .returns(
-            {template: String, type: T.nilable(String), variables: T.nilable(T::Array[Sentdm::TemplateVariable])}
-          )
+        override.returns(
+          {
+            template: String,
+            type: T.nilable(String),
+            variables: T.nilable(T::Array[Sentdm::TemplateVariable])
+          }
+        )
       end
-      def to_hash; end
+      def to_hash
+      end
     end
   end
 end

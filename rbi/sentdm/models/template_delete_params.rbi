@@ -6,7 +6,10 @@ module Sentdm
       extend Sentdm::Internal::Type::RequestParameters::Converter
       include Sentdm::Internal::Type::RequestParameters
 
-      OrHash = T.type_alias { T.any(Sentdm::TemplateDeleteParams, Sentdm::Internal::AnyHash) }
+      OrHash =
+        T.type_alias do
+          T.any(Sentdm::TemplateDeleteParams, Sentdm::Internal::AnyHash)
+        end
 
       sig { returns(String) }
       attr_accessor :id
@@ -37,34 +40,34 @@ module Sentdm
           sandbox: T::Boolean,
           x_profile_id: String,
           request_options: Sentdm::RequestOptions::OrHash
-        )
-          .returns(T.attached_class)
+        ).returns(T.attached_class)
       end
       def self.new(
         id:,
         # Whether to also delete the template from WhatsApp/Meta (optional, defaults to
-      # false)
-      delete_from_meta: nil,
+        # false)
+        delete_from_meta: nil,
         # Set to true to simulate this change. Validation can read live data. Rate limits
-      # and replay handling still apply.
-      sandbox: nil,
+        # and replay handling still apply.
+        sandbox: nil,
         x_profile_id: nil,
         request_options: {}
-      ); end
+      )
+      end
 
       sig do
-        override
-          .returns(
-            {
-              id: String,
-              delete_from_meta: T.nilable(T::Boolean),
-              sandbox: T::Boolean,
-              x_profile_id: String,
-              request_options: Sentdm::RequestOptions
-            }
-          )
+        override.returns(
+          {
+            id: String,
+            delete_from_meta: T.nilable(T::Boolean),
+            sandbox: T::Boolean,
+            x_profile_id: String,
+            request_options: Sentdm::RequestOptions
+          }
+        )
       end
-      def to_hash; end
+      def to_hash
+      end
     end
   end
 end

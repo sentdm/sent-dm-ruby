@@ -56,7 +56,9 @@ module Sentdm
       #
       #   @return [Hash{Symbol=>Array<Sentdm::Models::MessageChannelOptions>}, nil]
       optional :channels,
-               -> { Sentdm::Internal::Type::HashOf[Sentdm::Internal::Type::ArrayOf[Sentdm::MessageChannelOptions]] },
+               -> {
+                 Sentdm::Internal::Type::HashOf[Sentdm::Internal::Type::ArrayOf[Sentdm::MessageChannelOptions]]
+               },
                nil?: true
 
       # @!attribute media_urls

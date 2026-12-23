@@ -3,7 +3,10 @@
 module Sentdm
   module Models
     class ProfileCompletionAccepted < Sentdm::Internal::Type::BaseModel
-      OrHash = T.type_alias { T.any(Sentdm::ProfileCompletionAccepted, Sentdm::Internal::AnyHash) }
+      OrHash =
+        T.type_alias do
+          T.any(Sentdm::ProfileCompletionAccepted, Sentdm::Internal::AnyHash)
+        end
 
       # Human-readable message describing the accepted state.
       sig { returns(T.nilable(String)) }
@@ -18,11 +21,13 @@ module Sentdm
       sig { params(message: String).returns(T.attached_class) }
       def self.new(
         # Human-readable message describing the accepted state.
-      message: nil
-      ); end
+        message: nil
+      )
+      end
 
-      sig { override.returns({message: String}) }
-      def to_hash; end
+      sig { override.returns({ message: String }) }
+      def to_hash
+      end
     end
   end
 end

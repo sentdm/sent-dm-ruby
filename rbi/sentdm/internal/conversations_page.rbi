@@ -12,7 +12,8 @@ module Sentdm
 
       # @api private
       sig { returns(String) }
-      def inspect; end
+      def inspect
+      end
 
       class Data < Sentdm::Internal::Type::BaseModel
         OrHash = T.type_alias { T.any(Data, Sentdm::Internal::AnyHash) }
@@ -29,14 +30,26 @@ module Sentdm
         sig { params(pagination: Data::Pagination::OrHash).void }
         attr_writer :pagination
 
-        sig { params(messages: T::Array[T.anything], pagination: Data::Pagination::OrHash).returns(T.attached_class) }
-        def self.new(messages: nil, pagination: nil); end
+        sig do
+          params(
+            messages: T::Array[T.anything],
+            pagination: Data::Pagination::OrHash
+          ).returns(T.attached_class)
+        end
+        def self.new(messages: nil, pagination: nil)
+        end
 
-        sig { override.returns({messages: T::Array[T.anything], pagination: Data::Pagination}) }
-        def to_hash; end
+        sig do
+          override.returns(
+            { messages: T::Array[T.anything], pagination: Data::Pagination }
+          )
+        end
+        def to_hash
+        end
 
         class Pagination < Sentdm::Internal::Type::BaseModel
-          OrHash = T.type_alias { T.any(Data::Pagination, Sentdm::Internal::AnyHash) }
+          OrHash =
+            T.type_alias { T.any(Data::Pagination, Sentdm::Internal::AnyHash) }
 
           sig { returns(T.nilable(T::Boolean)) }
           attr_reader :has_more
@@ -75,18 +88,30 @@ module Sentdm
               page_size: Integer,
               total_count: Integer,
               total_pages: Integer
-            )
-              .returns(T.attached_class)
+            ).returns(T.attached_class)
           end
-          def self.new(has_more: nil, page: nil, page_size: nil, total_count: nil, total_pages: nil); end
+          def self.new(
+            has_more: nil,
+            page: nil,
+            page_size: nil,
+            total_count: nil,
+            total_pages: nil
+          )
+          end
 
           sig do
-            override
-              .returns(
-                {has_more: T::Boolean, page: Integer, page_size: Integer, total_count: Integer, total_pages: Integer}
-              )
+            override.returns(
+              {
+                has_more: T::Boolean,
+                page: Integer,
+                page_size: Integer,
+                total_count: Integer,
+                total_pages: Integer
+              }
+            )
           end
-          def to_hash; end
+          def to_hash
+          end
         end
       end
     end

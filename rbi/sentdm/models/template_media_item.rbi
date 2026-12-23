@@ -3,7 +3,10 @@
 module Sentdm
   module Models
     class TemplateMediaItem < Sentdm::Internal::Type::BaseModel
-      OrHash = T.type_alias { T.any(Sentdm::TemplateMediaItem, Sentdm::Internal::AnyHash) }
+      OrHash =
+        T.type_alias do
+          T.any(Sentdm::TemplateMediaItem, Sentdm::Internal::AnyHash)
+        end
 
       # Optional, case-insensitive: image, video, document or contact.
       sig { returns(T.nilable(String)) }
@@ -17,16 +20,22 @@ module Sentdm
       attr_writer :url
 
       # One attachment on an MMS template body.
-      sig { params(media_type: T.nilable(String), url: String).returns(T.attached_class) }
+      sig do
+        params(media_type: T.nilable(String), url: String).returns(
+          T.attached_class
+        )
+      end
       def self.new(
         # Optional, case-insensitive: image, video, document or contact.
-      media_type: nil,
+        media_type: nil,
         # Public HTTPS URL with a DNS hostname. IP literals are refused.
-      url: nil
-      ); end
+        url: nil
+      )
+      end
 
-      sig { override.returns({media_type: T.nilable(String), url: String}) }
-      def to_hash; end
+      sig { override.returns({ media_type: T.nilable(String), url: String }) }
+      def to_hash
+      end
     end
   end
 end

@@ -3,7 +3,10 @@
 module Sentdm
   module Models
     class APIResponseOfWebhooksList < Sentdm::Internal::Type::BaseModel
-      OrHash = T.type_alias { T.any(Sentdm::APIResponseOfWebhooksList, Sentdm::Internal::AnyHash) }
+      OrHash =
+        T.type_alias do
+          T.any(Sentdm::APIResponseOfWebhooksList, Sentdm::Internal::AnyHash)
+        end
 
       # A paginated list of webhooks.
       sig { returns(T.nilable(Sentdm::WebhooksList)) }
@@ -40,32 +43,32 @@ module Sentdm
           error: T.nilable(Sentdm::ErrorDetail::OrHash),
           meta: Sentdm::APIMeta::OrHash,
           success: T::Boolean
-        )
-          .returns(T.attached_class)
+        ).returns(T.attached_class)
       end
       def self.new(
         # A paginated list of webhooks.
-      data: nil,
+        data: nil,
         # Error information
-      error: nil,
+        error: nil,
         # Request and response metadata
-      meta: nil,
+        meta: nil,
         # Indicates whether the request was successful
-      success: nil
-      ); end
+        success: nil
+      )
+      end
 
       sig do
-        override
-          .returns(
-            {
-              data: T.nilable(Sentdm::WebhooksList),
-              error: T.nilable(Sentdm::ErrorDetail),
-              meta: Sentdm::APIMeta,
-              success: T::Boolean
-            }
-          )
+        override.returns(
+          {
+            data: T.nilable(Sentdm::WebhooksList),
+            error: T.nilable(Sentdm::ErrorDetail),
+            meta: Sentdm::APIMeta,
+            success: T::Boolean
+          }
+        )
       end
-      def to_hash; end
+      def to_hash
+      end
     end
   end
 end

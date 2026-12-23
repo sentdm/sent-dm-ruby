@@ -1,12 +1,13 @@
 module Sentdm
   module Models
-    type template_body = {
-      mms: Sentdm::TemplateMmsBodyContent?,
-      multi_channel: Sentdm::TemplateBodyContent?,
-      rcs: Sentdm::TemplateBodyContent?,
-      sms: Sentdm::TemplateBodyContent?,
-      whatsapp: Sentdm::TemplateBodyContent?
-    }
+    type template_body =
+      {
+        mms: Sentdm::TemplateMmsBodyContent?,
+        multi_channel: Sentdm::TemplateBodyContent?,
+        rcs: Sentdm::TemplateBodyContent?,
+        sms: Sentdm::TemplateBodyContent?,
+        whatsapp: Sentdm::TemplateBodyContent?
+      }
 
     class TemplateBody < Sentdm::Internal::Type::BaseModel
       attr_accessor mms: Sentdm::TemplateMmsBodyContent?
@@ -19,9 +20,15 @@ module Sentdm
 
       attr_accessor whatsapp: Sentdm::TemplateBodyContent?
 
-      def initialize: (?mms: Sentdm::TemplateMmsBodyContent?, ?multi_channel: Sentdm::TemplateBodyContent?, ?rcs: Sentdm::TemplateBodyContent?, ?sms: Sentdm::TemplateBodyContent?, ?whatsapp: Sentdm::TemplateBodyContent?) -> void
+      def initialize: (
+        ?mms: Sentdm::TemplateMmsBodyContent?,
+        ?multi_channel: Sentdm::TemplateBodyContent?,
+        ?rcs: Sentdm::TemplateBodyContent?,
+        ?sms: Sentdm::TemplateBodyContent?,
+        ?whatsapp: Sentdm::TemplateBodyContent?
+      ) -> void
 
-      def to_hash: () -> {
+      def to_hash: -> {
         mms: Sentdm::TemplateMmsBodyContent?,
         multi_channel: Sentdm::TemplateBodyContent?,
         rcs: Sentdm::TemplateBodyContent?,

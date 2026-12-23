@@ -4,7 +4,13 @@ module Sentdm
   module Models
     module Voice
       class APIResponseOfVoiceToken < Sentdm::Internal::Type::BaseModel
-        OrHash = T.type_alias { T.any(Sentdm::Voice::APIResponseOfVoiceToken, Sentdm::Internal::AnyHash) }
+        OrHash =
+          T.type_alias do
+            T.any(
+              Sentdm::Voice::APIResponseOfVoiceToken,
+              Sentdm::Internal::AnyHash
+            )
+          end
 
         # A short-lived token your app passes to the voice client SDK to register
         sig { returns(T.nilable(Sentdm::Voice::VoiceToken)) }
@@ -41,32 +47,32 @@ module Sentdm
             error: T.nilable(Sentdm::ErrorDetail::OrHash),
             meta: Sentdm::APIMeta::OrHash,
             success: T::Boolean
-          )
-            .returns(T.attached_class)
+          ).returns(T.attached_class)
         end
         def self.new(
           # A short-lived token your app passes to the voice client SDK to register
-        data: nil,
+          data: nil,
           # Error information
-        error: nil,
+          error: nil,
           # Request and response metadata
-        meta: nil,
+          meta: nil,
           # Indicates whether the request was successful
-        success: nil
-        ); end
+          success: nil
+        )
+        end
 
         sig do
-          override
-            .returns(
-              {
-                data: T.nilable(Sentdm::Voice::VoiceToken),
-                error: T.nilable(Sentdm::ErrorDetail),
-                meta: Sentdm::APIMeta,
-                success: T::Boolean
-              }
-            )
+          override.returns(
+            {
+              data: T.nilable(Sentdm::Voice::VoiceToken),
+              error: T.nilable(Sentdm::ErrorDetail),
+              meta: Sentdm::APIMeta,
+              success: T::Boolean
+            }
+          )
         end
-        def to_hash; end
+        def to_hash
+        end
       end
     end
   end

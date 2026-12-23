@@ -7,7 +7,13 @@ module Sentdm
         extend Sentdm::Internal::Type::RequestParameters::Converter
         include Sentdm::Internal::Type::RequestParameters
 
-        OrHash = T.type_alias { T.any(Sentdm::Channels::VoiceCreateParams, Sentdm::Internal::AnyHash) }
+        OrHash =
+          T.type_alias do
+            T.any(
+              Sentdm::Channels::VoiceCreateParams,
+              Sentdm::Internal::AnyHash
+            )
+          end
 
         # One of your voice agents (GET /v3/voice/agents), such as
         # agent_9f2ab000-0000-4000-8000-000000000001, to answer calls to this number. It
@@ -79,64 +85,64 @@ module Sentdm
             idempotency_key: String,
             x_profile_id: String,
             request_options: Sentdm::RequestOptions::OrHash
-          )
-            .returns(T.attached_class)
+          ).returns(T.attached_class)
         end
         def self.new(
           # One of your voice agents (GET /v3/voice/agents), such as
-        # agent_9f2ab000-0000-4000-8000-000000000001, to answer calls to this number. It
-        # wins over callback_url for calls to the number, and both may be sent; calls your
-        # app places from the number still follow your app. Send it instead of
-        # callback_url for a number only an agent answers.
-        agent_id: nil,
+          # agent_9f2ab000-0000-4000-8000-000000000001, to answer calls to this number. It
+          # wins over callback_url for calls to the number, and both may be sent; calls your
+          # app places from the number still follow your app. Send it instead of
+          # callback_url for a number only an agent answers.
+          agent_id: nil,
           # The US area code a new number should be in, as 212. Only for a request that
-        # leaves number out — sending both says two different things about which number to
-        # use, and is refused. Omit it too and the number comes from anywhere in the
-        # country.
-        area_code: nil,
+          # leaves number out — sending both says two different things about which number to
+          # use, and is refused. Omit it too and the number comes from anywhere in the
+          # country.
+          area_code: nil,
           # Where Sent asks what to do with each call on this number: an absolute HTTP or
-        # HTTPS URL on a public host. A signed question is POSTed here when a call arrives
-        # or a caller presses a key, and the answer decides the call. Every question is
-        # signed with the callback_secret the response returns, the same way your webhooks
-        # are signed. Turning the number on again with a different URL replaces it and
-        # keeps the secret. Required unless agent_id is sent.
-        callback_url: nil,
+          # HTTPS URL on a public host. A signed question is POSTed here when a call arrives
+          # or a caller presses a key, and the answer decides the call. Every question is
+          # signed with the callback_secret the response returns, the same way your webhooks
+          # are signed. Turning the number on again with a different URL replaces it and
+          # keeps the secret. Required unless agent_id is sent.
+          callback_url: nil,
           # Make this the line app-originated calls are placed from when a voice token names
-        # no number. Omit it and your first voice number takes that role; a later one
-        # leaves it where it is.
-        default_for_app_calls: nil,
+          # no number. Omit it and your first voice number takes that role; a later one
+          # leaves it where it is.
+          default_for_app_calls: nil,
           # One of your phone numbers, in E.164 format. Leave the field out entirely to be
-        # given a new one instead; sending it empty is a refused request rather than a
-        # request for a new number. A new number carries calls only, with no SMS campaign:
-        # to call and text from one number, get it on one of your campaigns with POST
-        # /v3/channels/sms/US/TEN_DLC/numbers first and send it here once it has a
-        # sender_value.
-        number: nil,
+          # given a new one instead; sending it empty is a refused request rather than a
+          # request for a new number. A new number carries calls only, with no SMS campaign:
+          # to call and text from one number, get it on one of your campaigns with POST
+          # /v3/channels/sms/US/TEN_DLC/numbers first and send it here once it has a
+          # sender_value.
+          number: nil,
           # Set to true to simulate this change. Validation can read live data. Rate limits
-        # and replay handling still apply.
-        sandbox: nil,
+          # and replay handling still apply.
+          sandbox: nil,
           idempotency_key: nil,
           x_profile_id: nil,
           request_options: {}
-        ); end
+        )
+        end
 
         sig do
-          override
-            .returns(
-              {
-                agent_id: T.nilable(String),
-                area_code: T.nilable(String),
-                callback_url: T.nilable(String),
-                default_for_app_calls: T.nilable(T::Boolean),
-                number: T.nilable(String),
-                sandbox: T::Boolean,
-                idempotency_key: String,
-                x_profile_id: String,
-                request_options: Sentdm::RequestOptions
-              }
-            )
+          override.returns(
+            {
+              agent_id: T.nilable(String),
+              area_code: T.nilable(String),
+              callback_url: T.nilable(String),
+              default_for_app_calls: T.nilable(T::Boolean),
+              number: T.nilable(String),
+              sandbox: T::Boolean,
+              idempotency_key: String,
+              x_profile_id: String,
+              request_options: Sentdm::RequestOptions
+            }
+          )
         end
-        def to_hash; end
+        def to_hash
+        end
       end
     end
   end

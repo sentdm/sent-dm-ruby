@@ -1,6 +1,12 @@
 module Sentdm
   module Models
-    type api_response_of_conversation_messages_list = {data: Sentdm::ConversationMessagesList?, error: Sentdm::ErrorDetail?, meta: Sentdm::APIMeta, success: bool}
+    type api_response_of_conversation_messages_list =
+      {
+        data: Sentdm::ConversationMessagesList?,
+        error: Sentdm::ErrorDetail?,
+        meta: Sentdm::APIMeta,
+        success: bool
+      }
 
     class APIResponseOfConversationMessagesList < Sentdm::Internal::Type::BaseModel
       attr_accessor data: Sentdm::ConversationMessagesList?
@@ -15,9 +21,19 @@ module Sentdm
 
       def success=: (bool) -> bool
 
-      def initialize: (?data: Sentdm::ConversationMessagesList?, ?error: Sentdm::ErrorDetail?, ?meta: Sentdm::APIMeta, ?success: bool) -> void
+      def initialize: (
+        ?data: Sentdm::ConversationMessagesList?,
+        ?error: Sentdm::ErrorDetail?,
+        ?meta: Sentdm::APIMeta,
+        ?success: bool
+      ) -> void
 
-      def to_hash: () -> {data: Sentdm::ConversationMessagesList?, error: Sentdm::ErrorDetail?, meta: Sentdm::APIMeta, success: bool}
+      def to_hash: -> {
+        data: Sentdm::ConversationMessagesList?,
+        error: Sentdm::ErrorDetail?,
+        meta: Sentdm::APIMeta,
+        success: bool
+      }
     end
   end
 end

@@ -1,17 +1,18 @@
 module Sentdm
   module Models
-    type user_response = {
-      id: String,
-      created_at: Time,
-      customer_id: String,
-      email: String,
-      invited_at: Time?,
-      last_login_at: Time?,
-      name: String,
-      role: String,
-      status: String,
-      updated_at: Time?
-    }
+    type user_response =
+      {
+        id: String,
+        created_at: Time,
+        customer_id: String,
+        email: String,
+        invited_at: Time?,
+        last_login_at: Time?,
+        name: String,
+        role: String,
+        status: String,
+        updated_at: Time?
+      }
 
     class UserResponse < Sentdm::Internal::Type::BaseModel
       attr_reader id: String?
@@ -48,9 +49,20 @@ module Sentdm
 
       attr_accessor updated_at: Time?
 
-      def initialize: (?id: String, ?created_at: Time, ?customer_id: String, ?email: String, ?invited_at: Time?, ?last_login_at: Time?, ?name: String, ?role: String, ?status: String, ?updated_at: Time?) -> void
+      def initialize: (
+        ?id: String,
+        ?created_at: Time,
+        ?customer_id: String,
+        ?email: String,
+        ?invited_at: Time?,
+        ?last_login_at: Time?,
+        ?name: String,
+        ?role: String,
+        ?status: String,
+        ?updated_at: Time?
+      ) -> void
 
-      def to_hash: () -> {
+      def to_hash: -> {
         id: String,
         created_at: Time,
         customer_id: String,

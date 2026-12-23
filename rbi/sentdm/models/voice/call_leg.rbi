@@ -4,7 +4,10 @@ module Sentdm
   module Models
     module Voice
       class CallLeg < Sentdm::Internal::Type::BaseModel
-        OrHash = T.type_alias { T.any(Sentdm::Voice::CallLeg, Sentdm::Internal::AnyHash) }
+        OrHash =
+          T.type_alias do
+            T.any(Sentdm::Voice::CallLeg, Sentdm::Internal::AnyHash)
+          end
 
         # The whole minutes the leg was billed for
         sig { returns(T.nilable(Integer)) }
@@ -49,32 +52,38 @@ module Sentdm
             currency: String,
             direction: String,
             number: T.nilable(String)
-          )
-            .returns(T.attached_class)
+          ).returns(T.attached_class)
         end
         def self.new(
           # The whole minutes the leg was billed for
-        billed_minutes: nil,
+          billed_minutes: nil,
           # What the leg cost, in the same unit as the call's price
-        cost: nil,
+          cost: nil,
           # The currency of the cost: USD
-        currency: nil,
+          currency: nil,
           # inbound for the caller's leg to your number, outbound for a leg placed on your
-        # behalf
-        direction: nil,
+          # behalf
+          direction: nil,
           # The phone number the leg reached, in E.164 format: your number for the inbound
-        # leg, the number dialed for an outbound one. Null for a leg to one of your app
-        # users or a room
-        number: nil
-        ); end
+          # leg, the number dialed for an outbound one. Null for a leg to one of your app
+          # users or a room
+          number: nil
+        )
+        end
 
         sig do
-          override
-            .returns(
-              {billed_minutes: Integer, cost: Float, currency: String, direction: String, number: T.nilable(String)}
-            )
+          override.returns(
+            {
+              billed_minutes: Integer,
+              cost: Float,
+              currency: String,
+              direction: String,
+              number: T.nilable(String)
+            }
+          )
         end
-        def to_hash; end
+        def to_hash
+        end
       end
     end
   end

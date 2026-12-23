@@ -5,9 +5,9 @@ module Sentdm
 
       attr_accessor data: Data
 
-      def inspect: () -> String
+      def inspect: -> String
 
-      type data = {pagination: Data::Pagination, webhooks: ::Array[top]}
+      type data = { pagination: Data::Pagination, webhooks: ::Array[top] }
       class Data < Sentdm::Internal::Type::BaseModel
         attr_reader pagination: Data::Pagination?
 
@@ -17,11 +17,21 @@ module Sentdm
 
         def webhooks=: (::Array[top]) -> ::Array[top]
 
-        def initialize: (?pagination: Data::Pagination, ?webhooks: ::Array[top]) -> void
+        def initialize: (
+          ?pagination: Data::Pagination,
+          ?webhooks: ::Array[top]
+        ) -> void
 
-        def to_hash: () -> {pagination: Data::Pagination, webhooks: ::Array[top]}
+        def to_hash: -> { pagination: Data::Pagination, webhooks: ::Array[top] }
 
-        type pagination = {has_more: bool, page: Integer, page_size: Integer, total_count: Integer, total_pages: Integer}
+        type pagination =
+          {
+            has_more: bool,
+            page: Integer,
+            page_size: Integer,
+            total_count: Integer,
+            total_pages: Integer
+          }
 
         class Pagination < Sentdm::Internal::Type::BaseModel
           attr_reader has_more: bool?
@@ -44,9 +54,21 @@ module Sentdm
 
           def total_pages=: (Integer) -> Integer
 
-          def initialize: (?has_more: bool, ?page: Integer, ?page_size: Integer, ?total_count: Integer, ?total_pages: Integer) -> void
+          def initialize: (
+            ?has_more: bool,
+            ?page: Integer,
+            ?page_size: Integer,
+            ?total_count: Integer,
+            ?total_pages: Integer
+          ) -> void
 
-          def to_hash: () -> {has_more: bool, page: Integer, page_size: Integer, total_count: Integer, total_pages: Integer}
+          def to_hash: -> {
+            has_more: bool,
+            page: Integer,
+            page_size: Integer,
+            total_count: Integer,
+            total_pages: Integer
+          }
         end
       end
     end

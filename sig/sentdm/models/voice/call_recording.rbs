@@ -1,7 +1,8 @@
 module Sentdm
   module Models
     module Voice
-      type call_recording = {download_url: String, recording_id: String, url_expires_at: Time}
+      type call_recording =
+        { download_url: String, recording_id: String, url_expires_at: Time }
 
       class CallRecording < Sentdm::Internal::Type::BaseModel
         attr_reader download_url: String?
@@ -16,9 +17,17 @@ module Sentdm
 
         def url_expires_at=: (Time) -> Time
 
-        def initialize: (?download_url: String, ?recording_id: String, ?url_expires_at: Time) -> void
+        def initialize: (
+          ?download_url: String,
+          ?recording_id: String,
+          ?url_expires_at: Time
+        ) -> void
 
-        def to_hash: () -> {download_url: String, recording_id: String, url_expires_at: Time}
+        def to_hash: -> {
+          download_url: String,
+          recording_id: String,
+          url_expires_at: Time
+        }
       end
     end
   end

@@ -1,16 +1,17 @@
 module Sentdm
   module Models
-    type account_profile = {
-      id: String,
-      created_at: Time,
-      description: String?,
-      icon: String?,
-      name: String,
-      role: String?,
-      settings: Sentdm::ProfileSettings,
-      short_name: String?,
-      status: String?
-    }
+    type account_profile =
+      {
+        id: String,
+        created_at: Time,
+        description: String?,
+        icon: String?,
+        name: String,
+        role: String?,
+        settings: Sentdm::ProfileSettings,
+        short_name: String?,
+        status: String?
+      }
 
     class AccountProfile < Sentdm::Internal::Type::BaseModel
       attr_reader id: String?
@@ -39,9 +40,19 @@ module Sentdm
 
       attr_accessor status: String?
 
-      def initialize: (?id: String, ?created_at: Time, ?description: String?, ?icon: String?, ?name: String, ?role: String?, ?settings: Sentdm::ProfileSettings, ?short_name: String?, ?status: String?) -> void
+      def initialize: (
+        ?id: String,
+        ?created_at: Time,
+        ?description: String?,
+        ?icon: String?,
+        ?name: String,
+        ?role: String?,
+        ?settings: Sentdm::ProfileSettings,
+        ?short_name: String?,
+        ?status: String?
+      ) -> void
 
-      def to_hash: () -> {
+      def to_hash: -> {
         id: String,
         created_at: Time,
         description: String?,

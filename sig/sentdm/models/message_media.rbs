@@ -1,13 +1,14 @@
 module Sentdm
   module Models
-    type message_media = {
-      media_type: String?,
-      mime_type: String?,
-      size_bytes: Integer?,
-      source_hash_sha256: String?,
-      thumbnail_url: String?,
-      url: String?
-    }
+    type message_media =
+      {
+        media_type: String?,
+        mime_type: String?,
+        size_bytes: Integer?,
+        :source_hash_sha256 => String?,
+        thumbnail_url: String?,
+        url: String?
+      }
 
     class MessageMedia < Sentdm::Internal::Type::BaseModel
       attr_accessor media_type: String?
@@ -22,13 +23,20 @@ module Sentdm
 
       attr_accessor url: String?
 
-      def initialize: (?media_type: String?, ?mime_type: String?, ?size_bytes: Integer?, ?source_hash_sha256: String?, ?thumbnail_url: String?, ?url: String?) -> void
+      def initialize: (
+        ?media_type: String?,
+        ?mime_type: String?,
+        ?size_bytes: Integer?,
+        ?source_hash_sha256: String?,
+        ?thumbnail_url: String?,
+        ?url: String?
+      ) -> void
 
-      def to_hash: () -> {
+      def to_hash: -> {
         media_type: String?,
         mime_type: String?,
         size_bytes: Integer?,
-        source_hash_sha256: String?,
+        :source_hash_sha256 => String?,
         thumbnail_url: String?,
         url: String?
       }

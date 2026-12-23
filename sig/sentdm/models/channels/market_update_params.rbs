@@ -1,15 +1,17 @@
 module Sentdm
   module Models
     module Channels
-      type market_update_params = ({
-        channel: String,
-        country: String,
-        type: String,
-        compliance: Sentdm::Channels::MarketCompliance,
-        sandbox: bool,
-        idempotency_key: String,
-        x_profile_id: String
-      } & Sentdm::Internal::Type::request_parameters)
+      type market_update_params =
+        {
+          channel: String,
+          country: String,
+          type: String,
+          compliance: Sentdm::Channels::MarketCompliance,
+          sandbox: bool,
+          idempotency_key: String,
+          x_profile_id: String
+        }
+        & Sentdm::Internal::Type::request_parameters
 
       class MarketUpdateParams < Sentdm::Internal::Type::BaseModel
         extend Sentdm::Internal::Type::RequestParameters::Converter
@@ -23,7 +25,9 @@ module Sentdm
 
         attr_reader compliance: Sentdm::Channels::MarketCompliance?
 
-        def compliance=: (Sentdm::Channels::MarketCompliance) -> Sentdm::Channels::MarketCompliance
+        def compliance=: (
+          Sentdm::Channels::MarketCompliance
+        ) -> Sentdm::Channels::MarketCompliance
 
         attr_reader sandbox: bool?
 
@@ -37,9 +41,18 @@ module Sentdm
 
         def x_profile_id=: (String) -> String
 
-        def initialize: (channel: String, country: String, type: String, ?compliance: Sentdm::Channels::MarketCompliance, ?sandbox: bool, ?idempotency_key: String, ?x_profile_id: String, ?request_options: Sentdm::request_opts) -> void
+        def initialize: (
+          channel: String,
+          country: String,
+          type: String,
+          ?compliance: Sentdm::Channels::MarketCompliance,
+          ?sandbox: bool,
+          ?idempotency_key: String,
+          ?x_profile_id: String,
+          ?request_options: Sentdm::request_opts
+        ) -> void
 
-        def to_hash: () -> {
+        def to_hash: -> {
           channel: String,
           country: String,
           type: String,

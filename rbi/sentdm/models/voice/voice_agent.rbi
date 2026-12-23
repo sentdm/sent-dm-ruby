@@ -6,7 +6,10 @@ module Sentdm
 
     module Voice
       class VoiceAgent < Sentdm::Internal::Type::BaseModel
-        OrHash = T.type_alias { T.any(Sentdm::Voice::VoiceAgent, Sentdm::Internal::AnyHash) }
+        OrHash =
+          T.type_alias do
+            T.any(Sentdm::Voice::VoiceAgent, Sentdm::Internal::AnyHash)
+          end
 
         # The agent's id, agent\_ and a UUID. It is also what the agent connects to the
         # gateway as.
@@ -20,7 +23,9 @@ module Sentdm
         sig { returns(T.nilable(Sentdm::Voice::VoiceAgentAudio)) }
         attr_reader :audio
 
-        sig { params(audio: T.nilable(Sentdm::Voice::VoiceAgentAudio::OrHash)).void }
+        sig do
+          params(audio: T.nilable(Sentdm::Voice::VoiceAgentAudio::OrHash)).void
+        end
         attr_writer :audio
 
         sig { returns(T.nilable(Time)) }
@@ -32,7 +37,11 @@ module Sentdm
         sig { returns(T.nilable(Sentdm::Voice::VoiceAgentParty)) }
         attr_reader :fallback
 
-        sig { params(fallback: T.nilable(Sentdm::Voice::VoiceAgentParty::OrHash)).void }
+        sig do
+          params(
+            fallback: T.nilable(Sentdm::Voice::VoiceAgentParty::OrHash)
+          ).void
+        end
         attr_writer :fallback
 
         sig { returns(T.nilable(String)) }
@@ -67,7 +76,11 @@ module Sentdm
         sig { returns(T.nilable(Sentdm::Voice::VoiceAgentSpeech)) }
         attr_reader :speech
 
-        sig { params(speech: T.nilable(Sentdm::Voice::VoiceAgentSpeech::OrHash)).void }
+        sig do
+          params(
+            speech: T.nilable(Sentdm::Voice::VoiceAgentSpeech::OrHash)
+          ).void
+        end
         attr_writer :speech
 
         sig { returns(T.nilable(T::Array[String])) }
@@ -79,13 +92,19 @@ module Sentdm
         sig { returns(T.nilable(Sentdm::Voice::VoiceAgentTranscripts)) }
         attr_reader :transcripts
 
-        sig { params(transcripts: Sentdm::Voice::VoiceAgentTranscripts::OrHash).void }
+        sig do
+          params(transcripts: Sentdm::Voice::VoiceAgentTranscripts::OrHash).void
+        end
         attr_writer :transcripts
 
         sig { returns(T.nilable(T::Array[Sentdm::Voice::VoiceAgentParty])) }
         attr_reader :transfer_targets
 
-        sig { params(transfer_targets: T::Array[Sentdm::Voice::VoiceAgentParty::OrHash]).void }
+        sig do
+          params(
+            transfer_targets: T::Array[Sentdm::Voice::VoiceAgentParty::OrHash]
+          ).void
+        end
         attr_writer :transfer_targets
 
         sig { returns(T.nilable(Time)) }
@@ -116,60 +135,60 @@ module Sentdm
             transfer_targets: T::Array[Sentdm::Voice::VoiceAgentParty::OrHash],
             updated_at: T.nilable(Time),
             websocket_url: T.nilable(String)
-          )
-            .returns(T.attached_class)
+          ).returns(T.attached_class)
         end
         def self.new(
           # The agent's id, agent\_ and a UUID. It is also what the agent connects to the
-        # gateway as.
-        id: nil,
+          # gateway as.
+          id: nil,
           # Audio sessions: the sample rate in use.
-        audio: nil,
+          audio: nil,
           created_at: nil,
           fallback: nil,
           greeting: nil,
           limits: nil,
           name: nil,
           # text or audio.
-        session_type: nil,
+          session_type: nil,
           # The whsec\_ secret the gateway signs its handshake to websocket_url with.
-        # Present on create, null on reads and updates. Rotation returns the new secret in
-        # a separate response. Store it immediately.
-        signing_secret: nil,
+          # Present on create, null on reads and updates. Rotation returns the new secret in
+          # a separate response. Store it immediately.
+          signing_secret: nil,
           # Text sessions: the speech setting, voice and language in use.
-        speech: nil,
+          speech: nil,
           tools: nil,
           transcripts: nil,
           transfer_targets: nil,
           updated_at: nil,
           # Where the gateway dials the agent; null when the agent dials in with your API
-        # key.
-        websocket_url: nil
-        ); end
+          # key.
+          websocket_url: nil
+        )
+        end
 
         sig do
-          override
-            .returns(
-              {
-                id: String,
-                audio: T.nilable(Sentdm::Voice::VoiceAgentAudio),
-                created_at: Time,
-                fallback: T.nilable(Sentdm::Voice::VoiceAgentParty),
-                greeting: T.nilable(String),
-                limits: Sentdm::Voice::VoiceAgentLimits,
-                name: String,
-                session_type: String,
-                signing_secret: T.nilable(String),
-                speech: T.nilable(Sentdm::Voice::VoiceAgentSpeech),
-                tools: T::Array[String],
-                transcripts: Sentdm::Voice::VoiceAgentTranscripts,
-                transfer_targets: T::Array[Sentdm::Voice::VoiceAgentParty],
-                updated_at: T.nilable(Time),
-                websocket_url: T.nilable(String)
-              }
-            )
+          override.returns(
+            {
+              id: String,
+              audio: T.nilable(Sentdm::Voice::VoiceAgentAudio),
+              created_at: Time,
+              fallback: T.nilable(Sentdm::Voice::VoiceAgentParty),
+              greeting: T.nilable(String),
+              limits: Sentdm::Voice::VoiceAgentLimits,
+              name: String,
+              session_type: String,
+              signing_secret: T.nilable(String),
+              speech: T.nilable(Sentdm::Voice::VoiceAgentSpeech),
+              tools: T::Array[String],
+              transcripts: Sentdm::Voice::VoiceAgentTranscripts,
+              transfer_targets: T::Array[Sentdm::Voice::VoiceAgentParty],
+              updated_at: T.nilable(Time),
+              websocket_url: T.nilable(String)
+            }
+          )
         end
-        def to_hash; end
+        def to_hash
+        end
       end
     end
   end

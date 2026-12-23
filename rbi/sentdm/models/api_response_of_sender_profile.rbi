@@ -3,7 +3,10 @@
 module Sentdm
   module Models
     class APIResponseOfSenderProfile < Sentdm::Internal::Type::BaseModel
-      OrHash = T.type_alias { T.any(Sentdm::APIResponseOfSenderProfile, Sentdm::Internal::AnyHash) }
+      OrHash =
+        T.type_alias do
+          T.any(Sentdm::APIResponseOfSenderProfile, Sentdm::Internal::AnyHash)
+        end
 
       # A sender profile as the API reports it — the same document the create call
       # accepts, plus the read-only facts it cannot: each market's status and what it
@@ -48,40 +51,40 @@ module Sentdm
           error: T.nilable(Sentdm::ErrorDetail::OrHash),
           meta: Sentdm::APIMeta::OrHash,
           success: T::Boolean
-        )
-          .returns(T.attached_class)
+        ).returns(T.attached_class)
       end
       def self.new(
         # A sender profile as the API reports it — the same document the create call
-      # accepts, plus the read-only facts it cannot: each market's status and what it
-      # still owes.
-      #
-      # No status at the profile, brand or campaign level. Brand and campaign are
-      # identity, and identity has no lifecycle. What has one is the registration of a
-      # sender in a market, and the approval of a channel — so status lives there, where
-      # it says which specific thing is blocked rather than flattening several answers
-      # into one.
-      data: nil,
+        # accepts, plus the read-only facts it cannot: each market's status and what it
+        # still owes.
+        #
+        # No status at the profile, brand or campaign level. Brand and campaign are
+        # identity, and identity has no lifecycle. What has one is the registration of a
+        # sender in a market, and the approval of a channel — so status lives there, where
+        # it says which specific thing is blocked rather than flattening several answers
+        # into one.
+        data: nil,
         # Error information
-      error: nil,
+        error: nil,
         # Request and response metadata
-      meta: nil,
+        meta: nil,
         # Indicates whether the request was successful
-      success: nil
-      ); end
+        success: nil
+      )
+      end
 
       sig do
-        override
-          .returns(
-            {
-              data: T.nilable(Sentdm::SenderProfile),
-              error: T.nilable(Sentdm::ErrorDetail),
-              meta: Sentdm::APIMeta,
-              success: T::Boolean
-            }
-          )
+        override.returns(
+          {
+            data: T.nilable(Sentdm::SenderProfile),
+            error: T.nilable(Sentdm::ErrorDetail),
+            meta: Sentdm::APIMeta,
+            success: T::Boolean
+          }
+        )
       end
-      def to_hash; end
+      def to_hash
+      end
     end
   end
 end

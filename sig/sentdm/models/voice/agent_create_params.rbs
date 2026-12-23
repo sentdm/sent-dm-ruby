@@ -1,22 +1,24 @@
 module Sentdm
   module Models
     module Voice
-      type agent_create_params = ({
-        audio: Sentdm::Voice::VoiceAgentAudioSpec?,
-        fallback: Sentdm::Voice::VoiceAgentPartySpec?,
-        greeting: String?,
-        limits: Sentdm::Voice::VoiceAgentLimitsSpec?,
-        name: String?,
-        sandbox: bool,
-        session_type: String?,
-        speech: Sentdm::Voice::VoiceAgentSpeechSpec?,
-        tools: ::Array[String]?,
-        transcripts: Sentdm::Voice::VoiceAgentTranscriptsSpec?,
-        transfer_targets: ::Array[Sentdm::Voice::VoiceAgentPartySpec]?,
-        websocket_url: String?,
-        idempotency_key: String,
-        x_profile_id: String
-      } & Sentdm::Internal::Type::request_parameters)
+      type agent_create_params =
+        {
+          audio: Sentdm::Voice::VoiceAgentAudioSpec?,
+          fallback: Sentdm::Voice::VoiceAgentPartySpec?,
+          greeting: String?,
+          limits: Sentdm::Voice::VoiceAgentLimitsSpec?,
+          name: String?,
+          sandbox: bool,
+          session_type: String?,
+          speech: Sentdm::Voice::VoiceAgentSpeechSpec?,
+          tools: ::Array[String]?,
+          transcripts: Sentdm::Voice::VoiceAgentTranscriptsSpec?,
+          transfer_targets: ::Array[Sentdm::Voice::VoiceAgentPartySpec]?,
+          websocket_url: String?,
+          idempotency_key: String,
+          x_profile_id: String
+        }
+        & Sentdm::Internal::Type::request_parameters
 
       class AgentCreateParams < Sentdm::Internal::Type::BaseModel
         extend Sentdm::Internal::Type::RequestParameters::Converter
@@ -56,9 +58,25 @@ module Sentdm
 
         def x_profile_id=: (String) -> String
 
-        def initialize: (?audio: Sentdm::Voice::VoiceAgentAudioSpec?, ?fallback: Sentdm::Voice::VoiceAgentPartySpec?, ?greeting: String?, ?limits: Sentdm::Voice::VoiceAgentLimitsSpec?, ?name: String?, ?sandbox: bool, ?session_type: String?, ?speech: Sentdm::Voice::VoiceAgentSpeechSpec?, ?tools: ::Array[String]?, ?transcripts: Sentdm::Voice::VoiceAgentTranscriptsSpec?, ?transfer_targets: ::Array[Sentdm::Voice::VoiceAgentPartySpec]?, ?websocket_url: String?, ?idempotency_key: String, ?x_profile_id: String, ?request_options: Sentdm::request_opts) -> void
+        def initialize: (
+          ?audio: Sentdm::Voice::VoiceAgentAudioSpec?,
+          ?fallback: Sentdm::Voice::VoiceAgentPartySpec?,
+          ?greeting: String?,
+          ?limits: Sentdm::Voice::VoiceAgentLimitsSpec?,
+          ?name: String?,
+          ?sandbox: bool,
+          ?session_type: String?,
+          ?speech: Sentdm::Voice::VoiceAgentSpeechSpec?,
+          ?tools: ::Array[String]?,
+          ?transcripts: Sentdm::Voice::VoiceAgentTranscriptsSpec?,
+          ?transfer_targets: ::Array[Sentdm::Voice::VoiceAgentPartySpec]?,
+          ?websocket_url: String?,
+          ?idempotency_key: String,
+          ?x_profile_id: String,
+          ?request_options: Sentdm::request_opts
+        ) -> void
 
-        def to_hash: () -> {
+        def to_hash: -> {
           audio: Sentdm::Voice::VoiceAgentAudioSpec?,
           fallback: Sentdm::Voice::VoiceAgentPartySpec?,
           greeting: String?,

@@ -1,7 +1,14 @@
 module Sentdm
   module Models
     module Channels
-      type rcs_address = {city: String?, country: String?, postal_code: String?, state: String?, street: String?}
+      type rcs_address =
+        {
+          city: String?,
+          country: String?,
+          postal_code: String?,
+          state: String?,
+          street: String?
+        }
 
       class RcsAddress < Sentdm::Internal::Type::BaseModel
         attr_accessor city: String?
@@ -14,9 +21,21 @@ module Sentdm
 
         attr_accessor street: String?
 
-        def initialize: (?city: String?, ?country: String?, ?postal_code: String?, ?state: String?, ?street: String?) -> void
+        def initialize: (
+          ?city: String?,
+          ?country: String?,
+          ?postal_code: String?,
+          ?state: String?,
+          ?street: String?
+        ) -> void
 
-        def to_hash: () -> {city: String?, country: String?, postal_code: String?, state: String?, street: String?}
+        def to_hash: -> {
+          city: String?,
+          country: String?,
+          postal_code: String?,
+          state: String?,
+          street: String?
+        }
       end
     end
   end

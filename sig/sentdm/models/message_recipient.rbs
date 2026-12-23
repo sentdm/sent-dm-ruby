@@ -1,6 +1,7 @@
 module Sentdm
   module Models
-    type message_recipient = {body: String?, channel: String?, message_id: String, to: String}
+    type message_recipient =
+      { body: String?, channel: String?, message_id: String, to: String }
 
     class MessageRecipient < Sentdm::Internal::Type::BaseModel
       attr_accessor body: String?
@@ -15,9 +16,19 @@ module Sentdm
 
       def to=: (String) -> String
 
-      def initialize: (?body: String?, ?channel: String?, ?message_id: String, ?to: String) -> void
+      def initialize: (
+        ?body: String?,
+        ?channel: String?,
+        ?message_id: String,
+        ?to: String
+      ) -> void
 
-      def to_hash: () -> {body: String?, channel: String?, message_id: String, to: String}
+      def to_hash: -> {
+        body: String?,
+        channel: String?,
+        message_id: String,
+        to: String
+      }
     end
   end
 end

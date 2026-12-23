@@ -170,94 +170,97 @@ module Sentdm
         # profiles.
         sig do
           params(
-            number_type: Sentdm::Channels::SMSCreateParams::NumberType::OrSymbol,
+            number_type:
+              Sentdm::Channels::SMSCreateParams::NumberType::OrSymbol,
             area_codes: T.nilable(T::Array[String]),
             compliance: Sentdm::Channels::MarketCompliance::OrHash,
             country: String,
-            numbers: T.nilable(T::Array[Sentdm::Channels::SMSNumberRequest::OrHash]),
+            numbers:
+              T.nilable(T::Array[Sentdm::Channels::SMSNumberRequest::OrHash]),
             sandbox: T::Boolean,
             sender_value: T.nilable(String),
             idempotency_key: String,
             x_profile_id: String,
             request_options: Sentdm::RequestOptions::OrHash
-          )
-            .returns(Sentdm::Channels::APIResponseOfChannelMarket)
+          ).returns(Sentdm::Channels::APIResponseOfChannelMarket)
         end
         def create(
           # Body param: Sender type. Decides the provisioning flow and what compliance is
-        # asked for.
-        #
-        # [Required] so the published document says so. The validator has always demanded
-        # it, but requiredness reached the schema by matching a rule to a property name —
-        # which works for country, whose wire name is its camel-cased C# name, and
-        # silently does not for number_type. A client generating a request from our
-        # OpenAPI therefore sent what the document called sufficient and was answered 400.
-        number_type:,
+          # asked for.
+          #
+          # [Required] so the published document says so. The validator has always demanded
+          # it, but requiredness reached the schema by matching a rule to a property name —
+          # which works for country, whose wire name is its camel-cased C# name, and
+          # silently does not for number_type. A client generating a request from our
+          # OpenAPI therefore sent what the document called sufficient and was answered 400.
+          number_type:,
           # Body param: The area codes to put this sender in, in your own order of
-        # preference, e.g. ["415", "628"] for the US or ["20"] for London. Omit it and a
-        # number is claimed anywhere in the country.
-        #
-        # Ordered, and the order is the request. The claim tries each code in turn and
-        # stops at the first that yields a number. Nothing sorts the list and a code
-        # listed twice is refused.
-        #
-        # One to fifty entries, each the area code as digits: 415, with the trunk prefix
-        # as 020, or with the country's dialing prefix as +1415 (all are stored as the
-        # bare code). A dialing prefix from a different country than country is refused.
-        # Each code is checked against the country's numbering plan: it must start real
-        # local or mobile numbers there, so toll-free and premium ranges, service codes
-        # and another country's codes are refused with a reason.
-        #
-        # LOCAL senders in any country, and US TEN_DLC senders. No other sender type has a
-        # geographic area code, and the list is refused with one rather than accepted and
-        # dropped.
-        #
-        # Honoured exactly or not at all. Ask for 415 and you get a 415 number or you get
-        # none, never a neighbouring code you did not name. A miss leaves the market with
-        # no sender yet and the codes recorded on it, so it is filled when stock appears
-        # rather than filled now from somewhere else. Many countries outside North America
-        # require address or business documents before a local number can be bought, which
-        # can delay or prevent the fill.
-        area_codes: nil,
+          # preference, e.g. ["415", "628"] for the US or ["20"] for London. Omit it and a
+          # number is claimed anywhere in the country.
+          #
+          # Ordered, and the order is the request. The claim tries each code in turn and
+          # stops at the first that yields a number. Nothing sorts the list and a code
+          # listed twice is refused.
+          #
+          # One to fifty entries, each the area code as digits: 415, with the trunk prefix
+          # as 020, or with the country's dialing prefix as +1415 (all are stored as the
+          # bare code). A dialing prefix from a different country than country is refused.
+          # Each code is checked against the country's numbering plan: it must start real
+          # local or mobile numbers there, so toll-free and premium ranges, service codes
+          # and another country's codes are refused with a reason.
+          #
+          # LOCAL senders in any country, and US TEN_DLC senders. No other sender type has a
+          # geographic area code, and the list is refused with one rather than accepted and
+          # dropped.
+          #
+          # Honoured exactly or not at all. Ask for 415 and you get a 415 number or you get
+          # none, never a neighbouring code you did not name. A miss leaves the market with
+          # no sender yet and the codes recorded on it, so it is filled when stock appears
+          # rather than filled now from somewhere else. Many countries outside North America
+          # require address or business documents before a local number can be bought, which
+          # can delay or prevent the fill.
+          area_codes: nil,
           # Body param: The compliance values a market registers with. `brand` and
-        # `campaign` apply to US `TEN_DLC`; other markets use keys from their own
-        # requirements for answers. Upload files separately.
-        compliance: nil,
+          # `campaign` apply to US `TEN_DLC`; other markets use keys from their own
+          # requirements for answers. Upload files separately.
+          compliance: nil,
           # Body param: ISO 3166-1 alpha-2 country.
-        country: nil,
+          country: nil,
           # Body param: The numbers to assign, one entry per area code, e.g. [{"area_code":
-        # "212", "quantity": 2}, {"area_code": "415"}, {"quantity": 1}]: two numbers in
-        # 212, one in 415 and one in any area code. quantity defaults to 1, and an entry
-        # without area_code means any area code. Omit numbers for one number.
-        #
-        # Only with LOCAL or TEN_DLC, and not together with area_codes. Each area code is
-        # validated against country the same way area_codes is and may appear once, and at
-        # most one entry may leave area_code out. For an existing LOCAL market this call
-        # returns 409; add numbers at the market's /numbers route. US TEN_DLC numbers are
-        # assigned when the campaign is approved. Not available when the profile inherits
-        # the organization's campaign. The sum of all quantities must not exceed 49.
-        numbers: nil,
+          # "212", "quantity": 2}, {"area_code": "415"}, {"quantity": 1}]: two numbers in
+          # 212, one in 415 and one in any area code. quantity defaults to 1, and an entry
+          # without area_code means any area code. Omit numbers for one number.
+          #
+          # Only with LOCAL or TEN_DLC, and not together with area_codes. Each area code is
+          # validated against country the same way area_codes is and may appear once, and at
+          # most one entry may leave area_code out. For an existing LOCAL market this call
+          # returns 409; add numbers at the market's /numbers route. US TEN_DLC numbers are
+          # assigned when the campaign is approved. Not available when the profile inherits
+          # the organization's campaign. The sum of all quantities must not exceed 49.
+          numbers: nil,
           # Body param: Set to true to simulate this change. Validation can read live data.
-        # Rate limits and replay handling still apply.
-        sandbox: nil,
+          # Rate limits and replay handling still apply.
+          sandbox: nil,
           # Body param: The sender's identity where the caller chooses it. Required when
-        # number_type is ALPHANUMERIC; optional for carrier-assigned types, which are
-        # procured afterwards.
-        sender_value: nil,
+          # number_type is ALPHANUMERIC; optional for carrier-assigned types, which are
+          # procured afterwards.
+          sender_value: nil,
           # Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
-        # hyphens or underscores (ASCII recommended; the server also accepts Unicode
-        # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
-        # Eligible stored successes replay for 24 hours; see Idempotency.
-        idempotency_key: nil,
+          # hyphens or underscores (ASCII recommended; the server also accepts Unicode
+          # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
+          # Eligible stored successes replay for 24 hours; see Idempotency.
+          idempotency_key: nil,
           # Header param: An organization can select one of its profiles. The caller's own
-        # UUID leaves scope unchanged. A profile key cannot select another account.
-        x_profile_id: nil,
+          # UUID leaves scope unchanged. A profile key cannot select another account.
+          x_profile_id: nil,
           request_options: {}
-        ); end
+        )
+        end
 
         # @api private
         sig { params(client: Sentdm::Client).returns(T.attached_class) }
-        def self.new(client:); end
+        def self.new(client:)
+        end
       end
     end
   end

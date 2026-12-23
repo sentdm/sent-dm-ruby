@@ -1,6 +1,6 @@
 module Sentdm
   module Models
-    type destination_country = {id: String, is_main: bool}
+    type destination_country = { id: String, is_main: bool }
 
     class DestinationCountry < Sentdm::Internal::Type::BaseModel
       attr_reader id: String?
@@ -13,7 +13,7 @@ module Sentdm
 
       def initialize: (?id: String, ?is_main: bool) -> void
 
-      def to_hash: () -> {id: String, is_main: bool}
+      def to_hash: -> { id: String, is_main: bool }
     end
   end
 end

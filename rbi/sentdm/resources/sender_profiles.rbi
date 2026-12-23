@@ -249,69 +249,69 @@ module Sentdm
           short_name: String,
           idempotency_key: String,
           request_options: Sentdm::RequestOptions::OrHash
-        )
-          .returns(Sentdm::APIResponseOfSenderProfile)
+        ).returns(Sentdm::APIResponseOfSenderProfile)
       end
       def create(
         # Body param: One of the organization's agent templates (GET /v3/agents/templates
-      # with the organization's key) to make an agent from on the new profile as soon as
-      # it exists. The agent is a draft with the template's definition; give it the
-      # profile's numbers and activate it through /v3/agents with the profile's
-      # x-profile-id. Agents must be enabled for the organization. A sender profile's
-      # own template cannot be used: it is that profile's alone.
-      agent_template_id: nil,
+        # with the organization's key) to make an agent from on the new profile as soon as
+        # it exists. The agent is a draft with the template's definition; give it the
+        # profile's numbers and activate it through /v3/agents with the profile's
+        # x-profile-id. Agents must be enabled for the organization. A sender profile's
+        # own template cannot be used: it is that profile's alone.
+        agent_template_id: nil,
         # Body param: Who pays for what a sender profile sends.
-      #
-      # Ownership reads the same way as BrandRequest and CampaignRequest: inherit: true
-      # is the organization paying; inherit: false (or an empty block) is the profile
-      # paying for itself.
-      #
-      # An absent block is the one place billing differs from brand and campaign: a
-      # profile still has to be paid for, so omitting billing stores
-      # ProfileAndOrganizationBilling — the profile pays first and its organization
-      # covers what the profile's balance cannot (see ResolveStored). { "name": "..." }
-      # stays a complete request.
-      #
-      # Billing carries no fields of its own yet, so a profile paying for itself is {
-      # "inherit": false } — or an empty block, which means the same. That is thinner
-      # than brand and campaign, where supplying data is the act of owning; it becomes
-      # ordinary the moment billing gains a contact or a payment method to carry.
-      billing: nil,
+        #
+        # Ownership reads the same way as BrandRequest and CampaignRequest: inherit: true
+        # is the organization paying; inherit: false (or an empty block) is the profile
+        # paying for itself.
+        #
+        # An absent block is the one place billing differs from brand and campaign: a
+        # profile still has to be paid for, so omitting billing stores
+        # ProfileAndOrganizationBilling — the profile pays first and its organization
+        # covers what the profile's balance cannot (see ResolveStored). { "name": "..." }
+        # stays a complete request.
+        #
+        # Billing carries no fields of its own yet, so a profile paying for itself is {
+        # "inherit": false } — or an empty block, which means the same. That is thinner
+        # than brand and campaign, where supplying data is the act of owning; it becomes
+        # ordinary the moment billing gains a contact or a payment method to carry.
+        billing: nil,
         # Body param: The channels the profile sends on. Each is independently the
-      # profile's own or absent — none can be inherited, so none carries a mode and
-      # presence is the whole of the request.
-      #
-      # A profile can send SMS in several markets, but create takes one — the market it
-      # starts in. Further markets are added through POST /v3/channels/sms with
-      # x-profile-id, and a read returns them all as a list. Create stays singular
-      # permanently rather than being a list that accepts one entry: the constraint is
-      # in the type, and there is no later widening to break the contract.
-      channels: nil,
+        # profile's own or absent — none can be inherited, so none carries a mode and
+        # presence is the whole of the request.
+        #
+        # A profile can send SMS in several markets, but create takes one — the market it
+        # starts in. Further markets are added through POST /v3/channels/sms with
+        # x-profile-id, and a read returns them all as a list. Create stays singular
+        # permanently rather than being a list that accepts one entry: the constraint is
+        # in the type, and there is no later widening to break the contract.
+        channels: nil,
         # Body param: The compliance values a market registers with. `brand` and
-      # `campaign` apply to US `TEN_DLC`; other markets use keys from their own
-      # requirements for answers. Upload files separately.
-      compliance: nil,
+        # `campaign` apply to US `TEN_DLC`; other markets use keys from their own
+        # requirements for answers. Upload files separately.
+        compliance: nil,
         # Body param
-      description: nil,
+        description: nil,
         # Body param: Display name for the profile. Required.
-      name: nil,
+        name: nil,
         # Body param: Who is notified about this profile's events: ORGANIZATION,
-      # SENDER_PROFILE, or ORGANIZATION_AND_SENDER_PROFILE. Omitting it leaves the
-      # profile on the Organization default.
-      notifications: nil,
+        # SENDER_PROFILE, or ORGANIZATION_AND_SENDER_PROFILE. Omitting it leaves the
+        # profile on the Organization default.
+        notifications: nil,
         # Body param: Set to true to simulate this change. Validation can read live data.
-      # Rate limits and replay handling still apply.
-      sandbox: nil,
+        # Rate limits and replay handling still apply.
+        sandbox: nil,
         # Body param: Short name, which is also the SMS sender id — required. 3–11
-      # characters of letters, numbers and spaces, with at least one letter.
-      short_name: nil,
+        # characters of letters, numbers and spaces, with at least one letter.
+        short_name: nil,
         # Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
-      # hyphens or underscores (ASCII recommended; the server also accepts Unicode
-      # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
-      # Eligible stored successes replay for 24 hours; see Idempotency.
-      idempotency_key: nil,
+        # hyphens or underscores (ASCII recommended; the server also accepts Unicode
+        # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
+        # Eligible stored successes replay for 24 hours; see Idempotency.
+        idempotency_key: nil,
         request_options: {}
-      ); end
+      )
+      end
 
       # Reads one of your sender profiles.
       #
@@ -344,14 +344,17 @@ module Sentdm
       # A profile belonging to another organization reads as `404`, not `403`: saying
       # which of the two it is would confirm the id exists.
       sig do
-        params(id: String, request_options: Sentdm::RequestOptions::OrHash)
-          .returns(Sentdm::APIResponseOfSenderProfile)
+        params(
+          id: String,
+          request_options: Sentdm::RequestOptions::OrHash
+        ).returns(Sentdm::APIResponseOfSenderProfile)
       end
       def retrieve(
         # Identifier of the profile, as returned by POST /v3/sender-profiles.
-      id,
+        id,
         request_options: {}
-      ); end
+      )
+      end
 
       # Changes a profile's own attributes: `name`, `short_name`, `description` and
       # `notifications` (who is emailed about the profile's events — `ORGANIZATION`,
@@ -381,32 +384,32 @@ module Sentdm
           short_name: T.nilable(String),
           idempotency_key: String,
           request_options: Sentdm::RequestOptions::OrHash
-        )
-          .returns(Sentdm::APIResponseOfSenderProfile)
+        ).returns(Sentdm::APIResponseOfSenderProfile)
       end
       def update(
         # Path param
-      id,
+        id,
         # Body param
-      description: nil,
+        description: nil,
         # Body param
-      name: nil,
+        name: nil,
         # Body param: Who is notified about this profile's events: ORGANIZATION,
-      # SENDER_PROFILE, or ORGANIZATION_AND_SENDER_PROFILE. Cannot be cleared — a
-      # supplied value must be one of those.
-      notifications: nil,
+        # SENDER_PROFILE, or ORGANIZATION_AND_SENDER_PROFILE. Cannot be cleared — a
+        # supplied value must be one of those.
+        notifications: nil,
         # Body param: Set to true to simulate this change. Validation can read live data.
-      # Rate limits and replay handling still apply.
-      sandbox: nil,
+        # Rate limits and replay handling still apply.
+        sandbox: nil,
         # Body param
-      short_name: nil,
+        short_name: nil,
         # Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
-      # hyphens or underscores (ASCII recommended; the server also accepts Unicode
-      # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
-      # Eligible stored successes replay for 24 hours; see Idempotency.
-      idempotency_key: nil,
+        # hyphens or underscores (ASCII recommended; the server also accepts Unicode
+        # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
+        # Eligible stored successes replay for 24 hours; see Idempotency.
+        idempotency_key: nil,
         request_options: {}
-      ); end
+      )
+      end
 
       # Lists the sender profiles under your organization, newest first, paginated with
       # `page` and `page_size`.
@@ -424,16 +427,20 @@ module Sentdm
       #
       # `api_key` is never returned. It is shown once, by create.
       sig do
-        params(page: Integer, page_size: Integer, request_options: Sentdm::RequestOptions::OrHash)
-          .returns(Sentdm::Internal::SenderProfilesPage[Sentdm::SenderProfile])
+        params(
+          page: Integer,
+          page_size: Integer,
+          request_options: Sentdm::RequestOptions::OrHash
+        ).returns(Sentdm::Internal::SenderProfilesPage[Sentdm::SenderProfile])
       end
       def list(
         # Page number, 1-indexed.
-      page: nil,
+        page: nil,
         # Profiles per page. Between 1 and 100.
-      page_size: nil,
+        page_size: nil,
         request_options: {}
-      ); end
+      )
+      end
 
       # Deletes one of your sender profiles and returns `204`.
       #
@@ -461,19 +468,27 @@ module Sentdm
       # the account — deregister **and** delete it in WhatsApp Manager, then try again.
       # A `409 CONFLICT_013` means we could not read the account, so we cannot tell
       # either way.
-      sig { params(id: String, sandbox: T::Boolean, request_options: Sentdm::RequestOptions::OrHash).void }
+      sig do
+        params(
+          id: String,
+          sandbox: T::Boolean,
+          request_options: Sentdm::RequestOptions::OrHash
+        ).void
+      end
       def delete(
         # Identifier of the profile.
-      id,
+        id,
         # Set to true to simulate this change. Validation can read live data. Rate limits
-      # and replay handling still apply.
-      sandbox: nil,
+        # and replay handling still apply.
+        sandbox: nil,
         request_options: {}
-      ); end
+      )
+      end
 
       # @api private
       sig { params(client: Sentdm::Client).returns(T.attached_class) }
-      def self.new(client:); end
+      def self.new(client:)
+      end
     end
   end
 end

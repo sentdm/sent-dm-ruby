@@ -1,6 +1,12 @@
 module Sentdm
   module Models
-    type error_detail = {code: String, details: ::Hash[Symbol, ::Array[String]]?, doc_url: String?, message: String}
+    type error_detail =
+      {
+        code: String,
+        details: ::Hash[Symbol, ::Array[String]]?,
+        doc_url: String?,
+        message: String
+      }
 
     class ErrorDetail < Sentdm::Internal::Type::BaseModel
       attr_reader code: String?
@@ -15,9 +21,19 @@ module Sentdm
 
       def message=: (String) -> String
 
-      def initialize: (?code: String, ?details: ::Hash[Symbol, ::Array[String]]?, ?doc_url: String?, ?message: String) -> void
+      def initialize: (
+        ?code: String,
+        ?details: ::Hash[Symbol, ::Array[String]]?,
+        ?doc_url: String?,
+        ?message: String
+      ) -> void
 
-      def to_hash: () -> {code: String, details: ::Hash[Symbol, ::Array[String]]?, doc_url: String?, message: String}
+      def to_hash: -> {
+        code: String,
+        details: ::Hash[Symbol, ::Array[String]]?,
+        doc_url: String?,
+        message: String
+      }
     end
   end
 end

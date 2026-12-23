@@ -3,7 +3,10 @@
 module Sentdm
   module Models
     class BillingContact < Sentdm::Internal::Type::BaseModel
-      OrHash = T.type_alias { T.any(Sentdm::BillingContact, Sentdm::Internal::AnyHash) }
+      OrHash =
+        T.type_alias do
+          T.any(Sentdm::BillingContact, Sentdm::Internal::AnyHash)
+        end
 
       sig { returns(T.nilable(String)) }
       attr_accessor :address
@@ -24,18 +27,23 @@ module Sentdm
           email: T.nilable(String),
           name: T.nilable(String),
           phone: T.nilable(String)
-        )
-          .returns(T.attached_class)
+        ).returns(T.attached_class)
       end
-      def self.new(address: nil, email: nil, name: nil, phone: nil); end
+      def self.new(address: nil, email: nil, name: nil, phone: nil)
+      end
 
       sig do
-        override
-          .returns(
-            {address: T.nilable(String), email: T.nilable(String), name: T.nilable(String), phone: T.nilable(String)}
-          )
+        override.returns(
+          {
+            address: T.nilable(String),
+            email: T.nilable(String),
+            name: T.nilable(String),
+            phone: T.nilable(String)
+          }
+        )
       end
-      def to_hash; end
+      def to_hash
+      end
     end
   end
 end

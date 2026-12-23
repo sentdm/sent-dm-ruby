@@ -2,14 +2,16 @@ module Sentdm
   module Models
     module Voice
       module Calls
-        type participant_add_params = ({
-          id: String,
-          caller_id: String?,
-          sandbox: bool,
-          to: Sentdm::Voice::Calls::CallParticipantTarget,
-          idempotency_key: String,
-          x_profile_id: String
-        } & Sentdm::Internal::Type::request_parameters)
+        type participant_add_params =
+          {
+            id: String,
+            caller_id: String?,
+            sandbox: bool,
+            to: Sentdm::Voice::Calls::CallParticipantTarget,
+            idempotency_key: String,
+            x_profile_id: String
+          }
+          & Sentdm::Internal::Type::request_parameters
 
         class ParticipantAddParams < Sentdm::Internal::Type::BaseModel
           extend Sentdm::Internal::Type::RequestParameters::Converter
@@ -25,7 +27,9 @@ module Sentdm
 
           attr_reader to: Sentdm::Voice::Calls::CallParticipantTarget?
 
-          def to=: (Sentdm::Voice::Calls::CallParticipantTarget) -> Sentdm::Voice::Calls::CallParticipantTarget
+          def to=: (
+            Sentdm::Voice::Calls::CallParticipantTarget
+          ) -> Sentdm::Voice::Calls::CallParticipantTarget
 
           attr_reader idempotency_key: String?
 
@@ -35,9 +39,17 @@ module Sentdm
 
           def x_profile_id=: (String) -> String
 
-          def initialize: (id: String, ?caller_id: String?, ?sandbox: bool, ?to: Sentdm::Voice::Calls::CallParticipantTarget, ?idempotency_key: String, ?x_profile_id: String, ?request_options: Sentdm::request_opts) -> void
+          def initialize: (
+            id: String,
+            ?caller_id: String?,
+            ?sandbox: bool,
+            ?to: Sentdm::Voice::Calls::CallParticipantTarget,
+            ?idempotency_key: String,
+            ?x_profile_id: String,
+            ?request_options: Sentdm::request_opts
+          ) -> void
 
-          def to_hash: () -> {
+          def to_hash: -> {
             id: String,
             caller_id: String?,
             sandbox: bool,

@@ -3,7 +3,8 @@
 module Sentdm
   module Models
     class BrandWithKYC < Sentdm::Internal::Type::BaseModel
-      OrHash = T.type_alias { T.any(Sentdm::BrandWithKYC, Sentdm::Internal::AnyHash) }
+      OrHash =
+        T.type_alias { T.any(Sentdm::BrandWithKYC, Sentdm::Internal::AnyHash) }
 
       # Unique identifier for the brand
       sig { returns(T.nilable(String)) }
@@ -23,7 +24,9 @@ module Sentdm
       sig { returns(T.nilable(Sentdm::BrandCompliance)) }
       attr_reader :compliance
 
-      sig { params(compliance: T.nilable(Sentdm::BrandCompliance::OrHash)).void }
+      sig do
+        params(compliance: T.nilable(Sentdm::BrandCompliance::OrHash)).void
+      end
       attr_writer :compliance
 
       # Contact information for the brand
@@ -101,63 +104,64 @@ module Sentdm
           tcr_brand_id: T.nilable(String),
           universal_ein: T.nilable(String),
           updated_at: T.nilable(Time)
-        )
-          .returns(T.attached_class)
+        ).returns(T.attached_class)
       end
       def self.new(
         # Unique identifier for the brand
-      id: nil,
+        id: nil,
         # Business details and address information
-      business: nil,
+        business: nil,
         # Compliance and TCR-related information
-      compliance: nil,
+        compliance: nil,
         # Contact information for the brand
-      contact: nil,
+        contact: nil,
         # When the brand was created
-      created_at: nil,
+        created_at: nil,
         # Deprecated and scheduled for removal. Identifies the Campaign Service Provider
-      # that registered the brand, which is Sent, so the value is the same for every
-      # brand and every account. Nothing on your side can act on it and there is no
-      # replacement. Stop reading it.
-      csp_id: nil,
+        # that registered the brand, which is Sent, so the value is the same for every
+        # brand and every account. Nothing on your side can act on it and there is no
+        # replacement. Stop reading it.
+        csp_id: nil,
         identity_status: nil,
         # Whether this brand is inherited from the parent organization
-      is_inherited: nil,
+        is_inherited: nil,
         status: nil,
         # When the brand was submitted to TCR
-      submitted_at: nil,
+        submitted_at: nil,
         # Whether this brand has been submitted to TCR
-      submitted_to_tcr: nil,
+        submitted_to_tcr: nil,
         # TCR brand ID (populated after TCR submission)
-      tcr_brand_id: nil,
+        tcr_brand_id: nil,
         # Universal EIN from TCR
-      universal_ein: nil,
+        universal_ein: nil,
         # When the brand was last updated
-      updated_at: nil
-      ); end
+        updated_at: nil
+      )
+      end
 
       sig do
-        override
-          .returns(
-            {
-              id: String,
-              business: T.nilable(Sentdm::BrandBusiness),
-              compliance: T.nilable(Sentdm::BrandCompliance),
-              contact: T.nilable(Sentdm::BrandContact),
-              created_at: Time,
-              csp_id: T.nilable(String),
-              identity_status: T.nilable(Sentdm::TcrBrandIdentityStatus::TaggedSymbol),
-              is_inherited: T::Boolean,
-              status: T.nilable(Sentdm::TcrBrandStatus::TaggedSymbol),
-              submitted_at: T.nilable(Time),
-              submitted_to_tcr: T::Boolean,
-              tcr_brand_id: T.nilable(String),
-              universal_ein: T.nilable(String),
-              updated_at: T.nilable(Time)
-            }
-          )
+        override.returns(
+          {
+            id: String,
+            business: T.nilable(Sentdm::BrandBusiness),
+            compliance: T.nilable(Sentdm::BrandCompliance),
+            contact: T.nilable(Sentdm::BrandContact),
+            created_at: Time,
+            csp_id: T.nilable(String),
+            identity_status:
+              T.nilable(Sentdm::TcrBrandIdentityStatus::TaggedSymbol),
+            is_inherited: T::Boolean,
+            status: T.nilable(Sentdm::TcrBrandStatus::TaggedSymbol),
+            submitted_at: T.nilable(Time),
+            submitted_to_tcr: T::Boolean,
+            tcr_brand_id: T.nilable(String),
+            universal_ein: T.nilable(String),
+            updated_at: T.nilable(Time)
+          }
+        )
       end
-      def to_hash; end
+      def to_hash
+      end
     end
   end
 end

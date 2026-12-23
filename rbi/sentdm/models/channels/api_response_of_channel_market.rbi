@@ -4,7 +4,13 @@ module Sentdm
   module Models
     module Channels
       class APIResponseOfChannelMarket < Sentdm::Internal::Type::BaseModel
-        OrHash = T.type_alias { T.any(Sentdm::Channels::APIResponseOfChannelMarket, Sentdm::Internal::AnyHash) }
+        OrHash =
+          T.type_alias do
+            T.any(
+              Sentdm::Channels::APIResponseOfChannelMarket,
+              Sentdm::Internal::AnyHash
+            )
+          end
 
         # One market the profile sends in on a channel — its sender, where that sender
         # stands, and what the market wants. Named for no one channel, as the routes it
@@ -18,7 +24,9 @@ module Sentdm
         sig { returns(T.nilable(Sentdm::Channels::ChannelMarket)) }
         attr_reader :data
 
-        sig { params(data: T.nilable(Sentdm::Channels::ChannelMarket::OrHash)).void }
+        sig do
+          params(data: T.nilable(Sentdm::Channels::ChannelMarket::OrHash)).void
+        end
         attr_writer :data
 
         # Error information
@@ -49,40 +57,40 @@ module Sentdm
             error: T.nilable(Sentdm::ErrorDetail::OrHash),
             meta: Sentdm::APIMeta::OrHash,
             success: T::Boolean
-          )
-            .returns(T.attached_class)
+          ).returns(T.attached_class)
         end
         def self.new(
           # One market the profile sends in on a channel — its sender, where that sender
-        # stands, and what the market wants. Named for no one channel, as the routes it
-        # answers are not (/v3/channels/{channel}/{country}/{type}); SMS is the channel
-        # with markets today.
-        #
-        # A profile may send in several: it is a tenant, not a market. Each carries its
-        # own status, because a profile can be live in one country and mid-registration in
-        # another — and each carries what it still owes, rather than that being reported
-        # in a separate array a caller has to join on.
-        data: nil,
+          # stands, and what the market wants. Named for no one channel, as the routes it
+          # answers are not (/v3/channels/{channel}/{country}/{type}); SMS is the channel
+          # with markets today.
+          #
+          # A profile may send in several: it is a tenant, not a market. Each carries its
+          # own status, because a profile can be live in one country and mid-registration in
+          # another — and each carries what it still owes, rather than that being reported
+          # in a separate array a caller has to join on.
+          data: nil,
           # Error information
-        error: nil,
+          error: nil,
           # Request and response metadata
-        meta: nil,
+          meta: nil,
           # Indicates whether the request was successful
-        success: nil
-        ); end
+          success: nil
+        )
+        end
 
         sig do
-          override
-            .returns(
-              {
-                data: T.nilable(Sentdm::Channels::ChannelMarket),
-                error: T.nilable(Sentdm::ErrorDetail),
-                meta: Sentdm::APIMeta,
-                success: T::Boolean
-              }
-            )
+          override.returns(
+            {
+              data: T.nilable(Sentdm::Channels::ChannelMarket),
+              error: T.nilable(Sentdm::ErrorDetail),
+              meta: Sentdm::APIMeta,
+              success: T::Boolean
+            }
+          )
         end
-        def to_hash; end
+        def to_hash
+        end
       end
     end
   end

@@ -130,7 +130,11 @@ module Sentdm
         #   call
         #
         #   @return [Array<Sentdm::Models::Voice::CallTimelineEntry>, nil]
-        optional :timeline, -> { Sentdm::Internal::Type::ArrayOf[Sentdm::Voice::CallTimelineEntry] }, nil?: true
+        optional :timeline,
+                 -> {
+                   Sentdm::Internal::Type::ArrayOf[Sentdm::Voice::CallTimelineEntry]
+                 },
+                 nil?: true
 
         # @!attribute to
         #   One end of a call

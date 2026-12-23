@@ -3,7 +3,10 @@
 module Sentdm
   module Models
     class AccountProfile < Sentdm::Internal::Type::BaseModel
-      OrHash = T.type_alias { T.any(Sentdm::AccountProfile, Sentdm::Internal::AnyHash) }
+      OrHash =
+        T.type_alias do
+          T.any(Sentdm::AccountProfile, Sentdm::Internal::AnyHash)
+        end
 
       # Profile unique identifier
       sig { returns(T.nilable(String)) }
@@ -65,47 +68,47 @@ module Sentdm
           settings: Sentdm::ProfileSettings::OrHash,
           short_name: T.nilable(String),
           status: T.nilable(String)
-        )
-          .returns(T.attached_class)
+        ).returns(T.attached_class)
       end
       def self.new(
         # Profile unique identifier
-      id: nil,
+        id: nil,
         # When the profile was created
-      created_at: nil,
+        created_at: nil,
         # Profile description
-      description: nil,
+        description: nil,
         # Profile icon URL
-      icon: nil,
+        icon: nil,
         # Profile name
-      name: nil,
+        name: nil,
         # Reserved. The account summary leaves the role null.
-      role: nil,
+        role: nil,
         # Profile configuration settings
-      settings: nil,
+        settings: nil,
         # Profile short name (abbreviation)
-      short_name: nil,
+        short_name: nil,
         # Profile setup status: incomplete, processing, pending_review or approved.
-      status: nil
-      ); end
+        status: nil
+      )
+      end
 
       sig do
-        override
-          .returns(
-            {
-              id: String,
-              created_at: Time,
-              description: T.nilable(String),
-              icon: T.nilable(String),
-              name: String,
-              role: T.nilable(String),
-              settings: Sentdm::ProfileSettings,
-              short_name: T.nilable(String),
-              status: T.nilable(String)
-            }
-          )
+        override.returns(
+          {
+            id: String,
+            created_at: Time,
+            description: T.nilable(String),
+            icon: T.nilable(String),
+            name: String,
+            role: T.nilable(String),
+            settings: Sentdm::ProfileSettings,
+            short_name: T.nilable(String),
+            status: T.nilable(String)
+          }
+        )
       end
-      def to_hash; end
+      def to_hash
+      end
     end
   end
 end

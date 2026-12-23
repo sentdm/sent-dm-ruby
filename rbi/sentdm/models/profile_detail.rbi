@@ -3,7 +3,8 @@
 module Sentdm
   module Models
     class ProfileDetail < Sentdm::Internal::Type::BaseModel
-      OrHash = T.type_alias { T.any(Sentdm::ProfileDetail, Sentdm::Internal::AnyHash) }
+      OrHash =
+        T.type_alias { T.any(Sentdm::ProfileDetail, Sentdm::Internal::AnyHash) }
 
       # Profile unique identifier
       sig { returns(T.nilable(String)) }
@@ -32,7 +33,9 @@ module Sentdm
       sig { returns(T.nilable(Sentdm::BillingContact)) }
       attr_reader :billing_contact
 
-      sig { params(billing_contact: T.nilable(Sentdm::BillingContact::OrHash)).void }
+      sig do
+        params(billing_contact: T.nilable(Sentdm::BillingContact::OrHash)).void
+      end
       attr_writer :billing_contact
 
       # Billing model: profile, organization, or profile_and_organization
@@ -185,120 +188,120 @@ module Sentdm
           updated_at: T.nilable(Time),
           waba_id: T.nilable(String),
           whatsapp_phone_number: T.nilable(String)
-        )
-          .returns(T.attached_class)
+        ).returns(T.attached_class)
       end
       def self.new(
         # Profile unique identifier
-      id: nil,
+        id: nil,
         # Always false. A profile no longer shares contacts with sibling profiles — it
-      # sees only what it owns. Retained so existing v3 clients reading
-      # allow_contact_sharing keep deserializing; it carries no information.
-      allow_contact_sharing: nil,
+        # sees only what it owns. Retained so existing v3 clients reading
+        # allow_contact_sharing keep deserializing; it carries no information.
+        allow_contact_sharing: nil,
         # Whether number changes are allowed during onboarding. Populated on writes only.
-      allow_number_change_during_onboarding: nil,
+        allow_number_change_during_onboarding: nil,
         # Always false. A profile no longer shares templates with sibling profiles.
-      # Retained so existing v3 clients reading allow_template_sharing keep
-      # deserializing; it carries no information.
-      allow_template_sharing: nil,
+        # Retained so existing v3 clients reading allow_template_sharing keep
+        # deserializing; it carries no information.
+        allow_template_sharing: nil,
         # Billing contact info returned in profile responses
-      billing_contact: nil,
+        billing_contact: nil,
         # Billing model: profile, organization, or profile_and_organization
-      billing_model: nil,
+        billing_model: nil,
         # Brand response with nested contact, business, and compliance sections — mirrors
-      # the request structure.
-      brand: nil,
+        # the request structure.
+        brand: nil,
         # When the profile was created
-      created_at: nil,
+        created_at: nil,
         # Profile description
-      description: nil,
+        description: nil,
         # Profile email (inherited from organization)
-      email: nil,
+        email: nil,
         # Profile icon URL
-      icon: nil,
+        icon: nil,
         # Always false. A profile no longer inherits its organization's contacts. Retained
-      # so existing v3 clients reading inherit_contacts keep deserializing; it carries
-      # no information.
-      inherit_contacts: nil,
+        # so existing v3 clients reading inherit_contacts keep deserializing; it carries
+        # no information.
+        inherit_contacts: nil,
         # Whether this profile inherits TCR brand from the organization
-      inherit_tcr_brand: nil,
+        inherit_tcr_brand: nil,
         # Whether this profile inherits TCR campaign from the organization
-      inherit_tcr_campaign: nil,
+        inherit_tcr_campaign: nil,
         # Always false. A profile no longer inherits its organization's templates.
-      # Retained so existing v3 clients reading inherit_templates keep deserializing; it
-      # carries no information.
-      inherit_templates: nil,
+        # Retained so existing v3 clients reading inherit_templates keep deserializing; it
+        # carries no information.
+        inherit_templates: nil,
         # Profile name
-      name: nil,
+        name: nil,
         # Parent organization ID
-      organization_id: nil,
+        organization_id: nil,
         # SMS number when available on create or update. Unset on list and detail reads.
-      sending_phone_number: nil,
+        sending_phone_number: nil,
         # Deprecated. Always null. Sender borrowing is gone: a profile no longer points at
-      # another profile for its SMS sender, and every profile owns the sender it sends
-      # from.
-      #
-      # Kept on the wire, and never populated, because those are two different promises.
-      # Removing the key changes the response's shape — a generated client loses the
-      # property and stops compiling on the next regenerate, for a value that is now
-      # null for every profile in existence. Keeping it null costs a key and breaks
-      # nobody, and null is the honest answer rather than a placeholder: there is no
-      # borrowing left to report.
-      #
-      # Nothing could populate it. Migration 260813161500 dropped the column and copied
-      # each borrower its own channel-provider row; its Down() says outright that the
-      # borrower-to-lender pairing is not recoverable. The only surviving trace is a
-      # notes string on the copied row.
-      sending_phone_number_profile_id: nil,
+        # another profile for its SMS sender, and every profile owns the sender it sends
+        # from.
+        #
+        # Kept on the wire, and never populated, because those are two different promises.
+        # Removing the key changes the response's shape — a generated client loses the
+        # property and stops compiling on the next regenerate, for a value that is now
+        # null for every profile in existence. Keeping it null costs a key and breaks
+        # nobody, and null is the honest answer rather than a placeholder: there is no
+        # borrowing left to report.
+        #
+        # Nothing could populate it. Migration 260813161500 dropped the column and copied
+        # each borrower its own channel-provider row; its Down() says outright that the
+        # borrower-to-lender pairing is not recoverable. The only surviving trace is a
+        # notes string on the copied row.
+        sending_phone_number_profile_id: nil,
         sending_whatsapp_number_profile_id: nil,
         # Profile short name/abbreviation. 3–11 characters: letters, numbers, and spaces
-      # only, with at least one letter.
-      short_name: nil,
+        # only, with at least one letter.
+        short_name: nil,
         # Profile setup status: incomplete, processing, pending_review or approved.
-      status: nil,
+        status: nil,
         # When the profile was last updated
-      updated_at: nil,
+        updated_at: nil,
         # WhatsApp Business Account ID on live creation with supplied credentials. Unset
-      # on reads and updates.
-      waba_id: nil,
+        # on reads and updates.
+        waba_id: nil,
         # WhatsApp number when available on create or update. Unset on list and detail
-      # reads.
-      whatsapp_phone_number: nil
-      ); end
+        # reads.
+        whatsapp_phone_number: nil
+      )
+      end
 
       sig do
-        override
-          .returns(
-            {
-              id: String,
-              allow_contact_sharing: T.nilable(T::Boolean),
-              allow_number_change_during_onboarding: T.nilable(T::Boolean),
-              allow_template_sharing: T.nilable(T::Boolean),
-              billing_contact: T.nilable(Sentdm::BillingContact),
-              billing_model: String,
-              brand: T.nilable(Sentdm::BrandWithKYC),
-              created_at: Time,
-              description: T.nilable(String),
-              email: T.nilable(String),
-              icon: T.nilable(String),
-              inherit_contacts: T.nilable(T::Boolean),
-              inherit_tcr_brand: T::Boolean,
-              inherit_tcr_campaign: T::Boolean,
-              inherit_templates: T.nilable(T::Boolean),
-              name: String,
-              organization_id: T.nilable(String),
-              sending_phone_number: T.nilable(String),
-              sending_phone_number_profile_id: T.nilable(String),
-              sending_whatsapp_number_profile_id: T.nilable(String),
-              short_name: T.nilable(String),
-              status: String,
-              updated_at: T.nilable(Time),
-              waba_id: T.nilable(String),
-              whatsapp_phone_number: T.nilable(String)
-            }
-          )
+        override.returns(
+          {
+            id: String,
+            allow_contact_sharing: T.nilable(T::Boolean),
+            allow_number_change_during_onboarding: T.nilable(T::Boolean),
+            allow_template_sharing: T.nilable(T::Boolean),
+            billing_contact: T.nilable(Sentdm::BillingContact),
+            billing_model: String,
+            brand: T.nilable(Sentdm::BrandWithKYC),
+            created_at: Time,
+            description: T.nilable(String),
+            email: T.nilable(String),
+            icon: T.nilable(String),
+            inherit_contacts: T.nilable(T::Boolean),
+            inherit_tcr_brand: T::Boolean,
+            inherit_tcr_campaign: T::Boolean,
+            inherit_templates: T.nilable(T::Boolean),
+            name: String,
+            organization_id: T.nilable(String),
+            sending_phone_number: T.nilable(String),
+            sending_phone_number_profile_id: T.nilable(String),
+            sending_whatsapp_number_profile_id: T.nilable(String),
+            short_name: T.nilable(String),
+            status: String,
+            updated_at: T.nilable(Time),
+            waba_id: T.nilable(String),
+            whatsapp_phone_number: T.nilable(String)
+          }
+        )
       end
-      def to_hash; end
+      def to_hash
+      end
     end
   end
 end

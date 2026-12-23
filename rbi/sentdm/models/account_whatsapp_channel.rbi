@@ -3,7 +3,10 @@
 module Sentdm
   module Models
     class AccountWhatsappChannel < Sentdm::Internal::Type::BaseModel
-      OrHash = T.type_alias { T.any(Sentdm::AccountWhatsappChannel, Sentdm::Internal::AnyHash) }
+      OrHash =
+        T.type_alias do
+          T.any(Sentdm::AccountWhatsappChannel, Sentdm::Internal::AnyHash)
+        end
 
       # WhatsApp Business display name
       sig { returns(T.nilable(String)) }
@@ -23,23 +26,33 @@ module Sentdm
       # WhatsApp Business channel configuration. When configured, includes the WhatsApp
       # phone number and business name.
       sig do
-        params(business_name: T.nilable(String), configured: T::Boolean, phone_number: T.nilable(String))
-          .returns(T.attached_class)
+        params(
+          business_name: T.nilable(String),
+          configured: T::Boolean,
+          phone_number: T.nilable(String)
+        ).returns(T.attached_class)
       end
       def self.new(
         # WhatsApp Business display name
-      business_name: nil,
+        business_name: nil,
         # Whether WhatsApp is configured for this account
-      configured: nil,
+        configured: nil,
         # WhatsApp phone number in E.164 format
-      phone_number: nil
-      ); end
+        phone_number: nil
+      )
+      end
 
       sig do
-        override
-          .returns({business_name: T.nilable(String), configured: T::Boolean, phone_number: T.nilable(String)})
+        override.returns(
+          {
+            business_name: T.nilable(String),
+            configured: T::Boolean,
+            phone_number: T.nilable(String)
+          }
+        )
       end
-      def to_hash; end
+      def to_hash
+      end
     end
   end
 end

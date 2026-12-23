@@ -6,7 +6,10 @@ module Sentdm
 
     module Voice
       class VoiceAgentSpeech < Sentdm::Internal::Type::BaseModel
-        OrHash = T.type_alias { T.any(Sentdm::Voice::VoiceAgentSpeech, Sentdm::Internal::AnyHash) }
+        OrHash =
+          T.type_alias do
+            T.any(Sentdm::Voice::VoiceAgentSpeech, Sentdm::Internal::AnyHash)
+          end
 
         sig { returns(T.nilable(String)) }
         attr_reader :language
@@ -26,11 +29,19 @@ module Sentdm
         sig { params(voice: String).void }
         attr_writer :voice
 
-        sig { params(language: String, setting: String, voice: String).returns(T.attached_class) }
-        def self.new(language: nil, setting: nil, voice: nil); end
+        sig do
+          params(language: String, setting: String, voice: String).returns(
+            T.attached_class
+          )
+        end
+        def self.new(language: nil, setting: nil, voice: nil)
+        end
 
-        sig { override.returns({language: String, setting: String, voice: String}) }
-        def to_hash; end
+        sig do
+          override.returns({ language: String, setting: String, voice: String })
+        end
+        def to_hash
+        end
       end
     end
   end

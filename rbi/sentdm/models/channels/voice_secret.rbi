@@ -4,7 +4,10 @@ module Sentdm
   module Models
     module Channels
       class VoiceSecret < Sentdm::Internal::Type::BaseModel
-        OrHash = T.type_alias { T.any(Sentdm::Channels::VoiceSecret, Sentdm::Internal::AnyHash) }
+        OrHash =
+          T.type_alias do
+            T.any(Sentdm::Channels::VoiceSecret, Sentdm::Internal::AnyHash)
+          end
 
         # The new whsec\_ secret. The previous one stopped signing the moment this was
         # returned, so update your backend before the next call reaches it. Shown once.
@@ -18,12 +21,14 @@ module Sentdm
         sig { params(callback_secret: String).returns(T.attached_class) }
         def self.new(
           # The new whsec\_ secret. The previous one stopped signing the moment this was
-        # returned, so update your backend before the next call reaches it. Shown once.
-        callback_secret: nil
-        ); end
+          # returned, so update your backend before the next call reaches it. Shown once.
+          callback_secret: nil
+        )
+        end
 
-        sig { override.returns({callback_secret: String}) }
-        def to_hash; end
+        sig { override.returns({ callback_secret: String }) }
+        def to_hash
+        end
       end
     end
   end

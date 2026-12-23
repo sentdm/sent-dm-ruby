@@ -4,7 +4,7 @@ module Sentdm
       class CallParticipantTarget = Calls::CallParticipantTarget
 
       module Calls
-        type call_participant_target = {kind: String, value: String}
+        type call_participant_target = { kind: String, value: String }
 
         class CallParticipantTarget < Sentdm::Internal::Type::BaseModel
           attr_reader kind: String?
@@ -17,7 +17,7 @@ module Sentdm
 
           def initialize: (?kind: String, ?value: String) -> void
 
-          def to_hash: () -> {kind: String, value: String}
+          def to_hash: -> { kind: String, value: String }
         end
       end
     end

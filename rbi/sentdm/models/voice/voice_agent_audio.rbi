@@ -6,7 +6,10 @@ module Sentdm
 
     module Voice
       class VoiceAgentAudio < Sentdm::Internal::Type::BaseModel
-        OrHash = T.type_alias { T.any(Sentdm::Voice::VoiceAgentAudio, Sentdm::Internal::AnyHash) }
+        OrHash =
+          T.type_alias do
+            T.any(Sentdm::Voice::VoiceAgentAudio, Sentdm::Internal::AnyHash)
+          end
 
         sig { returns(T.nilable(Integer)) }
         attr_reader :sample_rate
@@ -15,10 +18,12 @@ module Sentdm
         attr_writer :sample_rate
 
         sig { params(sample_rate: Integer).returns(T.attached_class) }
-        def self.new(sample_rate: nil); end
+        def self.new(sample_rate: nil)
+        end
 
-        sig { override.returns({sample_rate: Integer}) }
-        def to_hash; end
+        sig { override.returns({ sample_rate: Integer }) }
+        def to_hash
+        end
       end
     end
   end

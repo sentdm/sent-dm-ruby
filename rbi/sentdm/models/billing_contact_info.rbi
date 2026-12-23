@@ -3,7 +3,10 @@
 module Sentdm
   module Models
     class BillingContactInfo < Sentdm::Internal::Type::BaseModel
-      OrHash = T.type_alias { T.any(Sentdm::BillingContactInfo, Sentdm::Internal::AnyHash) }
+      OrHash =
+        T.type_alias do
+          T.any(Sentdm::BillingContactInfo, Sentdm::Internal::AnyHash)
+        end
 
       # Required for validation. This legacy field does not change the invoice
       # recipient.
@@ -27,24 +30,39 @@ module Sentdm
       # on switches to profile billing. Supplying a contact does not update invoice
       # delivery.
       sig do
-        params(email: String, name: String, address: T.nilable(String), phone: T.nilable(String))
-          .returns(T.attached_class)
+        params(
+          email: String,
+          name: String,
+          address: T.nilable(String),
+          phone: T.nilable(String)
+        ).returns(T.attached_class)
       end
       def self.new(
         # Required for validation. This legacy field does not change the invoice
-      # recipient.
-      email:,
+        # recipient.
+        email:,
         # Full name of the billing contact or company (required)
-      name:,
+        name:,
         # Billing address (optional). Free-form text including street, city, state, postal
-      # code, and country.
-      address: nil,
+        # code, and country.
+        address: nil,
         # Phone number for the billing contact (optional)
-      phone: nil
-      ); end
+        phone: nil
+      )
+      end
 
-      sig { override.returns({email: String, name: String, address: T.nilable(String), phone: T.nilable(String)}) }
-      def to_hash; end
+      sig do
+        override.returns(
+          {
+            email: String,
+            name: String,
+            address: T.nilable(String),
+            phone: T.nilable(String)
+          }
+        )
+      end
+      def to_hash
+      end
     end
   end
 end

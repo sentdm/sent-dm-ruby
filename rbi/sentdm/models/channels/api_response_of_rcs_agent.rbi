@@ -4,7 +4,13 @@ module Sentdm
   module Models
     module Channels
       class APIResponseOfRcsAgent < Sentdm::Internal::Type::BaseModel
-        OrHash = T.type_alias { T.any(Sentdm::Channels::APIResponseOfRcsAgent, Sentdm::Internal::AnyHash) }
+        OrHash =
+          T.type_alias do
+            T.any(
+              Sentdm::Channels::APIResponseOfRcsAgent,
+              Sentdm::Internal::AnyHash
+            )
+          end
 
         # An RCS agent as its owner sees it: the order form back, plus where the
         # submission stands.
@@ -53,44 +59,44 @@ module Sentdm
             error: T.nilable(Sentdm::ErrorDetail::OrHash),
             meta: Sentdm::APIMeta::OrHash,
             success: T::Boolean
-          )
-            .returns(T.attached_class)
+          ).returns(T.attached_class)
         end
         def self.new(
           # An RCS agent as its owner sees it: the order form back, plus where the
-        # submission stands.
-        #
-        # Not RcsSenderResponse. That one is the admin projection and carries the pipeline
-        # we track about a customer's request — internalStatus, statusReason, isLaunched —
-        # and the S3 keys behind the assets. None of that is the customer's to read: an
-        # internal status is a note to ourselves, and an S3 key is a storage detail that
-        # would become a contract the moment it was published.
-        #
-        # What is here is what the caller sent, in the names it sent them under, plus the
-        # three things only we can answer: the record's id, its status, and the number it
-        # sends from. So a read after a write shows the form as stored rather than as
-        # echoed.
-        data: nil,
+          # submission stands.
+          #
+          # Not RcsSenderResponse. That one is the admin projection and carries the pipeline
+          # we track about a customer's request — internalStatus, statusReason, isLaunched —
+          # and the S3 keys behind the assets. None of that is the customer's to read: an
+          # internal status is a note to ourselves, and an S3 key is a storage detail that
+          # would become a contract the moment it was published.
+          #
+          # What is here is what the caller sent, in the names it sent them under, plus the
+          # three things only we can answer: the record's id, its status, and the number it
+          # sends from. So a read after a write shows the form as stored rather than as
+          # echoed.
+          data: nil,
           # Error information
-        error: nil,
+          error: nil,
           # Request and response metadata
-        meta: nil,
+          meta: nil,
           # Indicates whether the request was successful
-        success: nil
-        ); end
+          success: nil
+        )
+        end
 
         sig do
-          override
-            .returns(
-              {
-                data: T.nilable(Sentdm::Channels::RcsAgent),
-                error: T.nilable(Sentdm::ErrorDetail),
-                meta: Sentdm::APIMeta,
-                success: T::Boolean
-              }
-            )
+          override.returns(
+            {
+              data: T.nilable(Sentdm::Channels::RcsAgent),
+              error: T.nilable(Sentdm::ErrorDetail),
+              meta: Sentdm::APIMeta,
+              success: T::Boolean
+            }
+          )
         end
-        def to_hash; end
+        def to_hash
+        end
       end
     end
   end

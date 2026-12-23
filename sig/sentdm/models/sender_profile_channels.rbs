@@ -1,6 +1,11 @@
 module Sentdm
   module Models
-    type sender_profile_channels = {rcs: Sentdm::SenderProfileRcs?, sms: Sentdm::SenderProfileSMS?, whatsapp: Sentdm::SenderProfileWhatsapp?}
+    type sender_profile_channels =
+      {
+        rcs: Sentdm::SenderProfileRcs?,
+        sms: Sentdm::SenderProfileSMS?,
+        whatsapp: Sentdm::SenderProfileWhatsapp?
+      }
 
     class SenderProfileChannels < Sentdm::Internal::Type::BaseModel
       attr_accessor rcs: Sentdm::SenderProfileRcs?
@@ -9,9 +14,17 @@ module Sentdm
 
       attr_accessor whatsapp: Sentdm::SenderProfileWhatsapp?
 
-      def initialize: (?rcs: Sentdm::SenderProfileRcs?, ?sms: Sentdm::SenderProfileSMS?, ?whatsapp: Sentdm::SenderProfileWhatsapp?) -> void
+      def initialize: (
+        ?rcs: Sentdm::SenderProfileRcs?,
+        ?sms: Sentdm::SenderProfileSMS?,
+        ?whatsapp: Sentdm::SenderProfileWhatsapp?
+      ) -> void
 
-      def to_hash: () -> {rcs: Sentdm::SenderProfileRcs?, sms: Sentdm::SenderProfileSMS?, whatsapp: Sentdm::SenderProfileWhatsapp?}
+      def to_hash: -> {
+        rcs: Sentdm::SenderProfileRcs?,
+        sms: Sentdm::SenderProfileSMS?,
+        whatsapp: Sentdm::SenderProfileWhatsapp?
+      }
     end
   end
 end

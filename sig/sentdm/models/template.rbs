@@ -1,26 +1,27 @@
 module Sentdm
   module Models
-    type template = {
-      customer_id: String,
-      id: String,
-      auto_reply_action: String?,
-      auto_reply_channel: String?,
-      auto_reply_number_type: String?,
-      auto_reply_sender: String?,
-      category: String,
-      channels: ::Array[String]?,
-      content_format: String,
-      created_at: Time,
-      definition: Sentdm::TemplateDefinition?,
-      is_published: bool,
-      language: String,
-      name: String,
-      pending: Sentdm::Template::Pending?,
-      slug: String?,
-      status: String,
-      updated_at: Time?,
-      variables: ::Array[String]?
-    }
+    type template =
+      {
+        customer_id: String,
+        id: String,
+        auto_reply_action: String?,
+        auto_reply_channel: String?,
+        auto_reply_number_type: String?,
+        auto_reply_sender: String?,
+        category: String,
+        channels: ::Array[String]?,
+        content_format: String,
+        created_at: Time,
+        definition: Sentdm::TemplateDefinition?,
+        is_published: bool,
+        language: String,
+        name: String,
+        pending: Sentdm::Template::Pending?,
+        slug: String?,
+        status: String,
+        updated_at: Time?,
+        variables: ::Array[String]?
+      }
 
     class Template < Sentdm::Internal::Type::BaseModel
       attr_accessor customer_id: String
@@ -77,9 +78,29 @@ module Sentdm
 
       attr_accessor variables: ::Array[String]?
 
-      def initialize: (customer_id: String, ?id: String, ?auto_reply_action: String?, ?auto_reply_channel: String?, ?auto_reply_number_type: String?, ?auto_reply_sender: String?, ?category: String, ?channels: ::Array[String]?, ?content_format: String, ?created_at: Time, ?definition: Sentdm::TemplateDefinition?, ?is_published: bool, ?language: String, ?name: String, ?pending: Sentdm::Template::Pending?, ?slug: String?, ?status: String, ?updated_at: Time?, ?variables: ::Array[String]?) -> void
+      def initialize: (
+        customer_id: String,
+        ?id: String,
+        ?auto_reply_action: String?,
+        ?auto_reply_channel: String?,
+        ?auto_reply_number_type: String?,
+        ?auto_reply_sender: String?,
+        ?category: String,
+        ?channels: ::Array[String]?,
+        ?content_format: String,
+        ?created_at: Time,
+        ?definition: Sentdm::TemplateDefinition?,
+        ?is_published: bool,
+        ?language: String,
+        ?name: String,
+        ?pending: Sentdm::Template::Pending?,
+        ?slug: String?,
+        ?status: String,
+        ?updated_at: Time?,
+        ?variables: ::Array[String]?
+      ) -> void
 
-      def to_hash: () -> {
+      def to_hash: -> {
         customer_id: String,
         id: String,
         auto_reply_action: String?,
@@ -101,7 +122,7 @@ module Sentdm
         variables: ::Array[String]?
       }
 
-      type pending = {reason: String?, status: String, version: Integer}
+      type pending = { reason: String?, status: String, version: Integer }
 
       class Pending < Sentdm::Internal::Type::BaseModel
         attr_accessor reason: String?
@@ -114,9 +135,13 @@ module Sentdm
 
         def version=: (Integer) -> Integer
 
-        def initialize: (?reason: String?, ?status: String, ?version: Integer) -> void
+        def initialize: (
+          ?reason: String?,
+          ?status: String,
+          ?version: Integer
+        ) -> void
 
-        def to_hash: () -> {reason: String?, status: String, version: Integer}
+        def to_hash: -> { reason: String?, status: String, version: Integer }
       end
     end
   end

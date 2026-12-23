@@ -1,17 +1,19 @@
 module Sentdm
   module Models
     module Channels
-      type sms_create_params = ({
-        number_type: Sentdm::Models::Channels::SMSCreateParams::number_type,
-        area_codes: ::Array[String]?,
-        compliance: Sentdm::Channels::MarketCompliance,
-        country: String,
-        numbers: ::Array[Sentdm::Channels::SMSNumberRequest]?,
-        sandbox: bool,
-        sender_value: String?,
-        idempotency_key: String,
-        x_profile_id: String
-      } & Sentdm::Internal::Type::request_parameters)
+      type sms_create_params =
+        {
+          number_type: Sentdm::Models::Channels::SMSCreateParams::number_type,
+          area_codes: ::Array[String]?,
+          compliance: Sentdm::Channels::MarketCompliance,
+          country: String,
+          numbers: ::Array[Sentdm::Channels::SMSNumberRequest]?,
+          sandbox: bool,
+          sender_value: String?,
+          idempotency_key: String,
+          x_profile_id: String
+        }
+        & Sentdm::Internal::Type::request_parameters
 
       class SMSCreateParams < Sentdm::Internal::Type::BaseModel
         extend Sentdm::Internal::Type::RequestParameters::Converter
@@ -23,7 +25,9 @@ module Sentdm
 
         attr_reader compliance: Sentdm::Channels::MarketCompliance?
 
-        def compliance=: (Sentdm::Channels::MarketCompliance) -> Sentdm::Channels::MarketCompliance
+        def compliance=: (
+          Sentdm::Channels::MarketCompliance
+        ) -> Sentdm::Channels::MarketCompliance
 
         attr_reader country: String?
 
@@ -45,9 +49,20 @@ module Sentdm
 
         def x_profile_id=: (String) -> String
 
-        def initialize: (number_type: Sentdm::Models::Channels::SMSCreateParams::number_type, ?area_codes: ::Array[String]?, ?compliance: Sentdm::Channels::MarketCompliance, ?country: String, ?numbers: ::Array[Sentdm::Channels::SMSNumberRequest]?, ?sandbox: bool, ?sender_value: String?, ?idempotency_key: String, ?x_profile_id: String, ?request_options: Sentdm::request_opts) -> void
+        def initialize: (
+          number_type: Sentdm::Models::Channels::SMSCreateParams::number_type,
+          ?area_codes: ::Array[String]?,
+          ?compliance: Sentdm::Channels::MarketCompliance,
+          ?country: String,
+          ?numbers: ::Array[Sentdm::Channels::SMSNumberRequest]?,
+          ?sandbox: bool,
+          ?sender_value: String?,
+          ?idempotency_key: String,
+          ?x_profile_id: String,
+          ?request_options: Sentdm::request_opts
+        ) -> void
 
-        def to_hash: () -> {
+        def to_hash: -> {
           number_type: Sentdm::Models::Channels::SMSCreateParams::number_type,
           area_codes: ::Array[String]?,
           compliance: Sentdm::Channels::MarketCompliance,
@@ -60,7 +75,14 @@ module Sentdm
           request_options: Sentdm::RequestOptions
         }
 
-        type number_type = (:LOCAL | :TOLL_FREE | :SHORT_CODE | :ALPHANUMERIC | :TEN_DLC | :MOBILE | :"10DLC")
+        type number_type =
+          :LOCAL
+          | :TOLL_FREE
+          | :SHORT_CODE
+          | :ALPHANUMERIC
+          | :TEN_DLC
+          | :MOBILE
+          | :"10DLC"
 
         module NumberType
           extend Sentdm::Internal::Type::Enum
@@ -86,7 +108,7 @@ module Sentdm
           # The industry's spelling of `TEN_DLC`, accepted so an integrator can send the term it knows. Resolves to the same market.
           NUMBER_TYPE_10_DLC: :"10DLC"
 
-          def self?.values: () -> ::Array[Sentdm::Models::Channels::SMSCreateParams::number_type]
+          def self?.values: -> ::Array[Sentdm::Models::Channels::SMSCreateParams::number_type]
         end
       end
     end

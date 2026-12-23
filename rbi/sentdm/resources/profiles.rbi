@@ -69,91 +69,94 @@ module Sentdm
           payment_details: T.nilable(Sentdm::PaymentDetails::OrHash),
           sandbox: T::Boolean,
           short_name: T.nilable(String),
-          whatsapp_business_account: T.nilable(Sentdm::ProfileCreateParams::WhatsappBusinessAccount::OrHash),
+          whatsapp_business_account:
+            T.nilable(
+              Sentdm::ProfileCreateParams::WhatsappBusinessAccount::OrHash
+            ),
           idempotency_key: String,
           x_profile_id: String,
           request_options: Sentdm::RequestOptions::OrHash
-        )
-          .returns(Sentdm::APIResponseOfProfileDetail)
+        ).returns(Sentdm::APIResponseOfProfileDetail)
       end
       def create(
         # Body param: Deprecated. Accepted and ignored. Contact and template sharing
-      # between sender profiles is gone — a profile sees only what it owns, and the
-      # organization still sees all of its profiles' contacts and templates through
-      # read-time widening. The four columns behind these flags were dropped by
-      # M260720120000.
-      #
-      # Bound rather than dropped so the properties survive on the wire and in a
-      # generated client: an SDK that assigns them keeps compiling, which is the
-      # compatibility this exists for. Deliberately not refused either — a 400 would
-      # break an integration that is otherwise working, and the capability they ask for
-      # is gone either way. Same rule as SendingPhoneNumberProfileId.
-      #
-      # The read is what makes this survivable: every profile reports all four as false,
-      # so a caller that checks its own write can see it did not take. Requests carrying
-      # one are logged, so we can tell when nobody sends them any more and the fields
-      # can go for real.
-      allow_contact_sharing: nil,
+        # between sender profiles is gone — a profile sees only what it owns, and the
+        # organization still sees all of its profiles' contacts and templates through
+        # read-time widening. The four columns behind these flags were dropped by
+        # M260720120000.
+        #
+        # Bound rather than dropped so the properties survive on the wire and in a
+        # generated client: an SDK that assigns them keeps compiling, which is the
+        # compatibility this exists for. Deliberately not refused either — a 400 would
+        # break an integration that is otherwise working, and the capability they ask for
+        # is gone either way. Same rule as SendingPhoneNumberProfileId.
+        #
+        # The read is what makes this survivable: every profile reports all four as false,
+        # so a caller that checks its own write can see it did not take. Requests carrying
+        # one are logged, so we can tell when nobody sends them any more and the fields
+        # can go for real.
+        allow_contact_sharing: nil,
         # Body param
-      allow_template_sharing: nil,
+        allow_template_sharing: nil,
         # Body param: Legacy contact validated on explicit profile billing selections at
-      # creation and on switches to profile billing. Supplying a contact does not update
-      # invoice delivery.
-      billing_contact: nil,
+        # creation and on switches to profile billing. Supplying a contact does not update
+        # invoice delivery.
+        billing_contact: nil,
         # Body param: Billing model: profile, organization, or profile_and_organization
-      # (default: profile). Explicitly selecting either profile billing model requires
-      # billing_contact. Omitting the model does not.
-      #
-      # - "organization": the organization's billing details are used; no profile-level
-      #   billing info needed.
-      # - "profile": the profile is billed independently.
-      # - "profile_and_organization": the profile is billed first with the organization
-      #   as fallback.
-      billing_model: nil,
+        # (default: profile). Explicitly selecting either profile billing model requires
+        # billing_contact. Omitting the model does not.
+        #
+        # - "organization": the organization's billing details are used; no profile-level
+        #   billing info needed.
+        # - "profile": the profile is billed independently.
+        # - "profile_and_organization": the profile is billed first with the organization
+        #   as fallback.
+        billing_model: nil,
         # Body param: Brand and KYC data grouped into contact, business, and compliance
-      # sections
-      brand: nil,
+        # sections
+        brand: nil,
         # Body param: Profile description (optional)
-      description: nil,
+        description: nil,
         # Body param: Profile icon URL (optional)
-      icon: nil,
+        icon: nil,
         # Body param
-      inherit_contacts: nil,
+        inherit_contacts: nil,
         # Body param: Whether this profile inherits TCR brand from organization (default:
-      # false)
-      inherit_tcr_brand: nil,
+        # false)
+        inherit_tcr_brand: nil,
         # Body param: Whether this profile inherits TCR campaign from organization
-      # (default: false)
-      inherit_tcr_campaign: nil,
+        # (default: false)
+        inherit_tcr_campaign: nil,
         # Body param
-      inherit_templates: nil,
+        inherit_templates: nil,
         # Body param: Profile name (required)
-      name: nil,
+        name: nil,
         # Body param: Deprecated. Omit this field. No card is registered or forwarded to a
-      # payment processor.
-      payment_details: nil,
+        # payment processor.
+        payment_details: nil,
         # Body param: Set to true to simulate this change. Validation can read live data.
-      # Rate limits and replay handling still apply.
-      sandbox: nil,
+        # Rate limits and replay handling still apply.
+        sandbox: nil,
         # Body param: Profile short name/abbreviation (optional). Must be 3–11 characters,
-      # contain only letters, numbers, and spaces, and include at least one letter.
-      # Example: "SALES", "Mkt 2", "Support1".
-      short_name: nil,
+        # contain only letters, numbers, and spaces, and include at least one letter.
+        # Example: "SALES", "Mkt 2", "Support1".
+        short_name: nil,
         # Body param: Direct WhatsApp Business Account credentials for a profile. An
-      # omitted account leaves WhatsApp unconfigured; it is never inherited. Credentials
-      # must be obtained from Meta Business Manager by creating a System User with
-      # whatsapp_business_messaging and whatsapp_business_management scopes.
-      whatsapp_business_account: nil,
+        # omitted account leaves WhatsApp unconfigured; it is never inherited. Credentials
+        # must be obtained from Meta Business Manager by creating a System User with
+        # whatsapp_business_messaging and whatsapp_business_management scopes.
+        whatsapp_business_account: nil,
         # Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
-      # hyphens or underscores (ASCII recommended; the server also accepts Unicode
-      # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
-      # Eligible stored successes replay for 24 hours; see Idempotency.
-      idempotency_key: nil,
+        # hyphens or underscores (ASCII recommended; the server also accepts Unicode
+        # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
+        # Eligible stored successes replay for 24 hours; see Idempotency.
+        idempotency_key: nil,
         # Header param: An organization can select one of its profiles. The caller's own
-      # UUID leaves scope unchanged. A profile key cannot select another account.
-      x_profile_id: nil,
+        # UUID leaves scope unchanged. A profile key cannot select another account.
+        x_profile_id: nil,
         request_options: {}
-      ); end
+      )
+      end
 
       # **Deprecated.** This endpoint is replaced by `/v3/sender-profiles` and will be
       # removed in a future release. New integrations should use `/v3/sender-profiles`,
@@ -164,17 +167,21 @@ module Sentdm
       # organization, including brand and KYC information if a brand has been
       # configured.
       sig do
-        params(profile_id: String, x_profile_id: String, request_options: Sentdm::RequestOptions::OrHash)
-          .returns(Sentdm::APIResponseOfProfileDetail)
+        params(
+          profile_id: String,
+          x_profile_id: String,
+          request_options: Sentdm::RequestOptions::OrHash
+        ).returns(Sentdm::APIResponseOfProfileDetail)
       end
       def retrieve(
         # Profile ID from route parameter
-      profile_id,
+        profile_id,
         # An organization can select one of its profiles. The caller's own UUID leaves
-      # scope unchanged. A profile key cannot select another account.
-      x_profile_id: nil,
+        # scope unchanged. A profile key cannot select another account.
+        x_profile_id: nil,
         request_options: {}
-      ); end
+      )
+      end
 
       # **Deprecated.** This endpoint is replaced by `/v3/sender-profiles` and will be
       # removed in a future release. New integrations should use `/v3/sender-profiles`,
@@ -244,94 +251,94 @@ module Sentdm
           idempotency_key: String,
           x_profile_id: String,
           request_options: Sentdm::RequestOptions::OrHash
-        )
-          .returns(Sentdm::APIResponseOfProfileDetail)
+        ).returns(Sentdm::APIResponseOfProfileDetail)
       end
       def update(
         # Path param: Profile ID from route parameter
-      profile_id,
+        profile_id,
         # Body param: Deprecated. Accepted and ignored. Contact and template sharing
-      # between sender profiles is gone — a profile sees only what it owns, and the
-      # organization still sees all of its profiles' contacts and templates through
-      # read-time widening. The four columns behind these flags were dropped by
-      # M260720120000.
-      #
-      # Retired the same way as SendingPhoneNumberProfileId, and for the same reason:
-      # the properties stay bound so an SDK that assigns them keeps compiling, and a 400
-      # would break a working integration over a capability that is gone regardless.
-      # Every profile reports all four as false, so a caller that checks its own write
-      # can see it did not take.
-      allow_contact_sharing: nil,
+        # between sender profiles is gone — a profile sees only what it owns, and the
+        # organization still sees all of its profiles' contacts and templates through
+        # read-time widening. The four columns behind these flags were dropped by
+        # M260720120000.
+        #
+        # Retired the same way as SendingPhoneNumberProfileId, and for the same reason:
+        # the properties stay bound so an SDK that assigns them keeps compiling, and a 400
+        # would break a working integration over a capability that is gone regardless.
+        # Every profile reports all four as false, so a caller that checks its own write
+        # can see it did not take.
+        allow_contact_sharing: nil,
         # Body param: Whether number changes are allowed during onboarding (optional)
-      allow_number_change_during_onboarding: nil,
+        allow_number_change_during_onboarding: nil,
         # Body param
-      allow_template_sharing: nil,
+        allow_template_sharing: nil,
         # Body param: Legacy contact validated on explicit profile billing selections at
-      # creation and on switches to profile billing. Supplying a contact does not update
-      # invoice delivery.
-      billing_contact: nil,
+        # creation and on switches to profile billing. Supplying a contact does not update
+        # invoice delivery.
+        billing_contact: nil,
         # Body param: Billing model: profile, organization, or profile_and_organization
-      # (optional). Switching to either profile billing model requires billing_contact.
-      #
-      # - "organization": the organization's billing details are used; no profile-level
-      #   billing info needed.
-      # - "profile": the profile is billed independently.
-      # - "profile_and_organization": the profile is billed first with the organization
-      #   as fallback.
-      billing_model: nil,
+        # (optional). Switching to either profile billing model requires billing_contact.
+        #
+        # - "organization": the organization's billing details are used; no profile-level
+        #   billing info needed.
+        # - "profile": the profile is billed independently.
+        # - "profile_and_organization": the profile is billed first with the organization
+        #   as fallback.
+        billing_model: nil,
         # Body param: Brand and KYC data grouped into contact, business, and compliance
-      # sections
-      brand: nil,
+        # sections
+        brand: nil,
         # Body param: Profile description (optional)
-      description: nil,
+        description: nil,
         # Body param: Profile icon URL (optional)
-      icon: nil,
+        icon: nil,
         # Body param
-      inherit_contacts: nil,
+        inherit_contacts: nil,
         # Body param: Whether this profile inherits TCR brand from organization (optional)
-      inherit_tcr_brand: nil,
+        inherit_tcr_brand: nil,
         # Body param: Whether this profile inherits TCR campaign from organization
-      # (optional)
-      inherit_tcr_campaign: nil,
+        # (optional)
+        inherit_tcr_campaign: nil,
         # Body param
-      inherit_templates: nil,
+        inherit_templates: nil,
         # Body param: Profile name (optional)
-      name: nil,
+        name: nil,
         # Body param: Deprecated. Omit this field. No card is registered or forwarded to a
-      # payment processor.
-      payment_details: nil,
+        # payment processor.
+        payment_details: nil,
         # Body param: Set to true to simulate this change. Validation can read live data.
-      # Rate limits and replay handling still apply.
-      sandbox: nil,
+        # Rate limits and replay handling still apply.
+        sandbox: nil,
         # Body param: Direct phone number for SMS sending (optional). Replace a US sender
-      # with another US number. Blank input leaves the current number in place and does
-      # not count as a change.
-      sending_phone_number: nil,
+        # with another US number. Blank input leaves the current number in place and does
+        # not count as a change.
+        sending_phone_number: nil,
         # Body param: Deprecated. Accepted and ignored. Sender borrowing is gone: a
-      # profile cannot send from another profile's SMS number. This field reads back as
-      # null. A request with only retired fields returns 400.
-      #
-      # Give the profile a sender of its own instead: POST /v3/channels/sms with the
-      # x-profile-id header naming it.
-      sending_phone_number_profile_id: nil,
+        # profile cannot send from another profile's SMS number. This field reads back as
+        # null. A request with only retired fields returns 400.
+        #
+        # Give the profile a sender of its own instead: POST /v3/channels/sms with the
+        # x-profile-id header naming it.
+        sending_phone_number_profile_id: nil,
         # Body param
-      sending_whatsapp_number_profile_id: nil,
+        sending_whatsapp_number_profile_id: nil,
         # Body param: Set to an empty string to clear. Omit or send null to leave
-      # unchanged. A new name must be 3–11 ASCII letters, digits and spaces, including
-      # at least one letter. Whitespace alone is ignored.
-      short_name: nil,
+        # unchanged. A new name must be 3–11 ASCII letters, digits and spaces, including
+        # at least one letter. Whitespace alone is ignored.
+        short_name: nil,
         # Body param: Direct phone number for WhatsApp sending (optional)
-      whatsapp_phone_number: nil,
+        whatsapp_phone_number: nil,
         # Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
-      # hyphens or underscores (ASCII recommended; the server also accepts Unicode
-      # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
-      # Eligible stored successes replay for 24 hours; see Idempotency.
-      idempotency_key: nil,
+        # hyphens or underscores (ASCII recommended; the server also accepts Unicode
+        # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
+        # Eligible stored successes replay for 24 hours; see Idempotency.
+        idempotency_key: nil,
         # Header param: An organization can select one of its profiles. The caller's own
-      # UUID leaves scope unchanged. A profile key cannot select another account.
-      x_profile_id: nil,
+        # UUID leaves scope unchanged. A profile key cannot select another account.
+        x_profile_id: nil,
         request_options: {}
-      ); end
+      )
+      end
 
       # **Deprecated.** This endpoint is replaced by `/v3/sender-profiles` and will be
       # removed in a future release. New integrations should use `/v3/sender-profiles`,
@@ -343,15 +350,18 @@ module Sentdm
       # or use cases within an organization, each with their own messaging
       # configuration.
       sig do
-        params(x_profile_id: String, request_options: Sentdm::RequestOptions::OrHash)
-          .returns(Sentdm::APIResponseOfProfilesList)
+        params(
+          x_profile_id: String,
+          request_options: Sentdm::RequestOptions::OrHash
+        ).returns(Sentdm::APIResponseOfProfilesList)
       end
       def list(
         # An organization can select one of its profiles. The caller's own UUID leaves
-      # scope unchanged. A profile key cannot select another account.
-      x_profile_id: nil,
+        # scope unchanged. A profile key cannot select another account.
+        x_profile_id: nil,
         request_options: {}
-      ); end
+      )
+      end
 
       # **Deprecated.** This endpoint is replaced by `/v3/sender-profiles` and will be
       # removed in a future release. New integrations should use `/v3/sender-profiles`,
@@ -376,20 +386,20 @@ module Sentdm
           sandbox: T::Boolean,
           x_profile_id: String,
           request_options: Sentdm::RequestOptions::OrHash
-        )
-          .void
+        ).void
       end
       def delete(
         # Path param: Profile ID from route parameter
-      profile_id,
+        profile_id,
         # Body param: Set to true to simulate this change. Validation can read live data.
-      # Rate limits and replay handling still apply.
-      sandbox: nil,
+        # Rate limits and replay handling still apply.
+        sandbox: nil,
         # Header param: An organization can select one of its profiles. The caller's own
-      # UUID leaves scope unchanged. A profile key cannot select another account.
-      x_profile_id: nil,
+        # UUID leaves scope unchanged. A profile key cannot select another account.
+        x_profile_id: nil,
         request_options: {}
-      ); end
+      )
+      end
 
       # **Deprecated.** This endpoint is replaced by `/v3/sender-profiles` and will be
       # removed in a future release. New integrations should use `/v3/sender-profiles`,
@@ -438,32 +448,33 @@ module Sentdm
           idempotency_key: String,
           x_profile_id: String,
           request_options: Sentdm::RequestOptions::OrHash
-        )
-          .returns(Sentdm::APIResponseOfProfileCompletionResult)
+        ).returns(Sentdm::APIResponseOfProfileCompletionResult)
       end
       def complete(
         # Path param: Profile ID from route
-      profile_id,
+        profile_id,
         # Body param: Public HTTPS callback. Local and private destinations, numeric host
-      # shortcuts and restricted ports are rejected.
-      web_hook_url:,
+        # shortcuts and restricted ports are rejected.
+        web_hook_url:,
         # Body param: Set to true to simulate this change. Validation can read live data.
-      # Rate limits and replay handling still apply.
-      sandbox: nil,
+        # Rate limits and replay handling still apply.
+        sandbox: nil,
         # Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
-      # hyphens or underscores (ASCII recommended; the server also accepts Unicode
-      # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
-      # Eligible stored successes replay for 24 hours; see Idempotency.
-      idempotency_key: nil,
+        # hyphens or underscores (ASCII recommended; the server also accepts Unicode
+        # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
+        # Eligible stored successes replay for 24 hours; see Idempotency.
+        idempotency_key: nil,
         # Header param: An organization can select one of its profiles. The caller's own
-      # UUID leaves scope unchanged. A profile key cannot select another account.
-      x_profile_id: nil,
+        # UUID leaves scope unchanged. A profile key cannot select another account.
+        x_profile_id: nil,
         request_options: {}
-      ); end
+      )
+      end
 
       # @api private
       sig { params(client: Sentdm::Client).returns(T.attached_class) }
-      def self.new(client:); end
+      def self.new(client:)
+      end
     end
   end
 end

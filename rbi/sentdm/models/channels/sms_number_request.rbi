@@ -4,7 +4,10 @@ module Sentdm
   module Models
     module Channels
       class SMSNumberRequest < Sentdm::Internal::Type::BaseModel
-        OrHash = T.type_alias { T.any(Sentdm::Channels::SMSNumberRequest, Sentdm::Internal::AnyHash) }
+        OrHash =
+          T.type_alias do
+            T.any(Sentdm::Channels::SMSNumberRequest, Sentdm::Internal::AnyHash)
+          end
 
         # The area code, e.g. 212, validated against the request's country. Omit it for
         # numbers in any area code.
@@ -17,17 +20,28 @@ module Sentdm
 
         # One entry of numbers: how many numbers to assign in one area code, or in any
         # area code when AreaCode is omitted.
-        sig { params(area_code: T.nilable(String), quantity: T.nilable(Integer)).returns(T.attached_class) }
+        sig do
+          params(
+            area_code: T.nilable(String),
+            quantity: T.nilable(Integer)
+          ).returns(T.attached_class)
+        end
         def self.new(
           # The area code, e.g. 212, validated against the request's country. Omit it for
-        # numbers in any area code.
-        area_code: nil,
+          # numbers in any area code.
+          area_code: nil,
           # How many numbers. At least 1; omitted means 1.
-        quantity: nil
-        ); end
+          quantity: nil
+        )
+        end
 
-        sig { override.returns({area_code: T.nilable(String), quantity: T.nilable(Integer)}) }
-        def to_hash; end
+        sig do
+          override.returns(
+            { area_code: T.nilable(String), quantity: T.nilable(Integer) }
+          )
+        end
+        def to_hash
+        end
       end
     end
   end

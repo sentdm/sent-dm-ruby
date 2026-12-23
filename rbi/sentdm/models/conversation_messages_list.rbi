@@ -3,7 +3,10 @@
 module Sentdm
   module Models
     class ConversationMessagesList < Sentdm::Internal::Type::BaseModel
-      OrHash = T.type_alias { T.any(Sentdm::ConversationMessagesList, Sentdm::Internal::AnyHash) }
+      OrHash =
+        T.type_alias do
+          T.any(Sentdm::ConversationMessagesList, Sentdm::Internal::AnyHash)
+        end
 
       # The messages on this page.
       sig { returns(T.nilable(T::Array[Sentdm::Message])) }
@@ -21,18 +24,29 @@ module Sentdm
 
       # A paginated list of messages — used by both conversation read endpoints.
       sig do
-        params(messages: T::Array[Sentdm::Message::OrHash], pagination: Sentdm::PaginationMeta::OrHash)
-          .returns(T.attached_class)
+        params(
+          messages: T::Array[Sentdm::Message::OrHash],
+          pagination: Sentdm::PaginationMeta::OrHash
+        ).returns(T.attached_class)
       end
       def self.new(
         # The messages on this page.
-      messages: nil,
+        messages: nil,
         # Pagination metadata for list responses
-      pagination: nil
-      ); end
+        pagination: nil
+      )
+      end
 
-      sig { override.returns({messages: T::Array[Sentdm::Message], pagination: Sentdm::PaginationMeta}) }
-      def to_hash; end
+      sig do
+        override.returns(
+          {
+            messages: T::Array[Sentdm::Message],
+            pagination: Sentdm::PaginationMeta
+          }
+        )
+      end
+      def to_hash
+      end
     end
   end
 end

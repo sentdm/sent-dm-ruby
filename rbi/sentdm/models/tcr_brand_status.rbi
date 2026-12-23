@@ -13,7 +13,8 @@ module Sentdm
       SUSPENDED = T.let(:SUSPENDED, Sentdm::TcrBrandStatus::TaggedSymbol)
 
       sig { override.returns(T::Array[Sentdm::TcrBrandStatus::TaggedSymbol]) }
-      def self.values; end
+      def self.values
+      end
     end
   end
 end

@@ -3,7 +3,8 @@
 module Sentdm
   module Models
     class TemplateRef < Sentdm::Internal::Type::BaseModel
-      OrHash = T.type_alias { T.any(Sentdm::TemplateRef, Sentdm::Internal::AnyHash) }
+      OrHash =
+        T.type_alias { T.any(Sentdm::TemplateRef, Sentdm::Internal::AnyHash) }
 
       # Template ID (mutually exclusive with slug and name)
       sig { returns(T.nilable(String)) }
@@ -30,33 +31,33 @@ module Sentdm
           name: T.nilable(String),
           parameters: T.nilable(T::Hash[Symbol, String]),
           slug: T.nilable(String)
-        )
-          .returns(T.attached_class)
+        ).returns(T.attached_class)
       end
       def self.new(
         # Template ID (mutually exclusive with slug and name)
-      id: nil,
+        id: nil,
         # Template name (mutually exclusive with id and slug)
-      name: nil,
+        name: nil,
         # Values by variable name. Omit or leave blank to use a configured default.
-      # Missing media slots are required only when all resolved channels are WhatsApp.
-      parameters: nil,
+        # Missing media slots are required only when all resolved channels are WhatsApp.
+        parameters: nil,
         # Up to 100 characters after normalization. A UUID must be supplied as id.
-      slug: nil
-      ); end
+        slug: nil
+      )
+      end
 
       sig do
-        override
-          .returns(
-            {
-              id: T.nilable(String),
-              name: T.nilable(String),
-              parameters: T.nilable(T::Hash[Symbol, String]),
-              slug: T.nilable(String)
-            }
-          )
+        override.returns(
+          {
+            id: T.nilable(String),
+            name: T.nilable(String),
+            parameters: T.nilable(T::Hash[Symbol, String]),
+            slug: T.nilable(String)
+          }
+        )
       end
-      def to_hash; end
+      def to_hash
+      end
     end
   end
 end

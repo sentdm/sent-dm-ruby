@@ -6,7 +6,10 @@ module Sentdm
       extend Sentdm::Internal::Type::RequestParameters::Converter
       include Sentdm::Internal::Type::RequestParameters
 
-      OrHash = T.type_alias { T.any(Sentdm::ContactListParams, Sentdm::Internal::AnyHash) }
+      OrHash =
+        T.type_alias do
+          T.any(Sentdm::ContactListParams, Sentdm::Internal::AnyHash)
+        end
 
       # Optional channel filter (sms, whatsapp)
       sig { returns(T.nilable(String)) }
@@ -49,39 +52,39 @@ module Sentdm
           search: T.nilable(String),
           x_profile_id: String,
           request_options: Sentdm::RequestOptions::OrHash
-        )
-          .returns(T.attached_class)
+        ).returns(T.attached_class)
       end
       def self.new(
         # Optional channel filter (sms, whatsapp)
-      channel: nil,
+        channel: nil,
         # Page number (1-indexed)
-      page: nil,
+        page: nil,
         # Number of items per page
-      page_size: nil,
+        page_size: nil,
         # Optional phone number filter (alternative to list view)
-      phone: nil,
+        phone: nil,
         # Optional search term for filtering contacts
-      search: nil,
+        search: nil,
         x_profile_id: nil,
         request_options: {}
-      ); end
+      )
+      end
 
       sig do
-        override
-          .returns(
-            {
-              channel: T.nilable(String),
-              page: Integer,
-              page_size: Integer,
-              phone: T.nilable(String),
-              search: T.nilable(String),
-              x_profile_id: String,
-              request_options: Sentdm::RequestOptions
-            }
-          )
+        override.returns(
+          {
+            channel: T.nilable(String),
+            page: Integer,
+            page_size: Integer,
+            phone: T.nilable(String),
+            search: T.nilable(String),
+            x_profile_id: String,
+            request_options: Sentdm::RequestOptions
+          }
+        )
       end
-      def to_hash; end
+      def to_hash
+      end
     end
   end
 end

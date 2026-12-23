@@ -81,52 +81,52 @@ module Sentdm
             idempotency_key: String,
             x_profile_id: String,
             request_options: Sentdm::RequestOptions::OrHash
-          )
-            .returns(Sentdm::Channels::APIResponseOfVoiceNumberCreated)
+          ).returns(Sentdm::Channels::APIResponseOfVoiceNumberCreated)
         end
         def create(
           # Body param: One of your voice agents (GET /v3/voice/agents), such as
-        # agent_9f2ab000-0000-4000-8000-000000000001, to answer calls to this number. It
-        # wins over callback_url for calls to the number, and both may be sent; calls your
-        # app places from the number still follow your app. Send it instead of
-        # callback_url for a number only an agent answers.
-        agent_id: nil,
+          # agent_9f2ab000-0000-4000-8000-000000000001, to answer calls to this number. It
+          # wins over callback_url for calls to the number, and both may be sent; calls your
+          # app places from the number still follow your app. Send it instead of
+          # callback_url for a number only an agent answers.
+          agent_id: nil,
           # Body param: The US area code a new number should be in, as 212. Only for a
-        # request that leaves number out — sending both says two different things about
-        # which number to use, and is refused. Omit it too and the number comes from
-        # anywhere in the country.
-        area_code: nil,
+          # request that leaves number out — sending both says two different things about
+          # which number to use, and is refused. Omit it too and the number comes from
+          # anywhere in the country.
+          area_code: nil,
           # Body param: Where Sent asks what to do with each call on this number: an
-        # absolute HTTP or HTTPS URL on a public host. A signed question is POSTed here
-        # when a call arrives or a caller presses a key, and the answer decides the call.
-        # Every question is signed with the callback_secret the response returns, the same
-        # way your webhooks are signed. Turning the number on again with a different URL
-        # replaces it and keeps the secret. Required unless agent_id is sent.
-        callback_url: nil,
+          # absolute HTTP or HTTPS URL on a public host. A signed question is POSTed here
+          # when a call arrives or a caller presses a key, and the answer decides the call.
+          # Every question is signed with the callback_secret the response returns, the same
+          # way your webhooks are signed. Turning the number on again with a different URL
+          # replaces it and keeps the secret. Required unless agent_id is sent.
+          callback_url: nil,
           # Body param: Make this the line app-originated calls are placed from when a voice
-        # token names no number. Omit it and your first voice number takes that role; a
-        # later one leaves it where it is.
-        default_for_app_calls: nil,
+          # token names no number. Omit it and your first voice number takes that role; a
+          # later one leaves it where it is.
+          default_for_app_calls: nil,
           # Body param: One of your phone numbers, in E.164 format. Leave the field out
-        # entirely to be given a new one instead; sending it empty is a refused request
-        # rather than a request for a new number. A new number carries calls only, with no
-        # SMS campaign: to call and text from one number, get it on one of your campaigns
-        # with POST /v3/channels/sms/US/TEN_DLC/numbers first and send it here once it has
-        # a sender_value.
-        number: nil,
+          # entirely to be given a new one instead; sending it empty is a refused request
+          # rather than a request for a new number. A new number carries calls only, with no
+          # SMS campaign: to call and text from one number, get it on one of your campaigns
+          # with POST /v3/channels/sms/US/TEN_DLC/numbers first and send it here once it has
+          # a sender_value.
+          number: nil,
           # Body param: Set to true to simulate this change. Validation can read live data.
-        # Rate limits and replay handling still apply.
-        sandbox: nil,
+          # Rate limits and replay handling still apply.
+          sandbox: nil,
           # Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
-        # hyphens or underscores (ASCII recommended; the server also accepts Unicode
-        # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
-        # Eligible stored successes replay for 24 hours; see Idempotency.
-        idempotency_key: nil,
+          # hyphens or underscores (ASCII recommended; the server also accepts Unicode
+          # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
+          # Eligible stored successes replay for 24 hours; see Idempotency.
+          idempotency_key: nil,
           # Header param: An organization can select one of its profiles. The caller's own
-        # UUID leaves scope unchanged. A profile key cannot select another account.
-        x_profile_id: nil,
+          # UUID leaves scope unchanged. A profile key cannot select another account.
+          x_profile_id: nil,
           request_options: {}
-        ); end
+        )
+        end
 
         # Reads one of your voice numbers, active or inactive: its status, whether it is
         # the default line for calls placed from your app, and its callback URL. The
@@ -138,17 +138,21 @@ module Sentdm
         # The number is the E.164 value in the path with the plus sign URL-encoded
         # (`%2B`).
         sig do
-          params(number: String, x_profile_id: String, request_options: Sentdm::RequestOptions::OrHash)
-            .returns(Sentdm::Channels::APIResponseOfVoiceNumber)
+          params(
+            number: String,
+            x_profile_id: String,
+            request_options: Sentdm::RequestOptions::OrHash
+          ).returns(Sentdm::Channels::APIResponseOfVoiceNumber)
         end
         def retrieve(
           # The number in E.164 format with the plus sign URL-encoded, e.g. %2B12125550100
-        number,
+          number,
           # An organization can select one of its profiles. The caller's own UUID leaves
-        # scope unchanged. A profile key cannot select another account.
-        x_profile_id: nil,
+          # scope unchanged. A profile key cannot select another account.
+          x_profile_id: nil,
           request_options: {}
-        ); end
+        )
+        end
 
         # Changes one of your voice numbers and answers with the number as stored, the
         # same shape `GET` on this path returns, so what comes back can be sent back.
@@ -210,49 +214,50 @@ module Sentdm
             callback_url: T.nilable(String),
             default_for_app_calls: T.nilable(T::Boolean),
             sandbox: T::Boolean,
-            status: T.nilable(Sentdm::Channels::VoiceUpdateParams::Status::OrSymbol),
+            status:
+              T.nilable(Sentdm::Channels::VoiceUpdateParams::Status::OrSymbol),
             idempotency_key: String,
             x_profile_id: String,
             request_options: Sentdm::RequestOptions::OrHash
-          )
-            .returns(Sentdm::Channels::APIResponseOfVoiceNumber)
+          ).returns(Sentdm::Channels::APIResponseOfVoiceNumber)
         end
         def update(
           # Path param: The number in E.164 format with the plus sign URL-encoded, e.g.
-        # %2B12125550100
-        number,
+          # %2B12125550100
+          number,
           # Body param: One of your voice agents, such as
-        # agent_9f2ab000-0000-4000-8000-000000000001, to answer calls to the number, or
-        # null to unbind it so the callback URL answers them again. The agent wins over
-        # callback_url for calls to the number; calls your app places from it still follow
-        # your app.
-        agent_id: nil,
+          # agent_9f2ab000-0000-4000-8000-000000000001, to answer calls to the number, or
+          # null to unbind it so the callback URL answers them again. The agent wins over
+          # callback_url for calls to the number; calls your app places from it still follow
+          # your app.
+          agent_id: nil,
           # Body param: A new callback URL for the number, active or not: an absolute HTTP
-        # or HTTPS URL on a public host, where Sent asks what to do with each call. The
-        # signing secret is kept.
-        callback_url: nil,
+          # or HTTPS URL on a public host, where Sent asks what to do with each call. The
+          # signing secret is kept.
+          callback_url: nil,
           # Body param: true makes this the line app-originated calls are placed from when a
-        # voice token names no number. false is refused: an account with active voice
-        # numbers always has exactly one default, so the default moves by giving it to
-        # another number.
-        default_for_app_calls: nil,
+          # voice token names no number. false is refused: an account with active voice
+          # numbers always has exactly one default, so the default moves by giving it to
+          # another number.
+          default_for_app_calls: nil,
           # Body param: Set to true to simulate this change. Validation can read live data.
-        # Rate limits and replay handling still apply.
-        sandbox: nil,
+          # Rate limits and replay handling still apply.
+          sandbox: nil,
           # Body param: ACTIVE turns calls on for the number again, INACTIVE turns them off.
-        # Matched ignoring case. Turning the default line off is refused while other
-        # active voice numbers remain.
-        status: nil,
+          # Matched ignoring case. Turning the default line off is refused while other
+          # active voice numbers remain.
+          status: nil,
           # Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
-        # hyphens or underscores (ASCII recommended; the server also accepts Unicode
-        # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
-        # Eligible stored successes replay for 24 hours; see Idempotency.
-        idempotency_key: nil,
+          # hyphens or underscores (ASCII recommended; the server also accepts Unicode
+          # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
+          # Eligible stored successes replay for 24 hours; see Idempotency.
+          idempotency_key: nil,
           # Header param: An organization can select one of its profiles. The caller's own
-        # UUID leaves scope unchanged. A profile key cannot select another account.
-        x_profile_id: nil,
+          # UUID leaves scope unchanged. A profile key cannot select another account.
+          x_profile_id: nil,
           request_options: {}
-        ); end
+        )
+        end
 
         # Every number you turned phone calls on for, active or inactive, oldest first.
         # Each entry carries the number's status, whether it is the default line for calls
@@ -264,15 +269,18 @@ module Sentdm
         # `GET /v3/channels/voice/{number}` returns for one of them. Change a number with
         # `PATCH /v3/channels/voice/{number}`.
         sig do
-          params(x_profile_id: String, request_options: Sentdm::RequestOptions::OrHash)
-            .returns(Sentdm::Channels::APIResponseOfListOfVoiceNumber)
+          params(
+            x_profile_id: String,
+            request_options: Sentdm::RequestOptions::OrHash
+          ).returns(Sentdm::Channels::APIResponseOfListOfVoiceNumber)
         end
         def list(
           # An organization can select one of its profiles. The caller's own UUID leaves
-        # scope unchanged. A profile key cannot select another account.
-        x_profile_id: nil,
+          # scope unchanged. A profile key cannot select another account.
+          x_profile_id: nil,
           request_options: {}
-        ); end
+        )
+        end
 
         # Generates a new signing secret for the questions Sent sends to this number's
         # callback URL and returns it. The previous secret stops signing immediately, so
@@ -288,26 +296,26 @@ module Sentdm
             idempotency_key: String,
             x_profile_id: String,
             request_options: Sentdm::RequestOptions::OrHash
-          )
-            .returns(Sentdm::Channels::APIResponseOfVoiceSecret)
+          ).returns(Sentdm::Channels::APIResponseOfVoiceSecret)
         end
         def rotate_secret(
           # Path param: The voice number from the route, in E.164 format with the plus sign
-        # URL-encoded (%2B), for example /v3/channels/voice/%2B12025550123/rotate-secret.
-        number,
+          # URL-encoded (%2B), for example /v3/channels/voice/%2B12025550123/rotate-secret.
+          number,
           # Body param: Set to true to simulate this change. Validation can read live data.
-        # Rate limits and replay handling still apply.
-        sandbox: nil,
+          # Rate limits and replay handling still apply.
+          sandbox: nil,
           # Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
-        # hyphens or underscores (ASCII recommended; the server also accepts Unicode
-        # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
-        # Eligible stored successes replay for 24 hours; see Idempotency.
-        idempotency_key: nil,
+          # hyphens or underscores (ASCII recommended; the server also accepts Unicode
+          # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
+          # Eligible stored successes replay for 24 hours; see Idempotency.
+          idempotency_key: nil,
           # Header param: An organization can select one of its profiles. The caller's own
-        # UUID leaves scope unchanged. A profile key cannot select another account.
-        x_profile_id: nil,
+          # UUID leaves scope unchanged. A profile key cannot select another account.
+          x_profile_id: nil,
           request_options: {}
-        ); end
+        )
+        end
 
         # Sends a synthetic call.request question, flagged "test": true, to the number's
         # callback URL, signed with that number's real secret, and reports what came back.
@@ -328,32 +336,33 @@ module Sentdm
             idempotency_key: String,
             x_profile_id: String,
             request_options: Sentdm::RequestOptions::OrHash
-          )
-            .returns(Sentdm::Channels::APIResponseOfVoiceCallbackTest)
+          ).returns(Sentdm::Channels::APIResponseOfVoiceCallbackTest)
         end
         def test_(
           # Path param: The voice number from the route, in E.164 format with the plus sign
-        # URL-encoded (%2B), for example /v3/channels/voice/%2B12025550123/test. The test
-        # question goes to this number's callback URL and is signed with this number's
-        # secret.
-        number,
+          # URL-encoded (%2B), for example /v3/channels/voice/%2B12025550123/test. The test
+          # question goes to this number's callback URL and is signed with this number's
+          # secret.
+          number,
           # Body param: Set to true to simulate this change. Validation can read live data.
-        # Rate limits and replay handling still apply.
-        sandbox: nil,
+          # Rate limits and replay handling still apply.
+          sandbox: nil,
           # Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
-        # hyphens or underscores (ASCII recommended; the server also accepts Unicode
-        # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
-        # Eligible stored successes replay for 24 hours; see Idempotency.
-        idempotency_key: nil,
+          # hyphens or underscores (ASCII recommended; the server also accepts Unicode
+          # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
+          # Eligible stored successes replay for 24 hours; see Idempotency.
+          idempotency_key: nil,
           # Header param: An organization can select one of its profiles. The caller's own
-        # UUID leaves scope unchanged. A profile key cannot select another account.
-        x_profile_id: nil,
+          # UUID leaves scope unchanged. A profile key cannot select another account.
+          x_profile_id: nil,
           request_options: {}
-        ); end
+        )
+        end
 
         # @api private
         sig { params(client: Sentdm::Client).returns(T.attached_class) }
-        def self.new(client:); end
+        def self.new(client:)
+        end
       end
     end
   end

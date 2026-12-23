@@ -6,7 +6,10 @@ module Sentdm
       extend Sentdm::Internal::Type::RequestParameters::Converter
       include Sentdm::Internal::Type::RequestParameters
 
-      OrHash = T.type_alias { T.any(Sentdm::ProfileUpdateParams, Sentdm::Internal::AnyHash) }
+      OrHash =
+        T.type_alias do
+          T.any(Sentdm::ProfileUpdateParams, Sentdm::Internal::AnyHash)
+        end
 
       sig { returns(String) }
       attr_accessor :profile_id
@@ -37,7 +40,11 @@ module Sentdm
       sig { returns(T.nilable(Sentdm::BillingContactInfo)) }
       attr_reader :billing_contact
 
-      sig { params(billing_contact: T.nilable(Sentdm::BillingContactInfo::OrHash)).void }
+      sig do
+        params(
+          billing_contact: T.nilable(Sentdm::BillingContactInfo::OrHash)
+        ).void
+      end
       attr_writer :billing_contact
 
       # Billing model: profile, organization, or profile_and_organization (optional).
@@ -89,7 +96,9 @@ module Sentdm
       sig { returns(T.nilable(Sentdm::PaymentDetails)) }
       attr_reader :payment_details
 
-      sig { params(payment_details: T.nilable(Sentdm::PaymentDetails::OrHash)).void }
+      sig do
+        params(payment_details: T.nilable(Sentdm::PaymentDetails::OrHash)).void
+      end
       attr_writer :payment_details
 
       # Set to true to simulate this change. Validation can read live data. Rate limits
@@ -166,113 +175,113 @@ module Sentdm
           idempotency_key: String,
           x_profile_id: String,
           request_options: Sentdm::RequestOptions::OrHash
-        )
-          .returns(T.attached_class)
+        ).returns(T.attached_class)
       end
       def self.new(
         profile_id:,
         # Deprecated. Accepted and ignored. Contact and template sharing between sender
-      # profiles is gone — a profile sees only what it owns, and the organization still
-      # sees all of its profiles' contacts and templates through read-time widening. The
-      # four columns behind these flags were dropped by M260720120000.
-      #
-      # Retired the same way as SendingPhoneNumberProfileId, and for the same reason:
-      # the properties stay bound so an SDK that assigns them keeps compiling, and a 400
-      # would break a working integration over a capability that is gone regardless.
-      # Every profile reports all four as false, so a caller that checks its own write
-      # can see it did not take.
-      allow_contact_sharing: nil,
+        # profiles is gone — a profile sees only what it owns, and the organization still
+        # sees all of its profiles' contacts and templates through read-time widening. The
+        # four columns behind these flags were dropped by M260720120000.
+        #
+        # Retired the same way as SendingPhoneNumberProfileId, and for the same reason:
+        # the properties stay bound so an SDK that assigns them keeps compiling, and a 400
+        # would break a working integration over a capability that is gone regardless.
+        # Every profile reports all four as false, so a caller that checks its own write
+        # can see it did not take.
+        allow_contact_sharing: nil,
         # Whether number changes are allowed during onboarding (optional)
-      allow_number_change_during_onboarding: nil,
+        allow_number_change_during_onboarding: nil,
         allow_template_sharing: nil,
         # Legacy contact validated on explicit profile billing selections at creation and
-      # on switches to profile billing. Supplying a contact does not update invoice
-      # delivery.
-      billing_contact: nil,
+        # on switches to profile billing. Supplying a contact does not update invoice
+        # delivery.
+        billing_contact: nil,
         # Billing model: profile, organization, or profile_and_organization (optional).
-      # Switching to either profile billing model requires billing_contact.
-      #
-      # - "organization": the organization's billing details are used; no profile-level
-      #   billing info needed.
-      # - "profile": the profile is billed independently.
-      # - "profile_and_organization": the profile is billed first with the organization
-      #   as fallback.
-      billing_model: nil,
+        # Switching to either profile billing model requires billing_contact.
+        #
+        # - "organization": the organization's billing details are used; no profile-level
+        #   billing info needed.
+        # - "profile": the profile is billed independently.
+        # - "profile_and_organization": the profile is billed first with the organization
+        #   as fallback.
+        billing_model: nil,
         # Brand and KYC data grouped into contact, business, and compliance sections
-      brand: nil,
+        brand: nil,
         # Profile description (optional)
-      description: nil,
+        description: nil,
         # Profile icon URL (optional)
-      icon: nil,
+        icon: nil,
         inherit_contacts: nil,
         # Whether this profile inherits TCR brand from organization (optional)
-      inherit_tcr_brand: nil,
+        inherit_tcr_brand: nil,
         # Whether this profile inherits TCR campaign from organization (optional)
-      inherit_tcr_campaign: nil,
+        inherit_tcr_campaign: nil,
         inherit_templates: nil,
         # Profile name (optional)
-      name: nil,
+        name: nil,
         # Deprecated. Omit this field. No card is registered or forwarded to a payment
-      # processor.
-      payment_details: nil,
+        # processor.
+        payment_details: nil,
         # Set to true to simulate this change. Validation can read live data. Rate limits
-      # and replay handling still apply.
-      sandbox: nil,
+        # and replay handling still apply.
+        sandbox: nil,
         # Direct phone number for SMS sending (optional). Replace a US sender with another
-      # US number. Blank input leaves the current number in place and does not count as
-      # a change.
-      sending_phone_number: nil,
+        # US number. Blank input leaves the current number in place and does not count as
+        # a change.
+        sending_phone_number: nil,
         # Deprecated. Accepted and ignored. Sender borrowing is gone: a profile cannot
-      # send from another profile's SMS number. This field reads back as null. A request
-      # with only retired fields returns 400.
-      #
-      # Give the profile a sender of its own instead: POST /v3/channels/sms with the
-      # x-profile-id header naming it.
-      sending_phone_number_profile_id: nil,
+        # send from another profile's SMS number. This field reads back as null. A request
+        # with only retired fields returns 400.
+        #
+        # Give the profile a sender of its own instead: POST /v3/channels/sms with the
+        # x-profile-id header naming it.
+        sending_phone_number_profile_id: nil,
         sending_whatsapp_number_profile_id: nil,
         # Set to an empty string to clear. Omit or send null to leave unchanged. A new
-      # name must be 3–11 ASCII letters, digits and spaces, including at least one
-      # letter. Whitespace alone is ignored.
-      short_name: nil,
+        # name must be 3–11 ASCII letters, digits and spaces, including at least one
+        # letter. Whitespace alone is ignored.
+        short_name: nil,
         # Direct phone number for WhatsApp sending (optional)
-      whatsapp_phone_number: nil,
+        whatsapp_phone_number: nil,
         idempotency_key: nil,
         x_profile_id: nil,
         request_options: {}
-      ); end
+      )
+      end
 
       sig do
-        override
-          .returns(
-            {
-              profile_id: String,
-              allow_contact_sharing: T.nilable(T::Boolean),
-              allow_number_change_during_onboarding: T.nilable(T::Boolean),
-              allow_template_sharing: T.nilable(T::Boolean),
-              billing_contact: T.nilable(Sentdm::BillingContactInfo),
-              billing_model: T.nilable(String),
-              brand: T.nilable(Sentdm::BrandsBrandData),
-              description: T.nilable(String),
-              icon: T.nilable(String),
-              inherit_contacts: T.nilable(T::Boolean),
-              inherit_tcr_brand: T.nilable(T::Boolean),
-              inherit_tcr_campaign: T.nilable(T::Boolean),
-              inherit_templates: T.nilable(T::Boolean),
-              name: T.nilable(String),
-              payment_details: T.nilable(Sentdm::PaymentDetails),
-              sandbox: T::Boolean,
-              sending_phone_number: T.nilable(String),
-              sending_phone_number_profile_id: T.nilable(String),
-              sending_whatsapp_number_profile_id: T.nilable(String),
-              short_name: T.nilable(String),
-              whatsapp_phone_number: T.nilable(String),
-              idempotency_key: String,
-              x_profile_id: String,
-              request_options: Sentdm::RequestOptions
-            }
-          )
+        override.returns(
+          {
+            profile_id: String,
+            allow_contact_sharing: T.nilable(T::Boolean),
+            allow_number_change_during_onboarding: T.nilable(T::Boolean),
+            allow_template_sharing: T.nilable(T::Boolean),
+            billing_contact: T.nilable(Sentdm::BillingContactInfo),
+            billing_model: T.nilable(String),
+            brand: T.nilable(Sentdm::BrandsBrandData),
+            description: T.nilable(String),
+            icon: T.nilable(String),
+            inherit_contacts: T.nilable(T::Boolean),
+            inherit_tcr_brand: T.nilable(T::Boolean),
+            inherit_tcr_campaign: T.nilable(T::Boolean),
+            inherit_templates: T.nilable(T::Boolean),
+            name: T.nilable(String),
+            payment_details: T.nilable(Sentdm::PaymentDetails),
+            sandbox: T::Boolean,
+            sending_phone_number: T.nilable(String),
+            sending_phone_number_profile_id: T.nilable(String),
+            sending_whatsapp_number_profile_id: T.nilable(String),
+            short_name: T.nilable(String),
+            whatsapp_phone_number: T.nilable(String),
+            idempotency_key: String,
+            x_profile_id: String,
+            request_options: Sentdm::RequestOptions
+          }
+        )
       end
-      def to_hash; end
+      def to_hash
+      end
     end
   end
 end

@@ -3,7 +3,10 @@
 module Sentdm
   module Models
     class AuthenticationConfig < Sentdm::Internal::Type::BaseModel
-      OrHash = T.type_alias { T.any(Sentdm::AuthenticationConfig, Sentdm::Internal::AnyHash) }
+      OrHash =
+        T.type_alias do
+          T.any(Sentdm::AuthenticationConfig, Sentdm::Internal::AnyHash)
+        end
 
       # Whether to add the security recommendation text: "For your security, do not
       # share this code."
@@ -20,20 +23,31 @@ module Sentdm
 
       # Configuration for AUTHENTICATION category templates
       sig do
-        params(add_security_recommendation: T::Boolean, code_expiration_minutes: T.nilable(Integer))
-          .returns(T.attached_class)
+        params(
+          add_security_recommendation: T::Boolean,
+          code_expiration_minutes: T.nilable(Integer)
+        ).returns(T.attached_class)
       end
       def self.new(
         # Whether to add the security recommendation text: "For your security, do not
-      # share this code."
-      add_security_recommendation: nil,
+        # share this code."
+        add_security_recommendation: nil,
         # Code expiration time in minutes (1-90). If set, adds footer: "This code expires
-      # in X minutes."
-      code_expiration_minutes: nil
-      ); end
+        # in X minutes."
+        code_expiration_minutes: nil
+      )
+      end
 
-      sig { override.returns({add_security_recommendation: T::Boolean, code_expiration_minutes: T.nilable(Integer)}) }
-      def to_hash; end
+      sig do
+        override.returns(
+          {
+            add_security_recommendation: T::Boolean,
+            code_expiration_minutes: T.nilable(Integer)
+          }
+        )
+      end
+      def to_hash
+      end
     end
   end
 end

@@ -5,7 +5,12 @@ module Sentdm
     module Channels
       class APIResponseOfListOfVoiceNumber < Sentdm::Internal::Type::BaseModel
         OrHash =
-          T.type_alias { T.any(Sentdm::Channels::APIResponseOfListOfVoiceNumber, Sentdm::Internal::AnyHash) }
+          T.type_alias do
+            T.any(
+              Sentdm::Channels::APIResponseOfListOfVoiceNumber,
+              Sentdm::Internal::AnyHash
+            )
+          end
 
         # The response data (null if error)
         sig { returns(T.nilable(T::Array[Sentdm::Channels::VoiceNumber])) }
@@ -39,32 +44,32 @@ module Sentdm
             error: T.nilable(Sentdm::ErrorDetail::OrHash),
             meta: Sentdm::APIMeta::OrHash,
             success: T::Boolean
-          )
-            .returns(T.attached_class)
+          ).returns(T.attached_class)
         end
         def self.new(
           # The response data (null if error)
-        data: nil,
+          data: nil,
           # Error information
-        error: nil,
+          error: nil,
           # Request and response metadata
-        meta: nil,
+          meta: nil,
           # Indicates whether the request was successful
-        success: nil
-        ); end
+          success: nil
+        )
+        end
 
         sig do
-          override
-            .returns(
-              {
-                data: T.nilable(T::Array[Sentdm::Channels::VoiceNumber]),
-                error: T.nilable(Sentdm::ErrorDetail),
-                meta: Sentdm::APIMeta,
-                success: T::Boolean
-              }
-            )
+          override.returns(
+            {
+              data: T.nilable(T::Array[Sentdm::Channels::VoiceNumber]),
+              error: T.nilable(Sentdm::ErrorDetail),
+              meta: Sentdm::APIMeta,
+              success: T::Boolean
+            }
+          )
         end
-        def to_hash; end
+        def to_hash
+        end
       end
     end
   end

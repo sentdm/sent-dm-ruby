@@ -5,7 +5,12 @@ module Sentdm
     module Channels
       class VoiceCallbackTestResponseInfo < Sentdm::Internal::Type::BaseModel
         OrHash =
-          T.type_alias { T.any(Sentdm::Channels::VoiceCallbackTestResponseInfo, Sentdm::Internal::AnyHash) }
+          T.type_alias do
+            T.any(
+              Sentdm::Channels::VoiceCallbackTestResponseInfo,
+              Sentdm::Internal::AnyHash
+            )
+          end
 
         # The start of the raw response body, capped at 2048 characters
         sig { returns(T.nilable(String)) }
@@ -19,16 +24,24 @@ module Sentdm
         attr_writer :status_code
 
         # What your endpoint answered
-        sig { params(body: T.nilable(String), status_code: Integer).returns(T.attached_class) }
+        sig do
+          params(body: T.nilable(String), status_code: Integer).returns(
+            T.attached_class
+          )
+        end
         def self.new(
           # The start of the raw response body, capped at 2048 characters
-        body: nil,
+          body: nil,
           # The HTTP status your endpoint returned
-        status_code: nil
-        ); end
+          status_code: nil
+        )
+        end
 
-        sig { override.returns({body: T.nilable(String), status_code: Integer}) }
-        def to_hash; end
+        sig do
+          override.returns({ body: T.nilable(String), status_code: Integer })
+        end
+        def to_hash
+        end
       end
     end
   end

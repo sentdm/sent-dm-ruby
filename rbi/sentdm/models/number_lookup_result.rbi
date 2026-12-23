@@ -3,7 +3,10 @@
 module Sentdm
   module Models
     class NumberLookupResult < Sentdm::Internal::Type::BaseModel
-      OrHash = T.type_alias { T.any(Sentdm::NumberLookupResult, Sentdm::Internal::AnyHash) }
+      OrHash =
+        T.type_alias do
+          T.any(Sentdm::NumberLookupResult, Sentdm::Internal::AnyHash)
+        end
 
       sig { returns(T.nilable(String)) }
       attr_accessor :carrier_name
@@ -49,8 +52,7 @@ module Sentdm
           mobile_country_code: T.nilable(String),
           mobile_network_code: T.nilable(String),
           phone_number: String
-        )
-          .returns(T.attached_class)
+        ).returns(T.attached_class)
       end
       def self.new(
         carrier_name: nil,
@@ -62,25 +64,26 @@ module Sentdm
         mobile_country_code: nil,
         mobile_network_code: nil,
         phone_number: nil
-      ); end
+      )
+      end
 
       sig do
-        override
-          .returns(
-            {
-              carrier_name: T.nilable(String),
-              country_code: T.nilable(String),
-              is_ported: T.nilable(T::Boolean),
-              is_valid: T::Boolean,
-              is_voip: T.nilable(T::Boolean),
-              line_type: T.nilable(String),
-              mobile_country_code: T.nilable(String),
-              mobile_network_code: T.nilable(String),
-              phone_number: String
-            }
-          )
+        override.returns(
+          {
+            carrier_name: T.nilable(String),
+            country_code: T.nilable(String),
+            is_ported: T.nilable(T::Boolean),
+            is_valid: T::Boolean,
+            is_voip: T.nilable(T::Boolean),
+            line_type: T.nilable(String),
+            mobile_country_code: T.nilable(String),
+            mobile_network_code: T.nilable(String),
+            phone_number: String
+          }
+        )
       end
-      def to_hash; end
+      def to_hash
+      end
     end
   end
 end

@@ -61,7 +61,11 @@ module Sentdm
       #   exceed 49.
       #
       #   @return [Array<Sentdm::Models::Channels::SMSNumberRequest>, nil]
-      optional :numbers, -> { Sentdm::Internal::Type::ArrayOf[Sentdm::Channels::SMSNumberRequest] }, nil?: true
+      optional :numbers,
+               -> {
+                 Sentdm::Internal::Type::ArrayOf[Sentdm::Channels::SMSNumberRequest]
+               },
+               nil?: true
 
       # @!attribute sender_value
       #   The sender's identity, where the caller chooses it rather than the carrier

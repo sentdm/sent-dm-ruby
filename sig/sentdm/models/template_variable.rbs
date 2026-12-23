@@ -1,6 +1,12 @@
 module Sentdm
   module Models
-    type template_variable = {name: String, props: Sentdm::TemplateVariableProps, type: String, id: Integer}
+    type template_variable =
+      {
+        name: String,
+        props: Sentdm::TemplateVariableProps,
+        type: String,
+        id: Integer
+      }
 
     class TemplateVariable < Sentdm::Internal::Type::BaseModel
       attr_accessor name: String
@@ -13,9 +19,19 @@ module Sentdm
 
       def id=: (Integer) -> Integer
 
-      def initialize: (name: String, props: Sentdm::TemplateVariableProps, type: String, ?id: Integer) -> void
+      def initialize: (
+        name: String,
+        props: Sentdm::TemplateVariableProps,
+        type: String,
+        ?id: Integer
+      ) -> void
 
-      def to_hash: () -> {name: String, props: Sentdm::TemplateVariableProps, type: String, id: Integer}
+      def to_hash: -> {
+        name: String,
+        props: Sentdm::TemplateVariableProps,
+        type: String,
+        id: Integer
+      }
     end
   end
 end

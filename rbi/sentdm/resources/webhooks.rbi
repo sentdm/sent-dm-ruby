@@ -35,64 +35,68 @@ module Sentdm
           idempotency_key: String,
           x_profile_id: String,
           request_options: Sentdm::RequestOptions::OrHash
-        )
-          .returns(Sentdm::APIResponseWebhook)
+        ).returns(Sentdm::APIResponseWebhook)
       end
       def create(
         # Body param: One of your Sent agents: the webhook then receives only that agent's
-      # events, its agent events and the messages it sent or received, and is never
-      # inheritable: is_inheritable set with it is refused. Only the account the agent
-      # runs on can set it, and only on a version 2 webhook.
-      agent_id: nil,
+        # events, its agent events and the messages it sent or received, and is never
+        # inheritable: is_inheritable set with it is refused. Only the account the agent
+        # runs on can set it, and only on a version 2 webhook.
+        agent_id: nil,
         # Body param
-      display_name: nil,
+        display_name: nil,
         # Body param
-      endpoint_url: nil,
+        endpoint_url: nil,
         # Body param: Keys must be recognized customer event parents. Values are subtype
-      # lists.
-      event_filters: nil,
+        # lists.
+        event_filters: nil,
         # Body param
-      event_types: nil,
+        event_types: nil,
         # Body param: Also delivers every sender profile's events to this webhook, at the
-      # same URL and with the same signing secret, and lets each profile see the webhook
-      # and read the events about itself. Off by default: the organization's own events
-      # only. Only an organization's version 2 webhook can set it.
-      is_inheritable: nil,
+        # same URL and with the same signing secret, and lets each profile see the webhook
+        # and read the events about itself. Off by default: the organization's own events
+        # only. Only an organization's version 2 webhook can set it.
+        is_inheritable: nil,
         # Body param: Accepted and ignored: a webhook is retried on a fixed schedule.
-      retry_count: nil,
+        retry_count: nil,
         # Body param: Set to true to simulate this change. Validation can read live data.
-      # Rate limits and replay handling still apply.
-      sandbox: nil,
+        # Rate limits and replay handling still apply.
+        sandbox: nil,
         # Body param: Request-only, accepted and ignored: the selection sender profile
-      # copies of a webhook once received.
-      sender_profile: nil,
+        # copies of a webhook once received.
+        sender_profile: nil,
         # Body param: Accepted and ignored: the delivery timeout is fixed.
-      timeout_seconds: nil,
+        timeout_seconds: nil,
         # Body param: Deprecated and ignored: every webhook is version 2.
-      webhook_version: nil,
+        webhook_version: nil,
         # Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
-      # hyphens or underscores (ASCII recommended; the server also accepts Unicode
-      # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
-      # Eligible stored successes replay for 24 hours; see Idempotency.
-      idempotency_key: nil,
+        # hyphens or underscores (ASCII recommended; the server also accepts Unicode
+        # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
+        # Eligible stored successes replay for 24 hours; see Idempotency.
+        idempotency_key: nil,
         # Header param: An organization can select one of its profiles. The caller's own
-      # UUID leaves scope unchanged. A profile key cannot select another account.
-      x_profile_id: nil,
+        # UUID leaves scope unchanged. A profile key cannot select another account.
+        x_profile_id: nil,
         request_options: {}
-      ); end
+      )
+      end
 
       # Retrieves a single webhook by ID for the authenticated customer.
       sig do
-        params(id: String, x_profile_id: String, request_options: Sentdm::RequestOptions::OrHash)
-          .returns(Sentdm::APIResponseWebhook)
+        params(
+          id: String,
+          x_profile_id: String,
+          request_options: Sentdm::RequestOptions::OrHash
+        ).returns(Sentdm::APIResponseWebhook)
       end
       def retrieve(
         id,
         # An organization can select one of its profiles. The caller's own UUID leaves
-      # scope unchanged. A profile key cannot select another account.
-      x_profile_id: nil,
+        # scope unchanged. A profile key cannot select another account.
+        x_profile_id: nil,
         request_options: {}
-      ); end
+      )
+      end
 
       # Updates an existing webhook for the authenticated customer. sender_profile,
       # retry_count and timeout_seconds are accepted and ignored: a webhook reaches
@@ -113,45 +117,45 @@ module Sentdm
           idempotency_key: String,
           x_profile_id: String,
           request_options: Sentdm::RequestOptions::OrHash
-        )
-          .returns(Sentdm::APIResponseWebhook)
+        ).returns(Sentdm::APIResponseWebhook)
       end
       def update(
         # Path param
-      id,
+        id,
         # Body param
-      display_name: nil,
+        display_name: nil,
         # Body param
-      endpoint_url: nil,
+        endpoint_url: nil,
         # Body param: Keys must be recognized customer event parents. Values are subtype
-      # lists.
-      event_filters: nil,
+        # lists.
+        event_filters: nil,
         # Body param
-      event_types: nil,
+        event_types: nil,
         # Body param: Makes this webhook inheritable by the organization's sender profiles
-      # (see create), or stops it being inheritable. Omit or pass null to keep it as it
-      # is. Only a version 2 webhook can be inheritable, and never an agent's.
-      is_inheritable: nil,
+        # (see create), or stops it being inheritable. Omit or pass null to keep it as it
+        # is. Only a version 2 webhook can be inheritable, and never an agent's.
+        is_inheritable: nil,
         # Body param
-      retry_count: nil,
+        retry_count: nil,
         # Body param: Set to true to simulate this change. Validation can read live data.
-      # Rate limits and replay handling still apply.
-      sandbox: nil,
+        # Rate limits and replay handling still apply.
+        sandbox: nil,
         # Body param: Request-only, accepted and ignored: the selection sender profile
-      # copies of a webhook once received.
-      sender_profile: nil,
+        # copies of a webhook once received.
+        sender_profile: nil,
         # Body param
-      timeout_seconds: nil,
+        timeout_seconds: nil,
         # Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
-      # hyphens or underscores (ASCII recommended; the server also accepts Unicode
-      # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
-      # Eligible stored successes replay for 24 hours; see Idempotency.
-      idempotency_key: nil,
+        # hyphens or underscores (ASCII recommended; the server also accepts Unicode
+        # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
+        # Eligible stored successes replay for 24 hours; see Idempotency.
+        idempotency_key: nil,
         # Header param: An organization can select one of its profiles. The caller's own
-      # UUID leaves scope unchanged. A profile key cannot select another account.
-      x_profile_id: nil,
+        # UUID leaves scope unchanged. A profile key cannot select another account.
+        x_profile_id: nil,
         request_options: {}
-      ); end
+      )
+      end
 
       # Retrieves a paginated list of webhooks for the authenticated customer.
       sig do
@@ -163,25 +167,25 @@ module Sentdm
           search: T.nilable(String),
           x_profile_id: String,
           request_options: Sentdm::RequestOptions::OrHash
-        )
-          .returns(Sentdm::Internal::WebhooksPage[Sentdm::WebhookResponse])
+        ).returns(Sentdm::Internal::WebhooksPage[Sentdm::WebhookResponse])
       end
       def list(
         # Query param: Only the webhooks of this Sent agent.
-      agent_id: nil,
+        agent_id: nil,
         # Query param
-      is_active: nil,
+        is_active: nil,
         # Query param
-      page: nil,
+        page: nil,
         # Query param
-      page_size: nil,
+        page_size: nil,
         # Query param
-      search: nil,
+        search: nil,
         # Header param: An organization can select one of its profiles. The caller's own
-      # UUID leaves scope unchanged. A profile key cannot select another account.
-      x_profile_id: nil,
+        # UUID leaves scope unchanged. A profile key cannot select another account.
+        x_profile_id: nil,
         request_options: {}
-      ); end
+      )
+      end
 
       # Deletes a webhook you own. A sandbox request returns 204 without deleting
       # anything. Inherited webhooks return 409 CONFLICT_016. Use the owning
@@ -192,32 +196,35 @@ module Sentdm
           sandbox: T::Boolean,
           x_profile_id: String,
           request_options: Sentdm::RequestOptions::OrHash
-        )
-          .void
+        ).void
       end
       def delete(
         # Path param
-      id,
+        id,
         # Body param: Set to true to simulate this change. Validation can read live data.
-      # Rate limits and replay handling still apply.
-      sandbox: nil,
+        # Rate limits and replay handling still apply.
+        sandbox: nil,
         # Header param: An organization can select one of its profiles. The caller's own
-      # UUID leaves scope unchanged. A profile key cannot select another account.
-      x_profile_id: nil,
+        # UUID leaves scope unchanged. A profile key cannot select another account.
+        x_profile_id: nil,
         request_options: {}
-      ); end
+      )
+      end
 
       # Retrieves all available webhook event types that can be subscribed to.
       sig do
-        params(x_profile_id: String, request_options: Sentdm::RequestOptions::OrHash)
-          .returns(Sentdm::APIResponseOfWebhookEventTypesList)
+        params(
+          x_profile_id: String,
+          request_options: Sentdm::RequestOptions::OrHash
+        ).returns(Sentdm::APIResponseOfWebhookEventTypesList)
       end
       def list_event_types(
         # An organization can select one of its profiles. The caller's own UUID leaves
-      # scope unchanged. A profile key cannot select another account.
-      x_profile_id: nil,
+        # scope unchanged. A profile key cannot select another account.
+        x_profile_id: nil,
         request_options: {}
-      ); end
+      )
+      end
 
       # Pages through a window of up to 1,000 delivery events. Totals and `has_more`
       # refer to that window. `event_data` can be null if the payload is no longer
@@ -231,23 +238,23 @@ module Sentdm
           search: T.nilable(String),
           x_profile_id: String,
           request_options: Sentdm::RequestOptions::OrHash
-        )
-          .returns(Sentdm::Internal::WebhookEventsPage[Sentdm::WebhookDelivery])
+        ).returns(Sentdm::Internal::WebhookEventsPage[Sentdm::WebhookDelivery])
       end
       def list_events(
         # Path param
-      id,
+        id,
         # Query param
-      page: nil,
+        page: nil,
         # Query param
-      page_size: nil,
+        page_size: nil,
         # Query param
-      search: nil,
+        search: nil,
         # Header param: An organization can select one of its profiles. The caller's own
-      # UUID leaves scope unchanged. A profile key cannot select another account.
-      x_profile_id: nil,
+        # UUID leaves scope unchanged. A profile key cannot select another account.
+        x_profile_id: nil,
         request_options: {}
-      ); end
+      )
+      end
 
       # Generates a new signing secret for a webhook you own. Update your receiver
       # promptly and allow both secrets during the transition. Inherited webhooks return
@@ -259,25 +266,25 @@ module Sentdm
           idempotency_key: String,
           x_profile_id: String,
           request_options: Sentdm::RequestOptions::OrHash
-        )
-          .returns(Sentdm::APIResponseOfWebhookSecret)
+        ).returns(Sentdm::APIResponseOfWebhookSecret)
       end
       def rotate_secret(
         # Path param
-      id,
+        id,
         # Body param: Set to true to simulate this change. Validation can read live data.
-      # Rate limits and replay handling still apply.
-      sandbox: nil,
+        # Rate limits and replay handling still apply.
+        sandbox: nil,
         # Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
-      # hyphens or underscores (ASCII recommended; the server also accepts Unicode
-      # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
-      # Eligible stored successes replay for 24 hours; see Idempotency.
-      idempotency_key: nil,
+        # hyphens or underscores (ASCII recommended; the server also accepts Unicode
+        # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
+        # Eligible stored successes replay for 24 hours; see Idempotency.
+        idempotency_key: nil,
         # Header param: An organization can select one of its profiles. The caller's own
-      # UUID leaves scope unchanged. A profile key cannot select another account.
-      x_profile_id: nil,
+        # UUID leaves scope unchanged. A profile key cannot select another account.
+        x_profile_id: nil,
         request_options: {}
-      ); end
+      )
+      end
 
       # Sends a test event to the specified webhook endpoint to verify connectivity. A
       # version 1 webhook is tested at once and the answer says whether it was
@@ -291,27 +298,27 @@ module Sentdm
           idempotency_key: String,
           x_profile_id: String,
           request_options: Sentdm::RequestOptions::OrHash
-        )
-          .returns(Sentdm::APIResponseOfWebhookTest)
+        ).returns(Sentdm::APIResponseOfWebhookTest)
       end
       def test_(
         # Path param
-      id,
+        id,
         # Body param
-      event_type: nil,
+        event_type: nil,
         # Body param: Set to true to simulate this change. Validation can read live data.
-      # Rate limits and replay handling still apply.
-      sandbox: nil,
+        # Rate limits and replay handling still apply.
+        sandbox: nil,
         # Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
-      # hyphens or underscores (ASCII recommended; the server also accepts Unicode
-      # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
-      # Eligible stored successes replay for 24 hours; see Idempotency.
-      idempotency_key: nil,
+        # hyphens or underscores (ASCII recommended; the server also accepts Unicode
+        # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
+        # Eligible stored successes replay for 24 hours; see Idempotency.
+        idempotency_key: nil,
         # Header param: An organization can select one of its profiles. The caller's own
-      # UUID leaves scope unchanged. A profile key cannot select another account.
-      x_profile_id: nil,
+        # UUID leaves scope unchanged. A profile key cannot select another account.
+        x_profile_id: nil,
         request_options: {}
-      ); end
+      )
+      end
 
       # Activates or deactivates a webhook you own. Inherited webhooks return 409
       # CONFLICT_016. Use the owning organization's credentials.
@@ -323,31 +330,32 @@ module Sentdm
           idempotency_key: String,
           x_profile_id: String,
           request_options: Sentdm::RequestOptions::OrHash
-        )
-          .returns(Sentdm::APIResponseWebhook)
+        ).returns(Sentdm::APIResponseWebhook)
       end
       def toggle_status(
         # Path param
-      id,
+        id,
         # Body param
-      is_active: nil,
+        is_active: nil,
         # Body param: Set to true to simulate this change. Validation can read live data.
-      # Rate limits and replay handling still apply.
-      sandbox: nil,
+        # Rate limits and replay handling still apply.
+        sandbox: nil,
         # Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
-      # hyphens or underscores (ASCII recommended; the server also accepts Unicode
-      # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
-      # Eligible stored successes replay for 24 hours; see Idempotency.
-      idempotency_key: nil,
+        # hyphens or underscores (ASCII recommended; the server also accepts Unicode
+        # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
+        # Eligible stored successes replay for 24 hours; see Idempotency.
+        idempotency_key: nil,
         # Header param: An organization can select one of its profiles. The caller's own
-      # UUID leaves scope unchanged. A profile key cannot select another account.
-      x_profile_id: nil,
+        # UUID leaves scope unchanged. A profile key cannot select another account.
+        x_profile_id: nil,
         request_options: {}
-      ); end
+      )
+      end
 
       # @api private
       sig { params(client: Sentdm::Client).returns(T.attached_class) }
-      def self.new(client:); end
+      def self.new(client:)
+      end
     end
   end
 end

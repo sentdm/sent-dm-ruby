@@ -3,7 +3,7 @@ module Sentdm
     class VoiceAgentAudio = Voice::VoiceAgentAudio
 
     module Voice
-      type voice_agent_audio = {sample_rate: Integer}
+      type voice_agent_audio = { sample_rate: Integer }
 
       class VoiceAgentAudio < Sentdm::Internal::Type::BaseModel
         attr_reader sample_rate: Integer?
@@ -12,7 +12,7 @@ module Sentdm
 
         def initialize: (?sample_rate: Integer) -> void
 
-        def to_hash: () -> {sample_rate: Integer}
+        def to_hash: -> { sample_rate: Integer }
       end
     end
   end

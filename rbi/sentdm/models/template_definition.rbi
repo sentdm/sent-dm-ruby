@@ -3,7 +3,10 @@
 module Sentdm
   module Models
     class TemplateDefinition < Sentdm::Internal::Type::BaseModel
-      OrHash = T.type_alias { T.any(Sentdm::TemplateDefinition, Sentdm::Internal::AnyHash) }
+      OrHash =
+        T.type_alias do
+          T.any(Sentdm::TemplateDefinition, Sentdm::Internal::AnyHash)
+        end
 
       # Body section of a message template.
       #
@@ -25,7 +28,11 @@ module Sentdm
       sig { returns(T.nilable(Sentdm::AuthenticationConfig)) }
       attr_reader :authentication_config
 
-      sig { params(authentication_config: T.nilable(Sentdm::AuthenticationConfig::OrHash)).void }
+      sig do
+        params(
+          authentication_config: T.nilable(Sentdm::AuthenticationConfig::OrHash)
+        ).void
+      end
       attr_writer :authentication_config
 
       # Optional list of interactive buttons (e.g., quick replies, URLs, phone numbers)
@@ -55,52 +62,53 @@ module Sentdm
       sig do
         params(
           body: Sentdm::TemplateBody::OrHash,
-          authentication_config: T.nilable(Sentdm::AuthenticationConfig::OrHash),
+          authentication_config:
+            T.nilable(Sentdm::AuthenticationConfig::OrHash),
           buttons: T.nilable(T::Array[Sentdm::TemplateButton::OrHash]),
           definition_version: T.nilable(String),
           footer: T.nilable(Sentdm::TemplateFooter::OrHash),
           header: T.nilable(Sentdm::TemplateHeader::OrHash)
-        )
-          .returns(T.attached_class)
+        ).returns(T.attached_class)
       end
       def self.new(
         # Body section of a message template.
-      #
-      # A body picks one of two authoring strategies, and mixing them is refused
-      # (TemplateDefinitionValidator.HaveValidChannelConfiguration): a shared
-      # multiChannel body on its own, or an explicit sms + whatsapp pair, both present.
-      #
-      # multiChannel together with sms or whatsapp is rejected, and so is sms or
-      # whatsapp on its own — every template is expected to be deliverable on every
-      # channel. rcs is the one true override: it may accompany either strategy to vary
-      # the copy, but cannot stand alone.
-      body:,
+        #
+        # A body picks one of two authoring strategies, and mixing them is refused
+        # (TemplateDefinitionValidator.HaveValidChannelConfiguration): a shared
+        # multiChannel body on its own, or an explicit sms + whatsapp pair, both present.
+        #
+        # multiChannel together with sms or whatsapp is rejected, and so is sms or
+        # whatsapp on its own — every template is expected to be deliverable on every
+        # channel. rcs is the one true override: it may accompany either strategy to vary
+        # the copy, but cannot stand alone.
+        body:,
         # Configuration for AUTHENTICATION category templates
-      authentication_config: nil,
+        authentication_config: nil,
         # Optional list of interactive buttons (e.g., quick replies, URLs, phone numbers)
-      buttons: nil,
+        buttons: nil,
         # The version of the template definition format
-      definition_version: nil,
+        definition_version: nil,
         # Footer section of a message template
-      footer: nil,
+        footer: nil,
         # Header section of a message template
-      header: nil
-      ); end
+        header: nil
+      )
+      end
 
       sig do
-        override
-          .returns(
-            {
-              body: Sentdm::TemplateBody,
-              authentication_config: T.nilable(Sentdm::AuthenticationConfig),
-              buttons: T.nilable(T::Array[Sentdm::TemplateButton]),
-              definition_version: T.nilable(String),
-              footer: T.nilable(Sentdm::TemplateFooter),
-              header: T.nilable(Sentdm::TemplateHeader)
-            }
-          )
+        override.returns(
+          {
+            body: Sentdm::TemplateBody,
+            authentication_config: T.nilable(Sentdm::AuthenticationConfig),
+            buttons: T.nilable(T::Array[Sentdm::TemplateButton]),
+            definition_version: T.nilable(String),
+            footer: T.nilable(Sentdm::TemplateFooter),
+            header: T.nilable(Sentdm::TemplateHeader)
+          }
+        )
       end
-      def to_hash; end
+      def to_hash
+      end
     end
   end
 end

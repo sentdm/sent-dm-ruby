@@ -9,7 +9,8 @@ module Sentdm
 
     class ConversionError < Sentdm::Errors::Error
       sig { returns(T.nilable(StandardError)) }
-      def cause; end
+      def cause
+      end
 
       # @api private
       sig do
@@ -19,10 +20,10 @@ module Sentdm
           target: T.anything,
           value: T.anything,
           cause: T.nilable(StandardError)
-        )
-          .returns(T.attached_class)
+        ).returns(T.attached_class)
       end
-      def self.new(on:, method:, target:, value:, cause: nil); end
+      def self.new(on:, method:, target:, value:, cause: nil)
+      end
     end
 
     class APIError < Sentdm::Errors::Error
@@ -48,10 +49,18 @@ module Sentdm
           request: NilClass,
           response: NilClass,
           message: T.nilable(String)
-        )
-          .returns(T.attached_class)
+        ).returns(T.attached_class)
       end
-      def self.new(url:, status: nil, headers: nil, body: nil, request: nil, response: nil, message: nil); end
+      def self.new(
+        url:,
+        status: nil,
+        headers: nil,
+        body: nil,
+        request: nil,
+        response: nil,
+        message: nil
+      )
+      end
     end
 
     class APIConnectionError < Sentdm::Errors::APIError
@@ -71,10 +80,18 @@ module Sentdm
           request: NilClass,
           response: NilClass,
           message: T.nilable(String)
-        )
-          .returns(T.attached_class)
+        ).returns(T.attached_class)
       end
-      def self.new(url:, status: nil, headers: nil, body: nil, request: nil, response: nil, message: "Connection error."); end
+      def self.new(
+        url:,
+        status: nil,
+        headers: nil,
+        body: nil,
+        request: nil,
+        response: nil,
+        message: "Connection error."
+      )
+      end
     end
 
     class APITimeoutError < Sentdm::Errors::APIConnectionError
@@ -88,10 +105,18 @@ module Sentdm
           request: NilClass,
           response: NilClass,
           message: T.nilable(String)
-        )
-          .returns(T.attached_class)
+        ).returns(T.attached_class)
       end
-      def self.new(url:, status: nil, headers: nil, body: nil, request: nil, response: nil, message: "Request timed out."); end
+      def self.new(
+        url:,
+        status: nil,
+        headers: nil,
+        body: nil,
+        request: nil,
+        response: nil,
+        message: "Request timed out."
+      )
+      end
     end
 
     class APIStatusError < Sentdm::Errors::APIError
@@ -105,10 +130,18 @@ module Sentdm
           request: NilClass,
           response: NilClass,
           message: T.nilable(String)
-        )
-          .returns(T.attached_class)
+        ).returns(T.attached_class)
       end
-      def self.for(url:, status:, headers:, body:, request:, response:, message: nil); end
+      def self.for(
+        url:,
+        status:,
+        headers:,
+        body:,
+        request:,
+        response:,
+        message: nil
+      )
+      end
 
       sig { returns(Integer) }
       attr_accessor :status
@@ -123,10 +156,18 @@ module Sentdm
           request: NilClass,
           response: NilClass,
           message: T.nilable(String)
-        )
-          .returns(T.attached_class)
+        ).returns(T.attached_class)
       end
-      def self.new(url:, status:, headers:, body:, request:, response:, message: nil); end
+      def self.new(
+        url:,
+        status:,
+        headers:,
+        body:,
+        request:,
+        response:,
+        message: nil
+      )
+      end
     end
 
     class BadRequestError < Sentdm::Errors::APIStatusError

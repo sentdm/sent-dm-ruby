@@ -6,7 +6,10 @@ module Sentdm
       extend Sentdm::Internal::Type::RequestParameters::Converter
       include Sentdm::Internal::Type::RequestParameters
 
-      OrHash = T.type_alias { T.any(Sentdm::TemplateCreateParams, Sentdm::Internal::AnyHash) }
+      OrHash =
+        T.type_alias do
+          T.any(Sentdm::TemplateCreateParams, Sentdm::Internal::AnyHash)
+        end
 
       # Create this template automatically on every sender profile of the organization,
       # now and in future (default: false). Accepted only from an organization that has
@@ -85,58 +88,58 @@ module Sentdm
           idempotency_key: String,
           x_profile_id: String,
           request_options: Sentdm::RequestOptions::OrHash
-        )
-          .returns(T.attached_class)
+        ).returns(T.attached_class)
       end
       def self.new(
         # Create this template automatically on every sender profile of the organization,
-      # now and in future (default: false). Accepted only from an organization that has
-      # been enabled for it, and only at creation — it cannot be changed afterwards.
-      auto_create_for_sp: nil,
+        # now and in future (default: false). Accepted only from an organization that has
+        # been enabled for it, and only at creation — it cannot be changed afterwards.
+        auto_create_for_sp: nil,
         # Template category: MARKETING, UTILITY, AUTHENTICATION (optional, auto-detected
-      # if not provided)
-      category: nil,
+        # if not provided)
+        category: nil,
         # Reserved after trimming, ignoring case: from-org-template,
-      # from-inherited-template, from-agent and from-mcp.
-      creation_source: nil,
+        # from-inherited-template, from-agent and from-mcp.
+        creation_source: nil,
         # Complete definition of a message template including header, body, footer, and
-      # buttons
-      definition: nil,
+        # buttons
+        definition: nil,
         # Template language code (e.g., en_US) (optional, auto-detected if not provided)
-      language: nil,
+        language: nil,
         # Template display name (optional). When omitted or blank, a name is generated
-      # from the template's content. It can be changed afterwards with PUT
-      # /v3/templates/{id}.
-      name: nil,
+        # from the template's content. It can be changed afterwards with PUT
+        # /v3/templates/{id}.
+        name: nil,
         # Set to true to simulate this change. Validation can read live data. Rate limits
-      # and replay handling still apply.
-      sandbox: nil,
+        # and replay handling still apply.
+        sandbox: nil,
         # Whether to submit the template for review after creation (default: false)
-      submit_for_review: nil,
+        submit_for_review: nil,
         idempotency_key: nil,
         x_profile_id: nil,
         request_options: {}
-      ); end
+      )
+      end
 
       sig do
-        override
-          .returns(
-            {
-              auto_create_for_sp: T::Boolean,
-              category: T.nilable(String),
-              creation_source: T.nilable(String),
-              definition: Sentdm::TemplateDefinition,
-              language: T.nilable(String),
-              name: T.nilable(String),
-              sandbox: T::Boolean,
-              submit_for_review: T::Boolean,
-              idempotency_key: String,
-              x_profile_id: String,
-              request_options: Sentdm::RequestOptions
-            }
-          )
+        override.returns(
+          {
+            auto_create_for_sp: T::Boolean,
+            category: T.nilable(String),
+            creation_source: T.nilable(String),
+            definition: Sentdm::TemplateDefinition,
+            language: T.nilable(String),
+            name: T.nilable(String),
+            sandbox: T::Boolean,
+            submit_for_review: T::Boolean,
+            idempotency_key: String,
+            x_profile_id: String,
+            request_options: Sentdm::RequestOptions
+          }
+        )
       end
-      def to_hash; end
+      def to_hash
+      end
     end
   end
 end

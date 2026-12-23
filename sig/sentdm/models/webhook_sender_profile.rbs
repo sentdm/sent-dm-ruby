@@ -1,6 +1,10 @@
 module Sentdm
   module Models
-    type webhook_sender_profile = {event_filters: ::Hash[Symbol, ::Array[String]]?, event_types: ::Array[String]}
+    type webhook_sender_profile =
+      {
+        event_filters: ::Hash[Symbol, ::Array[String]]?,
+        event_types: ::Array[String]
+      }
 
     class WebhookSenderProfile < Sentdm::Internal::Type::BaseModel
       attr_accessor event_filters: ::Hash[Symbol, ::Array[String]]?
@@ -9,9 +13,15 @@ module Sentdm
 
       def event_types=: (::Array[String]) -> ::Array[String]
 
-      def initialize: (?event_filters: ::Hash[Symbol, ::Array[String]]?, ?event_types: ::Array[String]) -> void
+      def initialize: (
+        ?event_filters: ::Hash[Symbol, ::Array[String]]?,
+        ?event_types: ::Array[String]
+      ) -> void
 
-      def to_hash: () -> {event_filters: ::Hash[Symbol, ::Array[String]]?, event_types: ::Array[String]}
+      def to_hash: -> {
+        event_filters: ::Hash[Symbol, ::Array[String]]?,
+        event_types: ::Array[String]
+      }
     end
   end
 end

@@ -86,7 +86,8 @@ module Sentdm
         # agents.
         sig do
           params(
-            agent_use_case: Sentdm::Channels::RcCreateParams::AgentUseCase::OrSymbol,
+            agent_use_case:
+              Sentdm::Channels::RcCreateParams::AgentUseCase::OrSymbol,
             banner_url: String,
             brand_color: String,
             brand_email: String,
@@ -115,90 +116,91 @@ module Sentdm
             idempotency_key: String,
             x_profile_id: String,
             request_options: Sentdm::RequestOptions::OrHash
-          )
-            .returns(Sentdm::Channels::APIResponseOfRcsAgent)
+          ).returns(Sentdm::Channels::APIResponseOfRcsAgent)
         end
         def create(
           # Body param: Which kind of traffic the agent carries. One of the accepted use
-        # cases; the error names the set.
-        agent_use_case: nil,
+          # cases; the error names the set.
+          agent_use_case: nil,
           # Body param
-        banner_url: nil,
+          banner_url: nil,
           # Body param: Primary brand colour, as #RRGGBB. Three-digit shorthand is refused:
-        # the value is submitted verbatim, so two spellings of one colour is only a way
-        # for the stored value to disagree with the form.
-        brand_color: nil,
+          # the value is submitted verbatim, so two spellings of one colour is only a way
+          # for the stored value to disagree with the form.
+          brand_color: nil,
           # Body param
-        brand_email: nil,
+          brand_email: nil,
           # Body param: The brand this agent presents over RCS.
-        #
-        # Not taken from your compliance.brand: a business may present a different brand
-        # on RCS than the one its 10DLC registration is filed against, and the carriers
-        # vet this one.
-        brand_name: nil,
+          #
+          # Not taken from your compliance.brand: a business may present a different brand
+          # on RCS than the one its 10DLC registration is filed against, and the carriers
+          # vet this one.
+          brand_name: nil,
           # Body param: Brand number with surrounding whitespace trimmed. The routing
-        # phone_number also gets a leading plus when missing. Embedded spaces and
-        # punctuation are preserved.
-        brand_phone_number: nil,
+          # phone_number also gets a leading plus when missing. Embedded spaces and
+          # punctuation are preserved.
+          brand_phone_number: nil,
           # Body param
-        brief_company_description: nil,
+          brief_company_description: nil,
           # Body param
-        company_ein: nil,
+          company_ein: nil,
           # Body param
-        contact_name_and_title: nil,
+          contact_name_and_title: nil,
           # Body param
-        customer_support_email: nil,
+          customer_support_email: nil,
           # Body param
-        customer_support_phone_number: nil,
+          customer_support_phone_number: nil,
           # Body param: What the agent is for, shown to recipients. Capped by the carriers,
-        # not by us.
-        description: nil,
+          # not by us.
+          description: nil,
           # Body param: The name the agent shows in the messaging client.
-        display_name: nil,
+          display_name: nil,
           # Body param
-        entity_type: nil,
+          entity_type: nil,
           # Body param
-        help_message: nil,
+          help_message: nil,
           # Body param: Publicly reachable logo. It has to be fetchable without
-        # authentication at review time, so a URL behind a login passes this call and
-        # fails the review.
-        logo_url: nil,
+          # authentication at review time, so a URL behind a login passes this call and
+          # fails the review.
+          logo_url: nil,
           # Body param: The registered address of the company behind the agent.
-        official_address: nil,
+          official_address: nil,
           # Body param: How recipients opt in, in prose. The carriers read this one.
-        opt_in_process_description: nil,
+          opt_in_process_description: nil,
           # Body param: A screenshot of the opt-in, as a publicly fetchable URL.
-        opt_in_screenshot_url: nil,
+          opt_in_screenshot_url: nil,
           # Body param: Required by US carriers. Must be an absolute http(s) URL they can
-        # fetch.
-        privacy_policy_url: nil,
+          # fetch.
+          privacy_policy_url: nil,
           # Body param: Examples of what the agent will send, for the review.
-        sample_messages: nil,
+          sample_messages: nil,
           # Body param: Set to true to simulate this change. Validation can read live data.
-        # Rate limits and replay handling still apply.
-        sandbox: nil,
+          # Rate limits and replay handling still apply.
+          sandbox: nil,
           # Body param
-        start_message: nil,
+          start_message: nil,
           # Body param
-        stop_message: nil,
+          stop_message: nil,
           # Body param
-        terms_and_conditions_url: nil,
+          terms_and_conditions_url: nil,
           # Body param: The brand's own site.
-        website_url: nil,
+          website_url: nil,
           # Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
-        # hyphens or underscores (ASCII recommended; the server also accepts Unicode
-        # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
-        # Eligible stored successes replay for 24 hours; see Idempotency.
-        idempotency_key: nil,
+          # hyphens or underscores (ASCII recommended; the server also accepts Unicode
+          # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
+          # Eligible stored successes replay for 24 hours; see Idempotency.
+          idempotency_key: nil,
           # Header param: An organization can select one of its profiles. The caller's own
-        # UUID leaves scope unchanged. A profile key cannot select another account.
-        x_profile_id: nil,
+          # UUID leaves scope unchanged. A profile key cannot select another account.
+          x_profile_id: nil,
           request_options: {}
-        ); end
+        )
+        end
 
         # @api private
         sig { params(client: Sentdm::Client).returns(T.attached_class) }
-        def self.new(client:); end
+        def self.new(client:)
+        end
       end
     end
   end

@@ -13,31 +13,38 @@ module Sentdm
       # profile. Any account role can read a member. The owner entry in the list uses
       # the account ID and has no membership record here.
       sig do
-        params(user_id: String, x_profile_id: String, request_options: Sentdm::RequestOptions::OrHash)
-          .returns(Sentdm::APIResponseOfUser)
+        params(
+          user_id: String,
+          x_profile_id: String,
+          request_options: Sentdm::RequestOptions::OrHash
+        ).returns(Sentdm::APIResponseOfUser)
       end
       def retrieve(
         # User ID from route parameter
-      user_id,
+        user_id,
         # An organization can select one of its profiles. The caller's own UUID leaves
-      # scope unchanged. A profile key cannot select another account.
-      x_profile_id: nil,
+        # scope unchanged. A profile key cannot select another account.
+        x_profile_id: nil,
         request_options: {}
-      ); end
+      )
+      end
 
       # Lists users of the selected account, including pending invitations. Any account
       # role can read the list. The first entry represents the owner and uses the
       # account ID. It cannot be managed through the individual user routes.
       sig do
-        params(x_profile_id: String, request_options: Sentdm::RequestOptions::OrHash)
-          .returns(Sentdm::APIResponseOfUsersList)
+        params(
+          x_profile_id: String,
+          request_options: Sentdm::RequestOptions::OrHash
+        ).returns(Sentdm::APIResponseOfUsersList)
       end
       def list(
         # An organization can select one of its profiles. The caller's own UUID leaves
-      # scope unchanged. A profile key cannot select another account.
-      x_profile_id: nil,
+        # scope unchanged. A profile key cannot select another account.
+        x_profile_id: nil,
         request_options: {}
-      ); end
+      )
+      end
 
       # Sends an invitation to a user to join the organization or profile with a
       # specific role. Requires an owner, an admin or an admin API key. A successful
@@ -55,29 +62,29 @@ module Sentdm
           idempotency_key: String,
           x_profile_id: String,
           request_options: Sentdm::RequestOptions::OrHash
-        )
-          .returns(Sentdm::APIResponseOfUser)
+        ).returns(Sentdm::APIResponseOfUser)
       end
       def invite(
         # Body param: User email address (required)
-      email: nil,
+        email: nil,
         # Body param: User full name (required)
-      name: nil,
+        name: nil,
         # Body param: User role: admin, billing, or developer (required)
-      role: nil,
+        role: nil,
         # Body param: Set to true to simulate this change. Validation can read live data.
-      # Rate limits and replay handling still apply.
-      sandbox: nil,
+        # Rate limits and replay handling still apply.
+        sandbox: nil,
         # Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
-      # hyphens or underscores (ASCII recommended; the server also accepts Unicode
-      # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
-      # Eligible stored successes replay for 24 hours; see Idempotency.
-      idempotency_key: nil,
+        # hyphens or underscores (ASCII recommended; the server also accepts Unicode
+        # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
+        # Eligible stored successes replay for 24 hours; see Idempotency.
+        idempotency_key: nil,
         # Header param: An organization can select one of its profiles. The caller's own
-      # UUID leaves scope unchanged. A profile key cannot select another account.
-      x_profile_id: nil,
+        # UUID leaves scope unchanged. A profile key cannot select another account.
+        x_profile_id: nil,
         request_options: {}
-      ); end
+      )
+      end
 
       # Removes a user's access to an organization or profile. Requires admin role: a
       # signed-in admin, or an API key issued with the admin role. You cannot remove
@@ -88,20 +95,20 @@ module Sentdm
           sandbox: T::Boolean,
           x_profile_id: String,
           request_options: Sentdm::RequestOptions::OrHash
-        )
-          .void
+        ).void
       end
       def remove(
         # Path param: User ID from route parameter
-      user_id,
+        user_id,
         # Body param: Set to true to simulate this change. Validation can read live data.
-      # Rate limits and replay handling still apply.
-      sandbox: nil,
+        # Rate limits and replay handling still apply.
+        sandbox: nil,
         # Header param: An organization can select one of its profiles. The caller's own
-      # UUID leaves scope unchanged. A profile key cannot select another account.
-      x_profile_id: nil,
+        # UUID leaves scope unchanged. A profile key cannot select another account.
+        x_profile_id: nil,
         request_options: {}
-      ); end
+      )
+      end
 
       # Updates a user's role in the organization or profile. Requires admin role: a
       # signed-in admin, or an API key issued with the admin role. You cannot change
@@ -114,31 +121,32 @@ module Sentdm
           idempotency_key: String,
           x_profile_id: String,
           request_options: Sentdm::RequestOptions::OrHash
-        )
-          .returns(Sentdm::APIResponseOfUser)
+        ).returns(Sentdm::APIResponseOfUser)
       end
       def update_role(
         # Path param: User ID from route parameter
-      user_id,
+        user_id,
         # Body param: User role: admin, billing, or developer (required)
-      role: nil,
+        role: nil,
         # Body param: Set to true to simulate this change. Validation can read live data.
-      # Rate limits and replay handling still apply.
-      sandbox: nil,
+        # Rate limits and replay handling still apply.
+        sandbox: nil,
         # Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
-      # hyphens or underscores (ASCII recommended; the server also accepts Unicode
-      # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
-      # Eligible stored successes replay for 24 hours; see Idempotency.
-      idempotency_key: nil,
+        # hyphens or underscores (ASCII recommended; the server also accepts Unicode
+        # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
+        # Eligible stored successes replay for 24 hours; see Idempotency.
+        idempotency_key: nil,
         # Header param: An organization can select one of its profiles. The caller's own
-      # UUID leaves scope unchanged. A profile key cannot select another account.
-      x_profile_id: nil,
+        # UUID leaves scope unchanged. A profile key cannot select another account.
+        x_profile_id: nil,
         request_options: {}
-      ); end
+      )
+      end
 
       # @api private
       sig { params(client: Sentdm::Client).returns(T.attached_class) }
-      def self.new(client:); end
+      def self.new(client:)
+      end
     end
   end
 end

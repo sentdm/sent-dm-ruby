@@ -1,17 +1,18 @@
 module Sentdm
   module Models
-    type message_body = {
-      buttons: ::Array[Sentdm::MessageButton]?,
-      card_count: Integer?,
-      card_media: ::Array[Sentdm::MessageMedia]?,
-      content: String,
-      flow_response: Sentdm::MessageBody::FlowResponse?,
-      footer: String?,
-      header: String?,
-      header_media: Sentdm::MessageHeaderMedia?,
-      media: ::Array[Sentdm::MessageMedia]?,
-      subject: String?
-    }
+    type message_body =
+      {
+        buttons: ::Array[Sentdm::MessageButton]?,
+        card_count: Integer?,
+        card_media: ::Array[Sentdm::MessageMedia]?,
+        content: String,
+        flow_response: Sentdm::MessageBody::FlowResponse?,
+        footer: String?,
+        header: String?,
+        header_media: Sentdm::MessageHeaderMedia?,
+        media: ::Array[Sentdm::MessageMedia]?,
+        subject: String?
+      }
 
     class MessageBody < Sentdm::Internal::Type::BaseModel
       attr_accessor buttons: ::Array[Sentdm::MessageButton]?
@@ -36,9 +37,20 @@ module Sentdm
 
       attr_accessor subject: String?
 
-      def initialize: (?buttons: ::Array[Sentdm::MessageButton]?, ?card_count: Integer?, ?card_media: ::Array[Sentdm::MessageMedia]?, ?content: String, ?flow_response: Sentdm::MessageBody::FlowResponse?, ?footer: String?, ?header: String?, ?header_media: Sentdm::MessageHeaderMedia?, ?media: ::Array[Sentdm::MessageMedia]?, ?subject: String?) -> void
+      def initialize: (
+        ?buttons: ::Array[Sentdm::MessageButton]?,
+        ?card_count: Integer?,
+        ?card_media: ::Array[Sentdm::MessageMedia]?,
+        ?content: String,
+        ?flow_response: Sentdm::MessageBody::FlowResponse?,
+        ?footer: String?,
+        ?header: String?,
+        ?header_media: Sentdm::MessageHeaderMedia?,
+        ?media: ::Array[Sentdm::MessageMedia]?,
+        ?subject: String?
+      ) -> void
 
-      def to_hash: () -> {
+      def to_hash: -> {
         buttons: ::Array[Sentdm::MessageButton]?,
         card_count: Integer?,
         card_media: ::Array[Sentdm::MessageMedia]?,
@@ -51,7 +63,13 @@ module Sentdm
         subject: String?
       }
 
-      type flow_response = {answers: top, flow_id: String?, in_reply_to: String?, template_id: String?}
+      type flow_response =
+        {
+          answers: top,
+          flow_id: String?,
+          in_reply_to: String?,
+          template_id: String?
+        }
 
       class FlowResponse < Sentdm::Internal::Type::BaseModel
         attr_reader answers: top?
@@ -64,9 +82,19 @@ module Sentdm
 
         attr_accessor template_id: String?
 
-        def initialize: (?answers: top, ?flow_id: String?, ?in_reply_to: String?, ?template_id: String?) -> void
+        def initialize: (
+          ?answers: top,
+          ?flow_id: String?,
+          ?in_reply_to: String?,
+          ?template_id: String?
+        ) -> void
 
-        def to_hash: () -> {answers: top, flow_id: String?, in_reply_to: String?, template_id: String?}
+        def to_hash: -> {
+          answers: top,
+          flow_id: String?,
+          in_reply_to: String?,
+          template_id: String?
+        }
       end
     end
   end

@@ -3,7 +3,8 @@ module Sentdm
     class VoiceToken = Voice::VoiceToken
 
     module Voice
-      type voice_token = {token: String, expires_at: Time, identity: String, number: String}
+      type voice_token =
+        { token: String, expires_at: Time, identity: String, number: String }
 
       class VoiceToken < Sentdm::Internal::Type::BaseModel
         attr_reader token: String?
@@ -22,9 +23,19 @@ module Sentdm
 
         def number=: (String) -> String
 
-        def initialize: (?token: String, ?expires_at: Time, ?identity: String, ?number: String) -> void
+        def initialize: (
+          ?token: String,
+          ?expires_at: Time,
+          ?identity: String,
+          ?number: String
+        ) -> void
 
-        def to_hash: () -> {token: String, expires_at: Time, identity: String, number: String}
+        def to_hash: -> {
+          token: String,
+          expires_at: Time,
+          identity: String,
+          number: String
+        }
       end
     end
   end

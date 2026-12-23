@@ -3,7 +3,8 @@
 module Sentdm
   module Models
     class MmsMarket < Sentdm::Internal::Type::BaseModel
-      OrHash = T.type_alias { T.any(Sentdm::MmsMarket, Sentdm::Internal::AnyHash) }
+      OrHash =
+        T.type_alias { T.any(Sentdm::MmsMarket, Sentdm::Internal::AnyHash) }
 
       # ISO-3166 alpha-2 of the market.
       sig { returns(T.nilable(String)) }
@@ -34,32 +35,32 @@ module Sentdm
           number_type: T.nilable(String),
           sender_value: T.nilable(String),
           status: T.nilable(String)
-        )
-          .returns(T.attached_class)
+        ).returns(T.attached_class)
       end
       def self.new(
         # ISO-3166 alpha-2 of the market.
-      country: nil,
+        country: nil,
         # The sender type the market sends from, mirroring the SMS sender.
-      number_type: nil,
+        number_type: nil,
         # The sending number. Null while the market is still being provisioned.
-      sender_value: nil,
+        sender_value: nil,
         # Where this market's MMS sender stands. Read-only.
-      status: nil
-      ); end
+        status: nil
+      )
+      end
 
       sig do
-        override
-          .returns(
-            {
-              country: T.nilable(String),
-              number_type: T.nilable(String),
-              sender_value: T.nilable(String),
-              status: T.nilable(String)
-            }
-          )
+        override.returns(
+          {
+            country: T.nilable(String),
+            number_type: T.nilable(String),
+            sender_value: T.nilable(String),
+            status: T.nilable(String)
+          }
+        )
       end
-      def to_hash; end
+      def to_hash
+      end
     end
   end
 end

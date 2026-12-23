@@ -4,7 +4,10 @@ module Sentdm
   module Models
     module Voice
       class CallTimelineEntry < Sentdm::Internal::Type::BaseModel
-        OrHash = T.type_alias { T.any(Sentdm::Voice::CallTimelineEntry, Sentdm::Internal::AnyHash) }
+        OrHash =
+          T.type_alias do
+            T.any(Sentdm::Voice::CallTimelineEntry, Sentdm::Internal::AnyHash)
+          end
 
         # INITIATED, RINGING, ANSWERED, COMPLETED, FAILED, NO_ANSWER or REJECTED
         sig { returns(T.nilable(String)) }
@@ -21,16 +24,20 @@ module Sentdm
         attr_writer :timestamp
 
         # When a call entered a status
-        sig { params(status: String, timestamp: Time).returns(T.attached_class) }
+        sig do
+          params(status: String, timestamp: Time).returns(T.attached_class)
+        end
         def self.new(
           # INITIATED, RINGING, ANSWERED, COMPLETED, FAILED, NO_ANSWER or REJECTED
-        status: nil,
+          status: nil,
           # When the call entered this status (UTC)
-        timestamp: nil
-        ); end
+          timestamp: nil
+        )
+        end
 
-        sig { override.returns({status: String, timestamp: Time}) }
-        def to_hash; end
+        sig { override.returns({ status: String, timestamp: Time }) }
+        def to_hash
+        end
       end
     end
   end

@@ -90,29 +90,30 @@ module Sentdm
           type: T.nilable(String),
           x_profile_id: String,
           request_options: Sentdm::RequestOptions::OrHash
-        )
-          .returns(Sentdm::APIResponseOfComplianceRequirements)
+        ).returns(Sentdm::APIResponseOfComplianceRequirements)
       end
       def retrieve_requirements(
         # Query param: Defaults to sms. Other recognized channels, including mms, whatsapp
-      # and rcs, return 501.
-      channel: nil,
+        # and rcs, return 501.
+        channel: nil,
         # Query param: ISO 3166-1 alpha-2 country code, e.g. US, XK, IN
-      country: nil,
+        country: nil,
         # Query param: Sender type: LOCAL, MOBILE, TEN_DLC, TOLL_FREE, SHORT_CODE,
-      # ALPHANUMERIC. 10DLC is accepted as a synonym of TEN_DLC, the same as on POST
-      # /v3/sender-profiles. Applies to channel=sms, the only channel whose senders have
-      # a type.
-      type: nil,
+        # ALPHANUMERIC. 10DLC is accepted as a synonym of TEN_DLC, the same as on POST
+        # /v3/sender-profiles. Applies to channel=sms, the only channel whose senders have
+        # a type.
+        type: nil,
         # Header param: An organization can select one of its profiles. The caller's own
-      # UUID leaves scope unchanged. A profile key cannot select another account.
-      x_profile_id: nil,
+        # UUID leaves scope unchanged. A profile key cannot select another account.
+        x_profile_id: nil,
         request_options: {}
-      ); end
+      )
+      end
 
       # @api private
       sig { params(client: Sentdm::Client).returns(T.attached_class) }
-      def self.new(client:); end
+      def self.new(client:)
+      end
     end
   end
 end

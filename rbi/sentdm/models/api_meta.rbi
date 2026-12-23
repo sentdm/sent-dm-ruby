@@ -3,7 +3,8 @@
 module Sentdm
   module Models
     class APIMeta < Sentdm::Internal::Type::BaseModel
-      OrHash = T.type_alias { T.any(Sentdm::APIMeta, Sentdm::Internal::AnyHash) }
+      OrHash =
+        T.type_alias { T.any(Sentdm::APIMeta, Sentdm::Internal::AnyHash) }
 
       # Unique identifier for this request (for tracing and support)
       sig { returns(T.nilable(String)) }
@@ -27,18 +28,28 @@ module Sentdm
       attr_writer :version
 
       # Request and response metadata
-      sig { params(request_id: String, timestamp: Time, version: String).returns(T.attached_class) }
+      sig do
+        params(request_id: String, timestamp: Time, version: String).returns(
+          T.attached_class
+        )
+      end
       def self.new(
         # Unique identifier for this request (for tracing and support)
-      request_id: nil,
+        request_id: nil,
         # Server timestamp when the response was generated
-      timestamp: nil,
+        timestamp: nil,
         # API version used for this request
-      version: nil
-      ); end
+        version: nil
+      )
+      end
 
-      sig { override.returns({request_id: String, timestamp: Time, version: String}) }
-      def to_hash; end
+      sig do
+        override.returns(
+          { request_id: String, timestamp: Time, version: String }
+        )
+      end
+      def to_hash
+      end
     end
   end
 end

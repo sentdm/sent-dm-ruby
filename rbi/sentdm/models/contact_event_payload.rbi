@@ -3,7 +3,10 @@
 module Sentdm
   module Models
     class ContactEventPayload < Sentdm::Internal::Type::BaseModel
-      OrHash = T.type_alias { T.any(Sentdm::ContactEventPayload, Sentdm::Internal::AnyHash) }
+      OrHash =
+        T.type_alias do
+          T.any(Sentdm::ContactEventPayload, Sentdm::Internal::AnyHash)
+        end
 
       # Whether the contact is opted out after this signal — the state to write to your
       # own record. Same meaning as opt_out on the contact resource. On contact.help and
@@ -145,105 +148,105 @@ module Sentdm
           template_id: T.nilable(String),
           text: T.nilable(String),
           to: T.nilable(String)
-        )
-          .returns(T.attached_class)
+        ).returns(T.attached_class)
       end
       def self.new(
         # Whether the contact is opted out after this signal — the state to write to your
-      # own record. Same meaning as opt_out on the contact resource. On contact.help and
-      # contact.custom_keyword this reports the contact's existing state, which neither
-      # changes.
-      #
-      # Two signals from the same contact can arrive out of order, because each one is
-      # queued on its own rather than against the contact. Compare the envelope's
-      # timestamp before you overwrite a newer state with an older one. That timestamp
-      # is second-precision, so treat two signals stamped in the same second as
-      # unordered and read the contact resource to settle them.
-      opt_out:,
+        # own record. Same meaning as opt_out on the contact resource. On contact.help and
+        # contact.custom_keyword this reports the contact's existing state, which neither
+        # changes.
+        #
+        # Two signals from the same contact can arrive out of order, because each one is
+        # queued on its own rather than against the contact. Compare the envelope's
+        # timestamp before you overwrite a newer state with an older one. That timestamp
+        # is second-precision, so treat two signals stamped in the same second as
+        # unordered and read the contact resource to settle them.
+        opt_out:,
         # How the signal reached us. INBOUND_KEYWORD means the contact sent a message
-      # whose text matched one of the keywords; PROVIDER_SIGNAL means the network
-      # reported it; AGENT means a Sent agent opted the contact out. A provider signal
-      # usually carries no message_id or text, so read both for null rather than
-      # inferring them from this field.
-      source:,
+        # whose text matched one of the keywords; PROVIDER_SIGNAL means the network
+        # reported it; AGENT means a Sent agent opted the contact out. A provider signal
+        # usually carries no message_id or text, so read both for null rather than
+        # inferring them from this field.
+        source:,
         # The account the contact belongs to. Present so one endpoint can serve several
-      # accounts.
-      account_id: nil,
+        # accounts.
+        account_id: nil,
         # The RCS agent the signal reached, when it reached one.
-      #
-      # Omitted entirely on channels that have no agent, rather than sent as null — an
-      # SMS or WhatsApp payload does not carry this key at all. On RCS, To is null. An
-      # agent-triggered opt-out can also omit the RCS agent ID.
-      agent_id: nil,
+        #
+        # Omitted entirely on channels that have no agent, rather than sent as null — an
+        # SMS or WhatsApp payload does not carry this key at all. On RCS, To is null. An
+        # agent-triggered opt-out can also omit the RCS agent ID.
+        agent_id: nil,
         # The channel the signal arrived on, for example sms or whatsapp.
-      channel: nil,
+        channel: nil,
         # The contact who raised the signal. Always populated, including for contact.help
-      # or contact.custom_keyword from a number you have not messaged before — the
-      # contact is created if it does not exist yet, so this identifier is always
-      # resolvable against the contacts API.
-      contact_id: nil,
+        # or contact.custom_keyword from a number you have not messaged before — the
+        # contact is created if it does not exist yet, so this identifier is always
+        # resolvable against the contacts API.
+        contact_id: nil,
         # The contact's number, in E.164 format with the leading + — who raised the
-      # signal. The same party message.received publishes as inbound_number.
-      from: nil,
+        # signal. The same party message.received publishes as inbound_number.
+        from: nil,
         # The inbound message that carried the signal, matching message_id on the
-      # corresponding message.received event so the two can be joined.
-      #
-      # Sent as null when the signal did not arrive as a message — for example when a
-      # network processed an opt-out on your behalf — and also when the message belongs
-      # to a different account than this event, which can happen on a shared WhatsApp
-      # number. The field is always present, so read it and check for null rather than
-      # checking whether the key exists.
-      message_id: nil,
+        # corresponding message.received event so the two can be joined.
+        #
+        # Sent as null when the signal did not arrive as a message — for example when a
+        # network processed an opt-out on your behalf — and also when the message belongs
+        # to a different account than this event, which can happen on a shared WhatsApp
+        # number. The field is always present, so read it and check for null rather than
+        # checking whether the key exists.
+        message_id: nil,
         # The auto-reply template whose keyword the contact matched, joinable against the
-      # templates API.
-      #
-      # This is what identifies which signal arrived on contact.custom_keyword: every
-      # custom template reports the same event name, so the event alone cannot tell your
-      # booking keyword from your opening-hours one. One template holds as many keywords
-      # as you configured, so this is steadier to switch on than text.
-      #
-      # Populated on the compliance sub-types too, where it names the template that
-      # replied. Sent as null when no template was involved — a network-reported opt-out
-      # matches no keyword. The field is always present, so read it and check for null.
-      template_id: nil,
+        # templates API.
+        #
+        # This is what identifies which signal arrived on contact.custom_keyword: every
+        # custom template reports the same event name, so the event alone cannot tell your
+        # booking keyword from your opening-hours one. One template holds as many keywords
+        # as you configured, so this is steadier to switch on than text.
+        #
+        # Populated on the compliance sub-types too, where it names the template that
+        # replied. Sent as null when no template was involved — a network-reported opt-out
+        # matches no keyword. The field is always present, so read it and check for null.
+        template_id: nil,
         # The text the contact sent, for example STOP or UNSUBSCRIBE. Sent as null when
-      # the signal did not arrive as text. The field is always present, so read it and
-      # check for null rather than checking whether the key exists.
-      text: nil,
+        # the signal did not arrive as text. The field is always present, so read it and
+        # check for null rather than checking whether the key exists.
+        text: nil,
         # The number of yours that received the signal, in E.164 format with the leading
-      # +. Tells a multi-number account which of its senders the contact acted on, which
-      # nothing else on this payload answers.
-      #
-      # This is your number, not the contact's. That is the opposite of what to means on
-      # POST /v3/messages, where it is the list of recipients you are sending to. Reply
-      # to From, not to this field, or the message goes back to yourself.
-      #
-      # Sent as null when the signal did not arrive at a number of yours — an RCS signal
-      # terminates at an agent rather than a number, and a provider-reported opt-out may
-      # name no receiving number at all. The field is always present, so read it and
-      # check for null rather than checking whether the key exists.
-      to: nil
-      ); end
+        # +. Tells a multi-number account which of its senders the contact acted on, which
+        # nothing else on this payload answers.
+        #
+        # This is your number, not the contact's. That is the opposite of what to means on
+        # POST /v3/messages, where it is the list of recipients you are sending to. Reply
+        # to From, not to this field, or the message goes back to yourself.
+        #
+        # Sent as null when the signal did not arrive at a number of yours — an RCS signal
+        # terminates at an agent rather than a number, and a provider-reported opt-out may
+        # name no receiving number at all. The field is always present, so read it and
+        # check for null rather than checking whether the key exists.
+        to: nil
+      )
+      end
 
       sig do
-        override
-          .returns(
-            {
-              opt_out: T::Boolean,
-              source: String,
-              account_id: String,
-              agent_id: T.nilable(String),
-              channel: String,
-              contact_id: String,
-              from: String,
-              message_id: T.nilable(String),
-              template_id: T.nilable(String),
-              text: T.nilable(String),
-              to: T.nilable(String)
-            }
-          )
+        override.returns(
+          {
+            opt_out: T::Boolean,
+            source: String,
+            account_id: String,
+            agent_id: T.nilable(String),
+            channel: String,
+            contact_id: String,
+            from: String,
+            message_id: T.nilable(String),
+            template_id: T.nilable(String),
+            text: T.nilable(String),
+            to: T.nilable(String)
+          }
+        )
       end
-      def to_hash; end
+      def to_hash
+      end
     end
   end
 end
