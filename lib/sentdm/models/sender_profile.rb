@@ -41,43 +41,29 @@ module Sentdm
       optional :api_key, String, nil?: true
 
       # @!attribute billing
-      #   Who pays for a sender profile's traffic, as a read reports it.
+      #   inherit: true for organization billing. False for both profile-only billing and
+      #   profile billing with organization fallback.
       #
-      #   Its own type, field for field the same as BillingRequest. Same reason as the
-      #   brand: a response is not a request, whatever it carries.
-      #
-      #   @return [Sentdm::Models::SenderProfileBilling, nil]
-      optional :billing, -> { Sentdm::SenderProfileBilling }, nil?: true
+      #   @return [Sentdm::Models::SenderProfileBilling, Object, nil]
+      optional :billing, union: -> { Sentdm::SenderProfile::Billing }, nil?: true
 
       # @!attribute channels
       #   The channels a profile sends on. SMS is a list because a profile can send in
       #   several markets; WhatsApp and RCS are single, because a profile has one business
       #   account and one agent.
       #
-      #   @return [Sentdm::Models::ChannelsState, nil]
-      optional :channels, -> { Sentdm::ChannelsState }, nil?: true
+      #   @return [Sentdm::Models::ChannelsState, Object, nil]
+      optional :channels, union: -> { Sentdm::SenderProfile::Channels }, nil?: true
 
       # @!attribute compliance
-      #   What a market has been given: the identity it registers under, its programme,
-      #   and any documents attached.
+      #   Brand, campaign, and compliance documents lifted from all SMS markets to the
+      #   profile root, so a caller finds everything in one place rather than walking
+      #   channels.sms[n].compliance. Per-market compliance is always null in profile
+      #   responses after the lift. Profile lists can include brands and campaigns but
+      #   omit documents.
       #
-      #   What it does not carry is what the market asks for. That is the subject of GET
-      #   /v3/compliance/requirements, and it is the same answer for every caller — a
-      #   description of what a compliance regime wants, not a record of one customer's
-      #   progress through it. It was reported here as well for a while, which put the
-      #   same array in six response shapes and left a caller deciding which of two
-      #   sources to believe.
-      #
-      #   Present on a list read for markets that register (carrying brand and campaign),
-      #   but with documents absent — documents are not fetched for a list, because a
-      #   catalog lookup and a document read per market would multiply across a page.
-      #   Absent documents is distinct from an empty list: absent says they were not
-      #   fetched; empty says the market has been given none. The parent object is null
-      #   only when the market registers with nobody and compliance was not computed —
-      #   nothing to show at all.
-      #
-      #   @return [Sentdm::Models::Channels::SuppliedCompliance, nil]
-      optional :compliance, -> { Sentdm::Channels::SuppliedCompliance }, nil?: true
+      #   @return [Sentdm::Models::Channels::SuppliedCompliance, Object, nil]
+      optional :compliance, union: -> { Sentdm::SenderProfile::Compliance }, nil?: true
 
       # @!attribute created_at
       #
@@ -135,11 +121,11 @@ module Sentdm
       #
       #   @param api_key [String, nil] The API key for this profile.
       #
-      #   @param billing [Sentdm::Models::SenderProfileBilling, nil] Who pays for a sender profile's traffic, as a read reports it.
+      #   @param billing [Sentdm::Models::SenderProfileBilling, Object, nil] inherit: true for organization billing. False for both profile-only billing and
       #
-      #   @param channels [Sentdm::Models::ChannelsState, nil] The channels a profile sends on. SMS is a list because a profile can send in sev
+      #   @param channels [Sentdm::Models::ChannelsState, Object, nil] The channels a profile sends on. SMS is a list because a profile can send in sev
       #
-      #   @param compliance [Sentdm::Models::Channels::SuppliedCompliance, nil] What a market has been given: the identity it registers under, its programme, an
+      #   @param compliance [Sentdm::Models::Channels::SuppliedCompliance, Object, nil] Brand, campaign, and compliance documents lifted from all SMS markets to the pro
       #
       #   @param created_at [Time]
       #
@@ -152,6 +138,75 @@ module Sentdm
       #   @param organization_id [String, nil]
       #
       #   @param short_name [String, nil]
+
+      # inherit: true for organization billing. False for both profile-only billing and
+      # profile billing with organization fallback.
+      #
+      # @see Sentdm::Models::SenderProfile#billing
+      module Billing
+        extend Sentdm::Internal::Type::Union
+
+        # Who pays for a sender profile's traffic, as a read reports it.
+        #             
+        # Its own type, field for field the same as
+        # BillingRequest. Same reason as the brand: a response is not
+        # a request, whatever it carries.
+        variant -> { Sentdm::SenderProfileBilling }
+
+        variant Sentdm::Internal::Type::Unknown
+
+        # @!method self.variants
+        #   @return [Array(Sentdm::Models::SenderProfileBilling, Object)]
+      end
+
+      # The channels a profile sends on. SMS is a list because a profile can send in
+      # several markets; WhatsApp and RCS are single, because a profile has one business
+      # account and one agent.
+      #
+      # @see Sentdm::Models::SenderProfile#channels
+      module Channels
+        extend Sentdm::Internal::Type::Union
+
+        # The channels a profile sends on. SMS is a list because a profile can send in several markets; WhatsApp
+        # and RCS are single, because a profile has one business account and one agent.
+        variant -> { Sentdm::ChannelsState }
+
+        variant Sentdm::Internal::Type::Unknown
+
+        # @!method self.variants
+        #   @return [Array(Sentdm::Models::ChannelsState, Object)]
+      end
+
+      # Brand, campaign, and compliance documents lifted from all SMS markets to the
+      # profile root, so a caller finds everything in one place rather than walking
+      # channels.sms[n].compliance. Per-market compliance is always null in profile
+      # responses after the lift. Profile lists can include brands and campaigns but
+      # omit documents.
+      #
+      # @see Sentdm::Models::SenderProfile#compliance
+      module Compliance
+        extend Sentdm::Internal::Type::Union
+
+        # What a market has been given: the identity it registers under, its programme, and any documents attached.
+        #             
+        # What it does not carry is what the market asks for. That is the subject of
+        # GET /v3/compliance/requirements, and it is the same answer for every caller — a description of what
+        # a compliance regime wants, not a record of one customer's progress through it. It was reported here as
+        # well for a while, which put the same array in six response shapes and left a caller deciding which of two
+        # sources to believe.
+        #             
+        # Present on a list read for markets that register (carrying brand and campaign), but with
+        # documents absent — documents are not fetched for a list, because a catalog lookup and a document
+        # read per market would multiply across a page. Absent documents is distinct from an empty list:
+        # absent says they were not fetched; empty says the market has been given none. The parent object is null
+        # only when the market registers with nobody and compliance was not computed — nothing to show at all.
+        variant -> { Sentdm::Channels::SuppliedCompliance }
+
+        variant Sentdm::Internal::Type::Unknown
+
+        # @!method self.variants
+        #   @return [Array(Sentdm::Models::Channels::SuppliedCompliance, Object)]
+      end
     end
   end
 end

@@ -3,27 +3,15 @@
 module Sentdm
   module Models
     class APIResponseOfSenderProfilesList < Sentdm::Internal::Type::BaseModel
-      OrHash =
-        T.type_alias do
-          T.any(
-            Sentdm::APIResponseOfSenderProfilesList,
-            Sentdm::Internal::AnyHash
-          )
-        end
+      OrHash = T.type_alias { T.any(Sentdm::APIResponseOfSenderProfilesList, Sentdm::Internal::AnyHash) }
 
-      # A paginated list of sender profiles.
-      sig { returns(T.nilable(Sentdm::SenderProfilesList)) }
-      attr_reader :data
+      # The response data (null if error)
+      sig { returns(T.nilable(Sentdm::APIResponseOfSenderProfilesList::Data::Variants)) }
+      attr_accessor :data
 
-      sig { params(data: T.nilable(Sentdm::SenderProfilesList::OrHash)).void }
-      attr_writer :data
-
-      # Error information
-      sig { returns(T.nilable(Sentdm::ErrorDetail)) }
-      attr_reader :error
-
-      sig { params(error: T.nilable(Sentdm::ErrorDetail::OrHash)).void }
-      attr_writer :error
+      # Error details. Omitted on success.
+      sig { returns(T.nilable(Sentdm::APIResponseOfSenderProfilesList::Error::Variants)) }
+      attr_accessor :error
 
       # Request and response metadata
       sig { returns(T.nilable(Sentdm::APIMeta)) }
@@ -42,35 +30,55 @@ module Sentdm
       # Standard API response envelope for all v3 endpoints
       sig do
         params(
-          data: T.nilable(Sentdm::SenderProfilesList::OrHash),
-          error: T.nilable(Sentdm::ErrorDetail::OrHash),
+          data: T.nilable(T.any(Sentdm::SenderProfilesList::OrHash, T.anything)),
+          error: T.nilable(T.any(Sentdm::ErrorDetail::OrHash, T.anything)),
           meta: Sentdm::APIMeta::OrHash,
           success: T::Boolean
-        ).returns(T.attached_class)
+        )
+          .returns(T.attached_class)
       end
       def self.new(
-        # A paginated list of sender profiles.
-        data: nil,
-        # Error information
-        error: nil,
+        # The response data (null if error)
+      data: nil,
+        # Error details. Omitted on success.
+      error: nil,
         # Request and response metadata
-        meta: nil,
+      meta: nil,
         # Indicates whether the request was successful
-        success: nil
-      )
-      end
+      success: nil
+      ); end
 
       sig do
-        override.returns(
-          {
-            data: T.nilable(Sentdm::SenderProfilesList),
-            error: T.nilable(Sentdm::ErrorDetail),
-            meta: Sentdm::APIMeta,
-            success: T::Boolean
-          }
-        )
+        override
+          .returns(
+            {
+              data: T.nilable(Sentdm::APIResponseOfSenderProfilesList::Data::Variants),
+              error: T.nilable(Sentdm::APIResponseOfSenderProfilesList::Error::Variants),
+              meta: Sentdm::APIMeta,
+              success: T::Boolean
+            }
+          )
       end
-      def to_hash
+      def to_hash; end
+
+      # The response data (null if error)
+      module Data
+        extend Sentdm::Internal::Type::Union
+
+        Variants = T.type_alias { T.nilable(T.any(Sentdm::SenderProfilesList, T.anything)) }
+
+        sig { override.returns(T::Array[Sentdm::APIResponseOfSenderProfilesList::Data::Variants]) }
+        def self.variants; end
+      end
+
+      # Error details. Omitted on success.
+      module Error
+        extend Sentdm::Internal::Type::Union
+
+        Variants = T.type_alias { T.nilable(T.any(Sentdm::ErrorDetail, T.anything)) }
+
+        sig { override.returns(T::Array[Sentdm::APIResponseOfSenderProfilesList::Error::Variants]) }
+        def self.variants; end
       end
     end
   end

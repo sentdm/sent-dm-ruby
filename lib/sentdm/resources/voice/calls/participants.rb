@@ -51,11 +51,11 @@ module Sentdm
           #
           # @param muted [Boolean] Body param: true to mute the participant, false to unmute them
           #
-          # @param sandbox [Boolean] Body param: Sandbox flag - when true, the operation is simulated without side ef
+          # @param sandbox [Boolean] Body param: Set to true to simulate this change. Validation can read live data.
           #
-          # @param idempotency_key [String] Header param: Unique key to ensure idempotent request processing. Must be 1-255
+          # @param idempotency_key [String] Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
           #
-          # @param x_profile_id [String] Header param: Profile UUID to scope the request to a child profile. Only organiz
+          # @param x_profile_id [String] Header param: An organization can select one of its profiles. The caller's own U
           #
           # @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -93,7 +93,7 @@ module Sentdm
           #
           # @param id [String] The call id from the route, as carried by call webhooks and the calls list, for
           #
-          # @param x_profile_id [String] Profile UUID to scope the request to a child profile. Only organization API keys
+          # @param x_profile_id [String] An organization can select one of its profiles. The caller's own UUID leaves sco
           #
           # @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -115,14 +115,14 @@ module Sentdm
           # {Sentdm::Models::Voice::Calls::ParticipantAddParams} for more details.
           #
           # Dials one of your app users or a phone number into a call that is in a
-          # conference room, and answers with the participant's own call record. The
-          # participant is a call of their own: it has its own id, can be looked up and hung
-          # up, and is billed and reported through call.completed and call.failed like any
-          # other call. Every participant needs a payment method on file and a positive
-          # balance. A phone participant is called from caller_id, which must be one of your
-          # numbers, or from the call's owning number when omitted, and needs a destination
-          # you may call. Only a call your answer connected to a conference can take
-          # participants: a call connected to a user or a number answers 409.
+          # conference room, and answers with the participant's own call record. Use
+          # `DELETE /v3/voice/calls/{id}/participants/{participantId}` to remove an app
+          # user. Hangup returns 409 for a participant without a phone leg. Every
+          # participant needs a payment method on file and a positive balance. A phone
+          # participant is called from caller_id, which must be one of your numbers, or from
+          # the call's owning number when omitted, and needs a destination you may call.
+          # Only a call your answer connected to a conference can take participants: a call
+          # connected to a user or a number answers 409.
           #
           # @overload add(id, caller_id: nil, sandbox: nil, to: nil, idempotency_key: nil, x_profile_id: nil, request_options: {})
           #
@@ -130,13 +130,13 @@ module Sentdm
           #
           # @param caller_id [String, nil] Body param: The number shown to a phone participant as the caller, in E.164 form
           #
-          # @param sandbox [Boolean] Body param: Sandbox flag - when true, the operation is simulated without side ef
+          # @param sandbox [Boolean] Body param: Set to true to simulate this change. Validation can read live data.
           #
-          # @param to [Sentdm::Models::Voice::Calls::CallParticipantTarget] Body param: A participant to add to a call
+          # @param to [Sentdm::Models::Voice::Calls::CallParticipantTarget::UnionMember0, Sentdm::Models::Voice::Calls::CallParticipantTarget::UnionMember1] Body param: A participant to add to a call
           #
-          # @param idempotency_key [String] Header param: Unique key to ensure idempotent request processing. Must be 1-255
+          # @param idempotency_key [String] Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
           #
-          # @param x_profile_id [String] Header param: Profile UUID to scope the request to a child profile. Only organiz
+          # @param x_profile_id [String] Header param: An organization can select one of its profiles. The caller's own U
           #
           # @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -171,9 +171,9 @@ module Sentdm
           #
           # @param id [String] Path param: The call id from the route, as carried by call webhooks and the call
           #
-          # @param sandbox [Boolean] Body param: Sandbox flag - when true, the operation is simulated without side ef
+          # @param sandbox [Boolean] Body param: Set to true to simulate this change. Validation can read live data.
           #
-          # @param x_profile_id [String] Header param: Profile UUID to scope the request to a child profile. Only organiz
+          # @param x_profile_id [String] Header param: An organization can select one of its profiles. The caller's own U
           #
           # @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -209,9 +209,9 @@ module Sentdm
           #
           # @param id [String] Path param: The call id from the route, as carried by call webhooks and the call
           #
-          # @param sandbox [Boolean] Body param: Sandbox flag - when true, the operation is simulated without side ef
+          # @param sandbox [Boolean] Body param: Set to true to simulate this change. Validation can read live data.
           #
-          # @param x_profile_id [String] Header param: Profile UUID to scope the request to a child profile. Only organiz
+          # @param x_profile_id [String] Header param: An organization can select one of its profiles. The caller's own U
           #
           # @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}, nil]
           #

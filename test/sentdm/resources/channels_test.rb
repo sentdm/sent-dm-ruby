@@ -14,8 +14,8 @@ class Sentdm::Test::Resources::ChannelsTest < Sentdm::Test::ResourceTest
 
     assert_pattern do
       response => {
-        data: Sentdm::ChannelsState | nil,
-        error: Sentdm::ErrorDetail | nil,
+        data: Sentdm::APIResponseOfChannelsState::Data | nil,
+        error: Sentdm::APIResponseOfChannelsState::Error | nil,
         meta: Sentdm::APIMeta | nil,
         success: Sentdm::Internal::Type::Boolean | nil
       }

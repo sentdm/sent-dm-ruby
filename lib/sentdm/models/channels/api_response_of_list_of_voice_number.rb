@@ -12,10 +12,10 @@ module Sentdm
         optional :data, -> { Sentdm::Internal::Type::ArrayOf[Sentdm::Channels::VoiceNumber] }, nil?: true
 
         # @!attribute error
-        #   Error information
+        #   Error details. Omitted on success.
         #
-        #   @return [Sentdm::Models::ErrorDetail, nil]
-        optional :error, -> { Sentdm::ErrorDetail }, nil?: true
+        #   @return [Sentdm::Models::ErrorDetail, Object, nil]
+        optional :error, union: -> { Sentdm::Channels::APIResponseOfListOfVoiceNumber::Error }, nil?: true
 
         # @!attribute meta
         #   Request and response metadata
@@ -34,11 +34,26 @@ module Sentdm
         #
         #   @param data [Array<Sentdm::Models::Channels::VoiceNumber>, nil] The response data (null if error)
         #
-        #   @param error [Sentdm::Models::ErrorDetail, nil] Error information
+        #   @param error [Sentdm::Models::ErrorDetail, Object, nil] Error details. Omitted on success.
         #
         #   @param meta [Sentdm::Models::APIMeta] Request and response metadata
         #
         #   @param success [Boolean] Indicates whether the request was successful
+
+        # Error details. Omitted on success.
+        #
+        # @see Sentdm::Models::Channels::APIResponseOfListOfVoiceNumber#error
+        module Error
+          extend Sentdm::Internal::Type::Union
+
+          # Error information
+          variant -> { Sentdm::ErrorDetail }
+
+          variant Sentdm::Internal::Type::Unknown
+
+          # @!method self.variants
+          #   @return [Array(Sentdm::Models::ErrorDetail, Object)]
+        end
       end
     end
   end

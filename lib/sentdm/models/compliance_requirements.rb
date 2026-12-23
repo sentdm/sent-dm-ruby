@@ -21,9 +21,8 @@ module Sentdm
       optional :country, String
 
       # @!attribute required
-      #   Whether this market demands anything before a sender can be registered. When
-      #   false, the compliance array may be omitted entirely and the profile is ready
-      #   once provisioned.
+      #   True when the requirements list is nonempty, even if every entry is optional.
+      #   Supply answers in a compliance object keyed by requirement name.
       #
       #   @return [Boolean, nil]
       optional :required, Sentdm::Internal::Type::Boolean
@@ -45,18 +44,8 @@ module Sentdm
       optional :sender_id_pattern, String, nil?: true
 
       # @!attribute setup
-      #   The calls that set this market up, in the order they have to be made, each
-      #   carrying a body that can be sent as it stands.
-      #
-      #   This is the answer to "what do I actually do". Requirements describes each value
-      #   the market wants; this assembles those descriptions into the requests that
-      #   supply them, so a caller — or an agent acting for one — copies a body out and
-      #   sends it rather than building one from a table.
-      #
-      #   The last step is always the channel itself, and it is where the regime's own
-      #   values are supplied. The one before it, where there is one, is the brand a
-      #   registering market files against — so it is a step of its own and the channel
-      #   call refuses until it exists. A market that registers with nobody has one step.
+      #   One channel step. Fill in the required values and POST to /v3/channels/sms.
+      #   Include brand identity under compliance.brand in the same request when needed.
       #
       #   @return [Array<Sentdm::Models::ComplianceSetupStep>, nil]
       optional :setup, -> { Sentdm::Internal::Type::ArrayOf[Sentdm::ComplianceSetupStep] }
@@ -84,13 +73,13 @@ module Sentdm
       #
       #   @param country [String] ISO 3166-1 alpha-2 country the requirements apply to.
       #
-      #   @param required [Boolean] Whether this market demands anything before a sender can be registered. When fal
+      #   @param required [Boolean] True when the requirements list is nonempty, even if every entry is optional.
       #
       #   @param requirements [Array<Sentdm::Models::ComplianceRequirement>] Values to supply in compliance. Empty when the market demands nothing. Values Se
       #
       #   @param sender_id_pattern [String, nil] Pattern the sender's own value must match, where the market dictates one — alpha
       #
-      #   @param setup [Array<Sentdm::Models::ComplianceSetupStep>] The calls that set this market up, in the order they have to be made, each carry
+      #   @param setup [Array<Sentdm::Models::ComplianceSetupStep>] One channel step. Fill in the required values and POST to /v3/channels/sms.
       #
       #   @param type [String] Sender type the requirements apply to.
     end

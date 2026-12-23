@@ -3,8 +3,7 @@
 module Sentdm
   module Models
     class UserResponse < Sentdm::Internal::Type::BaseModel
-      OrHash =
-        T.type_alias { T.any(Sentdm::UserResponse, Sentdm::Internal::AnyHash) }
+      OrHash = T.type_alias { T.any(Sentdm::UserResponse, Sentdm::Internal::AnyHash) }
 
       # User unique identifier
       sig { returns(T.nilable(String)) }
@@ -50,7 +49,8 @@ module Sentdm
       sig { params(name: String).void }
       attr_writer :name
 
-      # User role in the organization: admin, billing, developer
+      # Account role: admin, billing, developer or owner. Only the user list includes
+      # the owner.
       sig { returns(T.nilable(String)) }
       attr_reader :role
 
@@ -81,51 +81,52 @@ module Sentdm
           role: String,
           status: String,
           updated_at: T.nilable(Time)
-        ).returns(T.attached_class)
+        )
+          .returns(T.attached_class)
       end
       def self.new(
         # User unique identifier
-        id: nil,
+      id: nil,
         # When the user was added to the organization
-        created_at: nil,
+      created_at: nil,
         # Which customer owns this — the key's own, or the profile named in x-profile-id.
-        # Says whose resource this is, which the resource's own id does not.
-        customer_id: nil,
+      # Says whose resource this is, which the resource's own id does not.
+      customer_id: nil,
         # User email address
-        email: nil,
+      email: nil,
         # When the user was invited
-        invited_at: nil,
+      invited_at: nil,
         # When the user last logged in
-        last_login_at: nil,
+      last_login_at: nil,
         # User full name
-        name: nil,
-        # User role in the organization: admin, billing, developer
-        role: nil,
+      name: nil,
+        # Account role: admin, billing, developer or owner. Only the user list includes
+      # the owner.
+      role: nil,
         # User status: active, invited, suspended, rejected
-        status: nil,
+      status: nil,
         # When the user record was last updated
-        updated_at: nil
-      )
-      end
+      updated_at: nil
+      ); end
 
       sig do
-        override.returns(
-          {
-            id: String,
-            created_at: Time,
-            customer_id: String,
-            email: String,
-            invited_at: T.nilable(Time),
-            last_login_at: T.nilable(Time),
-            name: String,
-            role: String,
-            status: String,
-            updated_at: T.nilable(Time)
-          }
-        )
+        override
+          .returns(
+            {
+              id: String,
+              created_at: Time,
+              customer_id: String,
+              email: String,
+              invited_at: T.nilable(Time),
+              last_login_at: T.nilable(Time),
+              name: String,
+              role: String,
+              status: String,
+              updated_at: T.nilable(Time)
+            }
+          )
       end
-      def to_hash
-      end
+      def to_hash; end
     end
   end
 end

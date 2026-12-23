@@ -1,13 +1,12 @@
 module Sentdm
   module Models
-    type agent_event =
-      {
-        event: String?,
-        field: String,
-        payload: Sentdm::AgentEventPayload?,
-        request_id: String?,
-        timestamp: String
-      }
+    type agent_event = {
+      event: String?,
+      field: String,
+      payload: Sentdm::Models::AgentEvent::payload?,
+      request_id: String?,
+      timestamp: String
+    }
 
     class AgentEvent < Sentdm::Internal::Type::BaseModel
       attr_accessor event: String?
@@ -16,7 +15,7 @@ module Sentdm
 
       def field=: (String) -> String
 
-      attr_accessor payload: Sentdm::AgentEventPayload?
+      attr_accessor payload: Sentdm::Models::AgentEvent::payload?
 
       attr_accessor request_id: String?
 
@@ -24,21 +23,23 @@ module Sentdm
 
       def timestamp=: (String) -> String
 
-      def initialize: (
-        ?event: String?,
-        ?field: String,
-        ?payload: Sentdm::AgentEventPayload?,
-        ?request_id: String?,
-        ?timestamp: String
-      ) -> void
+      def initialize: (?event: String?, ?field: String, ?payload: Sentdm::Models::AgentEvent::payload?, ?request_id: String?, ?timestamp: String) -> void
 
-      def to_hash: -> {
+      def to_hash: () -> {
         event: String?,
         field: String,
-        payload: Sentdm::AgentEventPayload?,
+        payload: Sentdm::Models::AgentEvent::payload?,
         request_id: String?,
         timestamp: String
       }
+
+      type payload = (Sentdm::AgentEventPayload | top)?
+
+      module Payload
+        extend Sentdm::Internal::Type::Union
+
+        def self?.variants: () -> ::Array[Sentdm::Models::AgentEvent::payload]
+      end
     end
   end
 end

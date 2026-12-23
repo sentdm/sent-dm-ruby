@@ -22,8 +22,8 @@ module Sentdm
           optional :caller_id, String, nil?: true
 
           # @!attribute sandbox
-          #   Sandbox flag - when true, the operation is simulated without side effects Useful
-          #   for testing integrations without actual execution
+          #   Set to true to simulate this change. Validation can read live data. Rate limits
+          #   and replay handling still apply.
           #
           #   @return [Boolean, nil]
           optional :sandbox, Sentdm::Internal::Type::Boolean
@@ -31,8 +31,8 @@ module Sentdm
           # @!attribute to
           #   A participant to add to a call
           #
-          #   @return [Sentdm::Models::Voice::Calls::CallParticipantTarget, nil]
-          optional :to, -> { Sentdm::Voice::Calls::CallParticipantTarget }
+          #   @return [Sentdm::Models::Voice::Calls::CallParticipantTarget::UnionMember0, Sentdm::Models::Voice::Calls::CallParticipantTarget::UnionMember1, nil]
+          optional :to, union: -> { Sentdm::Voice::Calls::CallParticipantTarget }
 
           # @!attribute idempotency_key
           #
@@ -52,9 +52,9 @@ module Sentdm
           #
           #   @param caller_id [String, nil] The number shown to a phone participant as the caller, in E.164 format. Must be
           #
-          #   @param sandbox [Boolean] Sandbox flag - when true, the operation is simulated without side effects
+          #   @param sandbox [Boolean] Set to true to simulate this change. Validation can read live data. Rate limits
           #
-          #   @param to [Sentdm::Models::Voice::Calls::CallParticipantTarget] A participant to add to a call
+          #   @param to [Sentdm::Models::Voice::Calls::CallParticipantTarget::UnionMember0, Sentdm::Models::Voice::Calls::CallParticipantTarget::UnionMember1] A participant to add to a call
           #
           #   @param idempotency_key [String]
           #

@@ -48,31 +48,31 @@ module Sentdm
               idempotency_key: String,
               x_profile_id: String,
               request_options: Sentdm::RequestOptions::OrHash
-            ).void
+            )
+              .void
           end
           def update(
             # Path param: The participant's own call id from the route, as listed by the
-            # participants endpoint, for example call_9f2ab000-0000-4000-8000-000000000002
-            participant_id,
+          # participants endpoint, for example call_9f2ab000-0000-4000-8000-000000000002
+          participant_id,
             # Path param: The call id from the route, as carried by call webhooks and the
-            # calls list, for example call_9f2ab000-0000-4000-8000-000000000001
-            id:,
+          # calls list, for example call_9f2ab000-0000-4000-8000-000000000001
+          id:,
             # Body param: true to mute the participant, false to unmute them
-            muted: nil,
-            # Body param: Sandbox flag - when true, the operation is simulated without side
-            # effects Useful for testing integrations without actual execution
-            sandbox: nil,
-            # Header param: Unique key to ensure idempotent request processing. Must be 1-255
-            # alphanumeric characters, hyphens, or underscores. Responses are cached for 24
-            # hours per key per customer.
-            idempotency_key: nil,
-            # Header param: Profile UUID to scope the request to a child profile. Only
-            # organization API keys can use this header. The profile must belong to the
-            # calling organization.
-            x_profile_id: nil,
+          muted: nil,
+            # Body param: Set to true to simulate this change. Validation can read live data.
+          # Rate limits and replay handling still apply.
+          sandbox: nil,
+            # Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
+          # hyphens or underscores (ASCII recommended; the server also accepts Unicode
+          # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
+          # Eligible stored successes replay for 24 hours; see Idempotency.
+          idempotency_key: nil,
+            # Header param: An organization can select one of its profiles. The caller's own
+          # UUID leaves scope unchanged. A profile key cannot select another account.
+          x_profile_id: nil,
             request_options: {}
-          )
-          end
+          ); end
 
           # Lists who is in the conference room one of your live calls is in: each
           # participant's own call id, who they are, whether the room mutes them, and how
@@ -81,66 +81,65 @@ module Sentdm
           # /v3/voice/calls/{id} accepts it. A call that has ended answers 409, as does a
           # call that is not in a conference.
           sig do
-            params(
-              id: String,
-              x_profile_id: String,
-              request_options: Sentdm::RequestOptions::OrHash
-            ).returns(Sentdm::Voice::Calls::APIResponseOfListOfCallParticipant)
+            params(id: String, x_profile_id: String, request_options: Sentdm::RequestOptions::OrHash)
+              .returns(Sentdm::Voice::Calls::APIResponseOfListOfCallParticipant)
           end
           def list(
             # The call id from the route, as carried by call webhooks and the calls list, for
-            # example call_9f2ab000-0000-4000-8000-000000000001
-            id,
-            # Profile UUID to scope the request to a child profile. Only organization API keys
-            # can use this header. The profile must belong to the calling organization.
-            x_profile_id: nil,
+          # example call_9f2ab000-0000-4000-8000-000000000001
+          id,
+            # An organization can select one of its profiles. The caller's own UUID leaves
+          # scope unchanged. A profile key cannot select another account.
+          x_profile_id: nil,
             request_options: {}
-          )
-          end
+          ); end
 
           # Dials one of your app users or a phone number into a call that is in a
-          # conference room, and answers with the participant's own call record. The
-          # participant is a call of their own: it has its own id, can be looked up and hung
-          # up, and is billed and reported through call.completed and call.failed like any
-          # other call. Every participant needs a payment method on file and a positive
-          # balance. A phone participant is called from caller_id, which must be one of your
-          # numbers, or from the call's owning number when omitted, and needs a destination
-          # you may call. Only a call your answer connected to a conference can take
-          # participants: a call connected to a user or a number answers 409.
+          # conference room, and answers with the participant's own call record. Use
+          # `DELETE /v3/voice/calls/{id}/participants/{participantId}` to remove an app
+          # user. Hangup returns 409 for a participant without a phone leg. Every
+          # participant needs a payment method on file and a positive balance. A phone
+          # participant is called from caller_id, which must be one of your numbers, or from
+          # the call's owning number when omitted, and needs a destination you may call.
+          # Only a call your answer connected to a conference can take participants: a call
+          # connected to a user or a number answers 409.
           sig do
             params(
               id: String,
               caller_id: T.nilable(String),
               sandbox: T::Boolean,
-              to: Sentdm::Voice::Calls::CallParticipantTarget::OrHash,
+              to: T.any(
+                Sentdm::Voice::Calls::CallParticipantTarget::UnionMember0::OrHash,
+                Sentdm::Voice::Calls::CallParticipantTarget::UnionMember1::OrHash
+              ),
               idempotency_key: String,
               x_profile_id: String,
               request_options: Sentdm::RequestOptions::OrHash
-            ).returns(Sentdm::Voice::APIResponseOfCall)
+            )
+              .returns(Sentdm::Voice::APIResponseOfCall)
           end
           def add(
             # Path param: The call id from the route, as carried by call webhooks and the
-            # calls list, for example call_9f2ab000-0000-4000-8000-000000000001
-            id,
+          # calls list, for example call_9f2ab000-0000-4000-8000-000000000001
+          id,
             # Body param: The number shown to a phone participant as the caller, in E.164
-            # format. Must be one of your numbers. The call's owning number when omitted
-            caller_id: nil,
-            # Body param: Sandbox flag - when true, the operation is simulated without side
-            # effects Useful for testing integrations without actual execution
-            sandbox: nil,
+          # format. Must be one of your numbers. The call's owning number when omitted
+          caller_id: nil,
+            # Body param: Set to true to simulate this change. Validation can read live data.
+          # Rate limits and replay handling still apply.
+          sandbox: nil,
             # Body param: A participant to add to a call
-            to: nil,
-            # Header param: Unique key to ensure idempotent request processing. Must be 1-255
-            # alphanumeric characters, hyphens, or underscores. Responses are cached for 24
-            # hours per key per customer.
-            idempotency_key: nil,
-            # Header param: Profile UUID to scope the request to a child profile. Only
-            # organization API keys can use this header. The profile must belong to the
-            # calling organization.
-            x_profile_id: nil,
+          to: nil,
+            # Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
+          # hyphens or underscores (ASCII recommended; the server also accepts Unicode
+          # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
+          # Eligible stored successes replay for 24 hours; see Idempotency.
+          idempotency_key: nil,
+            # Header param: An organization can select one of its profiles. The caller's own
+          # UUID leaves scope unchanged. A profile key cannot select another account.
+          x_profile_id: nil,
             request_options: {}
-          )
-          end
+          ); end
 
           # Removes one participant from the conference room a live call is in, named by the
           # participant's own call id from the participants list. Their leg ends and is
@@ -154,25 +153,24 @@ module Sentdm
               sandbox: T::Boolean,
               x_profile_id: String,
               request_options: Sentdm::RequestOptions::OrHash
-            ).void
+            )
+              .void
           end
           def remove(
             # Path param: The participant's own call id from the route, as listed by the
-            # participants endpoint, for example call_9f2ab000-0000-4000-8000-000000000002
-            participant_id,
+          # participants endpoint, for example call_9f2ab000-0000-4000-8000-000000000002
+          participant_id,
             # Path param: The call id from the route, as carried by call webhooks and the
-            # calls list, for example call_9f2ab000-0000-4000-8000-000000000001
-            id:,
-            # Body param: Sandbox flag - when true, the operation is simulated without side
-            # effects Useful for testing integrations without actual execution
-            sandbox: nil,
-            # Header param: Profile UUID to scope the request to a child profile. Only
-            # organization API keys can use this header. The profile must belong to the
-            # calling organization.
-            x_profile_id: nil,
+          # calls list, for example call_9f2ab000-0000-4000-8000-000000000001
+          id:,
+            # Body param: Set to true to simulate this change. Validation can read live data.
+          # Rate limits and replay handling still apply.
+          sandbox: nil,
+            # Header param: An organization can select one of its profiles. The caller's own
+          # UUID leaves scope unchanged. A profile key cannot select another account.
+          x_profile_id: nil,
             request_options: {}
-          )
-          end
+          ); end
 
           # Removes every participant from the conference room a live call is in, the call
           # itself included. Every leg ends and is reported through call.completed like any
@@ -184,27 +182,25 @@ module Sentdm
               sandbox: T::Boolean,
               x_profile_id: String,
               request_options: Sentdm::RequestOptions::OrHash
-            ).void
+            )
+              .void
           end
           def remove_all(
             # Path param: The call id from the route, as carried by call webhooks and the
-            # calls list, for example call_9f2ab000-0000-4000-8000-000000000001
-            id,
-            # Body param: Sandbox flag - when true, the operation is simulated without side
-            # effects Useful for testing integrations without actual execution
-            sandbox: nil,
-            # Header param: Profile UUID to scope the request to a child profile. Only
-            # organization API keys can use this header. The profile must belong to the
-            # calling organization.
-            x_profile_id: nil,
+          # calls list, for example call_9f2ab000-0000-4000-8000-000000000001
+          id,
+            # Body param: Set to true to simulate this change. Validation can read live data.
+          # Rate limits and replay handling still apply.
+          sandbox: nil,
+            # Header param: An organization can select one of its profiles. The caller's own
+          # UUID leaves scope unchanged. A profile key cannot select another account.
+          x_profile_id: nil,
             request_options: {}
-          )
-          end
+          ); end
 
           # @api private
           sig { params(client: Sentdm::Client).returns(T.attached_class) }
-          def self.new(client:)
-          end
+          def self.new(client:); end
         end
       end
     end

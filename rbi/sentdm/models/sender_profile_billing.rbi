@@ -3,10 +3,7 @@
 module Sentdm
   module Models
     class SenderProfileBilling < Sentdm::Internal::Type::BaseModel
-      OrHash =
-        T.type_alias do
-          T.any(Sentdm::SenderProfileBilling, Sentdm::Internal::AnyHash)
-        end
+      OrHash = T.type_alias { T.any(Sentdm::SenderProfileBilling, Sentdm::Internal::AnyHash) }
 
       # Whether the organization pays, rather than the profile.
       sig { returns(T.nilable(T::Boolean)) }
@@ -22,13 +19,11 @@ module Sentdm
       sig { params(inherit: T::Boolean).returns(T.attached_class) }
       def self.new(
         # Whether the organization pays, rather than the profile.
-        inherit: nil
-      )
-      end
+      inherit: nil
+      ); end
 
-      sig { override.returns({ inherit: T::Boolean }) }
-      def to_hash
-      end
+      sig { override.returns({inherit: T::Boolean}) }
+      def to_hash; end
     end
   end
 end

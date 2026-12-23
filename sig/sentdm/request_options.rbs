@@ -1,16 +1,14 @@
 module Sentdm
-  type request_opts =
-    Sentdm::RequestOptions | Sentdm::request_options | ::Hash[Symbol, top]
+  type request_opts = (Sentdm::RequestOptions | Sentdm::request_options | ::Hash[Symbol, top])
 
-  type request_options =
-    {
-      idempotency_key: String?,
-      extra_query: ::Hash[String, (::Array[String] | String)?]?,
-      extra_headers: ::Hash[String, String?]?,
-      extra_body: top?,
-      max_retries: Integer?,
-      timeout: Float?
-    }
+  type request_options = {
+    idempotency_key: String?,
+    extra_query: ::Hash[String, (::Array[String] | String)?]?,
+    extra_headers: ::Hash[String, String?]?,
+    extra_body: top?,
+    max_retries: Integer?,
+    timeout: Float?
+  }
 
   class RequestOptions < Sentdm::Internal::Type::BaseModel
     def self.validate!: (Sentdm::request_opts opts) -> void
@@ -27,8 +25,6 @@ module Sentdm
 
     attr_accessor timeout: Float?
 
-    def initialize: (
-      ?Sentdm::request_options | ::Hash[Symbol, top] values
-    ) -> void
+    def initialize: (?(Sentdm::request_options | ::Hash[Symbol, top]) values) -> void
   end
 end

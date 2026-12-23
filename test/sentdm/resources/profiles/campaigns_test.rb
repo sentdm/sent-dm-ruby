@@ -31,8 +31,8 @@ class Sentdm::Test::Resources::Profiles::CampaignsTest < Sentdm::Test::ResourceT
 
     assert_pattern do
       response => {
-        data: Sentdm::Profiles::BrandCampaign | nil,
-        error: Sentdm::ErrorDetail | nil,
+        data: Sentdm::Profiles::APIResponseOfBrandCampaign::Data | nil,
+        error: Sentdm::Profiles::APIResponseOfBrandCampaign::Error | nil,
         meta: Sentdm::APIMeta | nil,
         success: Sentdm::Internal::Type::Boolean | nil
       }
@@ -68,8 +68,8 @@ class Sentdm::Test::Resources::Profiles::CampaignsTest < Sentdm::Test::ResourceT
 
     assert_pattern do
       response => {
-        data: Sentdm::Profiles::BrandCampaign | nil,
-        error: Sentdm::ErrorDetail | nil,
+        data: Sentdm::Profiles::APIResponseOfBrandCampaign::Data | nil,
+        error: Sentdm::Profiles::APIResponseOfBrandCampaign::Error | nil,
         meta: Sentdm::APIMeta | nil,
         success: Sentdm::Internal::Type::Boolean | nil
       }
@@ -88,7 +88,7 @@ class Sentdm::Test::Resources::Profiles::CampaignsTest < Sentdm::Test::ResourceT
     assert_pattern do
       response => {
         data: ^(Sentdm::Internal::Type::ArrayOf[Sentdm::Profiles::BrandCampaign]) | nil,
-        error: Sentdm::ErrorDetail | nil,
+        error: Sentdm::Profiles::APIResponseOfListOfBrandCampaign::Error | nil,
         meta: Sentdm::APIMeta | nil,
         success: Sentdm::Internal::Type::Boolean | nil
       }

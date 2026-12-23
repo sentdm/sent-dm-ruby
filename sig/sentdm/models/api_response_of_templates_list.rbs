@@ -1,17 +1,16 @@
 module Sentdm
   module Models
-    type api_response_of_templates_list =
-      {
-        data: Sentdm::TemplatesList?,
-        error: Sentdm::ErrorDetail?,
-        meta: Sentdm::APIMeta,
-        success: bool
-      }
+    type api_response_of_templates_list = {
+      data: Sentdm::Models::APIResponseOfTemplatesList::data?,
+      error: Sentdm::Models::APIResponseOfTemplatesList::error?,
+      meta: Sentdm::APIMeta,
+      success: bool
+    }
 
     class APIResponseOfTemplatesList < Sentdm::Internal::Type::BaseModel
-      attr_accessor data: Sentdm::TemplatesList?
+      attr_accessor data: Sentdm::Models::APIResponseOfTemplatesList::data?
 
-      attr_accessor error: Sentdm::ErrorDetail?
+      attr_accessor error: Sentdm::Models::APIResponseOfTemplatesList::error?
 
       attr_reader meta: Sentdm::APIMeta?
 
@@ -21,19 +20,30 @@ module Sentdm
 
       def success=: (bool) -> bool
 
-      def initialize: (
-        ?data: Sentdm::TemplatesList?,
-        ?error: Sentdm::ErrorDetail?,
-        ?meta: Sentdm::APIMeta,
-        ?success: bool
-      ) -> void
+      def initialize: (?data: Sentdm::Models::APIResponseOfTemplatesList::data?, ?error: Sentdm::Models::APIResponseOfTemplatesList::error?, ?meta: Sentdm::APIMeta, ?success: bool) -> void
 
-      def to_hash: -> {
-        data: Sentdm::TemplatesList?,
-        error: Sentdm::ErrorDetail?,
+      def to_hash: () -> {
+        data: Sentdm::Models::APIResponseOfTemplatesList::data?,
+        error: Sentdm::Models::APIResponseOfTemplatesList::error?,
         meta: Sentdm::APIMeta,
         success: bool
       }
+
+      type data = (Sentdm::TemplatesList | top)?
+
+      module Data
+        extend Sentdm::Internal::Type::Union
+
+        def self?.variants: () -> ::Array[Sentdm::Models::APIResponseOfTemplatesList::data]
+      end
+
+      type error = (Sentdm::ErrorDetail | top)?
+
+      module Error
+        extend Sentdm::Internal::Type::Union
+
+        def self?.variants: () -> ::Array[Sentdm::Models::APIResponseOfTemplatesList::error]
+      end
     end
   end
 end

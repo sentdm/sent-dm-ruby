@@ -1,50 +1,74 @@
 module Sentdm
   module Models
     module Channels
-      type voice_callback_test =
-        {
-          answer: top?,
-          call_id: String,
-          error: Sentdm::Channels::VoiceCallbackTestErrorInfo?,
-          outcome: String,
-          request: Sentdm::Channels::VoiceCallbackTestRequestInfo?,
-          response: Sentdm::Channels::VoiceCallbackTestResponseInfo?
-        }
+      type voice_callback_test = {
+        answer: Sentdm::Models::Channels::VoiceCallbackTest::answer?,
+        call_id: String,
+        error: Sentdm::Models::Channels::VoiceCallbackTest::error?,
+        outcome: String,
+        request: Sentdm::Models::Channels::VoiceCallbackTest::request?,
+        response: Sentdm::Models::Channels::VoiceCallbackTest::response?
+      }
 
       class VoiceCallbackTest < Sentdm::Internal::Type::BaseModel
-        attr_accessor answer: top?
+        attr_accessor answer: Sentdm::Models::Channels::VoiceCallbackTest::answer?
 
         attr_reader call_id: String?
 
         def call_id=: (String) -> String
 
-        attr_accessor error: Sentdm::Channels::VoiceCallbackTestErrorInfo?
+        attr_accessor error: Sentdm::Models::Channels::VoiceCallbackTest::error?
 
         attr_reader outcome: String?
 
         def outcome=: (String) -> String
 
-        attr_accessor request: Sentdm::Channels::VoiceCallbackTestRequestInfo?
+        attr_accessor request: Sentdm::Models::Channels::VoiceCallbackTest::request?
 
-        attr_accessor response: Sentdm::Channels::VoiceCallbackTestResponseInfo?
+        attr_accessor response: Sentdm::Models::Channels::VoiceCallbackTest::response?
 
-        def initialize: (
-          ?answer: top?,
-          ?call_id: String,
-          ?error: Sentdm::Channels::VoiceCallbackTestErrorInfo?,
-          ?outcome: String,
-          ?request: Sentdm::Channels::VoiceCallbackTestRequestInfo?,
-          ?response: Sentdm::Channels::VoiceCallbackTestResponseInfo?
-        ) -> void
+        def initialize: (?answer: Sentdm::Models::Channels::VoiceCallbackTest::answer?, ?call_id: String, ?error: Sentdm::Models::Channels::VoiceCallbackTest::error?, ?outcome: String, ?request: Sentdm::Models::Channels::VoiceCallbackTest::request?, ?response: Sentdm::Models::Channels::VoiceCallbackTest::response?) -> void
 
-        def to_hash: -> {
-          answer: top?,
+        def to_hash: () -> {
+          answer: Sentdm::Models::Channels::VoiceCallbackTest::answer?,
           call_id: String,
-          error: Sentdm::Channels::VoiceCallbackTestErrorInfo?,
+          error: Sentdm::Models::Channels::VoiceCallbackTest::error?,
           outcome: String,
-          request: Sentdm::Channels::VoiceCallbackTestRequestInfo?,
-          response: Sentdm::Channels::VoiceCallbackTestResponseInfo?
+          request: Sentdm::Models::Channels::VoiceCallbackTest::request?,
+          response: Sentdm::Models::Channels::VoiceCallbackTest::response?
         }
+
+        type answer = top
+
+        module Answer
+          extend Sentdm::Internal::Type::Union
+
+          def self?.variants: () -> ::Array[Sentdm::Models::Channels::VoiceCallbackTest::answer]
+        end
+
+        type error = (Sentdm::Channels::VoiceCallbackTestErrorInfo | top)?
+
+        module Error
+          extend Sentdm::Internal::Type::Union
+
+          def self?.variants: () -> ::Array[Sentdm::Models::Channels::VoiceCallbackTest::error]
+        end
+
+        type request = (Sentdm::Channels::VoiceCallbackTestRequestInfo | top)?
+
+        module Request
+          extend Sentdm::Internal::Type::Union
+
+          def self?.variants: () -> ::Array[Sentdm::Models::Channels::VoiceCallbackTest::request]
+        end
+
+        type response = (Sentdm::Channels::VoiceCallbackTestResponseInfo | top)?
+
+        module Response
+          extend Sentdm::Internal::Type::Union
+
+          def self?.variants: () -> ::Array[Sentdm::Models::Channels::VoiceCallbackTest::response]
+        end
       end
     end
   end

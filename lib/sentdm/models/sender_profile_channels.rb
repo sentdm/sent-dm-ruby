@@ -4,37 +4,17 @@ module Sentdm
   module Models
     class SenderProfileChannels < Sentdm::Internal::Type::BaseModel
       # @!attribute rcs
-      #   Asks for an RCS agent of the profile's own, optionally with the full order form
-      #   inline.
       #
-      #   Two modes, distinguished by whether any field is populated: "rcs": {} — intent
-      #   only. Records that the profile wants its own agent; the order form is submitted
-      #   separately through POST /v3/channels/rcs once the fields are ready. "rcs": {
-      #   ...fields... } — full form. All required fields must be present; the agent is
-      #   created alongside the profile in one call. Omitting opt_in_screenshot_url is
-      #   allowed.
-      #
-      #   @return [Sentdm::Models::SenderProfileRcs, nil]
-      optional :rcs, -> { Sentdm::SenderProfileRcs }, nil?: true
+      #   @return [Object, nil]
+      optional :rcs, union: -> { Sentdm::SenderProfileChannels::Rcs }, nil?: true
 
       # @!attribute sms
-      #   One SMS market a profile sends in — a country and a sender type.
+      #   The market this profile starts sending SMS in — one country and number_type,
+      #   which is also what the compliance block is answering for. Omit for a profile
+      #   with no SMS sender of its own.
       #
-      #   A profile may have several. It is a tenant, not a market: a business sending to
-      #   two countries is one customer of yours, and forcing it into two profiles would
-      #   give it two API keys, two inboxes and two contact lists for one business. The
-      #   platform already assumes many — CustomerChannelProviders is unique on (customer,
-      #   channel, iso, number).
-      #
-      #   No mode: a sender is the profile's own or it has none. Listing a market is the
-      #   request for one.
-      #
-      #   Also the discriminator for everything else: the compliance catalog is keyed on
-      #   (country, number type), and that pair decides which fields brand accepts and
-      #   what compliance is asked for.
-      #
-      #   @return [Sentdm::Models::SenderProfileSMS, nil]
-      optional :sms, -> { Sentdm::SenderProfileSMS }, nil?: true
+      #   @return [Sentdm::Models::SenderProfileSMS, Object, nil]
+      optional :sms, union: -> { Sentdm::SenderProfileChannels::SMS }, nil?: true
 
       # @!attribute whatsapp
       #   The profile's own WhatsApp Business Account, named by the two identifiers the
@@ -63,8 +43,8 @@ module Sentdm
       #   it would say nothing about which solution the account came from or when it is
       #   revoked.
       #
-      #   @return [Sentdm::Models::SenderProfileWhatsapp, nil]
-      optional :whatsapp, -> { Sentdm::SenderProfileWhatsapp }, nil?: true
+      #   @return [Sentdm::Models::SenderProfileWhatsapp, Object, nil]
+      optional :whatsapp, union: -> { Sentdm::SenderProfileChannels::Whatsapp }, nil?: true
 
       # @!method initialize(rcs: nil, sms: nil, whatsapp: nil)
       #   Some parameter documentations has been truncated, see
@@ -80,11 +60,109 @@ module Sentdm
       #   permanently rather than being a list that accepts one entry: the constraint is
       #   in the type, and there is no later widening to break the contract.
       #
-      #   @param rcs [Sentdm::Models::SenderProfileRcs, nil] Asks for an RCS agent of the profile's own, optionally with the full order form
+      #   @param rcs [Object, nil]
       #
-      #   @param sms [Sentdm::Models::SenderProfileSMS, nil] One SMS market a profile sends in — a country and a sender type.
+      #   @param sms [Sentdm::Models::SenderProfileSMS, Object, nil] The market this profile starts sending SMS in — one country and number_type, whi
       #
-      #   @param whatsapp [Sentdm::Models::SenderProfileWhatsapp, nil] The profile's own WhatsApp Business Account, named by the two identifiers the or
+      #   @param whatsapp [Sentdm::Models::SenderProfileWhatsapp, Object, nil] The profile's own WhatsApp Business Account, named by the two identifiers the or
+
+      # @see Sentdm::Models::SenderProfileChannels#rcs
+      module Rcs
+        extend Sentdm::Internal::Type::Union
+
+        variant Sentdm::Internal::Type::Unknown
+
+        # @!method self.variants
+        #   @return [Array(Object)]
+      end
+
+      # The market this profile starts sending SMS in — one country and number_type,
+      # which is also what the compliance block is answering for. Omit for a profile
+      # with no SMS sender of its own.
+      #
+      # @see Sentdm::Models::SenderProfileChannels#sms
+      module SMS
+        extend Sentdm::Internal::Type::Union
+
+        # One SMS market a profile sends in — a country and a sender type.
+        #             
+        # A profile may have several. It is a tenant, not a market: a business sending to two countries is
+        # one customer of yours, and forcing it into two profiles would give it two API keys, two inboxes and two
+        # contact lists for one business. The platform already assumes many —
+        # CustomerChannelProviders is unique on (customer, channel, iso, number).
+        #             
+        # No mode: a sender is the profile's own or it has none. Listing a market is the request
+        # for one.
+        #             
+        # Also the discriminator for everything else: the compliance catalog is keyed on (country, number
+        # type), and that pair decides which fields brand accepts and what compliance is asked
+        # for.
+        variant -> { Sentdm::SenderProfileSMS }
+
+        variant Sentdm::Internal::Type::Unknown
+
+        # @!method self.variants
+        #   @return [Array(Sentdm::Models::SenderProfileSMS, Object)]
+      end
+
+      # The profile's own WhatsApp Business Account, named by the two identifiers the
+      # organization cannot answer for you.
+      #
+      # No mode: a profile's WABA is its own or it has none. Sharing the organization's
+      # would mean sharing its inbox and its throughput, which makes the two
+      # indistinguishable to a recipient — so inheriting is not offered rather than
+      # refused.
+      #
+      # Everything derivable is derived. Whenever this block is present, the solution
+      # the account arrived through, the client business portfolio that owns it, the
+      # access token and that token's expiry are all resolved from the organization by
+      # IPartnerSolutionService.ResolveAccountCredentialsAsync — the first two off the
+      # org's shared-account listing, the token minted against the org's own solution.
+      # They were previously asked for and are no longer accepted: solution_id and
+      # owner_business_id are Meta's answer about provenance, so taking them from the
+      # caller let a request assert a partnership Meta disagreed with, and the listing
+      # has to be consulted regardless because it is what proves the account is one this
+      # organization may reach.
+      #
+      # No access token, and there never was one here: it is minted per client business
+      # portfolio and rotates roughly every sixty days, so a pasted value would be stale
+      # before it was useful. Asking a customer to mint a System User token in Meta
+      # Business Manager is skilled work in a console they were never meant to see, and
+      # it would say nothing about which solution the account came from or when it is
+      # revoked.
+      #
+      # @see Sentdm::Models::SenderProfileChannels#whatsapp
+      module Whatsapp
+        extend Sentdm::Internal::Type::Union
+
+        # The profile's own WhatsApp Business Account, named by the two identifiers the organization cannot answer
+        # for you.
+        #             
+        # No mode: a profile's WABA is its own or it has none. Sharing the organization's would mean
+        # sharing its inbox and its throughput, which makes the two indistinguishable to a recipient — so
+        # inheriting is not offered rather than refused.
+        #             
+        # Everything derivable is derived. Whenever this block is present, the solution the account
+        # arrived through, the client business portfolio that owns it, the access token and that token's expiry are
+        # all resolved from the organization by
+        # IPartnerSolutionService.ResolveAccountCredentialsAsync — the first two off the org's shared-account
+        # listing, the token minted against the org's own solution. They were previously asked for and are no
+        # longer accepted: solution_id and owner_business_id are Meta's answer about provenance, so
+        # taking them from the caller let a request assert a partnership Meta disagreed with, and the listing has to
+        # be consulted regardless because it is what proves the account is one this organization may reach.
+        #             
+        # No access token, and there never was one here: it is minted per client business portfolio and
+        # rotates roughly every sixty days, so a pasted value would be stale before it was useful. Asking a
+        # customer to mint a System User token in Meta Business Manager is skilled work in a console they were
+        # never meant to see, and it would say nothing about which solution the account came from or when it is
+        # revoked.
+        variant -> { Sentdm::SenderProfileWhatsapp }
+
+        variant Sentdm::Internal::Type::Unknown
+
+        # @!method self.variants
+        #   @return [Array(Sentdm::Models::SenderProfileWhatsapp, Object)]
+      end
     end
   end
 end

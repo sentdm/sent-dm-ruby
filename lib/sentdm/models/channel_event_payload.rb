@@ -4,10 +4,9 @@ module Sentdm
   module Models
     class ChannelEventPayload < Sentdm::Internal::Type::BaseModel
       # @!attribute country
-      #   The market's destination country as an ISO 3166-1 alpha-2 code, for example XK.
-      #   Always present, and the property that identifies this payload among the
-      #   delivered envelopes — see DeliveredWebhookEvents. Every event in this family
-      #   reports one market, and a market has a country.
+      #   ISO 3166-1 alpha-2 destination, e.g. XK. An empty string means the source
+      #   supplied no country, which can occur on rejection, deactivation and WhatsApp
+      #   events.
       #
       #   @return [String]
       required :country, String
@@ -32,26 +31,21 @@ module Sentdm
       optional :channel, String
 
       # @!attribute compliance
-      #   What a market has been given: the identity it registers under, its programme,
-      #   and any documents attached.
+      #   What this market has supplied for compliance, in the same shape as GET
+      #   /v3/channels/sms/{country}/{type}. A US 10DLC market carries its brand and
+      #   campaign when available, including their inheritance flags. Other markets carry
+      #   their own documents, without a brand or campaign. When available, brand includes
+      #   the registration ID and each entry in campaigns includes its campaign ID.
       #
-      #   What it does not carry is what the market asks for. That is the subject of GET
-      #   /v3/compliance/requirements, and it is the same answer for every caller — a
-      #   description of what a compliance regime wants, not a record of one customer's
-      #   progress through it. It was reported here as well for a while, which put the
-      #   same array in six response shapes and left a caller deciding which of two
-      #   sources to believe.
+      #   Includes supplied tax identifiers and contact details, as on the market read.
       #
-      #   Present on a list read for markets that register (carrying brand and campaign),
-      #   but with documents absent — documents are not fetched for a list, because a
-      #   catalog lookup and a document read per market would multiply across a page.
-      #   Absent documents is distinct from an empty list: absent says they were not
-      #   fetched; empty says the market has been given none. The parent object is null
-      #   only when the market registers with nobody and compliance was not computed —
-      #   nothing to show at all.
+      #   Omitted when no compliance data is available, including sender release and
+      #   removal events emitted after the market is deleted or cleared. Within the
+      #   object, absent documents means they were not read, while an empty list means
+      #   none were supplied.
       #
-      #   @return [Sentdm::Models::Channels::SuppliedCompliance, nil]
-      optional :compliance, -> { Sentdm::Channels::SuppliedCompliance }, nil?: true
+      #   @return [Sentdm::Models::Channels::SuppliedCompliance, Object, nil]
+      optional :compliance, union: -> { Sentdm::ChannelEventPayload::Compliance }, nil?: true
 
       # @!attribute number_type
       #   The kind of sender the market uses, for example TEN_DLC, LOCAL, or ALPHANUMERIC.
@@ -63,7 +57,8 @@ module Sentdm
       # @!attribute reason
       #   Why the market reached this state, as a sentence to show a person: the specific
       #   explanation when one was given (a correction explained, a campaign lapse),
-      #   otherwise what reason_code means for this market. Not a value to branch on.
+      #   otherwise what reason_code means for this market. WhatsApp includes a reason
+      #   only when one was supplied. Use the code when available.
       #
       #   @return [String, nil]
       optional :reason, String, nil?: true
@@ -72,7 +67,7 @@ module Sentdm
       #   Why the market is not ACTIVE, as a stable code: an ErrorCodes CHANNEL_xxx value
       #   such as CHANNEL_001 (something you owe) or CHANNEL_002 (a correction was
       #   requested). The same code the channels resource reports for the market. Switch
-      #   on this rather than on reason. Omitted while ACTIVE.
+      #   on this rather than on reason. Omitted while ACTIVE and on WhatsApp events.
       #
       #   @return [String, nil]
       optional :reason_code, String, nil?: true
@@ -128,7 +123,7 @@ module Sentdm
       #   status; a market does. Country, NumberType and SenderValue name which one, so a
       #   customer terminating only to Kosovo never receives an event about US 10DLC.
       #
-      #   Status is the stable half of the contract. It is the same four-value set GET
+      #   Status is the stable half of the contract. It is the same five-value set GET
       #   /v3/channels publishes, computed through the same code, so an event and a read
       #   of the same market cannot disagree. A subscriber that reads nothing but the
       #   status and the subject fields is a correct subscriber. The sub-type on the
@@ -140,13 +135,13 @@ module Sentdm
       #   routing rule, without either showing up here. Those are separate surfaces and
       #   deliberately not modelled on this payload.
       #
-      #   @param country [String] The market's destination country as an ISO 3166-1 alpha-2 code, for example XK.
+      #   @param country [String] ISO 3166-1 alpha-2 destination, e.g. XK. An empty string means the source suppli
       #
       #   @param account_id [String] The account whose market this is, named as on every other family. When an organi
       #
       #   @param channel [String] The channel this market belongs to: sms, whatsapp, or rcs. Never
       #
-      #   @param compliance [Sentdm::Models::Channels::SuppliedCompliance, nil] What a market has been given: the identity it registers under, its programme, an
+      #   @param compliance [Sentdm::Models::Channels::SuppliedCompliance, Object, nil] What this market has supplied for compliance, in the same shape as
       #
       #   @param number_type [String, nil] The kind of sender the market uses, for example TEN_DLC, LOCAL, or
       #
@@ -159,6 +154,44 @@ module Sentdm
       #   @param status [String] Where the market stands: PENDING_REVIEW, ACTION_NEEDED, PROVISIONING,
       #
       #   @param updated_at [String] When the transition happened, in UTC (yyyy-MM-ddTHH:mm:ssZ).
+
+      # What this market has supplied for compliance, in the same shape as GET
+      # /v3/channels/sms/{country}/{type}. A US 10DLC market carries its brand and
+      # campaign when available, including their inheritance flags. Other markets carry
+      # their own documents, without a brand or campaign. When available, brand includes
+      # the registration ID and each entry in campaigns includes its campaign ID.
+      #
+      # Includes supplied tax identifiers and contact details, as on the market read.
+      #
+      # Omitted when no compliance data is available, including sender release and
+      # removal events emitted after the market is deleted or cleared. Within the
+      # object, absent documents means they were not read, while an empty list means
+      # none were supplied.
+      #
+      # @see Sentdm::Models::ChannelEventPayload#compliance
+      module Compliance
+        extend Sentdm::Internal::Type::Union
+
+        # What a market has been given: the identity it registers under, its programme, and any documents attached.
+        #             
+        # What it does not carry is what the market asks for. That is the subject of
+        # GET /v3/compliance/requirements, and it is the same answer for every caller — a description of what
+        # a compliance regime wants, not a record of one customer's progress through it. It was reported here as
+        # well for a while, which put the same array in six response shapes and left a caller deciding which of two
+        # sources to believe.
+        #             
+        # Present on a list read for markets that register (carrying brand and campaign), but with
+        # documents absent — documents are not fetched for a list, because a catalog lookup and a document
+        # read per market would multiply across a page. Absent documents is distinct from an empty list:
+        # absent says they were not fetched; empty says the market has been given none. The parent object is null
+        # only when the market registers with nobody and compliance was not computed — nothing to show at all.
+        variant -> { Sentdm::Channels::SuppliedCompliance }
+
+        variant Sentdm::Internal::Type::Unknown
+
+        # @!method self.variants
+        #   @return [Array(Sentdm::Models::Channels::SuppliedCompliance, Object)]
+      end
     end
   end
 end

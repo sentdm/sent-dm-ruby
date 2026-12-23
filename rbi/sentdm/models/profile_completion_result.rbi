@@ -3,10 +3,7 @@
 module Sentdm
   module Models
     class ProfileCompletionResult < Sentdm::Internal::Type::BaseModel
-      OrHash =
-        T.type_alias do
-          T.any(Sentdm::ProfileCompletionResult, Sentdm::Internal::AnyHash)
-        end
+      OrHash = T.type_alias { T.any(Sentdm::ProfileCompletionResult, Sentdm::Internal::AnyHash) }
 
       # Human-readable message describing the result.
       sig { returns(T.nilable(String)) }
@@ -15,8 +12,8 @@ module Sentdm
       sig { params(message: String).void }
       attr_writer :message
 
-      # Current process status of the profile (e.g., "completed", "submitted",
-      # "in_progress").
+      # An already onboarded profile returns 200 with status approved. New background
+      # work returns a separate 202 response.
       sig { returns(T.nilable(String)) }
       attr_reader :status
 
@@ -28,16 +25,14 @@ module Sentdm
       sig { params(message: String, status: String).returns(T.attached_class) }
       def self.new(
         # Human-readable message describing the result.
-        message: nil,
-        # Current process status of the profile (e.g., "completed", "submitted",
-        # "in_progress").
-        status: nil
-      )
-      end
+      message: nil,
+        # An already onboarded profile returns 200 with status approved. New background
+      # work returns a separate 202 response.
+      status: nil
+      ); end
 
-      sig { override.returns({ message: String, status: String }) }
-      def to_hash
-      end
+      sig { override.returns({message: String, status: String}) }
+      def to_hash; end
     end
   end
 end

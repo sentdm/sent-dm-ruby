@@ -15,8 +15,8 @@ module Sentdm
         # @!attribute audio
         #   Audio sessions: the sample rate in use.
         #
-        #   @return [Sentdm::Models::Voice::VoiceAgentAudio, nil]
-        optional :audio, -> { Sentdm::Voice::VoiceAgentAudio }, nil?: true
+        #   @return [Sentdm::Models::Voice::VoiceAgentAudio, Object, nil]
+        optional :audio, union: -> { Sentdm::Voice::VoiceAgent::Audio }, nil?: true
 
         # @!attribute created_at
         #
@@ -25,8 +25,8 @@ module Sentdm
 
         # @!attribute fallback
         #
-        #   @return [Sentdm::Models::Voice::VoiceAgentParty, nil]
-        optional :fallback, -> { Sentdm::Voice::VoiceAgentParty }, nil?: true
+        #   @return [Sentdm::Models::Voice::VoiceAgentParty, Object, nil]
+        optional :fallback, union: -> { Sentdm::Voice::VoiceAgent::Fallback }, nil?: true
 
         # @!attribute greeting
         #
@@ -51,8 +51,8 @@ module Sentdm
 
         # @!attribute signing_secret
         #   The whsec\_ secret the gateway signs its handshake to websocket_url with.
-        #   Present on create and after a rotate-secret; absent on every other read. Store
-        #   it now.
+        #   Present on create, null on reads and updates. Rotation returns the new secret in
+        #   a separate response. Store it immediately.
         #
         #   @return [String, nil]
         optional :signing_secret, String, nil?: true
@@ -60,8 +60,8 @@ module Sentdm
         # @!attribute speech
         #   Text sessions: the speech setting, voice and language in use.
         #
-        #   @return [Sentdm::Models::Voice::VoiceAgentSpeech, nil]
-        optional :speech, -> { Sentdm::Voice::VoiceAgentSpeech }, nil?: true
+        #   @return [Sentdm::Models::Voice::VoiceAgentSpeech, Object, nil]
+        optional :speech, union: -> { Sentdm::Voice::VoiceAgent::Speech }, nil?: true
 
         # @!attribute tools
         #
@@ -94,19 +94,18 @@ module Sentdm
         #   Some parameter documentations has been truncated, see
         #   {Sentdm::Models::Voice::VoiceAgent} for more details.
         #
-        #   A voice agent as stored: what was written with every default filled in, plus the
-        #   signing secret the one time it is shown (on create, and on rotate). The one
-        #   shape every read of an agent answers with, on /v3/voice/agents and on the admin
-        #   API the dashboard uses, so the two cannot drift.
+        #   A voice agent with defaults filled in and its signing secret on create only.
+        #   Shared by /v3/voice/agents and on the admin API the dashboard uses, so the two
+        #   cannot drift.
         #
         #   @param id [String] The agent's id, agent\_ and a UUID. It is also what the agent connects to the
         #   gat
         #
-        #   @param audio [Sentdm::Models::Voice::VoiceAgentAudio, nil] Audio sessions: the sample rate in use.
+        #   @param audio [Sentdm::Models::Voice::VoiceAgentAudio, Object, nil] Audio sessions: the sample rate in use.
         #
         #   @param created_at [Time]
         #
-        #   @param fallback [Sentdm::Models::Voice::VoiceAgentParty, nil]
+        #   @param fallback [Sentdm::Models::Voice::VoiceAgentParty, Object, nil]
         #
         #   @param greeting [String, nil]
         #
@@ -119,7 +118,7 @@ module Sentdm
         #   @param signing_secret [String, nil] The whsec\_ secret the gateway signs its handshake to websocket_url with.
         #   Present
         #
-        #   @param speech [Sentdm::Models::Voice::VoiceAgentSpeech, nil] Text sessions: the speech setting, voice and language in use.
+        #   @param speech [Sentdm::Models::Voice::VoiceAgentSpeech, Object, nil] Text sessions: the speech setting, voice and language in use.
         #
         #   @param tools [Array<String>]
         #
@@ -130,6 +129,46 @@ module Sentdm
         #   @param updated_at [Time, nil]
         #
         #   @param websocket_url [String, nil] Where the gateway dials the agent; null when the agent dials in with your API ke
+
+        # Audio sessions: the sample rate in use.
+        #
+        # @see Sentdm::Models::Voice::VoiceAgent#audio
+        module Audio
+          extend Sentdm::Internal::Type::Union
+
+          variant -> { Sentdm::Voice::VoiceAgentAudio }
+
+          variant Sentdm::Internal::Type::Unknown
+
+          # @!method self.variants
+          #   @return [Array(Sentdm::Models::Voice::VoiceAgentAudio, Object)]
+        end
+
+        # @see Sentdm::Models::Voice::VoiceAgent#fallback
+        module Fallback
+          extend Sentdm::Internal::Type::Union
+
+          variant -> { Sentdm::Voice::VoiceAgentParty }
+
+          variant Sentdm::Internal::Type::Unknown
+
+          # @!method self.variants
+          #   @return [Array(Sentdm::Models::Voice::VoiceAgentParty, Object)]
+        end
+
+        # Text sessions: the speech setting, voice and language in use.
+        #
+        # @see Sentdm::Models::Voice::VoiceAgent#speech
+        module Speech
+          extend Sentdm::Internal::Type::Union
+
+          variant -> { Sentdm::Voice::VoiceAgentSpeech }
+
+          variant Sentdm::Internal::Type::Unknown
+
+          # @!method self.variants
+          #   @return [Array(Sentdm::Models::Voice::VoiceAgentSpeech, Object)]
+        end
       end
     end
 

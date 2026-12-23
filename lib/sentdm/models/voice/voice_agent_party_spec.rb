@@ -7,19 +7,19 @@ module Sentdm
         # @!attribute kind
         #   number, user or agent.
         #
-        #   @return [String, nil]
-        optional :kind, String, nil?: true
+        #   @return [String]
+        required :kind, String
 
         # @!attribute value
         #   The E.164 number, the app user's identity, or the agent id (agent\_…).
         #
-        #   @return [String, nil]
-        optional :value, String, nil?: true
+        #   @return [String]
+        required :value, String
 
-        # @!method initialize(kind: nil, value: nil)
-        #   @param kind [String, nil] number, user or agent.
+        # @!method initialize(kind:, value:)
+        #   @param kind [String] number, user or agent.
         #
-        #   @param value [String, nil] The E.164 number, the app user's identity, or the agent id (agent\_…).
+        #   @param value [String] The E.164 number, the app user's identity, or the agent id (agent\_…).
       end
     end
 

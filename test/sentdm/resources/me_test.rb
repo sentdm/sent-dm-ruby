@@ -14,8 +14,8 @@ class Sentdm::Test::Resources::MeTest < Sentdm::Test::ResourceTest
 
     assert_pattern do
       response => {
-        data: Sentdm::Account | nil,
-        error: Sentdm::ErrorDetail | nil,
+        data: Sentdm::APIResponseOfAccount::Data | nil,
+        error: Sentdm::APIResponseOfAccount::Error | nil,
         meta: Sentdm::APIMeta | nil,
         success: Sentdm::Internal::Type::Boolean | nil
       }

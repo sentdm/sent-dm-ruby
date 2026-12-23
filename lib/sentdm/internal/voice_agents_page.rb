@@ -32,10 +32,7 @@ module Sentdm
           raise RuntimeError.new(message)
         end
 
-        req = Sentdm::Internal::Util.deep_merge(
-          @req,
-          {query: {page: @req.fetch(:query).fetch(:page, 1).to_i.succ}}
-        )
+        req = Sentdm::Internal::Util.deep_merge(@req, {query: {page: @req.fetch(:query).fetch(:page, 1).to_i.succ}})
         @client.request(req)
       end
 
@@ -79,9 +76,11 @@ module Sentdm
       #
       # @return [String]
       def inspect
+        # rubocop:disable Layout/LineLength
         model = Sentdm::Internal::Type::Converter.inspect(@model, depth: 1)
 
         "#<#{self.class}[#{model}]:0x#{object_id.to_s(16)}>"
+        # rubocop:enable Layout/LineLength
       end
 
       class Data < Sentdm::Internal::Type::BaseModel

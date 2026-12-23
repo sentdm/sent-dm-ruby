@@ -6,19 +6,16 @@ module Sentdm
       # @see Sentdm::Resources::Voice::Agents#create
       class APIResponseOfVoiceAgent < Sentdm::Internal::Type::BaseModel
         # @!attribute data
-        #   A voice agent as stored: what was written with every default filled in, plus the
-        #   signing secret the one time it is shown (on create, and on rotate). The one
-        #   shape every read of an agent answers with, on /v3/voice/agents and on the admin
-        #   API the dashboard uses, so the two cannot drift.
+        #   The response data (null if error)
         #
-        #   @return [Sentdm::Models::Voice::VoiceAgent, nil]
-        optional :data, -> { Sentdm::Voice::VoiceAgent }, nil?: true
+        #   @return [Sentdm::Models::Voice::VoiceAgent, Object, nil]
+        optional :data, union: -> { Sentdm::Voice::APIResponseOfVoiceAgent::Data }, nil?: true
 
         # @!attribute error
-        #   Error information
+        #   Error details. Omitted on success.
         #
-        #   @return [Sentdm::Models::ErrorDetail, nil]
-        optional :error, -> { Sentdm::ErrorDetail }, nil?: true
+        #   @return [Sentdm::Models::ErrorDetail, Object, nil]
+        optional :error, union: -> { Sentdm::Voice::APIResponseOfVoiceAgent::Error }, nil?: true
 
         # @!attribute meta
         #   Request and response metadata
@@ -33,18 +30,46 @@ module Sentdm
         optional :success, Sentdm::Internal::Type::Boolean
 
         # @!method initialize(data: nil, error: nil, meta: nil, success: nil)
-        #   Some parameter documentations has been truncated, see
-        #   {Sentdm::Models::Voice::APIResponseOfVoiceAgent} for more details.
-        #
         #   Standard API response envelope for all v3 endpoints
         #
-        #   @param data [Sentdm::Models::Voice::VoiceAgent, nil] A voice agent as stored: what was written with every default filled in, plus the
+        #   @param data [Sentdm::Models::Voice::VoiceAgent, Object, nil] The response data (null if error)
         #
-        #   @param error [Sentdm::Models::ErrorDetail, nil] Error information
+        #   @param error [Sentdm::Models::ErrorDetail, Object, nil] Error details. Omitted on success.
         #
         #   @param meta [Sentdm::Models::APIMeta] Request and response metadata
         #
         #   @param success [Boolean] Indicates whether the request was successful
+
+        # The response data (null if error)
+        #
+        # @see Sentdm::Models::Voice::APIResponseOfVoiceAgent#data
+        module Data
+          extend Sentdm::Internal::Type::Union
+
+          # A voice agent with defaults filled in and its signing secret on create only. Shared by
+          # /v3/voice/agents and on the admin API the dashboard uses, so the two cannot drift.
+          variant -> { Sentdm::Voice::VoiceAgent }
+
+          variant Sentdm::Internal::Type::Unknown
+
+          # @!method self.variants
+          #   @return [Array(Sentdm::Models::Voice::VoiceAgent, Object)]
+        end
+
+        # Error details. Omitted on success.
+        #
+        # @see Sentdm::Models::Voice::APIResponseOfVoiceAgent#error
+        module Error
+          extend Sentdm::Internal::Type::Union
+
+          # Error information
+          variant -> { Sentdm::ErrorDetail }
+
+          variant Sentdm::Internal::Type::Unknown
+
+          # @!method self.variants
+          #   @return [Array(Sentdm::Models::ErrorDetail, Object)]
+        end
       end
     end
   end

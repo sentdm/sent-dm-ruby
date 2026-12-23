@@ -1,50 +1,62 @@
 module Sentdm
   module Models
-    type template_variable_props =
-      {
-        media_type: String,
-        sample: String,
-        url: String,
-        variable_type: String,
-        alt: String?,
-        regex: String?,
-        short_url: String?
-      }
+    type template_variable_props = {
+      alt: String?,
+      media_type: String,
+      regex: String?,
+      sample: String,
+      short_url: String?,
+      url: String,
+      variable_type: Sentdm::Models::TemplateVariableProps::variable_type
+    }
 
     class TemplateVariableProps < Sentdm::Internal::Type::BaseModel
-      attr_accessor media_type: String
-
-      attr_accessor sample: String
-
-      attr_accessor url: String
-
-      attr_accessor variable_type: String
-
       attr_accessor alt: String?
+
+      attr_reader media_type: String?
+
+      def media_type=: (String) -> String
 
       attr_accessor regex: String?
 
+      attr_reader sample: String?
+
+      def sample=: (String) -> String
+
       attr_accessor short_url: String?
 
-      def initialize: (
-        media_type: String,
-        sample: String,
-        url: String,
-        variable_type: String,
-        ?alt: String?,
-        ?regex: String?,
-        ?short_url: String?
-      ) -> void
+      attr_reader url: String?
 
-      def to_hash: -> {
-        media_type: String,
-        sample: String,
-        url: String,
-        variable_type: String,
+      def url=: (String) -> String
+
+      attr_reader variable_type: Sentdm::Models::TemplateVariableProps::variable_type?
+
+      def variable_type=: (Sentdm::Models::TemplateVariableProps::variable_type) -> Sentdm::Models::TemplateVariableProps::variable_type
+
+      def initialize: (?alt: String?, ?media_type: String, ?regex: String?, ?sample: String, ?short_url: String?, ?url: String, ?variable_type: Sentdm::Models::TemplateVariableProps::variable_type) -> void
+
+      def to_hash: () -> {
         alt: String?,
+        media_type: String,
         regex: String?,
-        short_url: String?
+        sample: String,
+        short_url: String?,
+        url: String,
+        variable_type: Sentdm::Models::TemplateVariableProps::variable_type
       }
+
+      type variable_type = (:text | :link | :image | :file)
+
+      module VariableType
+        extend Sentdm::Internal::Type::Enum
+
+        TEXT: :text
+        LINK: :link
+        IMAGE: :image
+        FILE: :file
+
+        def self?.values: () -> ::Array[Sentdm::Models::TemplateVariableProps::variable_type]
+      end
     end
   end
 end

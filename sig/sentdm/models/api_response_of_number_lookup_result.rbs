@@ -1,17 +1,16 @@
 module Sentdm
   module Models
-    type api_response_of_number_lookup_result =
-      {
-        data: Sentdm::NumberLookupResult?,
-        error: Sentdm::ErrorDetail?,
-        meta: Sentdm::APIMeta,
-        success: bool
-      }
+    type api_response_of_number_lookup_result = {
+      data: Sentdm::Models::APIResponseOfNumberLookupResult::data?,
+      error: Sentdm::Models::APIResponseOfNumberLookupResult::error?,
+      meta: Sentdm::APIMeta,
+      success: bool
+    }
 
     class APIResponseOfNumberLookupResult < Sentdm::Internal::Type::BaseModel
-      attr_accessor data: Sentdm::NumberLookupResult?
+      attr_accessor data: Sentdm::Models::APIResponseOfNumberLookupResult::data?
 
-      attr_accessor error: Sentdm::ErrorDetail?
+      attr_accessor error: Sentdm::Models::APIResponseOfNumberLookupResult::error?
 
       attr_reader meta: Sentdm::APIMeta?
 
@@ -21,19 +20,30 @@ module Sentdm
 
       def success=: (bool) -> bool
 
-      def initialize: (
-        ?data: Sentdm::NumberLookupResult?,
-        ?error: Sentdm::ErrorDetail?,
-        ?meta: Sentdm::APIMeta,
-        ?success: bool
-      ) -> void
+      def initialize: (?data: Sentdm::Models::APIResponseOfNumberLookupResult::data?, ?error: Sentdm::Models::APIResponseOfNumberLookupResult::error?, ?meta: Sentdm::APIMeta, ?success: bool) -> void
 
-      def to_hash: -> {
-        data: Sentdm::NumberLookupResult?,
-        error: Sentdm::ErrorDetail?,
+      def to_hash: () -> {
+        data: Sentdm::Models::APIResponseOfNumberLookupResult::data?,
+        error: Sentdm::Models::APIResponseOfNumberLookupResult::error?,
         meta: Sentdm::APIMeta,
         success: bool
       }
+
+      type data = (Sentdm::NumberLookupResult | top)?
+
+      module Data
+        extend Sentdm::Internal::Type::Union
+
+        def self?.variants: () -> ::Array[Sentdm::Models::APIResponseOfNumberLookupResult::data]
+      end
+
+      type error = (Sentdm::ErrorDetail | top)?
+
+      module Error
+        extend Sentdm::Internal::Type::Union
+
+        def self?.variants: () -> ::Array[Sentdm::Models::APIResponseOfNumberLookupResult::error]
+      end
     end
   end
 end

@@ -1,42 +1,15 @@
 module Sentdm
   module Resources
     class Users
-      def retrieve: (
-        String user_id,
-        ?x_profile_id: String,
-        ?request_options: Sentdm::request_opts
-      ) -> Sentdm::APIResponseOfUser
+      def retrieve: (String user_id, ?x_profile_id: String, ?request_options: Sentdm::request_opts) -> Sentdm::APIResponseOfUser
 
-      def list: (
-        ?x_profile_id: String,
-        ?request_options: Sentdm::request_opts
-      ) -> Sentdm::APIResponseOfUsersList
+      def list: (?x_profile_id: String, ?request_options: Sentdm::request_opts) -> Sentdm::APIResponseOfUsersList
 
-      def invite: (
-        ?email: String,
-        ?name: String,
-        ?role: String,
-        ?sandbox: bool,
-        ?idempotency_key: String,
-        ?x_profile_id: String,
-        ?request_options: Sentdm::request_opts
-      ) -> Sentdm::APIResponseOfUser
+      def invite: (?email: String, ?name: String, ?role: Sentdm::Models::UserInviteParams::role, ?sandbox: bool, ?idempotency_key: String, ?x_profile_id: String, ?request_options: Sentdm::request_opts) -> Sentdm::APIResponseOfUser
 
-      def remove: (
-        String user_id,
-        ?sandbox: bool,
-        ?x_profile_id: String,
-        ?request_options: Sentdm::request_opts
-      ) -> nil
+      def remove: (String user_id, ?sandbox: bool, ?x_profile_id: String, ?request_options: Sentdm::request_opts) -> nil
 
-      def update_role: (
-        String user_id,
-        ?role: String,
-        ?sandbox: bool,
-        ?idempotency_key: String,
-        ?x_profile_id: String,
-        ?request_options: Sentdm::request_opts
-      ) -> Sentdm::APIResponseOfUser
+      def update_role: (String user_id, ?role: Sentdm::Models::UserUpdateRoleParams::role, ?sandbox: bool, ?idempotency_key: String, ?x_profile_id: String, ?request_options: Sentdm::request_opts) -> Sentdm::APIResponseOfUser
 
       def initialize: (client: Sentdm::Client) -> void
     end

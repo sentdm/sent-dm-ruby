@@ -7,50 +7,26 @@ module Sentdm
         extend Sentdm::Internal::Type::RequestParameters::Converter
         include Sentdm::Internal::Type::RequestParameters
 
-        OrHash =
-          T.type_alias do
-            T.any(Sentdm::Voice::AgentUpdateParams, Sentdm::Internal::AnyHash)
-          end
+        OrHash = T.type_alias { T.any(Sentdm::Voice::AgentUpdateParams, Sentdm::Internal::AnyHash) }
 
         sig { returns(String) }
         attr_accessor :id
 
         # Audio sessions: { sample_rate }; null restores the default.
-        sig { returns(T.nilable(Sentdm::Voice::VoiceAgentAudioSpec)) }
-        attr_reader :audio
-
-        sig do
-          params(
-            audio: T.nilable(Sentdm::Voice::VoiceAgentAudioSpec::OrHash)
-          ).void
-        end
-        attr_writer :audio
+        sig { returns(T.nilable(T.any(Sentdm::Voice::VoiceAgentAudioSpec, T.anything))) }
+        attr_accessor :audio
 
         # A new fallback party, or null for none.
-        sig { returns(T.nilable(Sentdm::Voice::VoiceAgentPartySpec)) }
-        attr_reader :fallback
-
-        sig do
-          params(
-            fallback: T.nilable(Sentdm::Voice::VoiceAgentPartySpec::OrHash)
-          ).void
-        end
-        attr_writer :fallback
+        sig { returns(T.nilable(T.any(Sentdm::Voice::VoiceAgentPartySpec, T.anything))) }
+        attr_accessor :fallback
 
         # A new greeting, or null for none.
         sig { returns(T.nilable(String)) }
         attr_accessor :greeting
 
         # The whole limits object; null restores the defaults.
-        sig { returns(T.nilable(Sentdm::Voice::VoiceAgentLimitsSpec)) }
-        attr_reader :limits
-
-        sig do
-          params(
-            limits: T.nilable(Sentdm::Voice::VoiceAgentLimitsSpec::OrHash)
-          ).void
-        end
-        attr_writer :limits
+        sig { returns(T.nilable(T.any(Sentdm::Voice::VoiceAgentLimitsSpec, T.anything))) }
+        attr_accessor :limits
 
         # A new name, 1 to 100 characters.
         sig { returns(T.nilable(String)) }
@@ -59,8 +35,8 @@ module Sentdm
         sig { params(name: String).void }
         attr_writer :name
 
-        # Sandbox flag - when true, the operation is simulated without side effects Useful
-        # for testing integrations without actual execution
+        # Set to true to simulate this change. Validation can read live data. Rate limits
+        # and replay handling still apply.
         sig { returns(T.nilable(T::Boolean)) }
         attr_reader :sandbox
 
@@ -69,39 +45,24 @@ module Sentdm
 
         # text or audio. Changing it drops the settings the other type cannot have
         # (speech, audio, greeting) unless the body sends them.
-        sig { returns(T.nilable(String)) }
+        sig { returns(T.nilable(Sentdm::Voice::AgentUpdateParams::SessionType::OrSymbol)) }
         attr_reader :session_type
 
-        sig { params(session_type: String).void }
+        sig { params(session_type: Sentdm::Voice::AgentUpdateParams::SessionType::OrSymbol).void }
         attr_writer :session_type
 
         # Text sessions: { setting, voice, language }, replaced whole; null restores the
         # defaults.
-        sig { returns(T.nilable(Sentdm::Voice::VoiceAgentSpeechSpec)) }
-        attr_reader :speech
-
-        sig do
-          params(
-            speech: T.nilable(Sentdm::Voice::VoiceAgentSpeechSpec::OrHash)
-          ).void
-        end
-        attr_writer :speech
+        sig { returns(T.nilable(T.any(Sentdm::Voice::VoiceAgentSpeechSpec, T.anything))) }
+        attr_accessor :speech
 
         # The whole list of tools; null restores the default.
         sig { returns(T.nilable(T::Array[String])) }
         attr_accessor :tools
 
         # The whole transcripts object; null restores the defaults.
-        sig { returns(T.nilable(Sentdm::Voice::VoiceAgentTranscriptsSpec)) }
-        attr_reader :transcripts
-
-        sig do
-          params(
-            transcripts:
-              T.nilable(Sentdm::Voice::VoiceAgentTranscriptsSpec::OrHash)
-          ).void
-        end
-        attr_writer :transcripts
+        sig { returns(T.nilable(T.any(Sentdm::Voice::VoiceAgentTranscriptsSpec, T.anything))) }
+        attr_accessor :transcripts
 
         # The whole list of parties; null clears it.
         sig { returns(T.nilable(T::Array[Sentdm::Voice::VoiceAgentPartySpec])) }
@@ -126,84 +87,147 @@ module Sentdm
         sig do
           params(
             id: String,
-            audio: T.nilable(Sentdm::Voice::VoiceAgentAudioSpec::OrHash),
-            fallback: T.nilable(Sentdm::Voice::VoiceAgentPartySpec::OrHash),
+            audio: T.nilable(T.any(Sentdm::Voice::VoiceAgentAudioSpec::OrHash, T.anything)),
+            fallback: T.nilable(T.any(Sentdm::Voice::VoiceAgentPartySpec::OrHash, T.anything)),
             greeting: T.nilable(String),
-            limits: T.nilable(Sentdm::Voice::VoiceAgentLimitsSpec::OrHash),
+            limits: T.nilable(T.any(Sentdm::Voice::VoiceAgentLimitsSpec::OrHash, T.anything)),
             name: String,
             sandbox: T::Boolean,
-            session_type: String,
-            speech: T.nilable(Sentdm::Voice::VoiceAgentSpeechSpec::OrHash),
+            session_type: Sentdm::Voice::AgentUpdateParams::SessionType::OrSymbol,
+            speech: T.nilable(T.any(Sentdm::Voice::VoiceAgentSpeechSpec::OrHash, T.anything)),
             tools: T.nilable(T::Array[String]),
-            transcripts:
-              T.nilable(Sentdm::Voice::VoiceAgentTranscriptsSpec::OrHash),
-            transfer_targets:
-              T.nilable(T::Array[Sentdm::Voice::VoiceAgentPartySpec::OrHash]),
+            transcripts: T.nilable(T.any(Sentdm::Voice::VoiceAgentTranscriptsSpec::OrHash, T.anything)),
+            transfer_targets: T.nilable(T::Array[Sentdm::Voice::VoiceAgentPartySpec::OrHash]),
             websocket_url: T.nilable(String),
             idempotency_key: String,
             x_profile_id: String,
             request_options: Sentdm::RequestOptions::OrHash
-          ).returns(T.attached_class)
+          )
+            .returns(T.attached_class)
         end
         def self.new(
           id:,
           # Audio sessions: { sample_rate }; null restores the default.
-          audio: nil,
+        audio: nil,
           # A new fallback party, or null for none.
-          fallback: nil,
+        fallback: nil,
           # A new greeting, or null for none.
-          greeting: nil,
+        greeting: nil,
           # The whole limits object; null restores the defaults.
-          limits: nil,
+        limits: nil,
           # A new name, 1 to 100 characters.
-          name: nil,
-          # Sandbox flag - when true, the operation is simulated without side effects Useful
-          # for testing integrations without actual execution
-          sandbox: nil,
+        name: nil,
+          # Set to true to simulate this change. Validation can read live data. Rate limits
+        # and replay handling still apply.
+        sandbox: nil,
           # text or audio. Changing it drops the settings the other type cannot have
-          # (speech, audio, greeting) unless the body sends them.
-          session_type: nil,
+        # (speech, audio, greeting) unless the body sends them.
+        session_type: nil,
           # Text sessions: { setting, voice, language }, replaced whole; null restores the
-          # defaults.
-          speech: nil,
+        # defaults.
+        speech: nil,
           # The whole list of tools; null restores the default.
-          tools: nil,
+        tools: nil,
           # The whole transcripts object; null restores the defaults.
-          transcripts: nil,
+        transcripts: nil,
           # The whole list of parties; null clears it.
-          transfer_targets: nil,
+        transfer_targets: nil,
           # A new wss:// URL, or null for an agent that dials in.
-          websocket_url: nil,
+        websocket_url: nil,
           idempotency_key: nil,
           x_profile_id: nil,
           request_options: {}
-        )
-        end
+        ); end
 
         sig do
-          override.returns(
-            {
-              id: String,
-              audio: T.nilable(Sentdm::Voice::VoiceAgentAudioSpec),
-              fallback: T.nilable(Sentdm::Voice::VoiceAgentPartySpec),
-              greeting: T.nilable(String),
-              limits: T.nilable(Sentdm::Voice::VoiceAgentLimitsSpec),
-              name: String,
-              sandbox: T::Boolean,
-              session_type: String,
-              speech: T.nilable(Sentdm::Voice::VoiceAgentSpeechSpec),
-              tools: T.nilable(T::Array[String]),
-              transcripts: T.nilable(Sentdm::Voice::VoiceAgentTranscriptsSpec),
-              transfer_targets:
-                T.nilable(T::Array[Sentdm::Voice::VoiceAgentPartySpec]),
-              websocket_url: T.nilable(String),
-              idempotency_key: String,
-              x_profile_id: String,
-              request_options: Sentdm::RequestOptions
-            }
-          )
+          override
+            .returns(
+              {
+                id: String,
+                audio: T.nilable(T.any(Sentdm::Voice::VoiceAgentAudioSpec, T.anything)),
+                fallback: T.nilable(T.any(Sentdm::Voice::VoiceAgentPartySpec, T.anything)),
+                greeting: T.nilable(String),
+                limits: T.nilable(T.any(Sentdm::Voice::VoiceAgentLimitsSpec, T.anything)),
+                name: String,
+                sandbox: T::Boolean,
+                session_type: Sentdm::Voice::AgentUpdateParams::SessionType::OrSymbol,
+                speech: T.nilable(T.any(Sentdm::Voice::VoiceAgentSpeechSpec, T.anything)),
+                tools: T.nilable(T::Array[String]),
+                transcripts: T.nilable(T.any(Sentdm::Voice::VoiceAgentTranscriptsSpec, T.anything)),
+                transfer_targets: T.nilable(T::Array[Sentdm::Voice::VoiceAgentPartySpec]),
+                websocket_url: T.nilable(String),
+                idempotency_key: String,
+                x_profile_id: String,
+                request_options: Sentdm::RequestOptions
+              }
+            )
         end
-        def to_hash
+        def to_hash; end
+
+        # Audio sessions: { sample_rate }; null restores the default.
+        module Audio
+          extend Sentdm::Internal::Type::Union
+
+          Variants = T.type_alias { T.nilable(T.any(Sentdm::Voice::VoiceAgentAudioSpec, T.anything)) }
+
+          sig { override.returns(T::Array[Sentdm::Voice::AgentUpdateParams::Audio::Variants]) }
+          def self.variants; end
+        end
+
+        # A new fallback party, or null for none.
+        module Fallback
+          extend Sentdm::Internal::Type::Union
+
+          Variants = T.type_alias { T.nilable(T.any(Sentdm::Voice::VoiceAgentPartySpec, T.anything)) }
+
+          sig { override.returns(T::Array[Sentdm::Voice::AgentUpdateParams::Fallback::Variants]) }
+          def self.variants; end
+        end
+
+        # The whole limits object; null restores the defaults.
+        module Limits
+          extend Sentdm::Internal::Type::Union
+
+          Variants = T.type_alias { T.nilable(T.any(Sentdm::Voice::VoiceAgentLimitsSpec, T.anything)) }
+
+          sig { override.returns(T::Array[Sentdm::Voice::AgentUpdateParams::Limits::Variants]) }
+          def self.variants; end
+        end
+
+        # text or audio. Changing it drops the settings the other type cannot have
+        # (speech, audio, greeting) unless the body sends them.
+        module SessionType
+          extend Sentdm::Internal::Type::Enum
+
+          TaggedSymbol = T.type_alias { T.all(Symbol, Sentdm::Voice::AgentUpdateParams::SessionType) }
+          OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+          TEXT = T.let(:text, Sentdm::Voice::AgentUpdateParams::SessionType::TaggedSymbol)
+          AUDIO = T.let(:audio, Sentdm::Voice::AgentUpdateParams::SessionType::TaggedSymbol)
+
+          sig { override.returns(T::Array[Sentdm::Voice::AgentUpdateParams::SessionType::TaggedSymbol]) }
+          def self.values; end
+        end
+
+        # Text sessions: { setting, voice, language }, replaced whole; null restores the
+        # defaults.
+        module Speech
+          extend Sentdm::Internal::Type::Union
+
+          Variants = T.type_alias { T.nilable(T.any(Sentdm::Voice::VoiceAgentSpeechSpec, T.anything)) }
+
+          sig { override.returns(T::Array[Sentdm::Voice::AgentUpdateParams::Speech::Variants]) }
+          def self.variants; end
+        end
+
+        # The whole transcripts object; null restores the defaults.
+        module Transcripts
+          extend Sentdm::Internal::Type::Union
+
+          Variants = T.type_alias { T.nilable(T.any(Sentdm::Voice::VoiceAgentTranscriptsSpec, T.anything)) }
+
+          sig { override.returns(T::Array[Sentdm::Voice::AgentUpdateParams::Transcripts::Variants]) }
+          def self.variants; end
         end
       end
     end

@@ -1,18 +1,17 @@
 module Sentdm
   module Models
     module Voice
-      type api_response_of_voice_agent =
-        {
-          data: Sentdm::Voice::VoiceAgent?,
-          error: Sentdm::ErrorDetail?,
-          meta: Sentdm::APIMeta,
-          success: bool
-        }
+      type api_response_of_voice_agent = {
+        data: Sentdm::Models::Voice::APIResponseOfVoiceAgent::data?,
+        error: Sentdm::Models::Voice::APIResponseOfVoiceAgent::error?,
+        meta: Sentdm::APIMeta,
+        success: bool
+      }
 
       class APIResponseOfVoiceAgent < Sentdm::Internal::Type::BaseModel
-        attr_accessor data: Sentdm::Voice::VoiceAgent?
+        attr_accessor data: Sentdm::Models::Voice::APIResponseOfVoiceAgent::data?
 
-        attr_accessor error: Sentdm::ErrorDetail?
+        attr_accessor error: Sentdm::Models::Voice::APIResponseOfVoiceAgent::error?
 
         attr_reader meta: Sentdm::APIMeta?
 
@@ -22,19 +21,30 @@ module Sentdm
 
         def success=: (bool) -> bool
 
-        def initialize: (
-          ?data: Sentdm::Voice::VoiceAgent?,
-          ?error: Sentdm::ErrorDetail?,
-          ?meta: Sentdm::APIMeta,
-          ?success: bool
-        ) -> void
+        def initialize: (?data: Sentdm::Models::Voice::APIResponseOfVoiceAgent::data?, ?error: Sentdm::Models::Voice::APIResponseOfVoiceAgent::error?, ?meta: Sentdm::APIMeta, ?success: bool) -> void
 
-        def to_hash: -> {
-          data: Sentdm::Voice::VoiceAgent?,
-          error: Sentdm::ErrorDetail?,
+        def to_hash: () -> {
+          data: Sentdm::Models::Voice::APIResponseOfVoiceAgent::data?,
+          error: Sentdm::Models::Voice::APIResponseOfVoiceAgent::error?,
           meta: Sentdm::APIMeta,
           success: bool
         }
+
+        type data = (Sentdm::Voice::VoiceAgent | top)?
+
+        module Data
+          extend Sentdm::Internal::Type::Union
+
+          def self?.variants: () -> ::Array[Sentdm::Models::Voice::APIResponseOfVoiceAgent::data]
+        end
+
+        type error = (Sentdm::ErrorDetail | top)?
+
+        module Error
+          extend Sentdm::Internal::Type::Union
+
+          def self?.variants: () -> ::Array[Sentdm::Models::Voice::APIResponseOfVoiceAgent::error]
+        end
       end
     end
   end

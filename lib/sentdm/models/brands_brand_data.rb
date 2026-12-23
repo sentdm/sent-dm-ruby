@@ -16,10 +16,10 @@ module Sentdm
       required :contact, -> { Sentdm::BrandContactInfo }
 
       # @!attribute business
-      #   Business details and address for brand KYC
+      #   Business details and address information
       #
-      #   @return [Sentdm::Models::BrandBusinessInfo, nil]
-      optional :business, -> { Sentdm::BrandBusinessInfo }, nil?: true
+      #   @return [Sentdm::Models::BrandBusinessInfo, Object, nil]
+      optional :business, union: -> { Sentdm::BrandsBrandData::Business }, nil?: true
 
       # @!method initialize(compliance:, contact:, business: nil)
       #   Brand and KYC data grouped into contact, business, and compliance sections
@@ -28,7 +28,22 @@ module Sentdm
       #
       #   @param contact [Sentdm::Models::BrandContactInfo] Contact information for brand KYC
       #
-      #   @param business [Sentdm::Models::BrandBusinessInfo, nil] Business details and address for brand KYC
+      #   @param business [Sentdm::Models::BrandBusinessInfo, Object, nil] Business details and address information
+
+      # Business details and address information
+      #
+      # @see Sentdm::Models::BrandsBrandData#business
+      module Business
+        extend Sentdm::Internal::Type::Union
+
+        # Business details and address for brand KYC
+        variant -> { Sentdm::BrandBusinessInfo }
+
+        variant Sentdm::Internal::Type::Unknown
+
+        # @!method self.variants
+        #   @return [Array(Sentdm::Models::BrandBusinessInfo, Object)]
+      end
     end
   end
 end

@@ -1,17 +1,16 @@
 module Sentdm
   module Models
-    type api_response_of_channels_state =
-      {
-        data: Sentdm::ChannelsState?,
-        error: Sentdm::ErrorDetail?,
-        meta: Sentdm::APIMeta,
-        success: bool
-      }
+    type api_response_of_channels_state = {
+      data: Sentdm::Models::APIResponseOfChannelsState::data?,
+      error: Sentdm::Models::APIResponseOfChannelsState::error?,
+      meta: Sentdm::APIMeta,
+      success: bool
+    }
 
     class APIResponseOfChannelsState < Sentdm::Internal::Type::BaseModel
-      attr_accessor data: Sentdm::ChannelsState?
+      attr_accessor data: Sentdm::Models::APIResponseOfChannelsState::data?
 
-      attr_accessor error: Sentdm::ErrorDetail?
+      attr_accessor error: Sentdm::Models::APIResponseOfChannelsState::error?
 
       attr_reader meta: Sentdm::APIMeta?
 
@@ -21,19 +20,30 @@ module Sentdm
 
       def success=: (bool) -> bool
 
-      def initialize: (
-        ?data: Sentdm::ChannelsState?,
-        ?error: Sentdm::ErrorDetail?,
-        ?meta: Sentdm::APIMeta,
-        ?success: bool
-      ) -> void
+      def initialize: (?data: Sentdm::Models::APIResponseOfChannelsState::data?, ?error: Sentdm::Models::APIResponseOfChannelsState::error?, ?meta: Sentdm::APIMeta, ?success: bool) -> void
 
-      def to_hash: -> {
-        data: Sentdm::ChannelsState?,
-        error: Sentdm::ErrorDetail?,
+      def to_hash: () -> {
+        data: Sentdm::Models::APIResponseOfChannelsState::data?,
+        error: Sentdm::Models::APIResponseOfChannelsState::error?,
         meta: Sentdm::APIMeta,
         success: bool
       }
+
+      type data = (Sentdm::ChannelsState | top)?
+
+      module Data
+        extend Sentdm::Internal::Type::Union
+
+        def self?.variants: () -> ::Array[Sentdm::Models::APIResponseOfChannelsState::data]
+      end
+
+      type error = (Sentdm::ErrorDetail | top)?
+
+      module Error
+        extend Sentdm::Internal::Type::Union
+
+        def self?.variants: () -> ::Array[Sentdm::Models::APIResponseOfChannelsState::error]
+      end
     end
   end
 end

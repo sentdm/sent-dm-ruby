@@ -1,17 +1,16 @@
 module Sentdm
   module Models
-    type api_response_of_users_list =
-      {
-        data: Sentdm::UsersList?,
-        error: Sentdm::ErrorDetail?,
-        meta: Sentdm::APIMeta,
-        success: bool
-      }
+    type api_response_of_users_list = {
+      data: Sentdm::Models::APIResponseOfUsersList::data?,
+      error: Sentdm::Models::APIResponseOfUsersList::error?,
+      meta: Sentdm::APIMeta,
+      success: bool
+    }
 
     class APIResponseOfUsersList < Sentdm::Internal::Type::BaseModel
-      attr_accessor data: Sentdm::UsersList?
+      attr_accessor data: Sentdm::Models::APIResponseOfUsersList::data?
 
-      attr_accessor error: Sentdm::ErrorDetail?
+      attr_accessor error: Sentdm::Models::APIResponseOfUsersList::error?
 
       attr_reader meta: Sentdm::APIMeta?
 
@@ -21,19 +20,30 @@ module Sentdm
 
       def success=: (bool) -> bool
 
-      def initialize: (
-        ?data: Sentdm::UsersList?,
-        ?error: Sentdm::ErrorDetail?,
-        ?meta: Sentdm::APIMeta,
-        ?success: bool
-      ) -> void
+      def initialize: (?data: Sentdm::Models::APIResponseOfUsersList::data?, ?error: Sentdm::Models::APIResponseOfUsersList::error?, ?meta: Sentdm::APIMeta, ?success: bool) -> void
 
-      def to_hash: -> {
-        data: Sentdm::UsersList?,
-        error: Sentdm::ErrorDetail?,
+      def to_hash: () -> {
+        data: Sentdm::Models::APIResponseOfUsersList::data?,
+        error: Sentdm::Models::APIResponseOfUsersList::error?,
         meta: Sentdm::APIMeta,
         success: bool
       }
+
+      type data = (Sentdm::UsersList | top)?
+
+      module Data
+        extend Sentdm::Internal::Type::Union
+
+        def self?.variants: () -> ::Array[Sentdm::Models::APIResponseOfUsersList::data]
+      end
+
+      type error = (Sentdm::ErrorDetail | top)?
+
+      module Error
+        extend Sentdm::Internal::Type::Union
+
+        def self?.variants: () -> ::Array[Sentdm::Models::APIResponseOfUsersList::error]
+      end
     end
   end
 end

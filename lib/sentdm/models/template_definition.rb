@@ -19,19 +19,19 @@ module Sentdm
       required :body, -> { Sentdm::TemplateBody }
 
       # @!attribute authentication_config
-      #   Configuration for AUTHENTICATION category templates
+      #   Configuration specific to AUTHENTICATION category templates (optional)
       #
-      #   @return [Sentdm::Models::AuthenticationConfig, nil]
+      #   @return [Sentdm::Models::AuthenticationConfig, Object, nil]
       optional :authentication_config,
-               -> { Sentdm::AuthenticationConfig },
+               union: -> { Sentdm::TemplateDefinition::AuthenticationConfig },
                api_name: :authenticationConfig,
                nil?: true
 
       # @!attribute buttons
       #   Optional list of interactive buttons (e.g., quick replies, URLs, phone numbers)
       #
-      #   @return [Array<Sentdm::Models::TemplateButton>, nil]
-      optional :buttons, -> { Sentdm::Internal::Type::ArrayOf[Sentdm::TemplateButton] }, nil?: true
+      #   @return [Array<Sentdm::Models::TemplateButton::UnionMember0, Sentdm::Models::TemplateButton::UnionMember1, Sentdm::Models::TemplateButton::UnionMember2, Sentdm::Models::TemplateButton::UnionMember3, Sentdm::Models::TemplateButton::UnionMember4, Sentdm::Models::TemplateButton::UnionMember5>, nil]
+      optional :buttons, -> { Sentdm::Internal::Type::ArrayOf[union: Sentdm::TemplateButton] }, nil?: true
 
       # @!attribute definition_version
       #   The version of the template definition format
@@ -40,16 +40,16 @@ module Sentdm
       optional :definition_version, String, api_name: :definitionVersion, nil?: true
 
       # @!attribute footer
-      #   Footer section of a message template
+      #   Optional template footer with optional variables
       #
-      #   @return [Sentdm::Models::TemplateFooter, nil]
-      optional :footer, -> { Sentdm::TemplateFooter }, nil?: true
+      #   @return [Sentdm::Models::TemplateFooter, Object, nil]
+      optional :footer, union: -> { Sentdm::TemplateDefinition::Footer }, nil?: true
 
       # @!attribute header
-      #   Header section of a message template
+      #   Optional template header with optional variables
       #
-      #   @return [Sentdm::Models::TemplateHeader, nil]
-      optional :header, -> { Sentdm::TemplateHeader }, nil?: true
+      #   @return [Sentdm::Models::TemplateHeader, Object, nil]
+      optional :header, union: -> { Sentdm::TemplateDefinition::Header }, nil?: true
 
       # @!method initialize(body:, authentication_config: nil, buttons: nil, definition_version: nil, footer: nil, header: nil)
       #   Some parameter documentations has been truncated, see
@@ -60,15 +60,60 @@ module Sentdm
       #
       #   @param body [Sentdm::Models::TemplateBody] Body section of a message template.
       #
-      #   @param authentication_config [Sentdm::Models::AuthenticationConfig, nil] Configuration for AUTHENTICATION category templates
+      #   @param authentication_config [Sentdm::Models::AuthenticationConfig, Object, nil] Configuration specific to AUTHENTICATION category templates (optional)
       #
-      #   @param buttons [Array<Sentdm::Models::TemplateButton>, nil] Optional list of interactive buttons (e.g., quick replies, URLs, phone numbers)
+      #   @param buttons [Array<Sentdm::Models::TemplateButton::UnionMember0, Sentdm::Models::TemplateButton::UnionMember1, Sentdm::Models::TemplateButton::UnionMember2, Sentdm::Models::TemplateButton::UnionMember3, Sentdm::Models::TemplateButton::UnionMember4, Sentdm::Models::TemplateButton::UnionMember5>, nil] Optional list of interactive buttons (e.g., quick replies, URLs, phone numbers)
       #
       #   @param definition_version [String, nil] The version of the template definition format
       #
-      #   @param footer [Sentdm::Models::TemplateFooter, nil] Footer section of a message template
+      #   @param footer [Sentdm::Models::TemplateFooter, Object, nil] Optional template footer with optional variables
       #
-      #   @param header [Sentdm::Models::TemplateHeader, nil] Header section of a message template
+      #   @param header [Sentdm::Models::TemplateHeader, Object, nil] Optional template header with optional variables
+
+      # Configuration specific to AUTHENTICATION category templates (optional)
+      #
+      # @see Sentdm::Models::TemplateDefinition#authentication_config
+      module AuthenticationConfig
+        extend Sentdm::Internal::Type::Union
+
+        # Configuration for AUTHENTICATION category templates
+        variant -> { Sentdm::AuthenticationConfig }
+
+        variant Sentdm::Internal::Type::Unknown
+
+        # @!method self.variants
+        #   @return [Array(Sentdm::Models::AuthenticationConfig, Object)]
+      end
+
+      # Optional template footer with optional variables
+      #
+      # @see Sentdm::Models::TemplateDefinition#footer
+      module Footer
+        extend Sentdm::Internal::Type::Union
+
+        # Footer section of a message template
+        variant -> { Sentdm::TemplateFooter }
+
+        variant Sentdm::Internal::Type::Unknown
+
+        # @!method self.variants
+        #   @return [Array(Sentdm::Models::TemplateFooter, Object)]
+      end
+
+      # Optional template header with optional variables
+      #
+      # @see Sentdm::Models::TemplateDefinition#header
+      module Header
+        extend Sentdm::Internal::Type::Union
+
+        # Header section of a message template
+        variant -> { Sentdm::TemplateHeader }
+
+        variant Sentdm::Internal::Type::Unknown
+
+        # @!method self.variants
+        #   @return [Array(Sentdm::Models::TemplateHeader, Object)]
+      end
     end
   end
 end

@@ -10,8 +10,8 @@ module Sentdm
 
         # @!attribute channel
         #
-        #   @return [String]
-        required :channel, String
+        #   @return [Symbol, Sentdm::Models::Channels::MarketUpdateParams::Channel]
+        required :channel, enum: -> { Sentdm::Channels::MarketUpdateParams::Channel }
 
         # @!attribute country
         #
@@ -20,13 +20,13 @@ module Sentdm
 
         # @!attribute type
         #
-        #   @return [String]
-        required :type, String
+        #   @return [Symbol, Sentdm::Models::Channels::MarketUpdateParams::Type]
+        required :type, enum: -> { Sentdm::Channels::MarketUpdateParams::Type }
 
         # @!attribute compliance
         #   The compliance values a market registers with. `brand` and `campaign` apply to
-        #   US `TEN_DLC`; other markets fill this map with the document keys their own
-        #   requirements name.
+        #   US `TEN_DLC`; other markets use keys from their own requirements for answers.
+        #   Upload files separately.
         #
         #   @return [Sentdm::Models::Channels::MarketCompliance, nil]
         optional :compliance, -> { Sentdm::Channels::MarketCompliance }
@@ -50,11 +50,11 @@ module Sentdm
         #   Some parameter documentations has been truncated, see
         #   {Sentdm::Models::Channels::MarketUpdateParams} for more details.
         #
-        #   @param channel [String]
+        #   @param channel [Symbol, Sentdm::Models::Channels::MarketUpdateParams::Channel]
         #
         #   @param country [String]
         #
-        #   @param type [String]
+        #   @param type [Symbol, Sentdm::Models::Channels::MarketUpdateParams::Type]
         #
         #   @param compliance [Sentdm::Models::Channels::MarketCompliance] The compliance values a market registers with. `brand` and `campaign` apply to U
         #
@@ -65,6 +65,30 @@ module Sentdm
         #   @param x_profile_id [String]
         #
         #   @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}]
+
+        module Type
+          extend Sentdm::Internal::Type::Enum
+
+          LOCAL = :LOCAL
+          TOLL_FREE = :TOLL_FREE
+          SHORT_CODE = :SHORT_CODE
+          ALPHANUMERIC = :ALPHANUMERIC
+          TEN_DLC = :TEN_DLC
+          MOBILE = :MOBILE
+          TYPE_10_DLC = :"10DLC"
+
+          # @!method self.values
+          #   @return [Array<Symbol>]
+        end
+
+        module Channel
+          extend Sentdm::Internal::Type::Enum
+
+          SMS = :sms
+
+          # @!method self.values
+          #   @return [Array<Symbol>]
+        end
       end
     end
   end

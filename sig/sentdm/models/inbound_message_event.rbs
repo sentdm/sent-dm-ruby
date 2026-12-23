@@ -1,13 +1,12 @@
 module Sentdm
   module Models
-    type inbound_message_event =
-      {
-        event: String?,
-        field: String,
-        payload: Sentdm::InboundMessageEventPayload?,
-        request_id: String?,
-        timestamp: String
-      }
+    type inbound_message_event = {
+      event: String?,
+      field: String,
+      payload: Sentdm::Models::InboundMessageEvent::payload?,
+      request_id: String?,
+      timestamp: String
+    }
 
     class InboundMessageEvent < Sentdm::Internal::Type::BaseModel
       attr_accessor event: String?
@@ -16,7 +15,7 @@ module Sentdm
 
       def field=: (String) -> String
 
-      attr_accessor payload: Sentdm::InboundMessageEventPayload?
+      attr_accessor payload: Sentdm::Models::InboundMessageEvent::payload?
 
       attr_accessor request_id: String?
 
@@ -24,21 +23,23 @@ module Sentdm
 
       def timestamp=: (String) -> String
 
-      def initialize: (
-        ?event: String?,
-        ?field: String,
-        ?payload: Sentdm::InboundMessageEventPayload?,
-        ?request_id: String?,
-        ?timestamp: String
-      ) -> void
+      def initialize: (?event: String?, ?field: String, ?payload: Sentdm::Models::InboundMessageEvent::payload?, ?request_id: String?, ?timestamp: String) -> void
 
-      def to_hash: -> {
+      def to_hash: () -> {
         event: String?,
         field: String,
-        payload: Sentdm::InboundMessageEventPayload?,
+        payload: Sentdm::Models::InboundMessageEvent::payload?,
         request_id: String?,
         timestamp: String
       }
+
+      type payload = (Sentdm::InboundMessageEventPayload | top)?
+
+      module Payload
+        extend Sentdm::Internal::Type::Union
+
+        def self?.variants: () -> ::Array[Sentdm::Models::InboundMessageEvent::payload]
+      end
     end
   end
 end

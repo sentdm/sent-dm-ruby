@@ -6,10 +6,7 @@ module Sentdm
 
     module Voice
       class VoiceToken < Sentdm::Internal::Type::BaseModel
-        OrHash =
-          T.type_alias do
-            T.any(Sentdm::Voice::VoiceToken, Sentdm::Internal::AnyHash)
-          end
+        OrHash = T.type_alias { T.any(Sentdm::Voice::VoiceToken, Sentdm::Internal::AnyHash) }
 
         # The signed token. Hand it to the client SDK unchanged. Treat it as opaque: read
         # the identity, number, and expiry from this response, not from the token.
@@ -41,39 +38,21 @@ module Sentdm
         attr_writer :number
 
         # A short-lived token your app passes to the voice client SDK to register
-        sig do
-          params(
-            token: String,
-            expires_at: Time,
-            identity: String,
-            number: String
-          ).returns(T.attached_class)
-        end
+        sig { params(token: String, expires_at: Time, identity: String, number: String).returns(T.attached_class) }
         def self.new(
           # The signed token. Hand it to the client SDK unchanged. Treat it as opaque: read
-          # the identity, number, and expiry from this response, not from the token.
-          token: nil,
+        # the identity, number, and expiry from this response, not from the token.
+        token: nil,
           # When the token expires (UTC)
-          expires_at: nil,
+        expires_at: nil,
           # The identity the token was minted for
-          identity: nil,
+        identity: nil,
           # The phone number this identity is now bound to, in E.164 format
-          number: nil
-        )
-        end
+        number: nil
+        ); end
 
-        sig do
-          override.returns(
-            {
-              token: String,
-              expires_at: Time,
-              identity: String,
-              number: String
-            }
-          )
-        end
-        def to_hash
-        end
+        sig { override.returns({token: String, expires_at: Time, identity: String, number: String}) }
+        def to_hash; end
       end
     end
   end

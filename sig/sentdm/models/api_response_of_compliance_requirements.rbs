@@ -1,17 +1,16 @@
 module Sentdm
   module Models
-    type api_response_of_compliance_requirements =
-      {
-        data: Sentdm::ComplianceRequirements?,
-        error: Sentdm::ErrorDetail?,
-        meta: Sentdm::APIMeta,
-        success: bool
-      }
+    type api_response_of_compliance_requirements = {
+      data: Sentdm::Models::APIResponseOfComplianceRequirements::data?,
+      error: Sentdm::Models::APIResponseOfComplianceRequirements::error?,
+      meta: Sentdm::APIMeta,
+      success: bool
+    }
 
     class APIResponseOfComplianceRequirements < Sentdm::Internal::Type::BaseModel
-      attr_accessor data: Sentdm::ComplianceRequirements?
+      attr_accessor data: Sentdm::Models::APIResponseOfComplianceRequirements::data?
 
-      attr_accessor error: Sentdm::ErrorDetail?
+      attr_accessor error: Sentdm::Models::APIResponseOfComplianceRequirements::error?
 
       attr_reader meta: Sentdm::APIMeta?
 
@@ -21,19 +20,30 @@ module Sentdm
 
       def success=: (bool) -> bool
 
-      def initialize: (
-        ?data: Sentdm::ComplianceRequirements?,
-        ?error: Sentdm::ErrorDetail?,
-        ?meta: Sentdm::APIMeta,
-        ?success: bool
-      ) -> void
+      def initialize: (?data: Sentdm::Models::APIResponseOfComplianceRequirements::data?, ?error: Sentdm::Models::APIResponseOfComplianceRequirements::error?, ?meta: Sentdm::APIMeta, ?success: bool) -> void
 
-      def to_hash: -> {
-        data: Sentdm::ComplianceRequirements?,
-        error: Sentdm::ErrorDetail?,
+      def to_hash: () -> {
+        data: Sentdm::Models::APIResponseOfComplianceRequirements::data?,
+        error: Sentdm::Models::APIResponseOfComplianceRequirements::error?,
         meta: Sentdm::APIMeta,
         success: bool
       }
+
+      type data = (Sentdm::ComplianceRequirements | top)?
+
+      module Data
+        extend Sentdm::Internal::Type::Union
+
+        def self?.variants: () -> ::Array[Sentdm::Models::APIResponseOfComplianceRequirements::data]
+      end
+
+      type error = (Sentdm::ErrorDetail | top)?
+
+      module Error
+        extend Sentdm::Internal::Type::Union
+
+        def self?.variants: () -> ::Array[Sentdm::Models::APIResponseOfComplianceRequirements::error]
+      end
     end
   end
 end

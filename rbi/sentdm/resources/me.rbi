@@ -41,23 +41,19 @@ module Sentdm
       # profiles. It is granted by Sent and off by default. A `profile` reports `false`,
       # having no sender profiles of its own to create anything on.
       sig do
-        params(
-          x_profile_id: String,
-          request_options: Sentdm::RequestOptions::OrHash
-        ).returns(Sentdm::APIResponseOfAccount)
+        params(x_profile_id: String, request_options: Sentdm::RequestOptions::OrHash)
+          .returns(Sentdm::APIResponseOfAccount)
       end
       def retrieve(
-        # Profile UUID to scope the request to a child profile. Only organization API keys
-        # can use this header. The profile must belong to the calling organization.
-        x_profile_id: nil,
+        # An organization can select one of its profiles. The caller's own UUID leaves
+      # scope unchanged. A profile key cannot select another account.
+      x_profile_id: nil,
         request_options: {}
-      )
-      end
+      ); end
 
       # @api private
       sig { params(client: Sentdm::Client).returns(T.attached_class) }
-      def self.new(client:)
-      end
+      def self.new(client:); end
     end
   end
 end

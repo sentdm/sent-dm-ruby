@@ -42,29 +42,33 @@ module Sentdm
       optional :allow_template_sharing, Sentdm::Internal::Type::Boolean, nil?: true
 
       # @!attribute billing_contact
-      #   Billing contact information for a profile. Required when billing_model is
-      #   "profile" or "profile_and_organization".
+      #   Required when switching to profile or profile_and_organization. Validated but
+      #   never saved. A request with only this field returns 400, including in sandbox.
       #
-      #   @return [Sentdm::Models::BillingContactInfo, nil]
-      optional :billing_contact, -> { Sentdm::BillingContactInfo }, nil?: true
+      #   @return [Sentdm::Models::BillingContactInfo, Object, nil]
+      optional :billing_contact, union: -> { Sentdm::ProfileUpdateParams::BillingContact }, nil?: true
 
       # @!attribute billing_model
       #   Billing model: profile, organization, or profile_and_organization (optional).
+      #   Switching to either profile billing model requires billing_contact.
       #
       #   - "organization": the organization's billing details are used; no profile-level
       #     billing info needed.
-      #   - "profile": the profile is billed independently; billing_contact is required.
+      #   - "profile": the profile is billed independently.
       #   - "profile_and_organization": the profile is billed first with the organization
-      #     as fallback; billing_contact is required.
+      #     as fallback.
       #
-      #   @return [String, nil]
-      optional :billing_model, String, nil?: true
+      #   @return [Symbol, Sentdm::Models::ProfileUpdateParams::BillingModel, nil]
+      optional :billing_model, enum: -> { Sentdm::ProfileUpdateParams::BillingModel }, nil?: true
 
       # @!attribute brand
-      #   Brand and KYC data grouped into contact, business, and compliance sections
+      #   Brand and KYC information for this profile (optional). When provided, creates or
+      #   updates the brand associated with this profile. Cannot be set when
+      #   inherit_tcr_brand is true. Once a brand has been submitted to TCR it cannot be
+      #   modified.
       #
-      #   @return [Sentdm::Models::BrandsBrandData, nil]
-      optional :brand, -> { Sentdm::BrandsBrandData }, nil?: true
+      #   @return [Sentdm::Models::BrandsBrandData, Object, nil]
+      optional :brand, union: -> { Sentdm::ProfileUpdateParams::Brand }, nil?: true
 
       # @!attribute description
       #   Profile description (optional)
@@ -109,22 +113,25 @@ module Sentdm
       optional :name, String, nil?: true
 
       # @!attribute payment_details
-      #   Payment card details for this profile (optional). Accepted when billing_model is
-      #   "profile" or "profile_and_organization". Not persisted on our servers —
-      #   forwarded to the payment processor.
+      #   @deprecated
       #
-      #   @return [Sentdm::Models::PaymentDetails, nil]
-      optional :payment_details, -> { Sentdm::PaymentDetails }, nil?: true
+      #   Deprecated. Omit this field. No card is registered or forwarded to a payment
+      #   processor.
+      #
+      #   @return [Sentdm::Models::PaymentDetails, Object, nil]
+      optional :payment_details, union: -> { Sentdm::ProfileUpdateParams::PaymentDetails }, nil?: true
 
       # @!attribute sandbox
-      #   Sandbox flag - when true, the operation is simulated without side effects Useful
-      #   for testing integrations without actual execution
+      #   Set to true to simulate this change. Validation can read live data. Rate limits
+      #   and replay handling still apply.
       #
       #   @return [Boolean, nil]
       optional :sandbox, Sentdm::Internal::Type::Boolean
 
       # @!attribute sending_phone_number
-      #   Direct phone number for SMS sending (optional)
+      #   Direct phone number for SMS sending (optional). Replace a US sender with another
+      #   US number. Blank input leaves the current number in place and does not count as
+      #   a change.
       #
       #   @return [String, nil]
       optional :sending_phone_number, String, nil?: true
@@ -133,21 +140,8 @@ module Sentdm
       #   @deprecated
       #
       #   Deprecated. Accepted and ignored. Sender borrowing is gone: a profile cannot
-      #   send from another profile's SMS number. Supplying this changes nothing and the
-      #   request still succeeds.
-      #
-      #   Bound rather than dropped so the property survives on the wire and in a
-      #   generated client — an SDK that assigns it keeps compiling, which is the
-      #   compatibility this exists for. It is deliberately not refused: a 400 here would
-      #   break an integration that is otherwise working, and the capability it asks for
-      #   is gone either way.
-      #
-      #   The trade-off, stated plainly. A caller asking for borrowing is told it
-      #   succeeded when nothing happened. What makes that survivable is the read:
-      #   sending_phone_number_profile_id comes back null on every profile, so a caller
-      #   that checks its own write can see it did not take. Every request that carries
-      #   one is logged, so we can tell when nobody is sending it any more and the field
-      #   can go for real.
+      #   send from another profile's SMS number. This field reads back as null. A request
+      #   with only retired fields returns 400.
       #
       #   Give the profile a sender of its own instead: POST /v3/channels/sms with the
       #   x-profile-id header naming it.
@@ -162,9 +156,9 @@ module Sentdm
       optional :sending_whatsapp_number_profile_id, String, nil?: true
 
       # @!attribute short_name
-      #   Profile short name/abbreviation (optional). Must be 3–11 characters, contain
-      #   only letters, numbers, and spaces, and include at least one letter. Example:
-      #   "SALES", "Mkt 2", "Support1".
+      #   Set to an empty string to clear. Omit or send null to leave unchanged. A new
+      #   name must be 3–11 ASCII letters, digits and spaces, including at least one
+      #   letter. Whitespace alone is ignored.
       #
       #   @return [String, nil]
       optional :short_name, String, nil?: true
@@ -197,11 +191,11 @@ module Sentdm
       #
       #   @param allow_template_sharing [Boolean, nil]
       #
-      #   @param billing_contact [Sentdm::Models::BillingContactInfo, nil] Billing contact information for a profile.
+      #   @param billing_contact [Sentdm::Models::BillingContactInfo, Object, nil] Required when switching to profile or profile_and_organization. Validated but ne
       #
-      #   @param billing_model [String, nil] Billing model: profile, organization, or profile_and_organization (optional).
+      #   @param billing_model [Symbol, Sentdm::Models::ProfileUpdateParams::BillingModel, nil] Billing model: profile, organization, or profile_and_organization (optional).
       #
-      #   @param brand [Sentdm::Models::BrandsBrandData, nil] Brand and KYC data grouped into contact, business, and compliance sections
+      #   @param brand [Sentdm::Models::BrandsBrandData, Object, nil] Brand and KYC information for this profile (optional).
       #
       #   @param description [String, nil] Profile description (optional)
       #
@@ -217,17 +211,17 @@ module Sentdm
       #
       #   @param name [String, nil] Profile name (optional)
       #
-      #   @param payment_details [Sentdm::Models::PaymentDetails, nil] Payment card details for this profile (optional).
+      #   @param payment_details [Sentdm::Models::PaymentDetails, Object, nil] Deprecated. Omit this field. No card is registered or forwarded to a payment pro
       #
-      #   @param sandbox [Boolean] Sandbox flag - when true, the operation is simulated without side effects
+      #   @param sandbox [Boolean] Set to true to simulate this change. Validation can read live data. Rate limits
       #
-      #   @param sending_phone_number [String, nil] Direct phone number for SMS sending (optional)
+      #   @param sending_phone_number [String, nil] Direct phone number for SMS sending (optional). Replace a US sender with another
       #
       #   @param sending_phone_number_profile_id [String, nil] Deprecated. Accepted and ignored. Sender borrowing is gone: a profile cannot sen
       #
       #   @param sending_whatsapp_number_profile_id [String, nil]
       #
-      #   @param short_name [String, nil] Profile short name/abbreviation (optional). Must be 3–11 characters, contain onl
+      #   @param short_name [String, nil] Set to an empty string to clear. Omit or send null to leave unchanged. A new nam
       #
       #   @param whatsapp_phone_number [String, nil] Direct phone number for WhatsApp sending (optional)
       #
@@ -236,6 +230,71 @@ module Sentdm
       #   @param x_profile_id [String]
       #
       #   @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}]
+
+      # Required when switching to profile or profile_and_organization. Validated but
+      # never saved. A request with only this field returns 400, including in sandbox.
+      module BillingContact
+        extend Sentdm::Internal::Type::Union
+
+        # Legacy contact validated on explicit profile billing selections at creation and on
+        # switches to profile billing. Supplying a contact does not update invoice delivery.
+        variant -> { Sentdm::BillingContactInfo }
+
+        variant Sentdm::Internal::Type::Unknown
+
+        # @!method self.variants
+        #   @return [Array(Sentdm::Models::BillingContactInfo, Object)]
+      end
+
+      # Billing model: profile, organization, or profile_and_organization (optional).
+      # Switching to either profile billing model requires billing_contact.
+      #
+      # - "organization": the organization's billing details are used; no profile-level
+      #   billing info needed.
+      # - "profile": the profile is billed independently.
+      # - "profile_and_organization": the profile is billed first with the organization
+      #   as fallback.
+      module BillingModel
+        extend Sentdm::Internal::Type::Enum
+
+        PROFILE = :profile
+        ORGANIZATION = :organization
+        PROFILE_AND_ORGANIZATION = :profile_and_organization
+
+        # @!method self.values
+        #   @return [Array<Symbol>]
+      end
+
+      # Brand and KYC information for this profile (optional). When provided, creates or
+      # updates the brand associated with this profile. Cannot be set when
+      # inherit_tcr_brand is true. Once a brand has been submitted to TCR it cannot be
+      # modified.
+      module Brand
+        extend Sentdm::Internal::Type::Union
+
+        # Brand and KYC data grouped into contact, business, and compliance sections
+        variant -> { Sentdm::BrandsBrandData }
+
+        variant Sentdm::Internal::Type::Unknown
+
+        # @!method self.variants
+        #   @return [Array(Sentdm::Models::BrandsBrandData, Object)]
+      end
+
+      # @deprecated
+      #
+      # Deprecated. Omit this field. No card is registered or forwarded to a payment
+      # processor.
+      module PaymentDetails
+        extend Sentdm::Internal::Type::Union
+
+        variant -> { Sentdm::PaymentDetails }
+
+        variant Sentdm::Internal::Type::Unknown
+
+        # @!method self.variants
+        #   @return [Array(Sentdm::Models::PaymentDetails, Object)]
+      end
     end
   end
 end

@@ -6,37 +6,37 @@ module Sentdm
       class RcsAddress < Sentdm::Internal::Type::BaseModel
         # @!attribute city
         #
-        #   @return [String, nil]
-        optional :city, String, nil?: true
+        #   @return [String]
+        required :city, String
 
         # @!attribute country
         #
-        #   @return [String, nil]
-        optional :country, String, nil?: true
+        #   @return [String]
+        required :country, String
 
         # @!attribute postal_code
         #
-        #   @return [String, nil]
-        optional :postal_code, String, nil?: true
+        #   @return [String]
+        required :postal_code, String
 
         # @!attribute state
         #
-        #   @return [String, nil]
-        optional :state, String, nil?: true
+        #   @return [String]
+        required :state, String
 
         # @!attribute street
         #
-        #   @return [String, nil]
-        optional :street, String, nil?: true
+        #   @return [String]
+        required :street, String
 
-        # @!method initialize(city: nil, country: nil, postal_code: nil, state: nil, street: nil)
+        # @!method initialize(city:, country:, postal_code:, state:, street:)
         #   The registered address of the company behind the agent.
         #
-        #   @param city [String, nil]
-        #   @param country [String, nil]
-        #   @param postal_code [String, nil]
-        #   @param state [String, nil]
-        #   @param street [String, nil]
+        #   @param city [String]
+        #   @param country [String]
+        #   @param postal_code [String]
+        #   @param state [String]
+        #   @param street [String]
       end
     end
   end

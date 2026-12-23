@@ -14,8 +14,8 @@ class Sentdm::Test::Resources::SenderProfilesTest < Sentdm::Test::ResourceTest
 
     assert_pattern do
       response => {
-        data: Sentdm::SenderProfile | nil,
-        error: Sentdm::ErrorDetail | nil,
+        data: Sentdm::APIResponseOfSenderProfile::Data | nil,
+        error: Sentdm::APIResponseOfSenderProfile::Error | nil,
         meta: Sentdm::APIMeta | nil,
         success: Sentdm::Internal::Type::Boolean | nil
       }
@@ -33,18 +33,22 @@ class Sentdm::Test::Resources::SenderProfilesTest < Sentdm::Test::ResourceTest
 
     assert_pattern do
       response => {
-        data: Sentdm::SenderProfile | nil,
-        error: Sentdm::ErrorDetail | nil,
+        data: Sentdm::APIResponseOfSenderProfile::Data | nil,
+        error: Sentdm::APIResponseOfSenderProfile::Error | nil,
         meta: Sentdm::APIMeta | nil,
         success: Sentdm::Internal::Type::Boolean | nil
       }
     end
   end
 
-  def test_update
+  def test_update_required_params
     skip("Mock server tests are disabled")
 
-    response = @sent.sender_profiles.update("770e8400-e29b-41d4-a716-446655440002")
+    response =
+      @sent.sender_profiles.update(
+        "770e8400-e29b-41d4-a716-446655440002",
+        body: {name: "Example Retail Renamed", short_name: "EXMPL", notifications: :ORGANIZATION, sandbox: false}
+      )
 
     assert_pattern do
       response => Sentdm::APIResponseOfSenderProfile
@@ -52,8 +56,8 @@ class Sentdm::Test::Resources::SenderProfilesTest < Sentdm::Test::ResourceTest
 
     assert_pattern do
       response => {
-        data: Sentdm::SenderProfile | nil,
-        error: Sentdm::ErrorDetail | nil,
+        data: Sentdm::APIResponseOfSenderProfile::Data | nil,
+        error: Sentdm::APIResponseOfSenderProfile::Error | nil,
         meta: Sentdm::APIMeta | nil,
         success: Sentdm::Internal::Type::Boolean | nil
       }
@@ -82,9 +86,9 @@ class Sentdm::Test::Resources::SenderProfilesTest < Sentdm::Test::ResourceTest
         agent_error: String | nil,
         agent_id: String | nil,
         api_key: String | nil,
-        billing: Sentdm::SenderProfileBilling | nil,
-        channels: Sentdm::ChannelsState | nil,
-        compliance: Sentdm::Channels::SuppliedCompliance | nil,
+        billing: Sentdm::SenderProfile::Billing | nil,
+        channels: Sentdm::SenderProfile::Channels | nil,
+        compliance: Sentdm::SenderProfile::Compliance | nil,
         created_at: Time | nil,
         description: String | nil,
         name: String | nil,

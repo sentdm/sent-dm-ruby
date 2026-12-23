@@ -4,58 +4,32 @@ module Sentdm
   module Models
     module Channels
       class RcsAddress < Sentdm::Internal::Type::BaseModel
-        OrHash =
-          T.type_alias do
-            T.any(Sentdm::Channels::RcsAddress, Sentdm::Internal::AnyHash)
-          end
+        OrHash = T.type_alias { T.any(Sentdm::Channels::RcsAddress, Sentdm::Internal::AnyHash) }
 
-        sig { returns(T.nilable(String)) }
+        sig { returns(String) }
         attr_accessor :city
 
-        sig { returns(T.nilable(String)) }
+        sig { returns(String) }
         attr_accessor :country
 
-        sig { returns(T.nilable(String)) }
+        sig { returns(String) }
         attr_accessor :postal_code
 
-        sig { returns(T.nilable(String)) }
+        sig { returns(String) }
         attr_accessor :state
 
-        sig { returns(T.nilable(String)) }
+        sig { returns(String) }
         attr_accessor :street
 
         # The registered address of the company behind the agent.
         sig do
-          params(
-            city: T.nilable(String),
-            country: T.nilable(String),
-            postal_code: T.nilable(String),
-            state: T.nilable(String),
-            street: T.nilable(String)
-          ).returns(T.attached_class)
+          params(city: String, country: String, postal_code: String, state: String, street: String)
+            .returns(T.attached_class)
         end
-        def self.new(
-          city: nil,
-          country: nil,
-          postal_code: nil,
-          state: nil,
-          street: nil
-        )
-        end
+        def self.new(city:, country:, postal_code:, state:, street:); end
 
-        sig do
-          override.returns(
-            {
-              city: T.nilable(String),
-              country: T.nilable(String),
-              postal_code: T.nilable(String),
-              state: T.nilable(String),
-              street: T.nilable(String)
-            }
-          )
-        end
-        def to_hash
-        end
+        sig { override.returns({city: String, country: String, postal_code: String, state: String, street: String}) }
+        def to_hash; end
       end
     end
   end

@@ -1,17 +1,17 @@
 module Sentdm
   module Models
     module Channels
-      type voice_number =
-        {
-          agent_id: String?,
-          callback_url: String?,
-          created_at: Time,
-          default_for_app_calls: bool,
-          number: String,
-          routes_to: String,
-          status: String,
-          updated_at: Time
-        }
+      type voice_number = {
+        agent_id: String?,
+        callback_url: String?,
+        created_at: Time,
+        default_for_app_calls: bool,
+        number: String,
+        routes_to: String,
+        sender_id: String,
+        status: String,
+        updated_at: Time
+      }
 
       class VoiceNumber < Sentdm::Internal::Type::BaseModel
         attr_accessor agent_id: String?
@@ -34,6 +34,10 @@ module Sentdm
 
         def routes_to=: (String) -> String
 
+        attr_reader sender_id: String?
+
+        def sender_id=: (String) -> String
+
         attr_reader status: String?
 
         def status=: (String) -> String
@@ -42,24 +46,16 @@ module Sentdm
 
         def updated_at=: (Time) -> Time
 
-        def initialize: (
-          ?agent_id: String?,
-          ?callback_url: String?,
-          ?created_at: Time,
-          ?default_for_app_calls: bool,
-          ?number: String,
-          ?routes_to: String,
-          ?status: String,
-          ?updated_at: Time
-        ) -> void
+        def initialize: (?agent_id: String?, ?callback_url: String?, ?created_at: Time, ?default_for_app_calls: bool, ?number: String, ?routes_to: String, ?sender_id: String, ?status: String, ?updated_at: Time) -> void
 
-        def to_hash: -> {
+        def to_hash: () -> {
           agent_id: String?,
           callback_url: String?,
           created_at: Time,
           default_for_app_calls: bool,
           number: String,
           routes_to: String,
+          sender_id: String,
           status: String,
           updated_at: Time
         }

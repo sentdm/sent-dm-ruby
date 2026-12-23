@@ -289,25 +289,25 @@ sent.messages.send_(**params)
 Since this library does not depend on `sorbet-runtime`, it cannot provide [`T::Enum`](https://sorbet.org/docs/tenum) instances. Instead, we provide "tagged symbols" instead, which is always a primitive at runtime:
 
 ```ruby
-# :LOCAL
-puts(Sentdm::Channels::SMSCreateParams::NumberType::LOCAL)
+# :admin
+puts(Sentdm::UserInviteParams::Role::ADMIN)
 
-# Revealed type: `T.all(Sentdm::Channels::SMSCreateParams::NumberType, Symbol)`
-T.reveal_type(Sentdm::Channels::SMSCreateParams::NumberType::LOCAL)
+# Revealed type: `T.all(Sentdm::UserInviteParams::Role, Symbol)`
+T.reveal_type(Sentdm::UserInviteParams::Role::ADMIN)
 ```
 
 Enum parameters have a "relaxed" type, so you can either pass in enum constants or their literal value:
 
 ```ruby
 # Using the enum constants preserves the tagged type information:
-sent.channels.sms.create(
-  number_type: Sentdm::Channels::SMSCreateParams::NumberType::LOCAL,
+sent.users.invite(
+  role: Sentdm::UserInviteParams::Role::ADMIN,
   # …
 )
 
 # Literal values are also permissible:
-sent.channels.sms.create(
-  number_type: :LOCAL,
+sent.users.invite(
+  role: :admin,
   # …
 )
 ```

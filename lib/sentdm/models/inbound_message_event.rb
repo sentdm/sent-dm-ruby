@@ -19,14 +19,15 @@ module Sentdm
       optional :field, String
 
       # @!attribute payload
-      #   Body of a message.received event. Delivered when a contact messages one of your
-      #   numbers.
+      #   The event-specific body.
       #
-      #   @return [Sentdm::Models::InboundMessageEventPayload, nil]
-      optional :payload, -> { Sentdm::InboundMessageEventPayload }, nil?: true
+      #   @return [Sentdm::Models::InboundMessageEventPayload, Object, nil]
+      optional :payload, union: -> { Sentdm::InboundMessageEvent::Payload }, nil?: true
 
       # @!attribute request_id
-      #   The event-specific body.
+      #   Groups every delivery that came from one action, so a subscriber can batch
+      #   without the feed having to send an aggregate event that averages several states.
+      #   Omitted on families that do not set it.
       #
       #   @return [String, nil]
       optional :request_id, String, nil?: true
@@ -50,11 +51,26 @@ module Sentdm
       #
       #   @param field [String] The event family, for example message, templates or contact. Route on
       #
-      #   @param payload [Sentdm::Models::InboundMessageEventPayload, nil] Body of a message.received event. Delivered when a contact messages one of your
+      #   @param payload [Sentdm::Models::InboundMessageEventPayload, Object, nil] The event-specific body.
       #
-      #   @param request_id [String, nil] The event-specific body.
+      #   @param request_id [String, nil] Groups every delivery that came from one action, so a subscriber can batch witho
       #
       #   @param timestamp [String] When Sent emitted the event, in UTC (yyyy-MM-ddTHH:mm:ssZ). This is the emission
+
+      # The event-specific body.
+      #
+      # @see Sentdm::Models::InboundMessageEvent#payload
+      module Payload
+        extend Sentdm::Internal::Type::Union
+
+        # Body of a message.received event. Delivered when a contact messages one of your numbers.
+        variant -> { Sentdm::InboundMessageEventPayload }
+
+        variant Sentdm::Internal::Type::Unknown
+
+        # @!method self.variants
+        #   @return [Array(Sentdm::Models::InboundMessageEventPayload, Object)]
+      end
     end
   end
 end

@@ -32,7 +32,8 @@ module Sentdm
       optional :path, String
 
       # @!attribute resource
-      #   What this call sets up: brand or channel.
+      #   Always channel. Supply any required brand in compliance.brand on the same
+      #   request.
       #
       #   @return [String, nil]
       optional :resource, String
@@ -53,12 +54,7 @@ module Sentdm
       #   Some parameter documentations has been truncated, see
       #   {Sentdm::Models::ComplianceSetupStep} for more details.
       #
-      #   One call to make, with a body that can be sent as it stands.
-      #
-      #   The steps are ordered and the order is load-bearing: a channel that registers
-      #   with a regime is filed against a brand, so the brand call comes first and the
-      #   channel call refuses until it has been made. Doing them in order is the whole of
-      #   setting a market up.
+      #   A channel setup request with blanks for the caller's answers.
       #
       #   @param attachments [Array<Sentdm::Models::ComplianceAttachmentTemplate>, nil] Files to attach as multipart, when this call takes any. Absent when it does not.
       #
@@ -68,7 +64,7 @@ module Sentdm
       #
       #   @param path [String] Path to call. Add the x-profile-id header with an organization key to make the s
       #
-      #   @param resource [String] What this call sets up: brand or channel.
+      #   @param resource [String] Always channel. Supply any required brand in compliance.brand on the same reques
       #
       #   @param step [Integer] Position in the sequence, from 1. Steps must be performed in this order.
       #

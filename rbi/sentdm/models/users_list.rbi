@@ -3,8 +3,7 @@
 module Sentdm
   module Models
     class UsersList < Sentdm::Internal::Type::BaseModel
-      OrHash =
-        T.type_alias { T.any(Sentdm::UsersList, Sentdm::Internal::AnyHash) }
+      OrHash = T.type_alias { T.any(Sentdm::UsersList, Sentdm::Internal::AnyHash) }
 
       # Pagination metadata for list responses
       sig { returns(T.nilable(Sentdm::PaginationMeta)) }
@@ -22,29 +21,18 @@ module Sentdm
 
       # The users in the organization.
       sig do
-        params(
-          pagination: Sentdm::PaginationMeta::OrHash,
-          users: T::Array[Sentdm::UserResponse::OrHash]
-        ).returns(T.attached_class)
+        params(pagination: Sentdm::PaginationMeta::OrHash, users: T::Array[Sentdm::UserResponse::OrHash])
+          .returns(T.attached_class)
       end
       def self.new(
         # Pagination metadata for list responses
-        pagination: nil,
+      pagination: nil,
         # The users on this page.
-        users: nil
-      )
-      end
+      users: nil
+      ); end
 
-      sig do
-        override.returns(
-          {
-            pagination: Sentdm::PaginationMeta,
-            users: T::Array[Sentdm::UserResponse]
-          }
-        )
-      end
-      def to_hash
-      end
+      sig { override.returns({pagination: Sentdm::PaginationMeta, users: T::Array[Sentdm::UserResponse]}) }
+      def to_hash; end
     end
   end
 end

@@ -10,8 +10,8 @@ module Sentdm
 
         # @!attribute channel
         #
-        #   @return [String]
-        required :channel, String
+        #   @return [Symbol, Sentdm::Models::Channels::MarketAddNumbersParams::Channel]
+        required :channel, enum: -> { Sentdm::Channels::MarketAddNumbersParams::Channel }
 
         # @!attribute country
         #
@@ -20,8 +20,8 @@ module Sentdm
 
         # @!attribute type
         #
-        #   @return [String]
-        required :type, String
+        #   @return [Symbol, Sentdm::Models::Channels::MarketAddNumbersParams::Type]
+        required :type, enum: -> { Sentdm::Channels::MarketAddNumbersParams::Type }
 
         # @!attribute numbers
         #   The numbers, one entry per area code, e.g. [{"area_code": "415", "quantity": 2},
@@ -30,10 +30,10 @@ module Sentdm
         #
         #   POST adds them to what the market or campaign already asks for; PATCH replaces
         #   that list with them, and has to cover every number already held, since none is
-        #   ever released.
+        #   ever released. The sum of all quantities must not exceed 49.
         #
-        #   @return [Array<Sentdm::Models::Channels::SMSNumberRequest, nil>]
-        required :numbers, -> { Sentdm::Internal::Type::ArrayOf[Sentdm::Channels::SMSNumberRequest, nil?: true] }
+        #   @return [Array<Sentdm::Models::Channels::SMSNumberRequest>]
+        required :numbers, -> { Sentdm::Internal::Type::ArrayOf[Sentdm::Channels::SMSNumberRequest] }
 
         # @!attribute idempotency_key
         #
@@ -49,8 +49,8 @@ module Sentdm
         optional :campaign_id, String, nil?: true
 
         # @!attribute sandbox
-        #   Sandbox flag - when true, the operation is simulated without side effects Useful
-        #   for testing integrations without actual execution
+        #   Set to true to simulate this change. Validation can read live data. Rate limits
+        #   and replay handling still apply.
         #
         #   @return [Boolean, nil]
         optional :sandbox, Sentdm::Internal::Type::Boolean
@@ -64,23 +64,47 @@ module Sentdm
         #   Some parameter documentations has been truncated, see
         #   {Sentdm::Models::Channels::MarketAddNumbersParams} for more details.
         #
-        #   @param channel [String]
+        #   @param channel [Symbol, Sentdm::Models::Channels::MarketAddNumbersParams::Channel]
         #
         #   @param country [String]
         #
-        #   @param type [String]
+        #   @param type [Symbol, Sentdm::Models::Channels::MarketAddNumbersParams::Type]
         #
-        #   @param numbers [Array<Sentdm::Models::Channels::SMSNumberRequest, nil>] The numbers, one entry per area code, e.g. [{"area_code": "415", "quantity": 2},
+        #   @param numbers [Array<Sentdm::Models::Channels::SMSNumberRequest>] The numbers, one entry per area code, e.g. [{"area_code": "415", "quantity": 2},
         #
         #   @param idempotency_key [String]
         #
         #   @param campaign_id [String, nil] The campaign to add the numbers to, as campaigns[].id reports it. Required on SM
         #
-        #   @param sandbox [Boolean] Sandbox flag - when true, the operation is simulated without side effects
+        #   @param sandbox [Boolean] Set to true to simulate this change. Validation can read live data. Rate limits
         #
         #   @param x_profile_id [String]
         #
         #   @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}]
+
+        module Type
+          extend Sentdm::Internal::Type::Enum
+
+          LOCAL = :LOCAL
+          TOLL_FREE = :TOLL_FREE
+          SHORT_CODE = :SHORT_CODE
+          ALPHANUMERIC = :ALPHANUMERIC
+          TEN_DLC = :TEN_DLC
+          MOBILE = :MOBILE
+          TYPE_10_DLC = :"10DLC"
+
+          # @!method self.values
+          #   @return [Array<Symbol>]
+        end
+
+        module Channel
+          extend Sentdm::Internal::Type::Enum
+
+          SMS = :sms
+
+          # @!method self.values
+          #   @return [Array<Symbol>]
+        end
       end
     end
   end

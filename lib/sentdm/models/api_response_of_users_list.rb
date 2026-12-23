@@ -5,16 +5,16 @@ module Sentdm
     # @see Sentdm::Resources::Users#list
     class APIResponseOfUsersList < Sentdm::Internal::Type::BaseModel
       # @!attribute data
-      #   The users in the organization.
+      #   The response data (null if error)
       #
-      #   @return [Sentdm::Models::UsersList, nil]
-      optional :data, -> { Sentdm::UsersList }, nil?: true
+      #   @return [Sentdm::Models::UsersList, Object, nil]
+      optional :data, union: -> { Sentdm::APIResponseOfUsersList::Data }, nil?: true
 
       # @!attribute error
-      #   Error information
+      #   Error details. Omitted on success.
       #
-      #   @return [Sentdm::Models::ErrorDetail, nil]
-      optional :error, -> { Sentdm::ErrorDetail }, nil?: true
+      #   @return [Sentdm::Models::ErrorDetail, Object, nil]
+      optional :error, union: -> { Sentdm::APIResponseOfUsersList::Error }, nil?: true
 
       # @!attribute meta
       #   Request and response metadata
@@ -31,13 +31,43 @@ module Sentdm
       # @!method initialize(data: nil, error: nil, meta: nil, success: nil)
       #   Standard API response envelope for all v3 endpoints
       #
-      #   @param data [Sentdm::Models::UsersList, nil] The users in the organization.
+      #   @param data [Sentdm::Models::UsersList, Object, nil] The response data (null if error)
       #
-      #   @param error [Sentdm::Models::ErrorDetail, nil] Error information
+      #   @param error [Sentdm::Models::ErrorDetail, Object, nil] Error details. Omitted on success.
       #
       #   @param meta [Sentdm::Models::APIMeta] Request and response metadata
       #
       #   @param success [Boolean] Indicates whether the request was successful
+
+      # The response data (null if error)
+      #
+      # @see Sentdm::Models::APIResponseOfUsersList#data
+      module Data
+        extend Sentdm::Internal::Type::Union
+
+        # The users in the organization.
+        variant -> { Sentdm::UsersList }
+
+        variant Sentdm::Internal::Type::Unknown
+
+        # @!method self.variants
+        #   @return [Array(Sentdm::Models::UsersList, Object)]
+      end
+
+      # Error details. Omitted on success.
+      #
+      # @see Sentdm::Models::APIResponseOfUsersList#error
+      module Error
+        extend Sentdm::Internal::Type::Union
+
+        # Error information
+        variant -> { Sentdm::ErrorDetail }
+
+        variant Sentdm::Internal::Type::Unknown
+
+        # @!method self.variants
+        #   @return [Array(Sentdm::Models::ErrorDetail, Object)]
+      end
     end
   end
 end

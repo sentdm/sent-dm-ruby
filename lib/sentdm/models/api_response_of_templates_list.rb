@@ -4,16 +4,16 @@ module Sentdm
   module Models
     class APIResponseOfTemplatesList < Sentdm::Internal::Type::BaseModel
       # @!attribute data
-      #   A paginated list of templates.
+      #   The response data (null if error)
       #
-      #   @return [Sentdm::Models::TemplatesList, nil]
-      optional :data, -> { Sentdm::TemplatesList }, nil?: true
+      #   @return [Sentdm::Models::TemplatesList, Object, nil]
+      optional :data, union: -> { Sentdm::APIResponseOfTemplatesList::Data }, nil?: true
 
       # @!attribute error
-      #   Error information
+      #   Error details. Omitted on success.
       #
-      #   @return [Sentdm::Models::ErrorDetail, nil]
-      optional :error, -> { Sentdm::ErrorDetail }, nil?: true
+      #   @return [Sentdm::Models::ErrorDetail, Object, nil]
+      optional :error, union: -> { Sentdm::APIResponseOfTemplatesList::Error }, nil?: true
 
       # @!attribute meta
       #   Request and response metadata
@@ -30,13 +30,43 @@ module Sentdm
       # @!method initialize(data: nil, error: nil, meta: nil, success: nil)
       #   Standard API response envelope for all v3 endpoints
       #
-      #   @param data [Sentdm::Models::TemplatesList, nil] A paginated list of templates.
+      #   @param data [Sentdm::Models::TemplatesList, Object, nil] The response data (null if error)
       #
-      #   @param error [Sentdm::Models::ErrorDetail, nil] Error information
+      #   @param error [Sentdm::Models::ErrorDetail, Object, nil] Error details. Omitted on success.
       #
       #   @param meta [Sentdm::Models::APIMeta] Request and response metadata
       #
       #   @param success [Boolean] Indicates whether the request was successful
+
+      # The response data (null if error)
+      #
+      # @see Sentdm::Models::APIResponseOfTemplatesList#data
+      module Data
+        extend Sentdm::Internal::Type::Union
+
+        # A paginated list of templates.
+        variant -> { Sentdm::TemplatesList }
+
+        variant Sentdm::Internal::Type::Unknown
+
+        # @!method self.variants
+        #   @return [Array(Sentdm::Models::TemplatesList, Object)]
+      end
+
+      # Error details. Omitted on success.
+      #
+      # @see Sentdm::Models::APIResponseOfTemplatesList#error
+      module Error
+        extend Sentdm::Internal::Type::Union
+
+        # Error information
+        variant -> { Sentdm::ErrorDetail }
+
+        variant Sentdm::Internal::Type::Unknown
+
+        # @!method self.variants
+        #   @return [Array(Sentdm::Models::ErrorDetail, Object)]
+      end
     end
   end
 end

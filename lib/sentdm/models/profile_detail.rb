@@ -20,7 +20,7 @@ module Sentdm
       optional :allow_contact_sharing, Sentdm::Internal::Type::Boolean, nil?: true
 
       # @!attribute allow_number_change_during_onboarding
-      #   Whether number changes are allowed during onboarding
+      #   Whether number changes are allowed during onboarding. Populated on writes only.
       #
       #   @return [Boolean, nil]
       optional :allow_number_change_during_onboarding, Sentdm::Internal::Type::Boolean, nil?: true
@@ -36,10 +36,10 @@ module Sentdm
       optional :allow_template_sharing, Sentdm::Internal::Type::Boolean, nil?: true
 
       # @!attribute billing_contact
-      #   Billing contact info returned in profile responses
+      #   Legacy field. Live profile responses leave it unset for every billing model.
       #
-      #   @return [Sentdm::Models::BillingContact, nil]
-      optional :billing_contact, -> { Sentdm::BillingContact }, nil?: true
+      #   @return [Sentdm::Models::BillingContact, Object, nil]
+      optional :billing_contact, union: -> { Sentdm::ProfileDetail::BillingContact }, nil?: true
 
       # @!attribute billing_model
       #   Billing model: profile, organization, or profile_and_organization
@@ -48,11 +48,11 @@ module Sentdm
       optional :billing_model, String
 
       # @!attribute brand
-      #   Brand response with nested contact, business, and compliance sections — mirrors
-      #   the request structure.
+      #   Brand associated with this profile. Null if no brand has been configured yet.
+      #   Includes KYC information and TCR registration status.
       #
-      #   @return [Sentdm::Models::BrandWithKYC, nil]
-      optional :brand, -> { Sentdm::BrandWithKYC }, nil?: true
+      #   @return [Sentdm::Models::BrandWithKYC, Object, nil]
+      optional :brand, union: -> { Sentdm::ProfileDetail::Brand }, nil?: true
 
       # @!attribute created_at
       #   When the profile was created
@@ -123,7 +123,7 @@ module Sentdm
       optional :organization_id, String, nil?: true
 
       # @!attribute sending_phone_number
-      #   Direct SMS phone number
+      #   SMS number when available on create or update. Unset on list and detail reads.
       #
       #   @return [String, nil]
       optional :sending_phone_number, String, nil?: true
@@ -164,10 +164,10 @@ module Sentdm
       optional :short_name, String, nil?: true
 
       # @!attribute status
-      #   Profile setup status: incomplete, pending_review, approved, rejected
+      #   Profile setup status: incomplete, processing, pending_review or approved.
       #
-      #   @return [String, nil]
-      optional :status, String
+      #   @return [Symbol, Sentdm::Models::ProfileDetail::Status, nil]
+      optional :status, enum: -> { Sentdm::ProfileDetail::Status }
 
       # @!attribute updated_at
       #   When the profile was last updated
@@ -176,14 +176,15 @@ module Sentdm
       optional :updated_at, Time, nil?: true
 
       # @!attribute waba_id
-      #   WhatsApp Business Account ID associated with this profile. Present whether the
-      #   WABA is inherited from the organization or configured directly.
+      #   WhatsApp Business Account ID on live creation with supplied credentials. Unset
+      #   on reads and updates.
       #
       #   @return [String, nil]
       optional :waba_id, String, nil?: true
 
       # @!attribute whatsapp_phone_number
-      #   Direct WhatsApp phone number
+      #   WhatsApp number when available on create or update. Unset on list and detail
+      #   reads.
       #
       #   @return [String, nil]
       optional :whatsapp_phone_number, String, nil?: true
@@ -198,15 +199,15 @@ module Sentdm
       #
       #   @param allow_contact_sharing [Boolean, nil] Always false. A profile no longer shares contacts with sibling profiles — it see
       #
-      #   @param allow_number_change_during_onboarding [Boolean, nil] Whether number changes are allowed during onboarding
+      #   @param allow_number_change_during_onboarding [Boolean, nil] Whether number changes are allowed during onboarding. Populated on writes only.
       #
       #   @param allow_template_sharing [Boolean, nil] Always false. A profile no longer shares templates with sibling profiles. Retain
       #
-      #   @param billing_contact [Sentdm::Models::BillingContact, nil] Billing contact info returned in profile responses
+      #   @param billing_contact [Sentdm::Models::BillingContact, Object, nil] Legacy field. Live profile responses leave it unset for every billing model.
       #
       #   @param billing_model [String] Billing model: profile, organization, or profile_and_organization
       #
-      #   @param brand [Sentdm::Models::BrandWithKYC, nil] Brand response with nested contact, business, and compliance sections — mirrors
+      #   @param brand [Sentdm::Models::BrandWithKYC, Object, nil] Brand associated with this profile. Null if no brand has been configured yet.
       #
       #   @param created_at [Time] When the profile was created
       #
@@ -228,7 +229,7 @@ module Sentdm
       #
       #   @param organization_id [String, nil] Parent organization ID
       #
-      #   @param sending_phone_number [String, nil] Direct SMS phone number
+      #   @param sending_phone_number [String, nil] SMS number when available on create or update. Unset on list and detail reads.
       #
       #   @param sending_phone_number_profile_id [String, nil] Deprecated. Always null. Sender borrowing is gone: a profile no longer points at
       #
@@ -236,13 +237,59 @@ module Sentdm
       #
       #   @param short_name [String, nil] Profile short name/abbreviation. 3–11 characters: letters, numbers, and spaces o
       #
-      #   @param status [String] Profile setup status: incomplete, pending_review, approved, rejected
+      #   @param status [Symbol, Sentdm::Models::ProfileDetail::Status] Profile setup status: incomplete, processing, pending_review or approved.
       #
       #   @param updated_at [Time, nil] When the profile was last updated
       #
-      #   @param waba_id [String, nil] WhatsApp Business Account ID associated with this profile.
+      #   @param waba_id [String, nil] WhatsApp Business Account ID on live creation with supplied credentials. Unset o
       #
-      #   @param whatsapp_phone_number [String, nil] Direct WhatsApp phone number
+      #   @param whatsapp_phone_number [String, nil] WhatsApp number when available on create or update. Unset on list and detail rea
+
+      # Legacy field. Live profile responses leave it unset for every billing model.
+      #
+      # @see Sentdm::Models::ProfileDetail#billing_contact
+      module BillingContact
+        extend Sentdm::Internal::Type::Union
+
+        # Billing contact info returned in profile responses
+        variant -> { Sentdm::BillingContact }
+
+        variant Sentdm::Internal::Type::Unknown
+
+        # @!method self.variants
+        #   @return [Array(Sentdm::Models::BillingContact, Object)]
+      end
+
+      # Brand associated with this profile. Null if no brand has been configured yet.
+      # Includes KYC information and TCR registration status.
+      #
+      # @see Sentdm::Models::ProfileDetail#brand
+      module Brand
+        extend Sentdm::Internal::Type::Union
+
+        # Brand response with nested contact, business, and compliance sections — mirrors the request structure.
+        variant -> { Sentdm::BrandWithKYC }
+
+        variant Sentdm::Internal::Type::Unknown
+
+        # @!method self.variants
+        #   @return [Array(Sentdm::Models::BrandWithKYC, Object)]
+      end
+
+      # Profile setup status: incomplete, processing, pending_review or approved.
+      #
+      # @see Sentdm::Models::ProfileDetail#status
+      module Status
+        extend Sentdm::Internal::Type::Enum
+
+        INCOMPLETE = :incomplete
+        PROCESSING = :processing
+        PENDING_REVIEW = :pending_review
+        APPROVED = :approved
+
+        # @!method self.values
+        #   @return [Array<Symbol>]
+      end
     end
   end
 end

@@ -4,6 +4,19 @@ module Sentdm
   module Internal
     module Type
       # @api private
+      #
+      # @example
+      #   # `template_button` is a `Sentdm::TemplateButton`
+      #   case template_button
+      #   when Sentdm::TemplateButton::UnionMember0
+      #     puts(template_button.props)
+      #   when Sentdm::TemplateButton::UnionMember1
+      #     puts(template_button.type)
+      #   when Sentdm::TemplateButton::UnionMember2
+      #     puts(template_button.id)
+      #   else
+      #     puts(template_button)
+      #   end
       module Union
         include Sentdm::Internal::Type::Converter
         include Sentdm::Internal::Util::SorbetRuntimeSupport
@@ -107,7 +120,9 @@ module Sentdm
         #
         # @return [Boolean]
         def ==(other)
+          # rubocop:disable Layout/LineLength
           Sentdm::Internal::Type::Union === other && other.derefed_variants == derefed_variants
+          # rubocop:enable Layout/LineLength
         end
 
         # @api public
@@ -139,41 +154,41 @@ module Sentdm
         # @return [Object]
         def coerce(value, state:)
           if (target = resolve_variant(value))
-            return Sentdm::Internal::Type::Converter.coerce(target, value, state: state)
-          end
-
-          strictness = state.fetch(:strictness)
-          exactness = state.fetch(:exactness)
-
-          alternatives = []
-          known_variants.each do |_, variant_fn|
-            target = variant_fn.call
-            exact = state[:exactness] = {yes: 0, no: 0, maybe: 0}
-            state[:branched] += 1
-
-            coerced = Sentdm::Internal::Type::Converter.coerce(target, value, state: state)
-            yes, no, maybe = exact.values
-            if (no + maybe).zero? || (!strictness && yes.positive?)
-              exact.each { exactness[_1] += _2 }
-              state[:exactness] = exactness
-              return coerced
-            elsif maybe.positive?
-              alternatives << [[-yes, -maybe, no], exact, coerced]
+              return Sentdm::Internal::Type::Converter.coerce(target, value, state: state)
             end
-          end
 
-          case alternatives.sort_by!(&:first)
-          in []
-            exactness[:no] += 1
-            state[:error] = ArgumentError.new("no matching variant for #{value.inspect}")
-            value
-          in [[_, exact, coerced], *]
-            exact.each { exactness[_1] += _2 }
-            coerced
-          end
-            .tap { state[:exactness] = exactness }
-        ensure
-          state[:strictness] = strictness
+            strictness = state.fetch(:strictness)
+            exactness = state.fetch(:exactness)
+
+            alternatives = []
+            known_variants.each do |_, variant_fn|
+              target = variant_fn.call
+              exact = state[:exactness] = {yes: 0, no: 0, maybe: 0}
+              state[:branched] += 1
+
+              coerced = Sentdm::Internal::Type::Converter.coerce(target, value, state: state)
+              yes, no, maybe = exact.values
+              if (no + maybe).zero? || (!strictness && yes.positive?)
+                exact.each { exactness[_1] += _2 }
+                state[:exactness] = exactness
+                return coerced
+              elsif maybe.positive?
+                alternatives << [[-yes, -maybe, no], exact, coerced]
+              end
+            end
+
+            case alternatives.sort_by!(&:first)
+            in []
+              exactness[:no] += 1
+              state[:error] = ArgumentError.new("no matching variant for #{value.inspect}")
+              value
+            in [[_, exact, coerced], *]
+              exact.each { exactness[_1] += _2 }
+              coerced
+            end
+              .tap { state[:exactness] = exactness }
+          ensure
+            state[:strictness] = strictness
         end
 
         # @api private
@@ -195,7 +210,7 @@ module Sentdm
             return Sentdm::Internal::Type::Converter.dump(target, value, state: state) if target === value
           end
 
-          super
+          super(value, state: state)
         end
 
         # @api private
@@ -222,14 +237,16 @@ module Sentdm
         #
         # @return [String]
         def inspect(depth: 0)
+          # rubocop:disable Layout/LineLength
           if depth.positive?
             return is_a?(Module) ? super() : self.class.name
           end
 
-          members = variants.map { Sentdm::Internal::Type::Converter.inspect(_1, depth: depth.succ) }
+          members = variants.map { Sentdm::Internal::Type::Converter.inspect(_1, depth: depth.succ)  }
           prefix = is_a?(Module) ? name : self.class.name
 
           "#{prefix}[#{members.join(' | ')}]"
+          # rubocop:enable Layout/LineLength
         end
       end
     end

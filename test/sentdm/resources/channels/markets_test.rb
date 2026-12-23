@@ -6,7 +6,7 @@ class Sentdm::Test::Resources::Channels::MarketsTest < Sentdm::Test::ResourceTes
   def test_retrieve_required_params
     skip("Mock server tests are disabled")
 
-    response = @sent.channels.markets.retrieve("ten_dlc", channel: "sms", country: "US")
+    response = @sent.channels.markets.retrieve(:TEN_DLC, channel: :sms, country: "US")
 
     assert_pattern do
       response => Sentdm::Channels::APIResponseOfChannelMarket
@@ -14,8 +14,8 @@ class Sentdm::Test::Resources::Channels::MarketsTest < Sentdm::Test::ResourceTes
 
     assert_pattern do
       response => {
-        data: Sentdm::Channels::ChannelMarket | nil,
-        error: Sentdm::ErrorDetail | nil,
+        data: Sentdm::Channels::APIResponseOfChannelMarket::Data | nil,
+        error: Sentdm::Channels::APIResponseOfChannelMarket::Error | nil,
         meta: Sentdm::APIMeta | nil,
         success: Sentdm::Internal::Type::Boolean | nil
       }
@@ -25,7 +25,7 @@ class Sentdm::Test::Resources::Channels::MarketsTest < Sentdm::Test::ResourceTes
   def test_update_required_params
     skip("Mock server tests are disabled")
 
-    response = @sent.channels.markets.update("ten_dlc", channel: "sms", country: "US")
+    response = @sent.channels.markets.update(:TEN_DLC, channel: :sms, country: "US")
 
     assert_pattern do
       response => Sentdm::Channels::APIResponseOfChannelMarket
@@ -33,8 +33,8 @@ class Sentdm::Test::Resources::Channels::MarketsTest < Sentdm::Test::ResourceTes
 
     assert_pattern do
       response => {
-        data: Sentdm::Channels::ChannelMarket | nil,
-        error: Sentdm::ErrorDetail | nil,
+        data: Sentdm::Channels::APIResponseOfChannelMarket::Data | nil,
+        error: Sentdm::Channels::APIResponseOfChannelMarket::Error | nil,
         meta: Sentdm::APIMeta | nil,
         success: Sentdm::Internal::Type::Boolean | nil
       }
@@ -44,7 +44,7 @@ class Sentdm::Test::Resources::Channels::MarketsTest < Sentdm::Test::ResourceTes
   def test_list
     skip("Mock server tests are disabled")
 
-    response = @sent.channels.markets.list("channel")
+    response = @sent.channels.markets.list(:sms)
 
     assert_pattern do
       response => Sentdm::Channels::APIResponseOfListOfChannelMarket
@@ -53,7 +53,7 @@ class Sentdm::Test::Resources::Channels::MarketsTest < Sentdm::Test::ResourceTes
     assert_pattern do
       response => {
         data: ^(Sentdm::Internal::Type::ArrayOf[Sentdm::Channels::ChannelMarket]) | nil,
-        error: Sentdm::ErrorDetail | nil,
+        error: Sentdm::Channels::APIResponseOfListOfChannelMarket::Error | nil,
         meta: Sentdm::APIMeta | nil,
         success: Sentdm::Internal::Type::Boolean | nil
       }
@@ -65,8 +65,8 @@ class Sentdm::Test::Resources::Channels::MarketsTest < Sentdm::Test::ResourceTes
 
     response =
       @sent.channels.markets.add_numbers(
-        "TEN_DLC",
-        channel: "sms",
+        :TEN_DLC,
+        channel: :sms,
         country: "US",
         numbers: [{}, {}],
         idempotency_key: "req_abc123_retry1"
@@ -78,8 +78,8 @@ class Sentdm::Test::Resources::Channels::MarketsTest < Sentdm::Test::ResourceTes
 
     assert_pattern do
       response => {
-        data: Sentdm::Channels::ChannelMarket | nil,
-        error: Sentdm::ErrorDetail | nil,
+        data: Sentdm::Channels::APIResponseOfChannelMarket::Data | nil,
+        error: Sentdm::Channels::APIResponseOfChannelMarket::Error | nil,
         meta: Sentdm::APIMeta | nil,
         success: Sentdm::Internal::Type::Boolean | nil
       }
@@ -89,7 +89,7 @@ class Sentdm::Test::Resources::Channels::MarketsTest < Sentdm::Test::ResourceTes
   def test_list_numbers_required_params
     skip("Mock server tests are disabled")
 
-    response = @sent.channels.markets.list_numbers("type", channel: "channel", country: "country")
+    response = @sent.channels.markets.list_numbers(:LOCAL, channel: :sms, country: "se")
 
     assert_pattern do
       response => Sentdm::Channels::APIResponseOfMarketNumbers
@@ -97,8 +97,8 @@ class Sentdm::Test::Resources::Channels::MarketsTest < Sentdm::Test::ResourceTes
 
     assert_pattern do
       response => {
-        data: Sentdm::Channels::MarketNumbers | nil,
-        error: Sentdm::ErrorDetail | nil,
+        data: Sentdm::Channels::APIResponseOfMarketNumbers::Data | nil,
+        error: Sentdm::Channels::APIResponseOfMarketNumbers::Error | nil,
         meta: Sentdm::APIMeta | nil,
         success: Sentdm::Internal::Type::Boolean | nil
       }
@@ -109,7 +109,7 @@ class Sentdm::Test::Resources::Channels::MarketsTest < Sentdm::Test::ResourceTes
     skip("Mock server tests are disabled")
 
     response =
-      @sent.channels.markets.replace_numbers("TEN_DLC", channel: "sms", country: "US", numbers: [{}, {}])
+      @sent.channels.markets.replace_numbers(:TEN_DLC, channel: :sms, country: "US", numbers: [{}, {}])
 
     assert_pattern do
       response => Sentdm::Channels::APIResponseOfChannelMarket
@@ -117,8 +117,8 @@ class Sentdm::Test::Resources::Channels::MarketsTest < Sentdm::Test::ResourceTes
 
     assert_pattern do
       response => {
-        data: Sentdm::Channels::ChannelMarket | nil,
-        error: Sentdm::ErrorDetail | nil,
+        data: Sentdm::Channels::APIResponseOfChannelMarket::Data | nil,
+        error: Sentdm::Channels::APIResponseOfChannelMarket::Error | nil,
         meta: Sentdm::APIMeta | nil,
         success: Sentdm::Internal::Type::Boolean | nil
       }

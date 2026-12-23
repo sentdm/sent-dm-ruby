@@ -14,8 +14,8 @@ class Sentdm::Test::Resources::Channels::RcsTest < Sentdm::Test::ResourceTest
 
     assert_pattern do
       response => {
-        data: Sentdm::Channels::RcsAgent | nil,
-        error: Sentdm::ErrorDetail | nil,
+        data: Sentdm::Channels::APIResponseOfRcsAgent::Data | nil,
+        error: Sentdm::Channels::APIResponseOfRcsAgent::Error | nil,
         meta: Sentdm::APIMeta | nil,
         success: Sentdm::Internal::Type::Boolean | nil
       }

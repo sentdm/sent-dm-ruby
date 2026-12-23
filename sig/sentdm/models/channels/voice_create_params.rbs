@@ -1,18 +1,16 @@
 module Sentdm
   module Models
     module Channels
-      type voice_create_params =
-        {
-          agent_id: String?,
-          area_code: String?,
-          callback_url: String?,
-          default_for_app_calls: bool?,
-          number: String?,
-          sandbox: bool,
-          idempotency_key: String,
-          x_profile_id: String
-        }
-        & Sentdm::Internal::Type::request_parameters
+      type voice_create_params = ({
+        agent_id: String?,
+        area_code: String?,
+        callback_url: String?,
+        default_for_app_calls: bool?,
+        number: String?,
+        sandbox: bool,
+        idempotency_key: String,
+        x_profile_id: String
+      } & Sentdm::Internal::Type::request_parameters)
 
       class VoiceCreateParams < Sentdm::Internal::Type::BaseModel
         extend Sentdm::Internal::Type::RequestParameters::Converter
@@ -40,19 +38,9 @@ module Sentdm
 
         def x_profile_id=: (String) -> String
 
-        def initialize: (
-          ?agent_id: String?,
-          ?area_code: String?,
-          ?callback_url: String?,
-          ?default_for_app_calls: bool?,
-          ?number: String?,
-          ?sandbox: bool,
-          ?idempotency_key: String,
-          ?x_profile_id: String,
-          ?request_options: Sentdm::request_opts
-        ) -> void
+        def initialize: (?agent_id: String?, ?area_code: String?, ?callback_url: String?, ?default_for_app_calls: bool?, ?number: String?, ?sandbox: bool, ?idempotency_key: String, ?x_profile_id: String, ?request_options: Sentdm::request_opts) -> void
 
-        def to_hash: -> {
+        def to_hash: () -> {
           agent_id: String?,
           area_code: String?,
           callback_url: String?,

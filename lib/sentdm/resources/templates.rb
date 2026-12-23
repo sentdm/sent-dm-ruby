@@ -23,9 +23,9 @@ module Sentdm
       #
       # @param auto_create_for_sp [Boolean] Body param: Create this template automatically on every sender profile of the or
       #
-      # @param category [String, nil] Body param: Template category: MARKETING, UTILITY, AUTHENTICATION (optional, aut
+      # @param category [Symbol, Sentdm::Models::TemplateCreateParams::Category, nil] Body param: Template category: MARKETING, UTILITY, AUTHENTICATION (optional, aut
       #
-      # @param creation_source [String, nil] Body param: Source of template creation (default: from-api)
+      # @param creation_source [String, nil] Body param: Reserved after trimming, ignoring case: from-org-template, from-inhe
       #
       # @param definition [Sentdm::Models::TemplateDefinition] Body param: Complete definition of a message template including header, body, fo
       #
@@ -33,13 +33,13 @@ module Sentdm
       #
       # @param name [String, nil] Body param: Template display name (optional). When omitted or blank, a name is g
       #
-      # @param sandbox [Boolean] Body param: Sandbox flag - when true, the operation is simulated without side ef
+      # @param sandbox [Boolean] Body param: Set to true to simulate this change. Validation can read live data.
       #
       # @param submit_for_review [Boolean] Body param: Whether to submit the template for review after creation (default: f
       #
-      # @param idempotency_key [String] Header param: Unique key to ensure idempotent request processing. Must be 1-255
+      # @param idempotency_key [String] Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
       #
-      # @param x_profile_id [String] Header param: Profile UUID to scope the request to a child profile. Only organiz
+      # @param x_profile_id [String] Header param: An organization can select one of its profiles. The caller's own U
       #
       # @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -69,7 +69,7 @@ module Sentdm
       #
       # @param id [String] Template ID from route parameter
       #
-      # @param x_profile_id [String] Profile UUID to scope the request to a child profile. Only organization API keys
+      # @param x_profile_id [String] An organization can select one of its profiles. The caller's own UUID leaves sco
       #
       # @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -104,38 +104,37 @@ module Sentdm
       # PAUSED, DISABLED or REVOKED template is accepted and answers 200, but opens no
       # review and does not move the status — only the reviewer can reinstate it.
       #
-      # Editing an APPROVED template is a live edit: the new content is stored
-      # immediately, and sending `submit_for_review: true` re-opens review, which
-      # returns the affected channels to PENDING so they stop sending until they are
-      # approved again. The previously approved content is never sent during re-review.
-      # Watch the per-channel `templates` webhook events rather than assuming the
-      # template-level status.
+      # For legacy templates, save edits first and request review separately.
+      # `submit_for_review: true` submits the stored version and can return 200 without
+      # applying other edits. Changes to approved content take effect immediately.
+      # Channels in re-review stop sending until approved again. A requested
+      # AUTHENTICATION category becomes UTILITY when the new or retained definition has
+      # a header.
       #
-      # Templates provisioned by Sent (light-onboarding templates, whose names carry the
-      # reserved `sent_` prefix) are read-only: every field is refused with 400
-      # VALIDATION*001 and the detail "This template is read-only. Only 'submit for
-      # review' is allowed.", and only `submit_for_review` is accepted. A `name`
-      # starting with `sent*` is refused for the same reason — the prefix is reserved.
+      # On content-format templates, `definition` or `submit_for_review` can return 409
+      # CONFLICT*026. Protected onboarding templates can return 400 BUSINESS_030. Legacy
+      # display names reserve the `sent*` prefix.
       #
       # @overload update(id, category: nil, definition: nil, language: nil, name: nil, sandbox: nil, submit_for_review: nil, idempotency_key: nil, x_profile_id: nil, request_options: {})
       #
       # @param id [String] Path param: Template ID from route parameter
       #
-      # @param category [String, nil] Body param: Template category: MARKETING, UTILITY, AUTHENTICATION
+      # @param category [Symbol, Sentdm::Models::TemplateUpdateParams::Category, nil] Body param: Template category: MARKETING, UTILITY, AUTHENTICATION
       #
-      # @param definition [Sentdm::Models::TemplateDefinition, nil] Body param: Complete definition of a message template including header, body, fo
+      # @param definition [Sentdm::Models::TemplateDefinition, Object, nil] Body param: Template definition including header, body, footer, and buttons
       #
       # @param language [String, nil] Body param: Template language code (e.g., en_US)
       #
-      # @param name [String, nil] Body param: Template display name
+      # @param name [String, nil] Body param: Display name. Legacy templates reserve the sent\_ prefix, ignoring
+      # le
       #
-      # @param sandbox [Boolean] Body param: Sandbox flag - when true, the operation is simulated without side ef
+      # @param sandbox [Boolean] Body param: Set to true to simulate this change. Validation can read live data.
       #
       # @param submit_for_review [Boolean] Body param: Whether to submit the template for review after updating (default: f
       #
-      # @param idempotency_key [String] Header param: Unique key to ensure idempotent request processing. Must be 1-255
+      # @param idempotency_key [String] Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
       #
-      # @param x_profile_id [String] Header param: Profile UUID to scope the request to a child profile. Only organiz
+      # @param x_profile_id [String] Header param: An organization can select one of its profiles. The caller's own U
       #
       # @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -175,7 +174,7 @@ module Sentdm
       #
       # @param status [String, nil] Query param: Optional status filter: APPROVED, PENDING, REJECTED
       #
-      # @param x_profile_id [String] Header param: Profile UUID to scope the request to a child profile. Only organiz
+      # @param x_profile_id [String] Header param: An organization can select one of its profiles. The caller's own U
       #
       # @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -200,8 +199,11 @@ module Sentdm
       # Some parameter documentations has been truncated, see
       # {Sentdm::Models::TemplateDeleteParams} for more details.
       #
-      # Deletes a template by ID. Optionally, you can also delete the template from
-      # WhatsApp/Meta by setting delete_from_meta=true.
+      # Soft-deletes a template and can remove its automatic profile copies. Protected
+      # onboarding and required auto-reply templates return 400 BUSINESS_030.
+      # `delete_from_meta: true` requests best-effort Meta cleanup, skipped for
+      # non-imported drafts and previously deleted templates. A 204 confirms local
+      # deletion only.
       #
       # @overload delete(id, delete_from_meta: nil, sandbox: nil, x_profile_id: nil, request_options: {})
       #
@@ -209,9 +211,9 @@ module Sentdm
       #
       # @param delete_from_meta [Boolean, nil] Body param: Whether to also delete the template from WhatsApp/Meta (optional, de
       #
-      # @param sandbox [Boolean] Body param: Sandbox flag - when true, the operation is simulated without side ef
+      # @param sandbox [Boolean] Body param: Set to true to simulate this change. Validation can read live data.
       #
-      # @param x_profile_id [String] Header param: Profile UUID to scope the request to a child profile. Only organiz
+      # @param x_profile_id [String] Header param: An organization can select one of its profiles. The caller's own U
       #
       # @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}, nil]
       #

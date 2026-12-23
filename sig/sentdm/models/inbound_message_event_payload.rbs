@@ -1,23 +1,23 @@
 module Sentdm
   module Models
-    type inbound_message_event_payload =
-      {
-        inbound_number: String,
-        received_at: String,
-        account_id: String,
-        channel: String,
-        currency: String?,
-        media: ::Array[Sentdm::InboundMedia]?,
-        message_id: String,
-        outbound_number: String,
-        price: Float?,
-        referral: top?,
-        segments: Integer?,
-        sent_agent_id: String?,
-        sent_instance_id: String?,
-        text: String?,
-        updated_at: String
-      }
+    type inbound_message_event_payload = {
+      inbound_number: String,
+      received_at: String,
+      account_id: String,
+      channel: String,
+      currency: String?,
+      flow_response: Sentdm::Models::InboundMessageEventPayload::flow_response?,
+      media: ::Array[Sentdm::InboundMedia]?,
+      message_id: String,
+      outbound_number: String,
+      price: Float?,
+      referral: Sentdm::Models::InboundMessageEventPayload::referral?,
+      segments: Integer?,
+      sent_agent_id: String?,
+      sent_instance_id: String?,
+      text: String?,
+      updated_at: String
+    }
 
     class InboundMessageEventPayload < Sentdm::Internal::Type::BaseModel
       attr_accessor inbound_number: String
@@ -34,6 +34,8 @@ module Sentdm
 
       attr_accessor currency: String?
 
+      attr_accessor flow_response: Sentdm::Models::InboundMessageEventPayload::flow_response?
+
       attr_accessor media: ::Array[Sentdm::InboundMedia]?
 
       attr_reader message_id: String?
@@ -46,7 +48,7 @@ module Sentdm
 
       attr_accessor price: Float?
 
-      attr_accessor referral: top?
+      attr_accessor referral: Sentdm::Models::InboundMessageEventPayload::referral?
 
       attr_accessor segments: Integer?
 
@@ -60,41 +62,60 @@ module Sentdm
 
       def updated_at=: (String) -> String
 
-      def initialize: (
-        inbound_number: String,
-        received_at: String,
-        ?account_id: String,
-        ?channel: String,
-        ?currency: String?,
-        ?media: ::Array[Sentdm::InboundMedia]?,
-        ?message_id: String,
-        ?outbound_number: String,
-        ?price: Float?,
-        ?referral: top?,
-        ?segments: Integer?,
-        ?sent_agent_id: String?,
-        ?sent_instance_id: String?,
-        ?text: String?,
-        ?updated_at: String
-      ) -> void
+      def initialize: (inbound_number: String, received_at: String, ?account_id: String, ?channel: String, ?currency: String?, ?flow_response: Sentdm::Models::InboundMessageEventPayload::flow_response?, ?media: ::Array[Sentdm::InboundMedia]?, ?message_id: String, ?outbound_number: String, ?price: Float?, ?referral: Sentdm::Models::InboundMessageEventPayload::referral?, ?segments: Integer?, ?sent_agent_id: String?, ?sent_instance_id: String?, ?text: String?, ?updated_at: String) -> void
 
-      def to_hash: -> {
+      def to_hash: () -> {
         inbound_number: String,
         received_at: String,
         account_id: String,
         channel: String,
         currency: String?,
+        flow_response: Sentdm::Models::InboundMessageEventPayload::flow_response?,
         media: ::Array[Sentdm::InboundMedia]?,
         message_id: String,
         outbound_number: String,
         price: Float?,
-        referral: top?,
+        referral: Sentdm::Models::InboundMessageEventPayload::referral?,
         segments: Integer?,
         sent_agent_id: String?,
         sent_instance_id: String?,
         text: String?,
         updated_at: String
       }
+
+      type flow_response = (Sentdm::InboundMessageEventPayload::FlowResponse::SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload | top)?
+
+      module FlowResponse
+        extend Sentdm::Internal::Type::Union
+
+        type sent_dm_services_common_services_webhooks_contracts_inbound_flow_response_webhook_payload = {answers: top, flow_id: String?, in_reply_to: String?, template_id: String?}
+
+        class SentDmServicesCommonServicesWebhooksContractsInboundFlowResponseWebhookPayload < Sentdm::Internal::Type::BaseModel
+          attr_reader answers: top?
+
+          def answers=: (top) -> top
+
+          attr_accessor flow_id: String?
+
+          attr_accessor in_reply_to: String?
+
+          attr_accessor template_id: String?
+
+          def initialize: (?answers: top, ?flow_id: String?, ?in_reply_to: String?, ?template_id: String?) -> void
+
+          def to_hash: () -> {answers: top, flow_id: String?, in_reply_to: String?, template_id: String?}
+        end
+
+        def self?.variants: () -> ::Array[Sentdm::Models::InboundMessageEventPayload::flow_response]
+      end
+
+      type referral = top
+
+      module Referral
+        extend Sentdm::Internal::Type::Union
+
+        def self?.variants: () -> ::Array[Sentdm::Models::InboundMessageEventPayload::referral]
+      end
     end
   end
 end

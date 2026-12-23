@@ -1,17 +1,16 @@
 module Sentdm
   module Models
-    type api_response_of_profile_detail =
-      {
-        data: Sentdm::ProfileDetail?,
-        error: Sentdm::ErrorDetail?,
-        meta: Sentdm::APIMeta,
-        success: bool
-      }
+    type api_response_of_profile_detail = {
+      data: Sentdm::Models::APIResponseOfProfileDetail::data?,
+      error: Sentdm::Models::APIResponseOfProfileDetail::error?,
+      meta: Sentdm::APIMeta,
+      success: bool
+    }
 
     class APIResponseOfProfileDetail < Sentdm::Internal::Type::BaseModel
-      attr_accessor data: Sentdm::ProfileDetail?
+      attr_accessor data: Sentdm::Models::APIResponseOfProfileDetail::data?
 
-      attr_accessor error: Sentdm::ErrorDetail?
+      attr_accessor error: Sentdm::Models::APIResponseOfProfileDetail::error?
 
       attr_reader meta: Sentdm::APIMeta?
 
@@ -21,19 +20,30 @@ module Sentdm
 
       def success=: (bool) -> bool
 
-      def initialize: (
-        ?data: Sentdm::ProfileDetail?,
-        ?error: Sentdm::ErrorDetail?,
-        ?meta: Sentdm::APIMeta,
-        ?success: bool
-      ) -> void
+      def initialize: (?data: Sentdm::Models::APIResponseOfProfileDetail::data?, ?error: Sentdm::Models::APIResponseOfProfileDetail::error?, ?meta: Sentdm::APIMeta, ?success: bool) -> void
 
-      def to_hash: -> {
-        data: Sentdm::ProfileDetail?,
-        error: Sentdm::ErrorDetail?,
+      def to_hash: () -> {
+        data: Sentdm::Models::APIResponseOfProfileDetail::data?,
+        error: Sentdm::Models::APIResponseOfProfileDetail::error?,
         meta: Sentdm::APIMeta,
         success: bool
       }
+
+      type data = (Sentdm::ProfileDetail | top)?
+
+      module Data
+        extend Sentdm::Internal::Type::Union
+
+        def self?.variants: () -> ::Array[Sentdm::Models::APIResponseOfProfileDetail::data]
+      end
+
+      type error = (Sentdm::ErrorDetail | top)?
+
+      module Error
+        extend Sentdm::Internal::Type::Union
+
+        def self?.variants: () -> ::Array[Sentdm::Models::APIResponseOfProfileDetail::error]
+      end
     end
   end
 end

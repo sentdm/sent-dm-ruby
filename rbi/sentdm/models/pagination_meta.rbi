@@ -3,17 +3,17 @@
 module Sentdm
   module Models
     class PaginationMeta < Sentdm::Internal::Type::BaseModel
-      OrHash =
-        T.type_alias do
-          T.any(Sentdm::PaginationMeta, Sentdm::Internal::AnyHash)
-        end
+      OrHash = T.type_alias { T.any(Sentdm::PaginationMeta, Sentdm::Internal::AnyHash) }
 
-      # Cursor-based pagination. Never populated — see Cursors.
-      sig { returns(T.nilable(Sentdm::PaginationCursors)) }
-      attr_reader :cursors
-
-      sig { params(cursors: T.nilable(Sentdm::PaginationCursors::OrHash)).void }
-      attr_writer :cursors
+      # Always null. v3 pages by page and page_size; no endpoint has ever produced a
+      # cursor, so nothing was ever populated here.
+      #
+      # Retained because every paginated v3 response published "cursors": null, and a
+      # field going from null to absent is the kind of difference that is invisible
+      # until some client's schema validation is stricter than ours. It is deprecated
+      # rather than removed so that stops being true on a date somebody chooses.
+      sig { returns(T.nilable(Sentdm::PaginationMeta::Cursors::Variants)) }
+      attr_accessor :cursors
 
       # Whether there are more pages after this one
       sig { returns(T.nilable(T::Boolean)) }
@@ -53,43 +53,65 @@ module Sentdm
       # Pagination metadata for list responses
       sig do
         params(
-          cursors: T.nilable(Sentdm::PaginationCursors::OrHash),
+          cursors: T.nilable(T.any(Sentdm::PaginationCursors::OrHash, T.anything)),
           has_more: T::Boolean,
           page: Integer,
           page_size: Integer,
           total_count: Integer,
           total_pages: Integer
-        ).returns(T.attached_class)
+        )
+          .returns(T.attached_class)
       end
       def self.new(
-        # Cursor-based pagination. Never populated — see Cursors.
-        cursors: nil,
+        # Always null. v3 pages by page and page_size; no endpoint has ever produced a
+      # cursor, so nothing was ever populated here.
+      #
+      # Retained because every paginated v3 response published "cursors": null, and a
+      # field going from null to absent is the kind of difference that is invisible
+      # until some client's schema validation is stricter than ours. It is deprecated
+      # rather than removed so that stops being true on a date somebody chooses.
+      cursors: nil,
         # Whether there are more pages after this one
-        has_more: nil,
+      has_more: nil,
         # Current page number (1-indexed)
-        page: nil,
+      page: nil,
         # Number of items per page
-        page_size: nil,
+      page_size: nil,
         # Total number of items across all pages
-        total_count: nil,
+      total_count: nil,
         # Total number of pages
-        total_pages: nil
-      )
-      end
+      total_pages: nil
+      ); end
 
       sig do
-        override.returns(
-          {
-            cursors: T.nilable(Sentdm::PaginationCursors),
-            has_more: T::Boolean,
-            page: Integer,
-            page_size: Integer,
-            total_count: Integer,
-            total_pages: Integer
-          }
-        )
+        override
+          .returns(
+            {
+              cursors: T.nilable(Sentdm::PaginationMeta::Cursors::Variants),
+              has_more: T::Boolean,
+              page: Integer,
+              page_size: Integer,
+              total_count: Integer,
+              total_pages: Integer
+            }
+          )
       end
-      def to_hash
+      def to_hash; end
+
+      # Always null. v3 pages by page and page_size; no endpoint has ever produced a
+      # cursor, so nothing was ever populated here.
+      #
+      # Retained because every paginated v3 response published "cursors": null, and a
+      # field going from null to absent is the kind of difference that is invisible
+      # until some client's schema validation is stricter than ours. It is deprecated
+      # rather than removed so that stops being true on a date somebody chooses.
+      module Cursors
+        extend Sentdm::Internal::Type::Union
+
+        Variants = T.type_alias { T.nilable(T.any(Sentdm::PaginationCursors, T.anything)) }
+
+        sig { override.returns(T::Array[Sentdm::PaginationMeta::Cursors::Variants]) }
+        def self.variants; end
       end
     end
   end

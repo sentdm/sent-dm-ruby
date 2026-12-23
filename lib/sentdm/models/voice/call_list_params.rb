@@ -19,8 +19,8 @@ module Sentdm
         #   Optional direction filter: outbound for calls placed from your app, inbound for
         #   calls to one of your numbers
         #
-        #   @return [String, nil]
-        optional :direction, String, nil?: true
+        #   @return [Symbol, Sentdm::Models::Voice::CallListParams::Direction, nil]
+        optional :direction, enum: -> { Sentdm::Voice::CallListParams::Direction }
 
         # @!attribute from
         #   Only calls started at or after this time (ISO 8601)
@@ -32,8 +32,8 @@ module Sentdm
         #   Optional mode filter: inapp for calls routed by your number's callback URL,
         #   agent for calls one of your voice agents answered
         #
-        #   @return [String, nil]
-        optional :mode, String, nil?: true
+        #   @return [Symbol, Sentdm::Models::Voice::CallListParams::Mode, nil]
+        optional :mode, enum: -> { Sentdm::Voice::CallListParams::Mode }
 
         # @!attribute number
         #   Optional filter on the number that owns the call, one of your voice-enabled
@@ -58,8 +58,8 @@ module Sentdm
         #   Optional status filter: initiated, ringing, answered, completed, failed,
         #   no_answer or rejected
         #
-        #   @return [String, nil]
-        optional :status, String, nil?: true
+        #   @return [Symbol, Sentdm::Models::Voice::CallListParams::Status, nil]
+        optional :status, enum: -> { Sentdm::Voice::CallListParams::Status }
 
         # @!attribute to
         #   Only calls started at or before this time (ISO 8601)
@@ -78,11 +78,11 @@ module Sentdm
         #
         #   @param agent_id [String, nil] Optional filter on the voice agent that answered the call, such as agent_9f2ab00
         #
-        #   @param direction [String, nil] Optional direction filter: outbound for calls placed from your app, inbound for
+        #   @param direction [Symbol, Sentdm::Models::Voice::CallListParams::Direction] Optional direction filter: outbound for calls placed from your app, inbound for
         #
         #   @param from [Time, nil] Only calls started at or after this time (ISO 8601)
         #
-        #   @param mode [String, nil] Optional mode filter: inapp for calls routed by your number's callback URL, agen
+        #   @param mode [Symbol, Sentdm::Models::Voice::CallListParams::Mode] Optional mode filter: inapp for calls routed by your number's callback URL, agen
         #
         #   @param number [String, nil] Optional filter on the number that owns the call, one of your voice-enabled numb
         #
@@ -90,13 +90,54 @@ module Sentdm
         #
         #   @param page_size [Integer] Number of items per page
         #
-        #   @param status [String, nil] Optional status filter: initiated, ringing, answered, completed, failed, no_answ
+        #   @param status [Symbol, Sentdm::Models::Voice::CallListParams::Status] Optional status filter: initiated, ringing, answered, completed, failed, no_answ
         #
         #   @param to [Time, nil] Only calls started at or before this time (ISO 8601)
         #
         #   @param x_profile_id [String]
         #
         #   @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}]
+
+        # Optional direction filter: outbound for calls placed from your app, inbound for
+        # calls to one of your numbers
+        module Direction
+          extend Sentdm::Internal::Type::Enum
+
+          OUTBOUND = :outbound
+          INBOUND = :inbound
+
+          # @!method self.values
+          #   @return [Array<Symbol>]
+        end
+
+        # Optional mode filter: inapp for calls routed by your number's callback URL,
+        # agent for calls one of your voice agents answered
+        module Mode
+          extend Sentdm::Internal::Type::Enum
+
+          INAPP = :inapp
+          AGENT = :agent
+
+          # @!method self.values
+          #   @return [Array<Symbol>]
+        end
+
+        # Optional status filter: initiated, ringing, answered, completed, failed,
+        # no_answer or rejected
+        module Status
+          extend Sentdm::Internal::Type::Enum
+
+          INITIATED = :INITIATED
+          RINGING = :RINGING
+          ANSWERED = :ANSWERED
+          COMPLETED = :COMPLETED
+          FAILED = :FAILED
+          NO_ANSWER = :NO_ANSWER
+          REJECTED = :REJECTED
+
+          # @!method self.values
+          #   @return [Array<Symbol>]
+        end
       end
     end
   end
