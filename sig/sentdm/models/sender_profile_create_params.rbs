@@ -1,19 +1,17 @@
 module Sentdm
   module Models
-    type sender_profile_create_params =
-      {
-        agent_template_id: String?,
-        billing: Sentdm::SenderProfileBillingRequest?,
-        channels: Sentdm::SenderProfileChannels?,
-        compliance: Sentdm::Channels::MarketCompliance,
-        description: String?,
-        name: String,
-        notifications: String?,
-        sandbox: bool,
-        short_name: String,
-        idempotency_key: String
-      }
-      & Sentdm::Internal::Type::request_parameters
+    type sender_profile_create_params = ({
+      agent_template_id: String?,
+      billing: Sentdm::SenderProfileBillingRequest?,
+      channels: Sentdm::SenderProfileChannels?,
+      compliance: Sentdm::Channels::MarketCompliance,
+      description: String?,
+      name: String,
+      notifications: String?,
+      sandbox: bool,
+      short_name: String,
+      idempotency_key: String
+    } & Sentdm::Internal::Type::request_parameters)
 
     class SenderProfileCreateParams < Sentdm::Internal::Type::BaseModel
       extend Sentdm::Internal::Type::RequestParameters::Converter
@@ -27,9 +25,7 @@ module Sentdm
 
       attr_reader compliance: Sentdm::Channels::MarketCompliance?
 
-      def compliance=: (
-        Sentdm::Channels::MarketCompliance
-      ) -> Sentdm::Channels::MarketCompliance
+      def compliance=: (Sentdm::Channels::MarketCompliance) -> Sentdm::Channels::MarketCompliance
 
       attr_accessor description: String?
 
@@ -51,21 +47,9 @@ module Sentdm
 
       def idempotency_key=: (String) -> String
 
-      def initialize: (
-        ?agent_template_id: String?,
-        ?billing: Sentdm::SenderProfileBillingRequest?,
-        ?channels: Sentdm::SenderProfileChannels?,
-        ?compliance: Sentdm::Channels::MarketCompliance,
-        ?description: String?,
-        ?name: String,
-        ?notifications: String?,
-        ?sandbox: bool,
-        ?short_name: String,
-        ?idempotency_key: String,
-        ?request_options: Sentdm::request_opts
-      ) -> void
+      def initialize: (?agent_template_id: String?, ?billing: Sentdm::SenderProfileBillingRequest?, ?channels: Sentdm::SenderProfileChannels?, ?compliance: Sentdm::Channels::MarketCompliance, ?description: String?, ?name: String, ?notifications: String?, ?sandbox: bool, ?short_name: String, ?idempotency_key: String, ?request_options: Sentdm::request_opts) -> void
 
-      def to_hash: -> {
+      def to_hash: () -> {
         agent_template_id: String?,
         billing: Sentdm::SenderProfileBillingRequest?,
         channels: Sentdm::SenderProfileChannels?,

@@ -1,11 +1,10 @@
 module Sentdm
   module Models
-    type brands_brand_data =
-      {
-        compliance: Sentdm::BrandComplianceInfo,
-        contact: Sentdm::BrandContactInfo,
-        business: Sentdm::BrandBusinessInfo?
-      }
+    type brands_brand_data = {
+      compliance: Sentdm::BrandComplianceInfo,
+      contact: Sentdm::BrandContactInfo,
+      business: Sentdm::BrandBusinessInfo?
+    }
 
     class BrandsBrandData < Sentdm::Internal::Type::BaseModel
       attr_accessor compliance: Sentdm::BrandComplianceInfo
@@ -14,13 +13,9 @@ module Sentdm
 
       attr_accessor business: Sentdm::BrandBusinessInfo?
 
-      def initialize: (
-        compliance: Sentdm::BrandComplianceInfo,
-        contact: Sentdm::BrandContactInfo,
-        ?business: Sentdm::BrandBusinessInfo?
-      ) -> void
+      def initialize: (compliance: Sentdm::BrandComplianceInfo, contact: Sentdm::BrandContactInfo, ?business: Sentdm::BrandBusinessInfo?) -> void
 
-      def to_hash: -> {
+      def to_hash: () -> {
         compliance: Sentdm::BrandComplianceInfo,
         contact: Sentdm::BrandContactInfo,
         business: Sentdm::BrandBusinessInfo?

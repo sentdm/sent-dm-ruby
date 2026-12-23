@@ -249,7 +249,7 @@ module Sentdm
         #
         # @return [String]
         def uri_origin(uri)
-          "#{uri.scheme}://#{uri.host}#{":#{uri.port}" unless uri.port == uri.default_port}"
+          "#{uri.scheme}://#{uri.host}#{uri.port == uri.default_port ? '' : ":#{uri.port}"}"
         end
 
         # @api private
@@ -424,15 +424,15 @@ module Sentdm
         # @return [String]
         private def read_enum(max_len)
           case max_len
-          in nil
-            @stream.to_a.join
-          in Integer
-            @buf << @stream.next while @buf.length < max_len
-            @buf.slice!(..max_len)
-          end
-        rescue StopIteration
-          @stream = nil
-          @buf.slice!(0..)
+            in nil
+              @stream.to_a.join
+            in Integer
+              @buf << @stream.next while @buf.length < max_len
+              @buf.slice!(..max_len)
+            end
+          rescue StopIteration
+            @stream = nil
+            @buf.slice!(0..)
         end
 
         # @api private
@@ -529,7 +529,7 @@ module Sentdm
               write_query_param_element!(collection, "#{key}[#{name}]", value)
             end
           in Array
-            collection[key] = element.map(&:to_s).join(",")
+            collection[key] = element.map(&:to_s).join(',')
           else
             collection[key] = element.to_s
           end
@@ -553,21 +553,21 @@ module Sentdm
               content_type: val.content_type
             )
           in Pathname
-            y << format(content_line, content_type || "application/octet-stream")
+            y << format(content_line, content_type || 'application/octet-stream')
             io = val.open(binmode: true)
             closing << io.method(:close)
             IO.copy_stream(io, y)
           in IO
-            y << format(content_line, content_type || "application/octet-stream")
+            y << format(content_line, content_type || 'application/octet-stream')
             IO.copy_stream(val, y)
           in StringIO
-            y << format(content_line, content_type || "application/octet-stream")
+            y << format(content_line, content_type || 'application/octet-stream')
             y << val.string
           in -> { primitive?(_1) }
-            y << format(content_line, content_type || "text/plain")
+            y << format(content_line, content_type || 'text/plain')
             y << val.to_s
           else
-            y << format(content_line, content_type || "application/json")
+            y << format(content_line, content_type || 'application/json')
             y << JSON.generate(val)
           end
           y << "\r\n"
@@ -952,14 +952,7 @@ module Sentdm
       end
 
       define_sorbet_constant!(:ServerSentEvent) do
-        T.type_alias do
-          {
-            event: T.nilable(String),
-            data: T.nilable(String),
-            id: T.nilable(String),
-            retry: T.nilable(Integer)
-          }
-        end
+        T.type_alias { {event: T.nilable(String), data: T.nilable(String), id: T.nilable(String), retry: T.nilable(Integer)} }
       end
     end
   end

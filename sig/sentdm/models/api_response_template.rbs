@@ -1,12 +1,6 @@
 module Sentdm
   module Models
-    type api_response_template =
-      {
-        data: Sentdm::Template?,
-        error: Sentdm::ErrorDetail?,
-        meta: Sentdm::APIMeta,
-        success: bool
-      }
+    type api_response_template = {data: Sentdm::Template?, error: Sentdm::ErrorDetail?, meta: Sentdm::APIMeta, success: bool}
 
     class APIResponseTemplate < Sentdm::Internal::Type::BaseModel
       attr_accessor data: Sentdm::Template?
@@ -21,19 +15,9 @@ module Sentdm
 
       def success=: (bool) -> bool
 
-      def initialize: (
-        ?data: Sentdm::Template?,
-        ?error: Sentdm::ErrorDetail?,
-        ?meta: Sentdm::APIMeta,
-        ?success: bool
-      ) -> void
+      def initialize: (?data: Sentdm::Template?, ?error: Sentdm::ErrorDetail?, ?meta: Sentdm::APIMeta, ?success: bool) -> void
 
-      def to_hash: -> {
-        data: Sentdm::Template?,
-        error: Sentdm::ErrorDetail?,
-        meta: Sentdm::APIMeta,
-        success: bool
-      }
+      def to_hash: () -> {data: Sentdm::Template?, error: Sentdm::ErrorDetail?, meta: Sentdm::APIMeta, success: bool}
     end
   end
 end

@@ -3,13 +3,6 @@
 module Sentdm
   module Models
     class TemplateHeader < Sentdm::Internal::Type::BaseModel
-      # @!attribute template
-      #   The header template text with optional variable placeholders (e.g., "Welcome to
-      #   {{0:variable}}")
-      #
-      #   @return [String]
-      required :template, String
-
       # @!attribute example_url
       #   Request-only. The s.dm URL of the asset Meta's reviewers see —
       #   https://s.dm/s/{ID}, eight uppercase characters, uploaded to s.dm out of band.
@@ -49,14 +42,23 @@ module Sentdm
       #   @return [Boolean, nil]
       optional :static_resource, Sentdm::Internal::Type::Boolean
 
+      # @!attribute template
+      #   The header template text with optional variable placeholders (e.g., "Welcome to
+      #   {{0:variable}}")
+      #
+      #   @return [String, nil]
+      optional :template, String
+
       # @!attribute type
-      #   The kind of header. One of:
+      #   Header kinds supported for Meta submission. Saving a draft can apply text rules
+      #   to an unknown kind; submission rejects unsupported kinds. On creation, media
+      #   headers require an s.dm sample in example_url or the media variable's sample. On
+      #   update it is optional.
       #
       #   text — up to 60 characters, at most one variable. image — png, jpg or jpeg.
-      #   Needs ExampleUrl. video — mp4. Needs ExampleUrl. gif — mp4, max 3.5MB. WhatsApp
-      #   renders larger files as an ordinary video. Needs ExampleUrl. document — pdf or
-      #   docx; only the first page is shown as a thumbnail, so pdf is the practical
-      #   choice. Needs ExampleUrl. location — a map pin, supplied through Location.
+      #   video — mp4. gif — mp4, max 3.5MB. WhatsApp renders larger files as an ordinary
+      #   video. document — pdf or docx; only the first page is shown as a thumbnail, so
+      #   pdf is the practical choice. location — a map pin, supplied through Location.
       #
       #   Kept lowercase because MetaToTemplateConverter writes Meta's format through
       #   ToLowerInvariant() into this field on import, and the two are compared directly.
@@ -70,13 +72,11 @@ module Sentdm
       #   @return [Array<Sentdm::Models::TemplateVariable>, nil]
       optional :variables, -> { Sentdm::Internal::Type::ArrayOf[Sentdm::TemplateVariable] }, nil?: true
 
-      # @!method initialize(template:, example_url: nil, location: nil, static_resource: nil, type: nil, variables: nil)
+      # @!method initialize(example_url: nil, location: nil, static_resource: nil, template: nil, type: nil, variables: nil)
       #   Some parameter documentations has been truncated, see
       #   {Sentdm::Models::TemplateHeader} for more details.
       #
       #   Header section of a message template
-      #
-      #   @param template [String] The header template text with optional variable placeholders (e.g., "Welcome to
       #
       #   @param example_url [String, nil] Request-only. The s.dm URL of the asset Meta's reviewers see — https://s.dm/s/{I
       #
@@ -84,7 +84,9 @@ module Sentdm
       #
       #   @param static_resource [Boolean] Whether the asset registered at creation is reused when a caller omits the heade
       #
-      #   @param type [String, nil] The kind of header. One of:
+      #   @param template [String] The header template text with optional variable placeholders (e.g., "Welcome to
+      #
+      #   @param type [String, nil] Header kinds supported for Meta submission. Saving a draft can apply text rules
       #
       #   @param variables [Array<Sentdm::Models::TemplateVariable>, nil] List of variables used in the header template
     end

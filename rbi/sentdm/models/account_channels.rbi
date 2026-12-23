@@ -3,10 +3,7 @@
 module Sentdm
   module Models
     class AccountChannels < Sentdm::Internal::Type::BaseModel
-      OrHash =
-        T.type_alias do
-          T.any(Sentdm::AccountChannels, Sentdm::Internal::AnyHash)
-        end
+      OrHash = T.type_alias { T.any(Sentdm::AccountChannels, Sentdm::Internal::AnyHash) }
 
       # RCS channel configuration. When configured, includes the RCS phone number.
       sig { returns(T.nilable(Sentdm::AccountRcsChannel)) }
@@ -37,30 +34,26 @@ module Sentdm
           rcs: Sentdm::AccountRcsChannel::OrHash,
           sms: Sentdm::AccountSMSChannel::OrHash,
           whatsapp: Sentdm::AccountWhatsappChannel::OrHash
-        ).returns(T.attached_class)
+        )
+          .returns(T.attached_class)
       end
       def self.new(
         # RCS channel configuration. When configured, includes the RCS phone number.
-        rcs: nil,
+      rcs: nil,
         # SMS channel configuration. When configured, includes the sending phone number.
-        sms: nil,
+      sms: nil,
         # WhatsApp Business channel configuration. When configured, includes the WhatsApp
-        # phone number and business name.
-        whatsapp: nil
-      )
-      end
+      # phone number and business name.
+      whatsapp: nil
+      ); end
 
       sig do
-        override.returns(
-          {
-            rcs: Sentdm::AccountRcsChannel,
-            sms: Sentdm::AccountSMSChannel,
-            whatsapp: Sentdm::AccountWhatsappChannel
-          }
-        )
+        override
+          .returns(
+            {rcs: Sentdm::AccountRcsChannel, sms: Sentdm::AccountSMSChannel, whatsapp: Sentdm::AccountWhatsappChannel}
+          )
       end
-      def to_hash
-      end
+      def to_hash; end
     end
   end
 end

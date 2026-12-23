@@ -3,17 +3,15 @@
 module Sentdm
   module Models
     class MessageRecipient < Sentdm::Internal::Type::BaseModel
-      OrHash =
-        T.type_alias do
-          T.any(Sentdm::MessageRecipient, Sentdm::Internal::AnyHash)
-        end
+      OrHash = T.type_alias { T.any(Sentdm::MessageRecipient, Sentdm::Internal::AnyHash) }
 
-      # Resolved template body for this recipient's channel, or null when the channel is
-      # auto-detected.
+      # Body preview when available. Automatic routing can show an SMS preview before
+      # the final channel is selected. Simulated recipients can omit it.
       sig { returns(T.nilable(String)) }
       attr_accessor :body
 
-      # Channel this message will be sent on — sms, whatsapp — or null to auto-detect.
+      # Requested channel: sms, whatsapp, rcs or mms. Automatic routing returns sent on
+      # live requests and can be null in sandbox.
       sig { returns(T.nilable(String)) }
       attr_accessor :channel
 
@@ -24,7 +22,7 @@ module Sentdm
       sig { params(message_id: String).void }
       attr_writer :message_id
 
-      # Phone number in E.164 format.
+      # Recipient as supplied, which can omit the leading plus.
       sig { returns(T.nilable(String)) }
       attr_reader :to
 
@@ -33,38 +31,24 @@ module Sentdm
 
       # What one recipient of a send got, as the API reports it.
       sig do
-        params(
-          body: T.nilable(String),
-          channel: T.nilable(String),
-          message_id: String,
-          to: String
-        ).returns(T.attached_class)
+        params(body: T.nilable(String), channel: T.nilable(String), message_id: String, to: String)
+          .returns(T.attached_class)
       end
       def self.new(
-        # Resolved template body for this recipient's channel, or null when the channel is
-        # auto-detected.
-        body: nil,
-        # Channel this message will be sent on — sms, whatsapp — or null to auto-detect.
-        channel: nil,
+        # Body preview when available. Automatic routing can show an SMS preview before
+      # the final channel is selected. Simulated recipients can omit it.
+      body: nil,
+        # Requested channel: sms, whatsapp, rcs or mms. Automatic routing returns sent on
+      # live requests and can be null in sandbox.
+      channel: nil,
         # Identifier for tracking this recipient's message.
-        message_id: nil,
-        # Phone number in E.164 format.
-        to: nil
-      )
-      end
+      message_id: nil,
+        # Recipient as supplied, which can omit the leading plus.
+      to: nil
+      ); end
 
-      sig do
-        override.returns(
-          {
-            body: T.nilable(String),
-            channel: T.nilable(String),
-            message_id: String,
-            to: String
-          }
-        )
-      end
-      def to_hash
-      end
+      sig { override.returns({body: T.nilable(String), channel: T.nilable(String), message_id: String, to: String}) }
+      def to_hash; end
     end
   end
 end

@@ -1,8 +1,6 @@
 module Sentdm
   module Models
-    type contact_retrieve_message_summary_params =
-      { contact_id: String, x_profile_id: String }
-      & Sentdm::Internal::Type::request_parameters
+    type contact_retrieve_message_summary_params = ({contact_id: String, x_profile_id: String} & Sentdm::Internal::Type::request_parameters)
 
     class ContactRetrieveMessageSummaryParams < Sentdm::Internal::Type::BaseModel
       extend Sentdm::Internal::Type::RequestParameters::Converter
@@ -14,17 +12,9 @@ module Sentdm
 
       def x_profile_id=: (String) -> String
 
-      def initialize: (
-        contact_id: String,
-        ?x_profile_id: String,
-        ?request_options: Sentdm::request_opts
-      ) -> void
+      def initialize: (contact_id: String, ?x_profile_id: String, ?request_options: Sentdm::request_opts) -> void
 
-      def to_hash: -> {
-        contact_id: String,
-        x_profile_id: String,
-        request_options: Sentdm::RequestOptions
-      }
+      def to_hash: () -> {contact_id: String, x_profile_id: String, request_options: Sentdm::RequestOptions}
     end
   end
 end

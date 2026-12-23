@@ -1,20 +1,19 @@
 module Sentdm
   module Models
-    type agent_event_payload =
-      {
-        event_id: String,
-        occurred_at: String,
-        account_id: String,
-        actor: String?,
-        agent_id: String,
-        agent_name: String?,
-        agent_version: Integer?,
-        contact_id: String?,
-        contact_phone_number: String?,
-        data: top,
-        instance_id: String?,
-        sequence: Integer?
-      }
+    type agent_event_payload = {
+      event_id: String,
+      occurred_at: String,
+      account_id: String,
+      actor: String?,
+      agent_id: String,
+      agent_name: String?,
+      agent_version: Integer?,
+      contact_id: String?,
+      contact_phone_number: String?,
+      data: top,
+      instance_id: String?,
+      sequence: Integer?
+    }
 
     class AgentEventPayload < Sentdm::Internal::Type::BaseModel
       attr_accessor event_id: String
@@ -47,22 +46,9 @@ module Sentdm
 
       attr_accessor sequence: Integer?
 
-      def initialize: (
-        event_id: String,
-        occurred_at: String,
-        ?account_id: String,
-        ?actor: String?,
-        ?agent_id: String,
-        ?agent_name: String?,
-        ?agent_version: Integer?,
-        ?contact_id: String?,
-        ?contact_phone_number: String?,
-        ?data: top,
-        ?instance_id: String?,
-        ?sequence: Integer?
-      ) -> void
+      def initialize: (event_id: String, occurred_at: String, ?account_id: String, ?actor: String?, ?agent_id: String, ?agent_name: String?, ?agent_version: Integer?, ?contact_id: String?, ?contact_phone_number: String?, ?data: top, ?instance_id: String?, ?sequence: Integer?) -> void
 
-      def to_hash: -> {
+      def to_hash: () -> {
         event_id: String,
         occurred_at: String,
         account_id: String,

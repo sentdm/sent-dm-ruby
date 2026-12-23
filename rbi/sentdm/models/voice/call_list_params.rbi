@@ -7,10 +7,7 @@ module Sentdm
         extend Sentdm::Internal::Type::RequestParameters::Converter
         include Sentdm::Internal::Type::RequestParameters
 
-        OrHash =
-          T.type_alias do
-            T.any(Sentdm::Voice::CallListParams, Sentdm::Internal::AnyHash)
-          end
+        OrHash = T.type_alias { T.any(Sentdm::Voice::CallListParams, Sentdm::Internal::AnyHash) }
 
         # Optional filter on the voice agent that answered the call, such as
         # agent_9f2ab000-0000-4000-8000-000000000001
@@ -20,7 +17,10 @@ module Sentdm
         # Optional direction filter: outbound for calls placed from your app, inbound for
         # calls to one of your numbers
         sig { returns(T.nilable(String)) }
-        attr_accessor :direction
+        attr_reader :direction
+
+        sig { params(direction: String).void }
+        attr_writer :direction
 
         # Only calls started at or after this time (ISO 8601)
         sig { returns(T.nilable(Time)) }
@@ -29,7 +29,10 @@ module Sentdm
         # Optional mode filter: inapp for calls routed by your number's callback URL,
         # agent for calls one of your voice agents answered
         sig { returns(T.nilable(String)) }
-        attr_accessor :mode
+        attr_reader :mode
+
+        sig { params(mode: String).void }
+        attr_writer :mode
 
         # Optional filter on the number that owns the call, one of your voice-enabled
         # numbers in E.164 format
@@ -53,7 +56,10 @@ module Sentdm
         # Optional status filter: initiated, ringing, answered, completed, failed,
         # no_answer or rejected
         sig { returns(T.nilable(String)) }
-        attr_accessor :status
+        attr_reader :status
+
+        sig { params(status: String).void }
+        attr_writer :status
 
         # Only calls started at or before this time (ISO 8601)
         sig { returns(T.nilable(Time)) }
@@ -68,66 +74,66 @@ module Sentdm
         sig do
           params(
             agent_id: T.nilable(String),
-            direction: T.nilable(String),
+            direction: String,
             from: T.nilable(Time),
-            mode: T.nilable(String),
+            mode: String,
             number: T.nilable(String),
             page: Integer,
             page_size: Integer,
-            status: T.nilable(String),
+            status: String,
             to: T.nilable(Time),
             x_profile_id: String,
             request_options: Sentdm::RequestOptions::OrHash
-          ).returns(T.attached_class)
+          )
+            .returns(T.attached_class)
         end
         def self.new(
           # Optional filter on the voice agent that answered the call, such as
-          # agent_9f2ab000-0000-4000-8000-000000000001
-          agent_id: nil,
+        # agent_9f2ab000-0000-4000-8000-000000000001
+        agent_id: nil,
           # Optional direction filter: outbound for calls placed from your app, inbound for
-          # calls to one of your numbers
-          direction: nil,
+        # calls to one of your numbers
+        direction: nil,
           # Only calls started at or after this time (ISO 8601)
-          from: nil,
+        from: nil,
           # Optional mode filter: inapp for calls routed by your number's callback URL,
-          # agent for calls one of your voice agents answered
-          mode: nil,
+        # agent for calls one of your voice agents answered
+        mode: nil,
           # Optional filter on the number that owns the call, one of your voice-enabled
-          # numbers in E.164 format
-          number: nil,
+        # numbers in E.164 format
+        number: nil,
           # Page number (1-indexed)
-          page: nil,
+        page: nil,
           # Number of items per page
-          page_size: nil,
+        page_size: nil,
           # Optional status filter: initiated, ringing, answered, completed, failed,
-          # no_answer or rejected
-          status: nil,
+        # no_answer or rejected
+        status: nil,
           # Only calls started at or before this time (ISO 8601)
-          to: nil,
+        to: nil,
           x_profile_id: nil,
           request_options: {}
-        )
-        end
+        ); end
 
         sig do
-          override.returns(
-            {
-              agent_id: T.nilable(String),
-              direction: T.nilable(String),
-              from: T.nilable(Time),
-              mode: T.nilable(String),
-              number: T.nilable(String),
-              page: Integer,
-              page_size: Integer,
-              status: T.nilable(String),
-              to: T.nilable(Time),
-              x_profile_id: String,
-              request_options: Sentdm::RequestOptions
-            }
-          )
+          override
+            .returns(
+              {
+                agent_id: T.nilable(String),
+                direction: String,
+                from: T.nilable(Time),
+                mode: String,
+                number: T.nilable(String),
+                page: Integer,
+                page_size: Integer,
+                status: String,
+                to: T.nilable(Time),
+                x_profile_id: String,
+                request_options: Sentdm::RequestOptions
+              }
+            )
         end
-        def to_hash
-        end
+        def to_hash; end
       end
     end
   end

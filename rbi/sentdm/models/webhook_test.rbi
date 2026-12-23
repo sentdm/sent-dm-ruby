@@ -3,8 +3,7 @@
 module Sentdm
   module Models
     class WebhookTest < Sentdm::Internal::Type::BaseModel
-      OrHash =
-        T.type_alias { T.any(Sentdm::WebhookTest, Sentdm::Internal::AnyHash) }
+      OrHash = T.type_alias { T.any(Sentdm::WebhookTest, Sentdm::Internal::AnyHash) }
 
       sig { returns(T.nilable(String)) }
       attr_reader :message
@@ -18,15 +17,11 @@ module Sentdm
       sig { params(success: T::Boolean).void }
       attr_writer :success
 
-      sig do
-        params(message: String, success: T::Boolean).returns(T.attached_class)
-      end
-      def self.new(message: nil, success: nil)
-      end
+      sig { params(message: String, success: T::Boolean).returns(T.attached_class) }
+      def self.new(message: nil, success: nil); end
 
-      sig { override.returns({ message: String, success: T::Boolean }) }
-      def to_hash
-      end
+      sig { override.returns({message: String, success: T::Boolean}) }
+      def to_hash; end
     end
   end
 end

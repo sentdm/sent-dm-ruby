@@ -3,10 +3,7 @@
 module Sentdm
   module Models
     class CancelledMessage < Sentdm::Models::Message
-      OrHash =
-        T.type_alias do
-          T.any(Sentdm::CancelledMessage, Sentdm::Internal::AnyHash)
-        end
+      OrHash = T.type_alias { T.any(Sentdm::CancelledMessage, Sentdm::Internal::AnyHash) }
 
       # The send time that was called off, in UTC — the scheduled_at the message was
       # being held for, whether you set it or the recipient's quiet hours moved it
@@ -23,15 +20,13 @@ module Sentdm
       sig { params(scheduled_at: T.nilable(Time)).returns(T.attached_class) }
       def self.new(
         # The send time that was called off, in UTC — the scheduled_at the message was
-        # being held for, whether you set it or the recipient's quiet hours moved it
-        # there. Omitted only for a held message that carried no recorded instant.
-        scheduled_at: nil
-      )
-      end
+      # being held for, whether you set it or the recipient's quiet hours moved it
+      # there. Omitted only for a held message that carried no recorded instant.
+      scheduled_at: nil
+      ); end
 
-      sig { override.returns({ scheduled_at: T.nilable(Time) }) }
-      def to_hash
-      end
+      sig { override.returns({scheduled_at: T.nilable(Time)}) }
+      def to_hash; end
     end
   end
 end

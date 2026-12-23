@@ -1,16 +1,14 @@
 module Sentdm
   module Models
-    type sender_profile_update_params =
-      {
-        id: String,
-        description: String?,
-        name: String,
-        notifications: String?,
-        sandbox: bool,
-        short_name: String?,
-        idempotency_key: String
-      }
-      & Sentdm::Internal::Type::request_parameters
+    type sender_profile_update_params = ({
+      id: String,
+      description: String?,
+      name: String,
+      notifications: String?,
+      sandbox: bool,
+      short_name: String?,
+      idempotency_key: String
+    } & Sentdm::Internal::Type::request_parameters)
 
     class SenderProfileUpdateParams < Sentdm::Internal::Type::BaseModel
       extend Sentdm::Internal::Type::RequestParameters::Converter
@@ -36,18 +34,9 @@ module Sentdm
 
       def idempotency_key=: (String) -> String
 
-      def initialize: (
-        id: String,
-        ?description: String?,
-        ?name: String,
-        ?notifications: String?,
-        ?sandbox: bool,
-        ?short_name: String?,
-        ?idempotency_key: String,
-        ?request_options: Sentdm::request_opts
-      ) -> void
+      def initialize: (id: String, ?description: String?, ?name: String, ?notifications: String?, ?sandbox: bool, ?short_name: String?, ?idempotency_key: String, ?request_options: Sentdm::request_opts) -> void
 
-      def to_hash: -> {
+      def to_hash: () -> {
         id: String,
         description: String?,
         name: String,

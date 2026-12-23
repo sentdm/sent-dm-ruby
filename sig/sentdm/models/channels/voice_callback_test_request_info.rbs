@@ -1,8 +1,7 @@
 module Sentdm
   module Models
     module Channels
-      type voice_callback_test_request_info =
-        { body: String, headers: ::Hash[Symbol, String], url: String }
+      type voice_callback_test_request_info = {body: String, headers: ::Hash[Symbol, String], url: String}
 
       class VoiceCallbackTestRequestInfo < Sentdm::Internal::Type::BaseModel
         attr_reader body: String?
@@ -17,17 +16,9 @@ module Sentdm
 
         def url=: (String) -> String
 
-        def initialize: (
-          ?body: String,
-          ?headers: ::Hash[Symbol, String],
-          ?url: String
-        ) -> void
+        def initialize: (?body: String, ?headers: ::Hash[Symbol, String], ?url: String) -> void
 
-        def to_hash: -> {
-          body: String,
-          headers: ::Hash[Symbol, String],
-          url: String
-        }
+        def to_hash: () -> {body: String, headers: ::Hash[Symbol, String], url: String}
       end
     end
   end

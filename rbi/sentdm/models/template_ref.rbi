@@ -3,8 +3,7 @@
 module Sentdm
   module Models
     class TemplateRef < Sentdm::Internal::Type::BaseModel
-      OrHash =
-        T.type_alias { T.any(Sentdm::TemplateRef, Sentdm::Internal::AnyHash) }
+      OrHash = T.type_alias { T.any(Sentdm::TemplateRef, Sentdm::Internal::AnyHash) }
 
       # Template ID (mutually exclusive with slug and name)
       sig { returns(T.nilable(String)) }
@@ -14,26 +13,12 @@ module Sentdm
       sig { returns(T.nilable(String)) }
       attr_accessor :name
 
-      # Template variable parameters for personalization, keyed by variable name.
-      #
-      # Every variable the template declares is required; GET /v3/templates/{id} lists
-      # them. Supplying a key the template does not declare is ignored.
-      #
-      # Media headers. A template whose header is an image (designed in WhatsApp Manager
-      # and imported into Sent) declares a reserved header_image key. Its value is a
-      # publicly reachable https URL that Meta fetches at send time — Sent does not host
-      # the asset, and the sample approved with the template is not reused. The key is
-      # derived from the header's media type, so header_video and header_document follow
-      # the same shape when those formats ship.
-      #
-      # "parameters": { "header_image": "https://cdn.example.com/banner.jpg", "name":
-      # "John Doe" }
+      # Values by variable name. Omit or leave blank to use a configured default.
+      # Missing media slots are required only when all resolved channels are WhatsApp.
       sig { returns(T.nilable(T::Hash[Symbol, String])) }
       attr_accessor :parameters
 
-      # Template slug (mutually exclusive with id and name): the stable name every
-      # template on this account carries (GET /v3/templates lists them). Compared
-      # case-insensitively.
+      # Up to 100 characters after normalization. A UUID must be supplied as id.
       sig { returns(T.nilable(String)) }
       attr_accessor :slug
 
@@ -45,47 +30,33 @@ module Sentdm
           name: T.nilable(String),
           parameters: T.nilable(T::Hash[Symbol, String]),
           slug: T.nilable(String)
-        ).returns(T.attached_class)
+        )
+          .returns(T.attached_class)
       end
       def self.new(
         # Template ID (mutually exclusive with slug and name)
-        id: nil,
+      id: nil,
         # Template name (mutually exclusive with id and slug)
-        name: nil,
-        # Template variable parameters for personalization, keyed by variable name.
-        #
-        # Every variable the template declares is required; GET /v3/templates/{id} lists
-        # them. Supplying a key the template does not declare is ignored.
-        #
-        # Media headers. A template whose header is an image (designed in WhatsApp Manager
-        # and imported into Sent) declares a reserved header_image key. Its value is a
-        # publicly reachable https URL that Meta fetches at send time — Sent does not host
-        # the asset, and the sample approved with the template is not reused. The key is
-        # derived from the header's media type, so header_video and header_document follow
-        # the same shape when those formats ship.
-        #
-        # "parameters": { "header_image": "https://cdn.example.com/banner.jpg", "name":
-        # "John Doe" }
-        parameters: nil,
-        # Template slug (mutually exclusive with id and name): the stable name every
-        # template on this account carries (GET /v3/templates lists them). Compared
-        # case-insensitively.
-        slug: nil
-      )
-      end
+      name: nil,
+        # Values by variable name. Omit or leave blank to use a configured default.
+      # Missing media slots are required only when all resolved channels are WhatsApp.
+      parameters: nil,
+        # Up to 100 characters after normalization. A UUID must be supplied as id.
+      slug: nil
+      ); end
 
       sig do
-        override.returns(
-          {
-            id: T.nilable(String),
-            name: T.nilable(String),
-            parameters: T.nilable(T::Hash[Symbol, String]),
-            slug: T.nilable(String)
-          }
-        )
+        override
+          .returns(
+            {
+              id: T.nilable(String),
+              name: T.nilable(String),
+              parameters: T.nilable(T::Hash[Symbol, String]),
+              slug: T.nilable(String)
+            }
+          )
       end
-      def to_hash
-      end
+      def to_hash; end
     end
   end
 end

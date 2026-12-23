@@ -3,11 +3,6 @@
 module Sentdm
   module Models
     class SenderProfileRcs < Sentdm::Internal::Type::BaseModel
-      # @!attribute description
-      #
-      #   @return [String]
-      required :description, String
-
       # @!attribute agent_use_case
       #
       #   @return [String, nil]
@@ -67,6 +62,11 @@ module Sentdm
       #
       #   @return [String, nil]
       optional :customer_support_phone_number, String, nil?: true
+
+      # @!attribute description
+      #
+      #   @return [String, nil]
+      optional :description, String
 
       # @!attribute display_name
       #
@@ -140,7 +140,7 @@ module Sentdm
       #   @return [String, nil]
       optional :website_url, String, nil?: true
 
-      # @!method initialize(description:, agent_use_case: nil, banner_url: nil, billing_category: nil, brand_color: nil, brand_email: nil, brand_name: nil, brand_phone_number: nil, brief_company_description: nil, company_ein: nil, contact_name_and_title: nil, customer_support_email: nil, customer_support_phone_number: nil, display_name: nil, entity_type: nil, help_message: nil, hosting_region: nil, logo_url: nil, official_address: nil, opt_in_process_description: nil, opt_in_screenshot_url: nil, privacy_policy_url: nil, sample_messages: nil, start_message: nil, stop_message: nil, terms_and_conditions_url: nil, website_url: nil)
+      # @!method initialize(agent_use_case: nil, banner_url: nil, billing_category: nil, brand_color: nil, brand_email: nil, brand_name: nil, brand_phone_number: nil, brief_company_description: nil, company_ein: nil, contact_name_and_title: nil, customer_support_email: nil, customer_support_phone_number: nil, description: nil, display_name: nil, entity_type: nil, help_message: nil, hosting_region: nil, logo_url: nil, official_address: nil, opt_in_process_description: nil, opt_in_screenshot_url: nil, privacy_policy_url: nil, sample_messages: nil, start_message: nil, stop_message: nil, terms_and_conditions_url: nil, website_url: nil)
       #   Asks for an RCS agent of the profile's own, optionally with the full order form
       #   inline.
       #
@@ -150,8 +150,6 @@ module Sentdm
       #   ...fields... } — full form. All required fields must be present; the agent is
       #   created alongside the profile in one call. Omitting opt_in_screenshot_url is
       #   allowed.
-      #
-      #   @param description [String]
       #
       #   @param agent_use_case [String, nil]
       #
@@ -176,6 +174,8 @@ module Sentdm
       #   @param customer_support_email [String, nil]
       #
       #   @param customer_support_phone_number [String, nil]
+      #
+      #   @param description [String]
       #
       #   @param display_name [String, nil]
       #

@@ -1,38 +1,36 @@
 module Sentdm
   module Models
     module Channels
-      type rc_create_params =
-        {
-          agent_use_case: Sentdm::Models::Channels::RcCreateParams::agent_use_case,
-          banner_url: String,
-          brand_color: String,
-          brand_email: String,
-          brand_name: String,
-          brand_phone_number: String,
-          brief_company_description: String,
-          company_ein: String,
-          contact_name_and_title: String,
-          customer_support_email: String,
-          customer_support_phone_number: String,
-          description: String,
-          display_name: String,
-          entity_type: String,
-          help_message: String,
-          logo_url: String,
-          official_address: Sentdm::Channels::RcsAddress,
-          opt_in_process_description: String,
-          opt_in_screenshot_url: String?,
-          privacy_policy_url: String,
-          sample_messages: ::Array[String],
-          sandbox: bool,
-          start_message: String,
-          stop_message: String,
-          terms_and_conditions_url: String,
-          website_url: String,
-          idempotency_key: String,
-          x_profile_id: String
-        }
-        & Sentdm::Internal::Type::request_parameters
+      type rc_create_params = ({
+        agent_use_case: Sentdm::Models::Channels::RcCreateParams::agent_use_case,
+        banner_url: String,
+        brand_color: String,
+        brand_email: String,
+        brand_name: String,
+        brand_phone_number: String,
+        brief_company_description: String,
+        company_ein: String,
+        contact_name_and_title: String,
+        customer_support_email: String,
+        customer_support_phone_number: String,
+        description: String,
+        display_name: String,
+        entity_type: String,
+        help_message: String,
+        logo_url: String,
+        official_address: Sentdm::Channels::RcsAddress,
+        opt_in_process_description: String,
+        opt_in_screenshot_url: String?,
+        privacy_policy_url: String,
+        sample_messages: ::Array[String],
+        sandbox: bool,
+        start_message: String,
+        stop_message: String,
+        terms_and_conditions_url: String,
+        website_url: String,
+        idempotency_key: String,
+        x_profile_id: String
+      } & Sentdm::Internal::Type::request_parameters)
 
       class RcCreateParams < Sentdm::Internal::Type::BaseModel
         extend Sentdm::Internal::Type::RequestParameters::Converter
@@ -40,9 +38,7 @@ module Sentdm
 
         attr_reader agent_use_case: Sentdm::Models::Channels::RcCreateParams::agent_use_case?
 
-        def agent_use_case=: (
-          Sentdm::Models::Channels::RcCreateParams::agent_use_case
-        ) -> Sentdm::Models::Channels::RcCreateParams::agent_use_case
+        def agent_use_case=: (Sentdm::Models::Channels::RcCreateParams::agent_use_case) -> Sentdm::Models::Channels::RcCreateParams::agent_use_case
 
         attr_reader banner_url: String?
 
@@ -106,9 +102,7 @@ module Sentdm
 
         attr_reader official_address: Sentdm::Channels::RcsAddress?
 
-        def official_address=: (
-          Sentdm::Channels::RcsAddress
-        ) -> Sentdm::Channels::RcsAddress
+        def official_address=: (Sentdm::Channels::RcsAddress) -> Sentdm::Channels::RcsAddress
 
         attr_reader opt_in_process_description: String?
 
@@ -152,39 +146,9 @@ module Sentdm
 
         def x_profile_id=: (String) -> String
 
-        def initialize: (
-          ?agent_use_case: Sentdm::Models::Channels::RcCreateParams::agent_use_case,
-          ?banner_url: String,
-          ?brand_color: String,
-          ?brand_email: String,
-          ?brand_name: String,
-          ?brand_phone_number: String,
-          ?brief_company_description: String,
-          ?company_ein: String,
-          ?contact_name_and_title: String,
-          ?customer_support_email: String,
-          ?customer_support_phone_number: String,
-          ?description: String,
-          ?display_name: String,
-          ?entity_type: String,
-          ?help_message: String,
-          ?logo_url: String,
-          ?official_address: Sentdm::Channels::RcsAddress,
-          ?opt_in_process_description: String,
-          ?opt_in_screenshot_url: String?,
-          ?privacy_policy_url: String,
-          ?sample_messages: ::Array[String],
-          ?sandbox: bool,
-          ?start_message: String,
-          ?stop_message: String,
-          ?terms_and_conditions_url: String,
-          ?website_url: String,
-          ?idempotency_key: String,
-          ?x_profile_id: String,
-          ?request_options: Sentdm::request_opts
-        ) -> void
+        def initialize: (?agent_use_case: Sentdm::Models::Channels::RcCreateParams::agent_use_case, ?banner_url: String, ?brand_color: String, ?brand_email: String, ?brand_name: String, ?brand_phone_number: String, ?brief_company_description: String, ?company_ein: String, ?contact_name_and_title: String, ?customer_support_email: String, ?customer_support_phone_number: String, ?description: String, ?display_name: String, ?entity_type: String, ?help_message: String, ?logo_url: String, ?official_address: Sentdm::Channels::RcsAddress, ?opt_in_process_description: String, ?opt_in_screenshot_url: String?, ?privacy_policy_url: String, ?sample_messages: ::Array[String], ?sandbox: bool, ?start_message: String, ?stop_message: String, ?terms_and_conditions_url: String, ?website_url: String, ?idempotency_key: String, ?x_profile_id: String, ?request_options: Sentdm::request_opts) -> void
 
-        def to_hash: -> {
+        def to_hash: () -> {
           agent_use_case: Sentdm::Models::Channels::RcCreateParams::agent_use_case,
           banner_url: String,
           brand_color: String,
@@ -216,8 +180,7 @@ module Sentdm
           request_options: Sentdm::RequestOptions
         }
 
-        type agent_use_case =
-          :VERIFICATION | :NOTIFICATIONS | :MARKETING | :MULTI_USE
+        type agent_use_case = (:VERIFICATION | :NOTIFICATIONS | :MARKETING | :MULTI_USE)
 
         module AgentUseCase
           extend Sentdm::Internal::Type::Enum
@@ -234,7 +197,7 @@ module Sentdm
           # More than one of the above from a single agent. Vetted against the strictest use case it covers, so declare it only if you genuinely need one agent to do several jobs.
           MULTI_USE: :MULTI_USE
 
-          def self?.values: -> ::Array[Sentdm::Models::Channels::RcCreateParams::agent_use_case]
+          def self?.values: () -> ::Array[Sentdm::Models::Channels::RcCreateParams::agent_use_case]
         end
       end
     end

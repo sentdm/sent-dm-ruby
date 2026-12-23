@@ -4,8 +4,7 @@ module Sentdm
   module Models
     module Voice
       class Call < Sentdm::Internal::Type::BaseModel
-        OrHash =
-          T.type_alias { T.any(Sentdm::Voice::Call, Sentdm::Internal::AnyHash) }
+        OrHash = T.type_alias { T.any(Sentdm::Voice::Call, Sentdm::Internal::AnyHash) }
 
         # The call id, the same one carried by the call.request question and every call
         # webhook
@@ -55,9 +54,9 @@ module Sentdm
 
         # Why the call did not complete: callback_timeout, invalid_answer,
         # insufficient_balance, payment_method_missing, destination_blocked,
-        # callback_not_configured, rejected, no_answer, or for an agent call agent_busy or
-        # agent_unreachable. Null while the call is live, when it completed, and when it
-        # failed without a recorded reason
+        # callback_not_configured, concurrent_call_limit, rejected, no_answer, or for an
+        # agent call agent_busy or agent_unreachable. Null while the call is live, when it
+        # completed, and when it failed without a recorded reason.
         sig { returns(T.nilable(String)) }
         attr_accessor :failure_reason
 
@@ -149,99 +148,98 @@ module Sentdm
             recording_available: T::Boolean,
             started_at: Time,
             status: String,
-            timeline:
-              T.nilable(T::Array[Sentdm::Voice::CallTimelineEntry::OrHash]),
+            timeline: T.nilable(T::Array[Sentdm::Voice::CallTimelineEntry::OrHash]),
             to: Sentdm::Voice::CallParty::OrHash
-          ).returns(T.attached_class)
+          )
+            .returns(T.attached_class)
         end
         def self.new(
           # The call id, the same one carried by the call.request question and every call
-          # webhook
-          id: nil,
+        # webhook
+        id: nil,
           # The voice agent that answered the call, such as
-          # agent_9f2ab000-0000-4000-8000-000000000001. Null for an inapp call
-          agent_id: nil,
+        # agent_9f2ab000-0000-4000-8000-000000000001. Null for an inapp call
+        agent_id: nil,
           # When the call was answered (UTC). Null until then, and always null for a call
-          # between two of your app users
-          answered_at: nil,
+        # between two of your app users
+        answered_at: nil,
           # The caller id shown on the phone leg, in E.164 format: the one your answer
-          # chose, or the owning number when it chose none. Null for a call with no phone
-          # leg
-          caller_id_used: nil,
+        # chose, or the owning number when it chose none. Null for a call with no phone
+        # leg
+        caller_id_used: nil,
           # The phone number the call was connected to, in E.164 format: the number your
-          # answer dialed, or the fallback number a call to one of your voice agents
-          # reached. Null when the call was not connected to a phone number
-          connected_number: nil,
+        # answer dialed, or the fallback number a call to one of your voice agents
+        # reached. Null when the call was not connected to a phone number
+        connected_number: nil,
           # outbound for a call placed from your app, inbound for a call to one of your
-          # numbers
-          direction: nil,
+        # numbers
+        direction: nil,
           # Billable duration in seconds. Null while the call is live
-          duration_seconds: nil,
+        duration_seconds: nil,
           # When the call ended (UTC). Null while the call is live
-          ended_at: nil,
+        ended_at: nil,
           # Why the call did not complete: callback_timeout, invalid_answer,
-          # insufficient_balance, payment_method_missing, destination_blocked,
-          # callback_not_configured, rejected, no_answer, or for an agent call agent_busy or
-          # agent_unreachable. Null while the call is live, when it completed, and when it
-          # failed without a recorded reason
-          failure_reason: nil,
+        # insufficient_balance, payment_method_missing, destination_blocked,
+        # callback_not_configured, concurrent_call_limit, rejected, no_answer, or for an
+        # agent call agent_busy or agent_unreachable. Null while the call is live, when it
+        # completed, and when it failed without a recorded reason.
+        failure_reason: nil,
           # One end of a call
-          from: nil,
+        from: nil,
           # The legs the price covers, one entry per billed leg, each with its own cost: a
-          # call your answer connected to a phone number ran the caller's leg to your number
-          # and the leg to the connected number at once, and both are billed. Null until the
-          # call has been priced
-          legs: nil,
+        # call your answer connected to a phone number ran the caller's leg to your number
+        # and the leg to the connected number at once, and both are billed. Null until the
+        # call has been priced
+        legs: nil,
           # The calling mode: inapp for a call between people in your app and phone numbers,
-          # routed by your number's callback URL; agent for a call one of your voice agents
-          # answered
-          mode: nil,
+        # routed by your number's callback URL; agent for a call one of your voice agents
+        # answered
+        mode: nil,
           # Your number that owns the call, in E.164 format: the dialed number for an
-          # inbound call, the caller's bound number for a call placed from your app
-          number: nil,
+        # inbound call, the caller's bound number for a call placed from your app
+        number: nil,
           # What the call cost. Null until it has been priced
-          price: nil,
+        price: nil,
           # True once a recording of the call is available
-          recording_available: nil,
+        recording_available: nil,
           # When the call was placed (UTC)
-          started_at: nil,
+        started_at: nil,
           # INITIATED, RINGING, ANSWERED, COMPLETED, FAILED, NO_ANSWER or REJECTED
-          status: nil,
+        status: nil,
           # When the call entered each status, oldest first. Only returned when reading one
-          # call
-          timeline: nil,
+        # call
+        timeline: nil,
           # One end of a call
-          to: nil
-        )
-        end
+        to: nil
+        ); end
 
         sig do
-          override.returns(
-            {
-              id: String,
-              agent_id: T.nilable(String),
-              answered_at: T.nilable(Time),
-              caller_id_used: T.nilable(String),
-              connected_number: T.nilable(String),
-              direction: String,
-              duration_seconds: T.nilable(Integer),
-              ended_at: T.nilable(Time),
-              failure_reason: T.nilable(String),
-              from: Sentdm::Voice::CallParty,
-              legs: T.nilable(T::Array[Sentdm::Voice::CallLeg]),
-              mode: String,
-              number: String,
-              price: T.nilable(Float),
-              recording_available: T::Boolean,
-              started_at: Time,
-              status: String,
-              timeline: T.nilable(T::Array[Sentdm::Voice::CallTimelineEntry]),
-              to: Sentdm::Voice::CallParty
-            }
-          )
+          override
+            .returns(
+              {
+                id: String,
+                agent_id: T.nilable(String),
+                answered_at: T.nilable(Time),
+                caller_id_used: T.nilable(String),
+                connected_number: T.nilable(String),
+                direction: String,
+                duration_seconds: T.nilable(Integer),
+                ended_at: T.nilable(Time),
+                failure_reason: T.nilable(String),
+                from: Sentdm::Voice::CallParty,
+                legs: T.nilable(T::Array[Sentdm::Voice::CallLeg]),
+                mode: String,
+                number: String,
+                price: T.nilable(Float),
+                recording_available: T::Boolean,
+                started_at: Time,
+                status: String,
+                timeline: T.nilable(T::Array[Sentdm::Voice::CallTimelineEntry]),
+                to: Sentdm::Voice::CallParty
+              }
+            )
         end
-        def to_hash
-        end
+        def to_hash; end
       end
     end
   end

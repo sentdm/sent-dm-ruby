@@ -77,6 +77,13 @@ module Sentdm
       #   @return [Array<String>, nil]
       optional :channels, Sentdm::Internal::Type::ArrayOf[String], nil?: true
 
+      # @!attribute content_format
+      #   legacy for a template with a definition, or content for one written as content
+      #   (STL)
+      #
+      #   @return [String, nil]
+      optional :content_format, String
+
       # @!attribute created_at
       #   When the template was created
       #
@@ -108,6 +115,13 @@ module Sentdm
       #   @return [String, nil]
       optional :name, String
 
+      # @!attribute pending
+      #   List and detail reads can return a newer version awaiting review (PENDING) or
+      #   rejected (REJECTED). Null otherwise, including on creation and update.
+      #
+      #   @return [Sentdm::Models::Template::Pending::SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse, Object, nil]
+      optional :pending, union: -> { Sentdm::Template::Pending }, nil?: true
+
       # @!attribute slug
       #   The template's slug: a stable, URL-safe name a send can use in place of the id
       #   (template.slug on POST /v3/messages). Given at creation from the name and never
@@ -117,8 +131,14 @@ module Sentdm
       optional :slug, String, nil?: true
 
       # @!attribute status
-      #   Template status: DRAFT, PENDING, APPROVED, REJECTED. A template created with
-      #   submit_for_review: false starts as DRAFT and stays there until it is submitted.
+      #   Template status: DRAFT, PENDING, APPROVED, REJECTED, PAUSED, DISABLED or
+      #   REVOKED. A template created with submit_for_review: false starts as DRAFT and
+      #   stays there until it is submitted.
+      #
+      #   Describes what the template sends, as do channels and variables: while an edit
+      #   of an approved template is in review, or after it was rejected, the template
+      #   stays APPROVED and keeps sending its approved content, and the edit is described
+      #   by pending.
       #
       #   @return [String, nil]
       optional :status, String
@@ -135,7 +155,7 @@ module Sentdm
       #   @return [Array<String>, nil]
       optional :variables, Sentdm::Internal::Type::ArrayOf[String], nil?: true
 
-      # @!method initialize(customer_id:, id: nil, auto_reply_action: nil, auto_reply_channel: nil, auto_reply_number_type: nil, auto_reply_sender: nil, category: nil, channels: nil, created_at: nil, definition: nil, is_published: nil, language: nil, name: nil, slug: nil, status: nil, updated_at: nil, variables: nil)
+      # @!method initialize(customer_id:, id: nil, auto_reply_action: nil, auto_reply_channel: nil, auto_reply_number_type: nil, auto_reply_sender: nil, category: nil, channels: nil, content_format: nil, created_at: nil, definition: nil, is_published: nil, language: nil, name: nil, pending: nil, slug: nil, status: nil, updated_at: nil, variables: nil)
       #   Some parameter documentations has been truncated, see {Sentdm::Models::Template}
       #   for more details.
       #
@@ -157,6 +177,8 @@ module Sentdm
       #
       #   @param channels [Array<String>, nil] The channels this template's definition can render on, in canonical order: sms,
       #
+      #   @param content_format [String] legacy for a template with a definition, or content for one written as content (
+      #
       #   @param created_at [Time] When the template was created
       #
       #   @param definition [Sentdm::Models::TemplateDefinition, nil] Complete definition of a message template including header, body, footer, and bu
@@ -167,13 +189,60 @@ module Sentdm
       #
       #   @param name [String] Template display name
       #
+      #   @param pending [Sentdm::Models::Template::Pending::SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse, Object, nil] List and detail reads can return a newer version awaiting review (PENDING) or re
+      #
       #   @param slug [String, nil] The template's slug: a stable, URL-safe name a send can use in place of the id (
       #
-      #   @param status [String] Template status: DRAFT, PENDING, APPROVED, REJECTED. A template created with
+      #   @param status [String] Template status: DRAFT, PENDING, APPROVED, REJECTED, PAUSED, DISABLED or REVOKED
       #
       #   @param updated_at [Time, nil] When the template was last updated
       #
       #   @param variables [Array<String>, nil] Template variables for personalization
+
+      # List and detail reads can return a newer version awaiting review (PENDING) or
+      # rejected (REJECTED). Null otherwise, including on creation and update.
+      #
+      # @see Sentdm::Models::Template#pending
+      module Pending
+        extend Sentdm::Internal::Type::Union
+
+        # An edit of a template that is not what the template sends yet.
+        variant -> { Sentdm::Template::Pending::SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse }
+
+        variant Sentdm::Internal::Type::Unknown
+
+        class SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse < Sentdm::Internal::Type::BaseModel
+          # @!attribute reason
+          #   Why it was rejected
+          #
+          #   @return [String, nil]
+          optional :reason, String, nil?: true
+
+          # @!attribute status
+          #   PENDING while it is in review, REJECTED once it was rejected
+          #
+          #   @return [String, nil]
+          optional :status, String
+
+          # @!attribute version
+          #   The edit's version number
+          #
+          #   @return [Integer, nil]
+          optional :version, Integer
+
+          # @!method initialize(reason: nil, status: nil, version: nil)
+          #   An edit of a template that is not what the template sends yet.
+          #
+          #   @param reason [String, nil] Why it was rejected
+          #
+          #   @param status [String] PENDING while it is in review, REJECTED once it was rejected
+          #
+          #   @param version [Integer] The edit's version number
+        end
+
+        # @!method self.variants
+        #   @return [Array(Sentdm::Models::Template::Pending::SentDmServicesEndpointsCustomerApIv3TemplatesResponsesTemplatePendingVersionResponse, Object)]
+      end
     end
   end
 end

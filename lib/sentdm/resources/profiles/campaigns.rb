@@ -31,11 +31,11 @@ module Sentdm
         #
         # @param campaign [Sentdm::Models::Profiles::CampaignData] Body param: Campaign data for create or update operation
         #
-        # @param sandbox [Boolean] Body param: Sandbox flag - when true, the operation is simulated without side ef
+        # @param sandbox [Boolean] Body param: Set to true to simulate this change. Validation can read live data.
         #
-        # @param idempotency_key [String] Header param: Unique key to ensure idempotent request processing. Must be 1-255
+        # @param idempotency_key [String] Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
         #
-        # @param x_profile_id [String] Header param: Profile UUID to scope the request to a child profile. Only organiz
+        # @param x_profile_id [String] Header param: An organization can select one of its profiles. The caller's own U
         #
         # @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -78,11 +78,11 @@ module Sentdm
         #
         # @param campaign [Sentdm::Models::Profiles::CampaignData] Body param: Campaign data for create or update operation
         #
-        # @param sandbox [Boolean] Body param: Sandbox flag - when true, the operation is simulated without side ef
+        # @param sandbox [Boolean] Body param: Set to true to simulate this change. Validation can read live data.
         #
-        # @param idempotency_key [String] Header param: Unique key to ensure idempotent request processing. Must be 1-255
+        # @param idempotency_key [String] Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
         #
-        # @param x_profile_id [String] Header param: Profile UUID to scope the request to a child profile. Only organiz
+        # @param x_profile_id [String] Header param: An organization can select one of its profiles. The caller's own U
         #
         # @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -126,7 +126,7 @@ module Sentdm
         #
         # @param profile_id [String] Profile ID from route
         #
-        # @param x_profile_id [String] Profile UUID to scope the request to a child profile. Only organization API keys
+        # @param x_profile_id [String] An organization can select one of its profiles. The caller's own UUID leaves sco
         #
         # @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -155,8 +155,11 @@ module Sentdm
         # which models a profile's markets, compliance, brand, campaigns and billing
         # explicitly.
         #
-        # Deletes a campaign by ID from the brand of the specified profile. The profile
-        # must belong to the authenticated organization.
+        # Deletes a campaign from the profile's own brand. A profile with only an
+        # inherited brand can list campaigns but gets 404 here. Numbers are detached
+        # before deregistration. If some remain bound, the campaign stays and the request
+        # can return 400 with other numbers already detached. Check assignments before
+        # retrying.
         #
         # @overload delete(campaign_id, profile_id:, sandbox: nil, x_profile_id: nil, request_options: {})
         #
@@ -164,9 +167,9 @@ module Sentdm
         #
         # @param profile_id [String] Path param: Profile ID from route parameter
         #
-        # @param sandbox [Boolean] Body param: Sandbox flag - when true, the operation is simulated without side ef
+        # @param sandbox [Boolean] Body param: Set to true to simulate this change. Validation can read live data.
         #
-        # @param x_profile_id [String] Header param: Profile UUID to scope the request to a child profile. Only organiz
+        # @param x_profile_id [String] Header param: An organization can select one of its profiles. The caller's own U
         #
         # @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}, nil]
         #

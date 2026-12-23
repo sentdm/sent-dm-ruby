@@ -1,79 +1,82 @@
 module Sentdm
   module Models
-    type template_button_props =
-      {
-        active_for: Integer,
-        country_code: String,
-        offer_code: String,
-        phone_number: String,
-        quick_reply_type: String,
-        text: String,
-        url: String,
-        url_type: String,
-        variables: ::Array[Sentdm::TemplateVariable],
-        autofill_text: String?,
-        otp_type: String?,
-        package_name: String?,
-        signature_hash: String?
-      }
+    type template_button_props = {
+      active_for: Integer,
+      autofill_text: String?,
+      country_code: String,
+      offer_code: String,
+      otp_type: String?,
+      package_name: String?,
+      phone_number: String,
+      quick_reply_type: String,
+      signature_hash: String?,
+      text: String,
+      url: String,
+      url_type: String,
+      variables: ::Array[Sentdm::TemplateVariable]
+    }
 
     class TemplateButtonProps < Sentdm::Internal::Type::BaseModel
-      attr_accessor active_for: Integer
+      attr_reader active_for: Integer?
 
-      attr_accessor country_code: String
-
-      attr_accessor offer_code: String
-
-      attr_accessor phone_number: String
-
-      attr_accessor quick_reply_type: String
-
-      attr_accessor text: String
-
-      attr_accessor url: String
-
-      attr_accessor url_type: String
-
-      attr_accessor variables: ::Array[Sentdm::TemplateVariable]
+      def active_for=: (Integer) -> Integer
 
       attr_accessor autofill_text: String?
+
+      attr_reader country_code: String?
+
+      def country_code=: (String) -> String
+
+      attr_reader offer_code: String?
+
+      def offer_code=: (String) -> String
 
       attr_accessor otp_type: String?
 
       attr_accessor package_name: String?
 
+      attr_reader phone_number: String?
+
+      def phone_number=: (String) -> String
+
+      attr_reader quick_reply_type: String?
+
+      def quick_reply_type=: (String) -> String
+
       attr_accessor signature_hash: String?
 
-      def initialize: (
-        active_for: Integer,
-        country_code: String,
-        offer_code: String,
-        phone_number: String,
-        quick_reply_type: String,
-        text: String,
-        url: String,
-        url_type: String,
-        variables: ::Array[Sentdm::TemplateVariable],
-        ?autofill_text: String?,
-        ?otp_type: String?,
-        ?package_name: String?,
-        ?signature_hash: String?
-      ) -> void
+      attr_reader text: String?
 
-      def to_hash: -> {
+      def text=: (String) -> String
+
+      attr_reader url: String?
+
+      def url=: (String) -> String
+
+      attr_reader url_type: String?
+
+      def url_type=: (String) -> String
+
+      attr_reader variables: ::Array[Sentdm::TemplateVariable]?
+
+      def variables=: (::Array[Sentdm::TemplateVariable]) -> ::Array[Sentdm::TemplateVariable]
+
+      def initialize: (?active_for: Integer, ?autofill_text: String?, ?country_code: String, ?offer_code: String, ?otp_type: String?, ?package_name: String?, ?phone_number: String, ?quick_reply_type: String, ?signature_hash: String?, ?text: String, ?url: String, ?url_type: String, ?variables: ::Array[Sentdm::TemplateVariable]) -> void
+
+      def to_hash: () -> {
         active_for: Integer,
+        autofill_text: String?,
         country_code: String,
         offer_code: String,
-        phone_number: String,
-        quick_reply_type: String,
-        text: String,
-        url: String,
-        url_type: String,
-        variables: ::Array[Sentdm::TemplateVariable],
-        autofill_text: String?,
         otp_type: String?,
         package_name: String?,
-        signature_hash: String?
+        phone_number: String,
+        quick_reply_type: String,
+        signature_hash: String?,
+        text: String,
+        url: String,
+        url_type: String,
+        variables: ::Array[Sentdm::TemplateVariable]
       }
     end
   end

@@ -58,9 +58,7 @@ module Sentdm
         #   True when the one-time campaign submission fee has already been charged.
         #
         #   @return [Boolean, nil]
-        optional :has_submission_transaction,
-                 Sentdm::Internal::Type::Boolean,
-                 api_name: :hasSubmissionTransaction
+        optional :has_submission_transaction, Sentdm::Internal::Type::Boolean, api_name: :hasSubmissionTransaction
 
         # @!attribute help_keywords
         #

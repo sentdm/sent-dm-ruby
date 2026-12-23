@@ -4,10 +4,7 @@ module Sentdm
   module Models
     module Channels
       class RcsAgent < Sentdm::Internal::Type::BaseModel
-        OrHash =
-          T.type_alias do
-            T.any(Sentdm::Channels::RcsAgent, Sentdm::Internal::AnyHash)
-          end
+        OrHash = T.type_alias { T.any(Sentdm::Channels::RcsAgent, Sentdm::Internal::AnyHash) }
 
         # The agent record. Stable across the whole approval, and what support will ask
         # for.
@@ -69,11 +66,7 @@ module Sentdm
         sig { returns(T.nilable(Sentdm::Channels::RcsAddress)) }
         attr_reader :official_address
 
-        sig do
-          params(
-            official_address: T.nilable(Sentdm::Channels::RcsAddress::OrHash)
-          ).void
-        end
+        sig { params(official_address: T.nilable(Sentdm::Channels::RcsAddress::OrHash)).void }
         attr_writer :official_address
 
         sig { returns(T.nilable(String)) }
@@ -111,9 +104,7 @@ module Sentdm
         # whose resubmission we have asked for reads ACTION_NEEDED however its carrier
         # status still reads, and an agent not yet handed over reads PROVISIONING rather
         # than pending a review nobody has started.
-        sig do
-          returns(T.nilable(Sentdm::Channels::RcsAgent::Status::TaggedSymbol))
-        end
+        sig { returns(T.nilable(Sentdm::Channels::RcsAgent::Status::TaggedSymbol)) }
         attr_accessor :status
 
         sig { returns(T.nilable(String)) }
@@ -168,16 +159,17 @@ module Sentdm
             stop_message: T.nilable(String),
             terms_and_conditions_url: T.nilable(String),
             website_url: T.nilable(String)
-          ).returns(T.attached_class)
+          )
+            .returns(T.attached_class)
         end
         def self.new(
           # The agent record. Stable across the whole approval, and what support will ask
-          # for.
-          #
-          # Nullable and omitted when absent: a sender profile with RCS intent records the
-          # channel but has no agent until the order form is submitted, so no id exists to
-          # report. A zero GUID is not a valid id and is worse than the field being absent.
-          id: nil,
+        # for.
+        #
+        # Nullable and omitted when absent: a sender profile with RCS intent records the
+        # channel but has no agent until the order form is submitted, so no id exists to
+        # report. A zero GUID is not a valid id and is worse than the field being absent.
+        id: nil,
           agent_use_case: nil,
           brand_color: nil,
           brand_email: nil,
@@ -187,8 +179,8 @@ module Sentdm
           company_ein: nil,
           contact_name_and_title: nil,
           # Omitted when no real agent record exists — the intent-only path has no creation
-          # timestamp.
-          created_at: nil,
+        # timestamp.
+        created_at: nil,
           customer_support_email: nil,
           customer_support_phone_number: nil,
           description: nil,
@@ -196,72 +188,70 @@ module Sentdm
           entity_type: nil,
           help_message: nil,
           # The registered address of the company behind the agent.
-          official_address: nil,
+        official_address: nil,
           opt_in_process_description: nil,
           # The number the agent sends from, derived from brand_phone_number.
-          phone_number: nil,
+        phone_number: nil,
           privacy_policy_url: nil,
           # A sentence for reason_code, saying what to do where it is yours. Omitted while
-          # ACTIVE.
-          reason: nil,
+        # ACTIVE.
+        reason: nil,
           # Why the agent is not ACTIVE, as a stable code: an ErrorCodes CHANNEL_xxx value
-          # such as CHANNEL_001 (something you owe) or CHANNEL_009 (under review). Switch on
-          # this rather than on reason. Omitted while ACTIVE. Read-only; when nothing more
-          # specific is known it is the generic reason for the status.
-          reason_code: nil,
+        # such as CHANNEL_001 (something you owe) or CHANNEL_009 (under review). Switch on
+        # this rather than on reason. Omitted while ACTIVE. Read-only; when nothing more
+        # specific is known it is the generic reason for the status.
+        reason_code: nil,
           sample_messages: nil,
           start_message: nil,
           # Where the agent stands, in terms of who is holding it up — PROVISIONING,
-          # ACTION_NEEDED, PENDING_REVIEW or ACTIVE.
-          #
-          # Resolved from both of the provider's axes rather than reported raw: an agent
-          # whose resubmission we have asked for reads ACTION_NEEDED however its carrier
-          # status still reads, and an agent not yet handed over reads PROVISIONING rather
-          # than pending a review nobody has started.
-          status: nil,
+        # ACTION_NEEDED, PENDING_REVIEW or ACTIVE.
+        #
+        # Resolved from both of the provider's axes rather than reported raw: an agent
+        # whose resubmission we have asked for reads ACTION_NEEDED however its carrier
+        # status still reads, and an agent not yet handed over reads PROVISIONING rather
+        # than pending a review nobody has started.
+        status: nil,
           stop_message: nil,
           terms_and_conditions_url: nil,
           website_url: nil
-        )
-        end
+        ); end
 
         sig do
-          override.returns(
-            {
-              id: T.nilable(String),
-              agent_use_case: T.nilable(String),
-              brand_color: T.nilable(String),
-              brand_email: T.nilable(String),
-              brand_name: T.nilable(String),
-              brand_phone_number: T.nilable(String),
-              brief_company_description: T.nilable(String),
-              company_ein: T.nilable(String),
-              contact_name_and_title: T.nilable(String),
-              created_at: T.nilable(Time),
-              customer_support_email: T.nilable(String),
-              customer_support_phone_number: T.nilable(String),
-              description: T.nilable(String),
-              display_name: T.nilable(String),
-              entity_type: T.nilable(String),
-              help_message: T.nilable(String),
-              official_address: T.nilable(Sentdm::Channels::RcsAddress),
-              opt_in_process_description: T.nilable(String),
-              phone_number: T.nilable(String),
-              privacy_policy_url: T.nilable(String),
-              reason: T.nilable(String),
-              reason_code: T.nilable(String),
-              sample_messages: T.nilable(T::Array[String]),
-              start_message: T.nilable(String),
-              status:
-                T.nilable(Sentdm::Channels::RcsAgent::Status::TaggedSymbol),
-              stop_message: T.nilable(String),
-              terms_and_conditions_url: T.nilable(String),
-              website_url: T.nilable(String)
-            }
-          )
+          override
+            .returns(
+              {
+                id: T.nilable(String),
+                agent_use_case: T.nilable(String),
+                brand_color: T.nilable(String),
+                brand_email: T.nilable(String),
+                brand_name: T.nilable(String),
+                brand_phone_number: T.nilable(String),
+                brief_company_description: T.nilable(String),
+                company_ein: T.nilable(String),
+                contact_name_and_title: T.nilable(String),
+                created_at: T.nilable(Time),
+                customer_support_email: T.nilable(String),
+                customer_support_phone_number: T.nilable(String),
+                description: T.nilable(String),
+                display_name: T.nilable(String),
+                entity_type: T.nilable(String),
+                help_message: T.nilable(String),
+                official_address: T.nilable(Sentdm::Channels::RcsAddress),
+                opt_in_process_description: T.nilable(String),
+                phone_number: T.nilable(String),
+                privacy_policy_url: T.nilable(String),
+                reason: T.nilable(String),
+                reason_code: T.nilable(String),
+                sample_messages: T.nilable(T::Array[String]),
+                start_message: T.nilable(String),
+                status: T.nilable(Sentdm::Channels::RcsAgent::Status::TaggedSymbol),
+                stop_message: T.nilable(String),
+                terms_and_conditions_url: T.nilable(String),
+                website_url: T.nilable(String)
+              }
+            )
         end
-        def to_hash
-        end
+        def to_hash; end
 
         # Where the agent stands, in terms of who is holding it up — PROVISIONING,
         # ACTION_NEEDED, PENDING_REVIEW or ACTIVE.
@@ -273,46 +263,23 @@ module Sentdm
         module Status
           extend Sentdm::Internal::Type::Enum
 
-          TaggedSymbol =
-            T.type_alias { T.all(Symbol, Sentdm::Channels::RcsAgent::Status) }
+          TaggedSymbol = T.type_alias { T.all(Symbol, Sentdm::Channels::RcsAgent::Status) }
           OrSymbol = T.type_alias { T.any(Symbol, String) }
 
           # We are working on it and there is nothing for you to do — a number is being procured, or a registration is being assembled. Minutes to hours.
-          PROVISIONING =
-            T.let(
-              :PROVISIONING,
-              Sentdm::Channels::RcsAgent::Status::TaggedSymbol
-            )
+          PROVISIONING = T.let(:PROVISIONING, Sentdm::Channels::RcsAgent::Status::TaggedSymbol)
 
           # **Waiting on you.** Something the market asks for has not been supplied, a regulator rejected what was, or we have asked you to correct and resubmit your identity data. Nothing progresses until you act. For an SMS market, `GET /v3/channels/sms/{country}/{type}` names what it wants and `PATCH` on the same path supplies it — compliance values, documents and numbers alike.
-          ACTION_NEEDED =
-            T.let(
-              :ACTION_NEEDED,
-              Sentdm::Channels::RcsAgent::Status::TaggedSymbol
-            )
+          ACTION_NEEDED = T.let(:ACTION_NEEDED, Sentdm::Channels::RcsAgent::Status::TaggedSymbol)
 
           # With a regulator or carrier — filed, or assembled and queued for us to file — and their answer is what moves it, to `ACTIVE` or back to `ACTION_NEEDED`. Nothing on your side changes it. Days for SMS, weeks for RCS.
-          PENDING_REVIEW =
-            T.let(
-              :PENDING_REVIEW,
-              Sentdm::Channels::RcsAgent::Status::TaggedSymbol
-            )
+          PENDING_REVIEW = T.let(:PENDING_REVIEW, Sentdm::Channels::RcsAgent::Status::TaggedSymbol)
 
           # Can carry traffic now. A channel a sender profile runs on its organization's reads `ACTIVE` too — it sends, which is what the field is about.
-          ACTIVE =
-            T.let(:ACTIVE, Sentdm::Channels::RcsAgent::Status::TaggedSymbol)
+          ACTIVE = T.let(:ACTIVE, Sentdm::Channels::RcsAgent::Status::TaggedSymbol)
 
-          # **It had a working sender and no longer does** — the number was released, or the campaign it carried lapsed. Distinct from `PROVISIONING`, which means it has never sent yet: the same absence of a sender, opposite news. Sends will fail until it returns to `ACTIVE`.
-          INACTIVE =
-            T.let(:INACTIVE, Sentdm::Channels::RcsAgent::Status::TaggedSymbol)
-
-          sig do
-            override.returns(
-              T::Array[Sentdm::Channels::RcsAgent::Status::TaggedSymbol]
-            )
-          end
-          def self.values
-          end
+          sig { override.returns(T::Array[Sentdm::Channels::RcsAgent::Status::TaggedSymbol]) }
+          def self.values; end
         end
       end
     end

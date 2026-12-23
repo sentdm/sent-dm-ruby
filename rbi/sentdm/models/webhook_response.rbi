@@ -3,10 +3,7 @@
 module Sentdm
   module Models
     class WebhookResponse < Sentdm::Internal::Type::BaseModel
-      OrHash =
-        T.type_alias do
-          T.any(Sentdm::WebhookResponse, Sentdm::Internal::AnyHash)
-        end
+      OrHash = T.type_alias { T.any(Sentdm::WebhookResponse, Sentdm::Internal::AnyHash) }
 
       sig { returns(T.nilable(String)) }
       attr_reader :id
@@ -33,8 +30,8 @@ module Sentdm
       sig { params(created_at: Time).void }
       attr_writer :created_at
 
-      # Which customer owns this — the key's own, or the profile named in x-profile-id.
-      # Says whose resource this is, which the resource's own id does not.
+      # Customer that owns the webhook. An inherited webhook belongs to the
+      # organization, even when a sender profile reads it.
       sig { returns(T.nilable(String)) }
       attr_reader :customer_id
 
@@ -97,11 +94,7 @@ module Sentdm
       sig { returns(T.nilable(Sentdm::WebhookSenderProfile)) }
       attr_reader :sender_profile
 
-      sig do
-        params(
-          sender_profile: T.nilable(Sentdm::WebhookSenderProfile::OrHash)
-        ).void
-      end
+      sig { params(sender_profile: T.nilable(Sentdm::WebhookSenderProfile::OrHash)).void }
       attr_writer :sender_profile
 
       sig { returns(T.nilable(String)) }
@@ -144,73 +137,73 @@ module Sentdm
           timeout_seconds: Integer,
           updated_at: T.nilable(Time),
           webhook_version: Integer
-        ).returns(T.attached_class)
+        )
+          .returns(T.attached_class)
       end
       def self.new(
         id: nil,
         # The Sent agent whose events alone this webhook receives; absent on a webhook of
-        # the whole account.
-        agent_id: nil,
+      # the whole account.
+      agent_id: nil,
         # Always 0: a webhook's deliveries are in its events (GET
-        # /v3/webhooks/{id}/events).
-        consecutive_failures: nil,
+      # /v3/webhooks/{id}/events).
+      consecutive_failures: nil,
         created_at: nil,
-        # Which customer owns this — the key's own, or the profile named in x-profile-id.
-        # Says whose resource this is, which the resource's own id does not.
-        customer_id: nil,
+        # Customer that owns the webhook. An inherited webhook belongs to the
+      # organization, even when a sender profile reads it.
+      customer_id: nil,
         display_name: nil,
         endpoint_url: nil,
         event_filters: nil,
         event_types: nil,
         is_active: nil,
         # Whether the webhook also receives its organization's sender profiles' events,
-        # and each profile sees it and reads the events about itself.
-        is_inheritable: nil,
+      # and each profile sees it and reads the events about itself.
+      is_inheritable: nil,
         # Always null: a webhook's deliveries are in its events (GET
-        # /v3/webhooks/{id}/events).
-        last_delivery_attempt_at: nil,
+      # /v3/webhooks/{id}/events).
+      last_delivery_attempt_at: nil,
         # Always null: a webhook's deliveries are in its events (GET
-        # /v3/webhooks/{id}/events).
-        last_successful_delivery_at: nil,
+      # /v3/webhooks/{id}/events).
+      last_successful_delivery_at: nil,
         retry_count: nil,
         # Deprecated: no longer returned. The events a version 1 webhook's sender profile
-        # copies received.
-        sender_profile: nil,
+      # copies received.
+      sender_profile: nil,
         signing_secret: nil,
         timeout_seconds: nil,
         updated_at: nil,
         # Always 2.
-        webhook_version: nil
-      )
-      end
+      webhook_version: nil
+      ); end
 
       sig do
-        override.returns(
-          {
-            id: String,
-            agent_id: T.nilable(String),
-            consecutive_failures: Integer,
-            created_at: Time,
-            customer_id: String,
-            display_name: String,
-            endpoint_url: String,
-            event_filters: T.nilable(T::Hash[Symbol, T::Array[String]]),
-            event_types: T::Array[String],
-            is_active: T::Boolean,
-            is_inheritable: T::Boolean,
-            last_delivery_attempt_at: T.nilable(Time),
-            last_successful_delivery_at: T.nilable(Time),
-            retry_count: Integer,
-            sender_profile: T.nilable(Sentdm::WebhookSenderProfile),
-            signing_secret: T.nilable(String),
-            timeout_seconds: Integer,
-            updated_at: T.nilable(Time),
-            webhook_version: Integer
-          }
-        )
+        override
+          .returns(
+            {
+              id: String,
+              agent_id: T.nilable(String),
+              consecutive_failures: Integer,
+              created_at: Time,
+              customer_id: String,
+              display_name: String,
+              endpoint_url: String,
+              event_filters: T.nilable(T::Hash[Symbol, T::Array[String]]),
+              event_types: T::Array[String],
+              is_active: T::Boolean,
+              is_inheritable: T::Boolean,
+              last_delivery_attempt_at: T.nilable(Time),
+              last_successful_delivery_at: T.nilable(Time),
+              retry_count: Integer,
+              sender_profile: T.nilable(Sentdm::WebhookSenderProfile),
+              signing_secret: T.nilable(String),
+              timeout_seconds: Integer,
+              updated_at: T.nilable(Time),
+              webhook_version: Integer
+            }
+          )
       end
-      def to_hash
-      end
+      def to_hash; end
     end
   end
 end

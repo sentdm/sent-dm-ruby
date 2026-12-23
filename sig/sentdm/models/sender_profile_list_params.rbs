@@ -1,8 +1,6 @@
 module Sentdm
   module Models
-    type sender_profile_list_params =
-      { page: Integer, page_size: Integer }
-      & Sentdm::Internal::Type::request_parameters
+    type sender_profile_list_params = ({page: Integer, page_size: Integer} & Sentdm::Internal::Type::request_parameters)
 
     class SenderProfileListParams < Sentdm::Internal::Type::BaseModel
       extend Sentdm::Internal::Type::RequestParameters::Converter
@@ -16,17 +14,9 @@ module Sentdm
 
       def page_size=: (Integer) -> Integer
 
-      def initialize: (
-        ?page: Integer,
-        ?page_size: Integer,
-        ?request_options: Sentdm::request_opts
-      ) -> void
+      def initialize: (?page: Integer, ?page_size: Integer, ?request_options: Sentdm::request_opts) -> void
 
-      def to_hash: -> {
-        page: Integer,
-        page_size: Integer,
-        request_options: Sentdm::RequestOptions
-      }
+      def to_hash: () -> {page: Integer, page_size: Integer, request_options: Sentdm::RequestOptions}
     end
   end
 end

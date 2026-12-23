@@ -5,15 +5,15 @@ module Sentdm
     module Channels
       class WhatsappChannel < Sentdm::Internal::Type::BaseModel
         # @!attribute owner_business_id
-        #   Derived from the organization's shared-account listing, like SolutionId.
+        #   Owner business from the organization's shared-account listing.
         #
         #   @return [String, nil]
         optional :owner_business_id, String, nil?: true
 
         # @!attribute phone_number_id
         #   The Meta phone-number id the profile sends from, or null when the account is
-        #   connected but no number has been named yet — which is what a provisioning status
-        #   means here.
+        #   connected but no number has been named yet. Select a number to resolve
+        #   ACTION_NEEDED.
         #
         #   @return [String, nil]
         optional :phone_number_id, String, nil?: true
@@ -35,9 +35,8 @@ module Sentdm
         optional :reason_code, String, nil?: true
 
         # @!attribute solution_id
-        #   Derived, not echoed. The request no longer accepts this — it is read off the
-        #   organization's shared-account listing at connect time and reported back so a
-        #   caller can see which partnership the account actually arrived through.
+        #   The organization's recorded solution for a shared account. Null for its own
+        #   account.
         #
         #   @return [String, nil]
         optional :solution_id, String, nil?: true
@@ -59,9 +58,10 @@ module Sentdm
         #   Some parameter documentations has been truncated, see
         #   {Sentdm::Models::Channels::WhatsappChannel} for more details.
         #
-        #   The profile's WhatsApp account. Its status is Meta's verification state.
+        #   Local WhatsApp status. An active row is ACTIVE. Otherwise, a missing account or
+        #   phone number ID means ACTION_NEEDED, and having both means PROVISIONING.
         #
-        #   @param owner_business_id [String, nil] Derived from the organization's shared-account listing, like SolutionId.
+        #   @param owner_business_id [String, nil] Owner business from the organization's shared-account listing.
         #
         #   @param phone_number_id [String, nil] The Meta phone-number id the profile sends from, or null when the account is con
         #
@@ -69,7 +69,7 @@ module Sentdm
         #
         #   @param reason_code [String, nil] Why the account is not ACTIVE, as a stable code: an ErrorCodes CHANNEL_xxx value
         #
-        #   @param solution_id [String, nil] Derived, not echoed. The request no longer accepts this — it is read off the org
+        #   @param solution_id [String, nil] The organization's recorded solution for a shared account. Null for its own acco
         #
         #   @param status [Symbol, Sentdm::Models::Channels::WhatsappChannel::Status, nil] Read-only. Never carries a token — the row holds that and it is not returned. AC
         #
@@ -89,14 +89,8 @@ module Sentdm
           # **Waiting on you.** Something the market asks for has not been supplied, a regulator rejected what was, or we have asked you to correct and resubmit your identity data. Nothing progresses until you act. For an SMS market, `GET /v3/channels/sms/{country}/{type}` names what it wants and `PATCH` on the same path supplies it — compliance values, documents and numbers alike.
           ACTION_NEEDED = :ACTION_NEEDED
 
-          # With a regulator or carrier — filed, or assembled and queued for us to file — and their answer is what moves it, to `ACTIVE` or back to `ACTION_NEEDED`. Nothing on your side changes it. Days for SMS, weeks for RCS.
-          PENDING_REVIEW = :PENDING_REVIEW
-
           # Can carry traffic now. A channel a sender profile runs on its organization's reads `ACTIVE` too — it sends, which is what the field is about.
           ACTIVE = :ACTIVE
-
-          # **It had a working sender and no longer does** — the number was released, or the campaign it carried lapsed. Distinct from `PROVISIONING`, which means it has never sent yet: the same absence of a sender, opposite news. Sends will fail until it returns to `ACTIVE`.
-          INACTIVE = :INACTIVE
 
           # @!method self.values
           #   @return [Array<Symbol>]

@@ -3,10 +3,7 @@
 module Sentdm
   module Models
     class BrandContactInfo < Sentdm::Internal::Type::BaseModel
-      OrHash =
-        T.type_alias do
-          T.any(Sentdm::BrandContactInfo, Sentdm::Internal::AnyHash)
-        end
+      OrHash = T.type_alias { T.any(Sentdm::BrandContactInfo, Sentdm::Internal::AnyHash) }
 
       # Primary contact name (required)
       sig { returns(String) }
@@ -41,38 +38,38 @@ module Sentdm
           phone: T.nilable(String),
           phone_country_code: T.nilable(String),
           role: T.nilable(String)
-        ).returns(T.attached_class)
+        )
+          .returns(T.attached_class)
       end
       def self.new(
         # Primary contact name (required)
-        name:,
+      name:,
         # Business/brand name
-        business_name: nil,
+      business_name: nil,
         # Contact email address
-        email: nil,
+      email: nil,
         # Contact phone number in E.164 format
-        phone: nil,
+      phone: nil,
         # Contact phone country code (e.g., "1" for US)
-        phone_country_code: nil,
+      phone_country_code: nil,
         # Contact's role in the business
-        role: nil
-      )
-      end
+      role: nil
+      ); end
 
       sig do
-        override.returns(
-          {
-            name: String,
-            business_name: T.nilable(String),
-            email: T.nilable(String),
-            phone: T.nilable(String),
-            phone_country_code: T.nilable(String),
-            role: T.nilable(String)
-          }
-        )
+        override
+          .returns(
+            {
+              name: String,
+              business_name: T.nilable(String),
+              email: T.nilable(String),
+              phone: T.nilable(String),
+              phone_country_code: T.nilable(String),
+              role: T.nilable(String)
+            }
+          )
       end
-      def to_hash
-      end
+      def to_hash; end
     end
   end
 end

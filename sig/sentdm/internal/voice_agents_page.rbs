@@ -5,9 +5,9 @@ module Sentdm
 
       attr_accessor data: Data
 
-      def inspect: -> String
+      def inspect: () -> String
 
-      type data = { agents: ::Array[top], pagination: Data::Pagination }
+      type data = {agents: ::Array[top], pagination: Data::Pagination}
       class Data < Sentdm::Internal::Type::BaseModel
         attr_reader agents: ::Array[top]?
 
@@ -17,21 +17,11 @@ module Sentdm
 
         def pagination=: (Data::Pagination) -> Data::Pagination
 
-        def initialize: (
-          ?agents: ::Array[top],
-          ?pagination: Data::Pagination
-        ) -> void
+        def initialize: (?agents: ::Array[top], ?pagination: Data::Pagination) -> void
 
-        def to_hash: -> { agents: ::Array[top], pagination: Data::Pagination }
+        def to_hash: () -> {agents: ::Array[top], pagination: Data::Pagination}
 
-        type pagination =
-          {
-            has_more: bool,
-            page: Integer,
-            page_size: Integer,
-            total_count: Integer,
-            total_pages: Integer
-          }
+        type pagination = {has_more: bool, page: Integer, page_size: Integer, total_count: Integer, total_pages: Integer}
 
         class Pagination < Sentdm::Internal::Type::BaseModel
           attr_reader has_more: bool?
@@ -54,21 +44,9 @@ module Sentdm
 
           def total_pages=: (Integer) -> Integer
 
-          def initialize: (
-            ?has_more: bool,
-            ?page: Integer,
-            ?page_size: Integer,
-            ?total_count: Integer,
-            ?total_pages: Integer
-          ) -> void
+          def initialize: (?has_more: bool, ?page: Integer, ?page_size: Integer, ?total_count: Integer, ?total_pages: Integer) -> void
 
-          def to_hash: -> {
-            has_more: bool,
-            page: Integer,
-            page_size: Integer,
-            total_count: Integer,
-            total_pages: Integer
-          }
+          def to_hash: () -> {has_more: bool, page: Integer, page_size: Integer, total_count: Integer, total_pages: Integer}
         end
       end
     end

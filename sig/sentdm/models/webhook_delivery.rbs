@@ -1,19 +1,18 @@
 module Sentdm
   module Models
-    type webhook_delivery =
-      {
-        id: String,
-        created_at: Time,
-        delivery_attempts: Integer,
-        delivery_status: String,
-        error_message: String?,
-        event_data: Sentdm::Models::WebhookDelivery::event_data,
-        event_type: String,
-        http_status_code: Integer?,
-        processing_completed_at: Time?,
-        processing_started_at: Time?,
-        response_body: String?
-      }
+    type webhook_delivery = {
+      id: String,
+      created_at: Time,
+      delivery_attempts: Integer,
+      delivery_status: String,
+      error_message: String?,
+      event_data: Sentdm::Models::WebhookDelivery::event_data,
+      event_type: String,
+      http_status_code: Integer?,
+      processing_completed_at: Time?,
+      processing_started_at: Time?,
+      response_body: String?
+    }
 
     class WebhookDelivery < Sentdm::Internal::Type::BaseModel
       attr_reader id: String?
@@ -36,9 +35,7 @@ module Sentdm
 
       attr_reader event_data: Sentdm::Models::WebhookDelivery::event_data?
 
-      def event_data=: (
-        Sentdm::Models::WebhookDelivery::event_data
-      ) -> Sentdm::Models::WebhookDelivery::event_data
+      def event_data=: (Sentdm::Models::WebhookDelivery::event_data) -> Sentdm::Models::WebhookDelivery::event_data
 
       attr_reader event_type: String?
 
@@ -52,21 +49,9 @@ module Sentdm
 
       attr_accessor response_body: String?
 
-      def initialize: (
-        ?id: String,
-        ?created_at: Time,
-        ?delivery_attempts: Integer,
-        ?delivery_status: String,
-        ?error_message: String?,
-        ?event_data: Sentdm::Models::WebhookDelivery::event_data,
-        ?event_type: String,
-        ?http_status_code: Integer?,
-        ?processing_completed_at: Time?,
-        ?processing_started_at: Time?,
-        ?response_body: String?
-      ) -> void
+      def initialize: (?id: String, ?created_at: Time, ?delivery_attempts: Integer, ?delivery_status: String, ?error_message: String?, ?event_data: Sentdm::Models::WebhookDelivery::event_data, ?event_type: String, ?http_status_code: Integer?, ?processing_completed_at: Time?, ?processing_started_at: Time?, ?response_body: String?) -> void
 
-      def to_hash: -> {
+      def to_hash: () -> {
         id: String,
         created_at: Time,
         delivery_attempts: Integer,
@@ -80,20 +65,12 @@ module Sentdm
         response_body: String?
       }
 
-      type event_data =
-        Sentdm::MessageEvent
-        | Sentdm::InboundMessageEvent
-        | Sentdm::TemplateEvent
-        | Sentdm::ChannelEvent
-        | Sentdm::ContactEvent
-        | Sentdm::LinkEvent
-        | Sentdm::CallEvent
-        | Sentdm::AgentEvent
+      type event_data = (Sentdm::MessageEvent | Sentdm::InboundMessageEvent | Sentdm::TemplateEvent | Sentdm::ChannelEvent | Sentdm::ContactEvent | Sentdm::LinkEvent | Sentdm::CallEvent | Sentdm::AgentEvent)
 
       module EventData
         extend Sentdm::Internal::Type::Union
 
-        def self?.variants: -> ::Array[Sentdm::Models::WebhookDelivery::event_data]
+        def self?.variants: () -> ::Array[Sentdm::Models::WebhookDelivery::event_data]
       end
     end
   end
