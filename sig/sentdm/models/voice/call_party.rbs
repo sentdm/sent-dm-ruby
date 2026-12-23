@@ -1,7 +1,7 @@
 module Sentdm
   module Models
     module Voice
-      type call_party = { kind: String, value: String? }
+      type call_party = {kind: String, value: String?}
 
       class CallParty < Sentdm::Internal::Type::BaseModel
         attr_reader kind: String?
@@ -12,7 +12,7 @@ module Sentdm
 
         def initialize: (?kind: String, ?value: String?) -> void
 
-        def to_hash: -> { kind: String, value: String? }
+        def to_hash: () -> {kind: String, value: String?}
       end
     end
   end

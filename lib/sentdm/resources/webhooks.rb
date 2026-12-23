@@ -31,7 +31,7 @@ module Sentdm
       #
       # @param endpoint_url [String] Body param
       #
-      # @param event_filters [Hash{Symbol=>Array<String>}, nil] Body param
+      # @param event_filters [Hash{Symbol=>Array<String>}, nil] Body param: Keys must be recognized customer event parents. Values are subtype l
       #
       # @param event_types [Array<String>] Body param
       #
@@ -39,7 +39,7 @@ module Sentdm
       #
       # @param retry_count [Integer] Body param: Accepted and ignored: a webhook is retried on a fixed schedule.
       #
-      # @param sandbox [Boolean] Body param: Sandbox flag - when true, the operation is simulated without side ef
+      # @param sandbox [Boolean] Body param: Set to true to simulate this change. Validation can read live data.
       #
       # @param sender_profile [Sentdm::Models::WebhookSenderProfileConfig, nil] Body param: Request-only, accepted and ignored: the selection sender profile cop
       #
@@ -47,9 +47,9 @@ module Sentdm
       #
       # @param webhook_version [Integer, nil] Body param: Deprecated and ignored: every webhook is version 2.
       #
-      # @param idempotency_key [String] Header param: Unique key to ensure idempotent request processing. Must be 1-255
+      # @param idempotency_key [String] Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
       #
-      # @param x_profile_id [String] Header param: Profile UUID to scope the request to a child profile. Only organiz
+      # @param x_profile_id [String] Header param: An organization can select one of its profiles. The caller's own U
       #
       # @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -78,7 +78,7 @@ module Sentdm
       #
       # @param id [String]
       #
-      # @param x_profile_id [String] Profile UUID to scope the request to a child profile. Only organization API keys
+      # @param x_profile_id [String] An organization can select one of its profiles. The caller's own UUID leaves sco
       #
       # @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -112,7 +112,7 @@ module Sentdm
       #
       # @param endpoint_url [String] Body param
       #
-      # @param event_filters [Hash{Symbol=>Array<String>}, nil] Body param
+      # @param event_filters [Hash{Symbol=>Array<String>}, nil] Body param: Keys must be recognized customer event parents. Values are subtype l
       #
       # @param event_types [Array<String>] Body param
       #
@@ -120,15 +120,15 @@ module Sentdm
       #
       # @param retry_count [Integer] Body param
       #
-      # @param sandbox [Boolean] Body param: Sandbox flag - when true, the operation is simulated without side ef
+      # @param sandbox [Boolean] Body param: Set to true to simulate this change. Validation can read live data.
       #
       # @param sender_profile [Sentdm::Models::WebhookSenderProfileConfig, nil] Body param: Request-only, accepted and ignored: the selection sender profile cop
       #
       # @param timeout_seconds [Integer] Body param
       #
-      # @param idempotency_key [String] Header param: Unique key to ensure idempotent request processing. Must be 1-255
+      # @param idempotency_key [String] Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
       #
-      # @param x_profile_id [String] Header param: Profile UUID to scope the request to a child profile. Only organiz
+      # @param x_profile_id [String] Header param: An organization can select one of its profiles. The caller's own U
       #
       # @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -165,7 +165,7 @@ module Sentdm
       #
       # @param search [String, nil] Query param
       #
-      # @param x_profile_id [String] Header param: Profile UUID to scope the request to a child profile. Only organiz
+      # @param x_profile_id [String] Header param: An organization can select one of its profiles. The caller's own U
       #
       # @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -190,13 +190,17 @@ module Sentdm
       # Some parameter documentations has been truncated, see
       # {Sentdm::Models::WebhookDeleteParams} for more details.
       #
-      # Deletes a webhook for the authenticated customer.
+      # Deletes a webhook you own. A sandbox request returns 204 without deleting
+      # anything. Inherited webhooks return 409 CONFLICT_016. Use the owning
+      # organization's credentials.
       #
-      # @overload delete(id, x_profile_id: nil, request_options: {})
+      # @overload delete(id, sandbox: nil, x_profile_id: nil, request_options: {})
       #
-      # @param id [String]
+      # @param id [String] Path param
       #
-      # @param x_profile_id [String] Profile UUID to scope the request to a child profile. Only organization API keys
+      # @param sandbox [Boolean] Body param: Set to true to simulate this change. Validation can read live data.
+      #
+      # @param x_profile_id [String] Header param: An organization can select one of its profiles. The caller's own U
       #
       # @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -205,10 +209,12 @@ module Sentdm
       # @see Sentdm::Models::WebhookDeleteParams
       def delete(id, params = {})
         parsed, options = Sentdm::WebhookDeleteParams.dump_request(params)
+        header_params = {x_profile_id: "x-profile-id"}
         @client.request(
           method: :delete,
           path: ["v3/webhooks/%1$s", id],
-          headers: parsed.transform_keys(x_profile_id: "x-profile-id"),
+          headers: parsed.slice(*header_params.keys).transform_keys(header_params),
+          body: parsed.except(*header_params.keys),
           model: NilClass,
           options: options
         )
@@ -221,7 +227,7 @@ module Sentdm
       #
       # @overload list_event_types(x_profile_id: nil, request_options: {})
       #
-      # @param x_profile_id [String] Profile UUID to scope the request to a child profile. Only organization API keys
+      # @param x_profile_id [String] An organization can select one of its profiles. The caller's own UUID leaves sco
       #
       # @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -242,11 +248,10 @@ module Sentdm
       # Some parameter documentations has been truncated, see
       # {Sentdm::Models::WebhookListEventsParams} for more details.
       #
-      # Retrieves a paginated list of delivery events for the specified webhook, newest
-      # first. If the webhook is inheritable by your sender profiles (is_inheritable),
-      # the list includes their events; read payload.account_id to tell whose event it
-      # is. A sender profile may read its organization's inheritable webhook too, and
-      # gets the events about itself.
+      # Pages through a window of up to 1,000 delivery events. Totals and `has_more`
+      # refer to that window. `event_data` can be null if the payload is no longer
+      # available. For an inheritable webhook, the organization can distinguish profiles
+      # by `payload.account_id`. Each profile sees only its own events.
       #
       # @overload list_events(id, page: nil, page_size: nil, search: nil, x_profile_id: nil, request_options: {})
       #
@@ -258,7 +263,7 @@ module Sentdm
       #
       # @param search [String, nil] Query param
       #
-      # @param x_profile_id [String] Header param: Profile UUID to scope the request to a child profile. Only organiz
+      # @param x_profile_id [String] Header param: An organization can select one of its profiles. The caller's own U
       #
       # @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -283,20 +288,19 @@ module Sentdm
       # Some parameter documentations has been truncated, see
       # {Sentdm::Models::WebhookRotateSecretParams} for more details.
       #
-      # Generates a new signing secret for the specified webhook. Deliveries are signed
-      # with the new secret at once, and with the old one as well for the next 24 hours,
-      # so a receiver can switch over without rejecting any; after that the old secret
-      # no longer verifies.
+      # Generates a new signing secret for a webhook you own. Update your receiver
+      # promptly and allow both secrets during the transition. Inherited webhooks return
+      # 409 CONFLICT_016. Use the owning organization's credentials.
       #
       # @overload rotate_secret(id, sandbox: nil, idempotency_key: nil, x_profile_id: nil, request_options: {})
       #
       # @param id [String] Path param
       #
-      # @param sandbox [Boolean] Body param: Sandbox flag - when true, the operation is simulated without side ef
+      # @param sandbox [Boolean] Body param: Set to true to simulate this change. Validation can read live data.
       #
-      # @param idempotency_key [String] Header param: Unique key to ensure idempotent request processing. Must be 1-255
+      # @param idempotency_key [String] Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
       #
-      # @param x_profile_id [String] Header param: Profile UUID to scope the request to a child profile. Only organiz
+      # @param x_profile_id [String] Header param: An organization can select one of its profiles. The caller's own U
       #
       # @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -330,11 +334,11 @@ module Sentdm
       #
       # @param event_type [String] Body param
       #
-      # @param sandbox [Boolean] Body param: Sandbox flag - when true, the operation is simulated without side ef
+      # @param sandbox [Boolean] Body param: Set to true to simulate this change. Validation can read live data.
       #
-      # @param idempotency_key [String] Header param: Unique key to ensure idempotent request processing. Must be 1-255
+      # @param idempotency_key [String] Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
       #
-      # @param x_profile_id [String] Header param: Profile UUID to scope the request to a child profile. Only organiz
+      # @param x_profile_id [String] Header param: An organization can select one of its profiles. The caller's own U
       #
       # @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -357,7 +361,8 @@ module Sentdm
       # Some parameter documentations has been truncated, see
       # {Sentdm::Models::WebhookToggleStatusParams} for more details.
       #
-      # Activates or deactivates a webhook for the authenticated customer.
+      # Activates or deactivates a webhook you own. Inherited webhooks return 409
+      # CONFLICT_016. Use the owning organization's credentials.
       #
       # @overload toggle_status(id, is_active: nil, sandbox: nil, idempotency_key: nil, x_profile_id: nil, request_options: {})
       #
@@ -365,11 +370,11 @@ module Sentdm
       #
       # @param is_active [Boolean] Body param
       #
-      # @param sandbox [Boolean] Body param: Sandbox flag - when true, the operation is simulated without side ef
+      # @param sandbox [Boolean] Body param: Set to true to simulate this change. Validation can read live data.
       #
-      # @param idempotency_key [String] Header param: Unique key to ensure idempotent request processing. Must be 1-255
+      # @param idempotency_key [String] Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
       #
-      # @param x_profile_id [String] Header param: Profile UUID to scope the request to a child profile. Only organiz
+      # @param x_profile_id [String] Header param: An organization can select one of its profiles. The caller's own U
       #
       # @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}, nil]
       #

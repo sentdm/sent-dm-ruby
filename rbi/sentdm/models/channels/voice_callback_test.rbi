@@ -4,13 +4,7 @@ module Sentdm
   module Models
     module Channels
       class VoiceCallbackTest < Sentdm::Internal::Type::BaseModel
-        OrHash =
-          T.type_alias do
-            T.any(
-              Sentdm::Channels::VoiceCallbackTest,
-              Sentdm::Internal::AnyHash
-            )
-          end
+        OrHash = T.type_alias { T.any(Sentdm::Channels::VoiceCallbackTest, Sentdm::Internal::AnyHash) }
 
         # Your answer as Sent read it, with numbers in E.164 and a missing caller id
         # filled in. Set only when the outcome is ok.
@@ -29,12 +23,7 @@ module Sentdm
         sig { returns(T.nilable(Sentdm::Channels::VoiceCallbackTestErrorInfo)) }
         attr_reader :error
 
-        sig do
-          params(
-            error:
-              T.nilable(Sentdm::Channels::VoiceCallbackTestErrorInfo::OrHash)
-          ).void
-        end
+        sig { params(error: T.nilable(Sentdm::Channels::VoiceCallbackTestErrorInfo::OrHash)).void }
         attr_writer :error
 
         # What happened: ok, timeout, connection_failed, http_error or invalid_answer
@@ -45,31 +34,17 @@ module Sentdm
         attr_writer :outcome
 
         # The test question exactly as it was sent
-        sig do
-          returns(T.nilable(Sentdm::Channels::VoiceCallbackTestRequestInfo))
-        end
+        sig { returns(T.nilable(Sentdm::Channels::VoiceCallbackTestRequestInfo)) }
         attr_reader :request
 
-        sig do
-          params(
-            request:
-              T.nilable(Sentdm::Channels::VoiceCallbackTestRequestInfo::OrHash)
-          ).void
-        end
+        sig { params(request: T.nilable(Sentdm::Channels::VoiceCallbackTestRequestInfo::OrHash)).void }
         attr_writer :request
 
         # What your endpoint answered
-        sig do
-          returns(T.nilable(Sentdm::Channels::VoiceCallbackTestResponseInfo))
-        end
+        sig { returns(T.nilable(Sentdm::Channels::VoiceCallbackTestResponseInfo)) }
         attr_reader :response
 
-        sig do
-          params(
-            response:
-              T.nilable(Sentdm::Channels::VoiceCallbackTestResponseInfo::OrHash)
-          ).void
-        end
+        sig { params(response: T.nilable(Sentdm::Channels::VoiceCallbackTestResponseInfo::OrHash)).void }
         attr_writer :response
 
         # The verdict of a test question sent to your callback URL
@@ -77,49 +52,44 @@ module Sentdm
           params(
             answer: T.nilable(T.anything),
             call_id: String,
-            error:
-              T.nilable(Sentdm::Channels::VoiceCallbackTestErrorInfo::OrHash),
+            error: T.nilable(Sentdm::Channels::VoiceCallbackTestErrorInfo::OrHash),
             outcome: String,
-            request:
-              T.nilable(Sentdm::Channels::VoiceCallbackTestRequestInfo::OrHash),
-            response:
-              T.nilable(Sentdm::Channels::VoiceCallbackTestResponseInfo::OrHash)
-          ).returns(T.attached_class)
+            request: T.nilable(Sentdm::Channels::VoiceCallbackTestRequestInfo::OrHash),
+            response: T.nilable(Sentdm::Channels::VoiceCallbackTestResponseInfo::OrHash)
+          )
+            .returns(T.attached_class)
         end
         def self.new(
           # Your answer as Sent read it, with numbers in E.164 and a missing caller id
-          # filled in. Set only when the outcome is ok.
-          answer: nil,
+        # filled in. Set only when the outcome is ok.
+        answer: nil,
           # The call id the test question carried. It does not exist anywhere else and
-          # cannot be looked up.
-          call_id: nil,
+        # cannot be looked up.
+        call_id: nil,
           # Why the test did not end with ok
-          error: nil,
+        error: nil,
           # What happened: ok, timeout, connection_failed, http_error or invalid_answer
-          outcome: nil,
+        outcome: nil,
           # The test question exactly as it was sent
-          request: nil,
+        request: nil,
           # What your endpoint answered
-          response: nil
-        )
-        end
+        response: nil
+        ); end
 
         sig do
-          override.returns(
-            {
-              answer: T.nilable(T.anything),
-              call_id: String,
-              error: T.nilable(Sentdm::Channels::VoiceCallbackTestErrorInfo),
-              outcome: String,
-              request:
-                T.nilable(Sentdm::Channels::VoiceCallbackTestRequestInfo),
-              response:
-                T.nilable(Sentdm::Channels::VoiceCallbackTestResponseInfo)
-            }
-          )
+          override
+            .returns(
+              {
+                answer: T.nilable(T.anything),
+                call_id: String,
+                error: T.nilable(Sentdm::Channels::VoiceCallbackTestErrorInfo),
+                outcome: String,
+                request: T.nilable(Sentdm::Channels::VoiceCallbackTestRequestInfo),
+                response: T.nilable(Sentdm::Channels::VoiceCallbackTestResponseInfo)
+              }
+            )
         end
-        def to_hash
-        end
+        def to_hash; end
       end
     end
   end

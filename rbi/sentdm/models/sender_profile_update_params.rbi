@@ -6,10 +6,7 @@ module Sentdm
       extend Sentdm::Internal::Type::RequestParameters::Converter
       include Sentdm::Internal::Type::RequestParameters
 
-      OrHash =
-        T.type_alias do
-          T.any(Sentdm::SenderProfileUpdateParams, Sentdm::Internal::AnyHash)
-        end
+      OrHash = T.type_alias { T.any(Sentdm::SenderProfileUpdateParams, Sentdm::Internal::AnyHash) }
 
       sig { returns(String) }
       attr_accessor :id
@@ -29,8 +26,8 @@ module Sentdm
       sig { returns(T.nilable(String)) }
       attr_accessor :notifications
 
-      # Sandbox flag - when true, the operation is simulated without side effects Useful
-      # for testing integrations without actual execution
+      # Set to true to simulate this change. Validation can read live data. Rate limits
+      # and replay handling still apply.
       sig { returns(T.nilable(T::Boolean)) }
       attr_reader :sandbox
 
@@ -56,41 +53,41 @@ module Sentdm
           short_name: T.nilable(String),
           idempotency_key: String,
           request_options: Sentdm::RequestOptions::OrHash
-        ).returns(T.attached_class)
+        )
+          .returns(T.attached_class)
       end
       def self.new(
         id:,
         description: nil,
         name: nil,
         # Who is notified about this profile's events: ORGANIZATION, SENDER_PROFILE, or
-        # ORGANIZATION_AND_SENDER_PROFILE. Cannot be cleared — a supplied value must be
-        # one of those.
-        notifications: nil,
-        # Sandbox flag - when true, the operation is simulated without side effects Useful
-        # for testing integrations without actual execution
-        sandbox: nil,
+      # ORGANIZATION_AND_SENDER_PROFILE. Cannot be cleared — a supplied value must be
+      # one of those.
+      notifications: nil,
+        # Set to true to simulate this change. Validation can read live data. Rate limits
+      # and replay handling still apply.
+      sandbox: nil,
         short_name: nil,
         idempotency_key: nil,
         request_options: {}
-      )
-      end
+      ); end
 
       sig do
-        override.returns(
-          {
-            id: String,
-            description: T.nilable(String),
-            name: String,
-            notifications: T.nilable(String),
-            sandbox: T::Boolean,
-            short_name: T.nilable(String),
-            idempotency_key: String,
-            request_options: Sentdm::RequestOptions
-          }
-        )
+        override
+          .returns(
+            {
+              id: String,
+              description: T.nilable(String),
+              name: String,
+              notifications: T.nilable(String),
+              sandbox: T::Boolean,
+              short_name: T.nilable(String),
+              idempotency_key: String,
+              request_options: Sentdm::RequestOptions
+            }
+          )
       end
-      def to_hash
-      end
+      def to_hash; end
     end
   end
 end

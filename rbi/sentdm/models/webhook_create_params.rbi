@@ -6,10 +6,7 @@ module Sentdm
       extend Sentdm::Internal::Type::RequestParameters::Converter
       include Sentdm::Internal::Type::RequestParameters
 
-      OrHash =
-        T.type_alias do
-          T.any(Sentdm::WebhookCreateParams, Sentdm::Internal::AnyHash)
-        end
+      OrHash = T.type_alias { T.any(Sentdm::WebhookCreateParams, Sentdm::Internal::AnyHash) }
 
       # One of your Sent agents: the webhook then receives only that agent's events, its
       # agent events and the messages it sent or received, and is never inheritable:
@@ -30,6 +27,7 @@ module Sentdm
       sig { params(endpoint_url: String).void }
       attr_writer :endpoint_url
 
+      # Keys must be recognized customer event parents. Values are subtype lists.
       sig { returns(T.nilable(T::Hash[Symbol, T::Array[String]])) }
       attr_accessor :event_filters
 
@@ -56,8 +54,8 @@ module Sentdm
       sig { params(retry_count: Integer).void }
       attr_writer :retry_count
 
-      # Sandbox flag - when true, the operation is simulated without side effects Useful
-      # for testing integrations without actual execution
+      # Set to true to simulate this change. Validation can read live data. Rate limits
+      # and replay handling still apply.
       sig { returns(T.nilable(T::Boolean)) }
       attr_reader :sandbox
 
@@ -69,11 +67,7 @@ module Sentdm
       sig { returns(T.nilable(Sentdm::WebhookSenderProfileConfig)) }
       attr_reader :sender_profile
 
-      sig do
-        params(
-          sender_profile: T.nilable(Sentdm::WebhookSenderProfileConfig::OrHash)
-        ).void
-      end
+      sig { params(sender_profile: T.nilable(Sentdm::WebhookSenderProfileConfig::OrHash)).void }
       attr_writer :sender_profile
 
       # Accepted and ignored: the delivery timeout is fixed.
@@ -115,63 +109,64 @@ module Sentdm
           idempotency_key: String,
           x_profile_id: String,
           request_options: Sentdm::RequestOptions::OrHash
-        ).returns(T.attached_class)
+        )
+          .returns(T.attached_class)
       end
       def self.new(
         # One of your Sent agents: the webhook then receives only that agent's events, its
-        # agent events and the messages it sent or received, and is never inheritable:
-        # is_inheritable set with it is refused. Only the account the agent runs on can
-        # set it, and only on a version 2 webhook.
-        agent_id: nil,
+      # agent events and the messages it sent or received, and is never inheritable:
+      # is_inheritable set with it is refused. Only the account the agent runs on can
+      # set it, and only on a version 2 webhook.
+      agent_id: nil,
         display_name: nil,
         endpoint_url: nil,
-        event_filters: nil,
+        # Keys must be recognized customer event parents. Values are subtype lists.
+      event_filters: nil,
         event_types: nil,
         # Also delivers every sender profile's events to this webhook, at the same URL and
-        # with the same signing secret, and lets each profile see the webhook and read the
-        # events about itself. Off by default: the organization's own events only. Only an
-        # organization's version 2 webhook can set it.
-        is_inheritable: nil,
+      # with the same signing secret, and lets each profile see the webhook and read the
+      # events about itself. Off by default: the organization's own events only. Only an
+      # organization's version 2 webhook can set it.
+      is_inheritable: nil,
         # Accepted and ignored: a webhook is retried on a fixed schedule.
-        retry_count: nil,
-        # Sandbox flag - when true, the operation is simulated without side effects Useful
-        # for testing integrations without actual execution
-        sandbox: nil,
+      retry_count: nil,
+        # Set to true to simulate this change. Validation can read live data. Rate limits
+      # and replay handling still apply.
+      sandbox: nil,
         # Request-only, accepted and ignored: the selection sender profile copies of a
-        # webhook once received.
-        sender_profile: nil,
+      # webhook once received.
+      sender_profile: nil,
         # Accepted and ignored: the delivery timeout is fixed.
-        timeout_seconds: nil,
+      timeout_seconds: nil,
         # Deprecated and ignored: every webhook is version 2.
-        webhook_version: nil,
+      webhook_version: nil,
         idempotency_key: nil,
         x_profile_id: nil,
         request_options: {}
-      )
-      end
+      ); end
 
       sig do
-        override.returns(
-          {
-            agent_id: T.nilable(String),
-            display_name: String,
-            endpoint_url: String,
-            event_filters: T.nilable(T::Hash[Symbol, T::Array[String]]),
-            event_types: T::Array[String],
-            is_inheritable: T::Boolean,
-            retry_count: Integer,
-            sandbox: T::Boolean,
-            sender_profile: T.nilable(Sentdm::WebhookSenderProfileConfig),
-            timeout_seconds: Integer,
-            webhook_version: T.nilable(Integer),
-            idempotency_key: String,
-            x_profile_id: String,
-            request_options: Sentdm::RequestOptions
-          }
-        )
+        override
+          .returns(
+            {
+              agent_id: T.nilable(String),
+              display_name: String,
+              endpoint_url: String,
+              event_filters: T.nilable(T::Hash[Symbol, T::Array[String]]),
+              event_types: T::Array[String],
+              is_inheritable: T::Boolean,
+              retry_count: Integer,
+              sandbox: T::Boolean,
+              sender_profile: T.nilable(Sentdm::WebhookSenderProfileConfig),
+              timeout_seconds: Integer,
+              webhook_version: T.nilable(Integer),
+              idempotency_key: String,
+              x_profile_id: String,
+              request_options: Sentdm::RequestOptions
+            }
+          )
       end
-      def to_hash
-      end
+      def to_hash; end
     end
   end
 end

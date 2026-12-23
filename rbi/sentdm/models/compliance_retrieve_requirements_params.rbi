@@ -6,17 +6,10 @@ module Sentdm
       extend Sentdm::Internal::Type::RequestParameters::Converter
       include Sentdm::Internal::Type::RequestParameters
 
-      OrHash =
-        T.type_alias do
-          T.any(
-            Sentdm::ComplianceRetrieveRequirementsParams,
-            Sentdm::Internal::AnyHash
-          )
-        end
+      OrHash = T.type_alias { T.any(Sentdm::ComplianceRetrieveRequirementsParams, Sentdm::Internal::AnyHash) }
 
-      # Channel the sender is for: sms, whatsapp or rcs. Defaults to sms, which is the
-      # only one answered today — the other two are 501 until their requirements are
-      # declared.
+      # Defaults to sms. Other recognized channels, including mms, whatsapp and rcs,
+      # return 501.
       sig { returns(T.nilable(String)) }
       attr_accessor :channel
 
@@ -43,37 +36,36 @@ module Sentdm
           type: T.nilable(String),
           x_profile_id: String,
           request_options: Sentdm::RequestOptions::OrHash
-        ).returns(T.attached_class)
+        )
+          .returns(T.attached_class)
       end
       def self.new(
-        # Channel the sender is for: sms, whatsapp or rcs. Defaults to sms, which is the
-        # only one answered today — the other two are 501 until their requirements are
-        # declared.
-        channel: nil,
+        # Defaults to sms. Other recognized channels, including mms, whatsapp and rcs,
+      # return 501.
+      channel: nil,
         # ISO 3166-1 alpha-2 country code, e.g. US, XK, IN
-        country: nil,
+      country: nil,
         # Sender type: LOCAL, MOBILE, TEN_DLC, TOLL_FREE, SHORT_CODE, ALPHANUMERIC. 10DLC
-        # is accepted as a synonym of TEN_DLC, the same as on POST /v3/sender-profiles.
-        # Applies to channel=sms, the only channel whose senders have a type.
-        type: nil,
+      # is accepted as a synonym of TEN_DLC, the same as on POST /v3/sender-profiles.
+      # Applies to channel=sms, the only channel whose senders have a type.
+      type: nil,
         x_profile_id: nil,
         request_options: {}
-      )
-      end
+      ); end
 
       sig do
-        override.returns(
-          {
-            channel: T.nilable(String),
-            country: T.nilable(String),
-            type: T.nilable(String),
-            x_profile_id: String,
-            request_options: Sentdm::RequestOptions
-          }
-        )
+        override
+          .returns(
+            {
+              channel: T.nilable(String),
+              country: T.nilable(String),
+              type: T.nilable(String),
+              x_profile_id: String,
+              request_options: Sentdm::RequestOptions
+            }
+          )
       end
-      def to_hash
-      end
+      def to_hash; end
     end
   end
 end

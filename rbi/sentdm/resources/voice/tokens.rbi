@@ -37,7 +37,8 @@ module Sentdm
         # register. The identity is bound to the given number, or to your default app-call
         # number when omitted, and calls placed by that identity are routed through the
         # bound number. Minting again re-binds the identity, so an identity can move
-        # between numbers.
+        # between numbers. Live tokens are never stored for replay. A retry can mint a new
+        # token. Sandbox responses can be replayed.
         sig do
           params(
             identity: String,
@@ -47,37 +48,36 @@ module Sentdm
             idempotency_key: String,
             x_profile_id: String,
             request_options: Sentdm::RequestOptions::OrHash
-          ).returns(Sentdm::Voice::APIResponseOfVoiceToken)
+          )
+            .returns(Sentdm::Voice::APIResponseOfVoiceToken)
         end
         def create(
           # Body param: Your identifier for the app user, such as an agent or account id.
-          # Letters, digits, hyphens and underscores only, up to 200 characters.
-          identity: nil,
+        # Letters, digits, hyphens and underscores only, up to 200 characters.
+        identity: nil,
           # Body param: One of your voice-enabled phone numbers in E.164 format. Calls
-          # placed by this identity are routed through that number. Omit to use your default
-          # app-call number.
-          number: nil,
-          # Body param: Sandbox flag - when true, the operation is simulated without side
-          # effects Useful for testing integrations without actual execution
-          sandbox: nil,
+        # placed by this identity are routed through that number. Omit to use your default
+        # app-call number.
+        number: nil,
+          # Body param: Set to true to simulate this change. Validation can read live data.
+        # Rate limits and replay handling still apply.
+        sandbox: nil,
           # Body param: Token lifetime in seconds. Defaults to 600 and cannot exceed 3600.
-          ttl: nil,
-          # Header param: Unique key to ensure idempotent request processing. Must be 1-255
-          # alphanumeric characters, hyphens, or underscores. Responses are cached for 24
-          # hours per key per customer.
-          idempotency_key: nil,
-          # Header param: Profile UUID to scope the request to a child profile. Only
-          # organization API keys can use this header. The profile must belong to the
-          # calling organization.
-          x_profile_id: nil,
+        ttl: nil,
+          # Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
+        # hyphens or underscores (ASCII recommended; the server also accepts Unicode
+        # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
+        # Eligible stored successes replay for 24 hours; see Idempotency.
+        idempotency_key: nil,
+          # Header param: An organization can select one of its profiles. The caller's own
+        # UUID leaves scope unchanged. A profile key cannot select another account.
+        x_profile_id: nil,
           request_options: {}
-        )
-        end
+        ); end
 
         # @api private
         sig { params(client: Sentdm::Client).returns(T.attached_class) }
-        def self.new(client:)
-        end
+        def self.new(client:); end
       end
     end
   end

@@ -10,11 +10,7 @@ module Sentdm
           #   The response data (null if error)
           #
           #   @return [Array<Sentdm::Models::Voice::Calls::CallParticipant>, nil]
-          optional :data,
-                   -> {
-                     Sentdm::Internal::Type::ArrayOf[Sentdm::Voice::Calls::CallParticipant]
-                   },
-                   nil?: true
+          optional :data, -> { Sentdm::Internal::Type::ArrayOf[Sentdm::Voice::Calls::CallParticipant] }, nil?: true
 
           # @!attribute error
           #   Error information

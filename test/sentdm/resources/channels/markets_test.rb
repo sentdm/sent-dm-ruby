@@ -6,7 +6,7 @@ class Sentdm::Test::Resources::Channels::MarketsTest < Sentdm::Test::ResourceTes
   def test_retrieve_required_params
     skip("Mock server tests are disabled")
 
-    response = @sent.channels.markets.retrieve("ten_dlc", channel: "sms", country: "US")
+    response = @sent.channels.markets.retrieve("TEN_DLC", channel: "sms", country: "US")
 
     assert_pattern do
       response => Sentdm::Channels::APIResponseOfChannelMarket
@@ -25,7 +25,7 @@ class Sentdm::Test::Resources::Channels::MarketsTest < Sentdm::Test::ResourceTes
   def test_update_required_params
     skip("Mock server tests are disabled")
 
-    response = @sent.channels.markets.update("ten_dlc", channel: "sms", country: "US")
+    response = @sent.channels.markets.update("TEN_DLC", channel: "sms", country: "US")
 
     assert_pattern do
       response => Sentdm::Channels::APIResponseOfChannelMarket
@@ -89,7 +89,7 @@ class Sentdm::Test::Resources::Channels::MarketsTest < Sentdm::Test::ResourceTes
   def test_list_numbers_required_params
     skip("Mock server tests are disabled")
 
-    response = @sent.channels.markets.list_numbers("type", channel: "channel", country: "country")
+    response = @sent.channels.markets.list_numbers("type", channel: "channel", country: "se")
 
     assert_pattern do
       response => Sentdm::Channels::APIResponseOfMarketNumbers

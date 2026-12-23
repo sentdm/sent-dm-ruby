@@ -3,10 +3,7 @@
 module Sentdm
   module Models
     class SenderProfileWhatsapp < Sentdm::Internal::Type::BaseModel
-      OrHash =
-        T.type_alias do
-          T.any(Sentdm::SenderProfileWhatsapp, Sentdm::Internal::AnyHash)
-        end
+      OrHash = T.type_alias { T.any(Sentdm::SenderProfileWhatsapp, Sentdm::Internal::AnyHash) }
 
       # The Meta phone-number id this profile sends from. Must already be registered
       # under WabaId.
@@ -49,35 +46,24 @@ module Sentdm
       # Business Manager is skilled work in a console they were never meant to see, and
       # it would say nothing about which solution the account came from or when it is
       # revoked.
-      sig do
-        params(
-          phone_number_id: T.nilable(String),
-          waba_id: T.nilable(String)
-        ).returns(T.attached_class)
-      end
+      sig { params(phone_number_id: T.nilable(String), waba_id: T.nilable(String)).returns(T.attached_class) }
       def self.new(
         # The Meta phone-number id this profile sends from. Must already be registered
-        # under WabaId.
-        #
-        # Optional. Omit it to attach the account now and settle the number later: the
-        # channel reads as ACTION_NEEDED with CHANNEL_007, and the profile's WhatsApp
-        # messages fail until a number is named. They do not fall back to the
-        # organization's account. Nothing picks one on your behalf.
-        phone_number_id: nil,
+      # under WabaId.
+      #
+      # Optional. Omit it to attach the account now and settle the number later: the
+      # channel reads as ACTION_NEEDED with CHANNEL_007, and the profile's WhatsApp
+      # messages fail until a number is named. They do not fall back to the
+      # organization's account. Nothing picks one on your behalf.
+      phone_number_id: nil,
         # WhatsApp Business Account id — one of the accounts shared into your
-        # organization. Required: the organization holds one per client, and nothing but
-        # the caller says which belongs to this profile.
-        waba_id: nil
-      )
-      end
+      # organization. Required: the organization holds one per client, and nothing but
+      # the caller says which belongs to this profile.
+      waba_id: nil
+      ); end
 
-      sig do
-        override.returns(
-          { phone_number_id: T.nilable(String), waba_id: T.nilable(String) }
-        )
-      end
-      def to_hash
-      end
+      sig { override.returns({phone_number_id: T.nilable(String), waba_id: T.nilable(String)}) }
+      def to_hash; end
     end
   end
 end

@@ -1,23 +1,22 @@
 module Sentdm
   module Models
-    type contact_response =
-      {
-        id: String,
-        available_channels: String,
-        country_code: String,
-        created_at: Time,
-        customer_id: String,
-        default_channel: String,
-        :format_e164 => String,
-        format_international: String,
-        format_national: String,
-        format_rfc: String,
-        is_inherited: bool,
-        opt_out: bool,
-        phone_number: String,
-        region_code: String,
-        updated_at: Time?
-      }
+    type contact_response = {
+      id: String,
+      available_channels: String,
+      country_code: String,
+      created_at: Time,
+      customer_id: String,
+      default_channel: String,
+      format_e164: String,
+      format_international: String,
+      format_national: String,
+      format_rfc: String,
+      is_inherited: bool,
+      opt_out: bool,
+      phone_number: String,
+      region_code: String,
+      updated_at: Time?
+    }
 
     class ContactResponse < Sentdm::Internal::Type::BaseModel
       attr_reader id: String?
@@ -78,32 +77,16 @@ module Sentdm
 
       attr_accessor updated_at: Time?
 
-      def initialize: (
-        ?id: String,
-        ?available_channels: String,
-        ?country_code: String,
-        ?created_at: Time,
-        ?customer_id: String,
-        ?default_channel: String,
-        ?format_e164: String,
-        ?format_international: String,
-        ?format_national: String,
-        ?format_rfc: String,
-        ?is_inherited: bool,
-        ?opt_out: bool,
-        ?phone_number: String,
-        ?region_code: String,
-        ?updated_at: Time?
-      ) -> void
+      def initialize: (?id: String, ?available_channels: String, ?country_code: String, ?created_at: Time, ?customer_id: String, ?default_channel: String, ?format_e164: String, ?format_international: String, ?format_national: String, ?format_rfc: String, ?is_inherited: bool, ?opt_out: bool, ?phone_number: String, ?region_code: String, ?updated_at: Time?) -> void
 
-      def to_hash: -> {
+      def to_hash: () -> {
         id: String,
         available_channels: String,
         country_code: String,
         created_at: Time,
         customer_id: String,
         default_channel: String,
-        :format_e164 => String,
+        format_e164: String,
         format_international: String,
         format_national: String,
         format_rfc: String,

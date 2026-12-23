@@ -42,13 +42,20 @@ module Sentdm
         optional :number, String
 
         # @!attribute routes_to
-        #   Who answers calls to this number: agent, the voice agent in agent_id;
+        #   Configured destination, retained even while inactive. Check status first: only
+        #   ACTIVE numbers route calls. agent routes to the voice agent in agent_id;
         #   agent_pending, that agent once the number has finished moving to it, with calls
         #   possibly unanswered until then; callback, your callback_url; or none, in which
         #   case calls to it are declined.
         #
         #   @return [String, nil]
         optional :routes_to, String
+
+        # @!attribute sender_id
+        #   The voice sender's UUID, usable in agent channels.sender_ids.
+        #
+        #   @return [String, nil]
+        optional :sender_id, String
 
         # @!attribute status
         #   ACTIVE while the number carries calls, INACTIVE once it was turned off. Nothing
@@ -63,7 +70,7 @@ module Sentdm
         #   @return [Time, nil]
         optional :updated_at, Time
 
-        # @!method initialize(agent_id: nil, callback_url: nil, created_at: nil, default_for_app_calls: nil, number: nil, routes_to: nil, status: nil, updated_at: nil)
+        # @!method initialize(agent_id: nil, callback_url: nil, created_at: nil, default_for_app_calls: nil, number: nil, routes_to: nil, sender_id: nil, status: nil, updated_at: nil)
         #   Some parameter documentations has been truncated, see
         #   {Sentdm::Models::Channels::VoiceNumber} for more details.
         #
@@ -79,7 +86,9 @@ module Sentdm
         #
         #   @param number [String] The number, in E.164.
         #
-        #   @param routes_to [String] Who answers calls to this number: agent, the voice agent in agent_id;
+        #   @param routes_to [String] Configured destination, retained even while inactive. Check status first: only A
+        #
+        #   @param sender_id [String] The voice sender's UUID, usable in agent channels.sender_ids.
         #
         #   @param status [String] ACTIVE while the number carries calls, INACTIVE once it was turned off. Nothing
         #

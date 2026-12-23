@@ -3,8 +3,7 @@ module Sentdm
     class VoiceAgentSpeechSpec = Voice::VoiceAgentSpeechSpec
 
     module Voice
-      type voice_agent_speech_spec =
-        { language: String?, setting: String?, voice: String? }
+      type voice_agent_speech_spec = {language: String?, setting: String?, voice: String?}
 
       class VoiceAgentSpeechSpec < Sentdm::Internal::Type::BaseModel
         attr_accessor language: String?
@@ -13,13 +12,9 @@ module Sentdm
 
         attr_accessor voice: String?
 
-        def initialize: (
-          ?language: String?,
-          ?setting: String?,
-          ?voice: String?
-        ) -> void
+        def initialize: (?language: String?, ?setting: String?, ?voice: String?) -> void
 
-        def to_hash: -> { language: String?, setting: String?, voice: String? }
+        def to_hash: () -> {language: String?, setting: String?, voice: String?}
       end
     end
   end

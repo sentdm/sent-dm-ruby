@@ -4,10 +4,7 @@ module Sentdm
   module Models
     module Voice
       class CallRecording < Sentdm::Internal::Type::BaseModel
-        OrHash =
-          T.type_alias do
-            T.any(Sentdm::Voice::CallRecording, Sentdm::Internal::AnyHash)
-          end
+        OrHash = T.type_alias { T.any(Sentdm::Voice::CallRecording, Sentdm::Internal::AnyHash) }
 
         # A pre-signed link that downloads the recording as an MP3 file. Anyone holding it
         # can download the recording until it expires
@@ -32,31 +29,19 @@ module Sentdm
         attr_writer :url_expires_at
 
         # A short-lived link to a call recording
-        sig do
-          params(
-            download_url: String,
-            recording_id: String,
-            url_expires_at: Time
-          ).returns(T.attached_class)
-        end
+        sig { params(download_url: String, recording_id: String, url_expires_at: Time).returns(T.attached_class) }
         def self.new(
           # A pre-signed link that downloads the recording as an MP3 file. Anyone holding it
-          # can download the recording until it expires
-          download_url: nil,
+        # can download the recording until it expires
+        download_url: nil,
           # The recording's id, the one the call.recording_ready webhook announced it under
-          recording_id: nil,
+        recording_id: nil,
           # When the link stops working (UTC). Request the recordings again for a fresh link
-          url_expires_at: nil
-        )
-        end
+        url_expires_at: nil
+        ); end
 
-        sig do
-          override.returns(
-            { download_url: String, recording_id: String, url_expires_at: Time }
-          )
-        end
-        def to_hash
-        end
+        sig { override.returns({download_url: String, recording_id: String, url_expires_at: Time}) }
+        def to_hash; end
       end
     end
   end

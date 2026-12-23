@@ -1,18 +1,11 @@
 module Sentdm
   module Models
-    type message_activities =
-      {
-        activities: ::Array[Sentdm::MessageActivity],
-        message_id: String,
-        pagination: Sentdm::PaginationMeta
-      }
+    type message_activities = {activities: ::Array[Sentdm::MessageActivity], message_id: String, pagination: Sentdm::PaginationMeta}
 
     class MessageActivities < Sentdm::Internal::Type::BaseModel
       attr_reader activities: ::Array[Sentdm::MessageActivity]?
 
-      def activities=: (
-        ::Array[Sentdm::MessageActivity]
-      ) -> ::Array[Sentdm::MessageActivity]
+      def activities=: (::Array[Sentdm::MessageActivity]) -> ::Array[Sentdm::MessageActivity]
 
       attr_reader message_id: String?
 
@@ -22,17 +15,9 @@ module Sentdm
 
       def pagination=: (Sentdm::PaginationMeta) -> Sentdm::PaginationMeta
 
-      def initialize: (
-        ?activities: ::Array[Sentdm::MessageActivity],
-        ?message_id: String,
-        ?pagination: Sentdm::PaginationMeta
-      ) -> void
+      def initialize: (?activities: ::Array[Sentdm::MessageActivity], ?message_id: String, ?pagination: Sentdm::PaginationMeta) -> void
 
-      def to_hash: -> {
-        activities: ::Array[Sentdm::MessageActivity],
-        message_id: String,
-        pagination: Sentdm::PaginationMeta
-      }
+      def to_hash: () -> {activities: ::Array[Sentdm::MessageActivity], message_id: String, pagination: Sentdm::PaginationMeta}
     end
   end
 end

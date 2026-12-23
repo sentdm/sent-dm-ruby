@@ -4,13 +4,7 @@ module Sentdm
   module Models
     module Channels
       class SuppliedCompliance < Sentdm::Internal::Type::BaseModel
-        OrHash =
-          T.type_alias do
-            T.any(
-              Sentdm::Channels::SuppliedCompliance,
-              Sentdm::Internal::AnyHash
-            )
-          end
+        OrHash = T.type_alias { T.any(Sentdm::Channels::SuppliedCompliance, Sentdm::Internal::AnyHash) }
 
         # The identity this market registers under, with inherit saying whose it is.
         #
@@ -102,86 +96,85 @@ module Sentdm
             brand: T.nilable(T::Hash[Symbol, T.anything]),
             campaign: T.nilable(T::Hash[Symbol, T.anything]),
             campaigns: T.nilable(T::Array[T::Hash[Symbol, T.anything]]),
-            documents:
-              T.nilable(T::Array[Sentdm::Channels::SuppliedDocument::OrHash])
-          ).returns(T.attached_class)
+            documents: T.nilable(T::Array[Sentdm::Channels::SuppliedDocument::OrHash])
+          )
+            .returns(T.attached_class)
         end
         def self.new(
           # The identity this market registers under, with inherit saying whose it is.
-          #
-          # Reported here rather than on the profile because it belongs to the registration
-          # this market files, and only one market files one. It was a top-level block for a
-          # while, which put a per-registration value beside a list of markets and left a
-          # caller to work out which market it belonged to.
-          #
-          # Absent for a market that registers with nobody — such a market asks for no
-          # identity, so there is none to report. Absent and null mean different things:
-          # absent says this market does not ask, null would say it asks and nothing was
-          # supplied.
-          #
-          # Untyped, like the request side, because its members are declared by the market's
-          # own schema rather than by a C# class. A typed pair here would be a second
-          # definition of what a market wants, free to drift from the one that validates.
-          brand: nil,
+        #
+        # Reported here rather than on the profile because it belongs to the registration
+        # this market files, and only one market files one. It was a top-level block for a
+        # while, which put a per-registration value beside a list of markets and left a
+        # caller to work out which market it belonged to.
+        #
+        # Absent for a market that registers with nobody — such a market asks for no
+        # identity, so there is none to report. Absent and null mean different things:
+        # absent says this market does not ask, null would say it asks and nothing was
+        # supplied.
+        #
+        # Untyped, like the request side, because its members are declared by the market's
+        # own schema rather than by a C# class. A typed pair here would be a second
+        # definition of what a market wants, free to drift from the one that validates.
+        brand: nil,
           # The programme this market registers, with inherit saying whose it is.
-          #
-          # One, not a list. TcrCampaigns permits several and an account built on the admin
-          # side may hold them, but this surface offers one — which is what lets the
-          # market's PATCH be an upsert rather than a collection with an addressable create
-          # behind it. An account holding several is reported as its first and refused on
-          # write, rather than half-edited.
-          #
-          # Carries no id. Nothing addresses a campaign, and an undeclared key would be
-          # refused if the caller sent this object back — which it is meant to be able to
-          # do.
-          campaign: nil,
+        #
+        # One, not a list. TcrCampaigns permits several and an account built on the admin
+        # side may hold them, but this surface offers one — which is what lets the
+        # market's PATCH be an upsert rather than a collection with an addressable create
+        # behind it. An account holding several is reported as its first and refused on
+        # write, rather than half-edited.
+        #
+        # Carries no id. Nothing addresses a campaign, and an undeclared key would be
+        # refused if the caller sent this object back — which it is meant to be able to
+        # do.
+        campaign: nil,
           # Every campaign this market registers, each with inherit saying whose it is —
-          # oldest first.
-          #
-          # A list, because a market can now be on more than one. POST
-          # /v3/channels/sms/US/TEN_DLC/campaigns adds a campaign of the customer's own
-          # beside the one it has, and a profile running on its organization's campaign
-          # keeps that one when it adds its own. Campaign can only show one of them, so it
-          # stays as it was, for callers that read it, and this is where the rest are.
-          #
-          # The organization's campaign reads "inherit": true and the customer's own read
-          # "inherit": false. Each entry also carries its own status (ACTIVE once the
-          # carriers have elected it, PENDING_REVIEW until then, ACTION_NEEDED when sent
-          # back for correction, DECLINED when the carriers refused it, INACTIVE once
-          # ended), so a market on several says which is approved; why the market is held up
-          # stays its own reason, which names the campaign concerned. Each entry is the
-          # shape of Campaign plus id, the campaign's own id, so several can be told apart.
-          # Campaign carries no id, because it is sent back to PATCH, which refuses a key it
-          # does not declare; this list is read-only.
-          #
-          # Absent for a market that registers with nobody; empty for one that registers and
-          # has no campaign yet.
-          campaigns: nil,
+        # oldest first.
+        #
+        # A list, because a market can now be on more than one. POST
+        # /v3/channels/sms/US/TEN_DLC/campaigns adds a campaign of the customer's own
+        # beside the one it has, and a profile running on its organization's campaign
+        # keeps that one when it adds its own. Campaign can only show one of them, so it
+        # stays as it was, for callers that read it, and this is where the rest are.
+        #
+        # The organization's campaign reads "inherit": true and the customer's own read
+        # "inherit": false. Each entry also carries its own status (ACTIVE once the
+        # carriers have elected it, PENDING_REVIEW until then, ACTION_NEEDED when sent
+        # back for correction, DECLINED when the carriers refused it, INACTIVE once
+        # ended), so a market on several says which is approved; why the market is held up
+        # stays its own reason, which names the campaign concerned. Each entry is the
+        # shape of Campaign plus id, the campaign's own id, so several can be told apart.
+        # Campaign carries no id, because it is sent back to PATCH, which refuses a key it
+        # does not declare; this list is read-only.
+        #
+        # Absent for a market that registers with nobody; empty for one that registers and
+        # has no campaign yet.
+        campaigns: nil,
           # What has been supplied for this market.
-          #
-          # Files, not values — the declared halves above carry the values. A document
-          # cannot be a JSON value, so it is sent as multipart on the channel call and
-          # reported here as a reference.
-          #
-          # Absent on a list read, which fetches identity but does not compute compliance
-          # documents per market. Absent and empty mean different things: absent says the
-          # documents were not fetched; empty says the market has been given none.
-          documents: nil
-        )
-        end
+        #
+        # Files, not values — the declared halves above carry the values. A document
+        # cannot be a JSON value, so it is sent as multipart on the channel call and
+        # reported here as a reference.
+        #
+        # Absent on a list read, which fetches identity but does not compute compliance
+        # documents per market. Absent and empty mean different things: absent says the
+        # documents were not fetched; empty says the market has been given none.
+        documents: nil
+        ); end
 
         sig do
-          override.returns(
-            {
-              brand: T.nilable(T::Hash[Symbol, T.anything]),
-              campaign: T.nilable(T::Hash[Symbol, T.anything]),
-              campaigns: T.nilable(T::Array[T::Hash[Symbol, T.anything]]),
-              documents: T.nilable(T::Array[Sentdm::Channels::SuppliedDocument])
-            }
-          )
+          override
+            .returns(
+              {
+                brand: T.nilable(T::Hash[Symbol, T.anything]),
+                campaign: T.nilable(T::Hash[Symbol, T.anything]),
+                campaigns: T.nilable(T::Array[T::Hash[Symbol, T.anything]]),
+                documents: T.nilable(T::Array[Sentdm::Channels::SuppliedDocument])
+              }
+            )
         end
-        def to_hash
-        end
+        def to_hash; end
       end
     end
   end

@@ -1,12 +1,6 @@
 module Sentdm
   module Models
-    type template_ref =
-      {
-        id: String?,
-        name: String?,
-        parameters: ::Hash[Symbol, String]?,
-        slug: String?
-      }
+    type template_ref = {id: String?, name: String?, parameters: ::Hash[Symbol, String]?, slug: String?}
 
     class TemplateRef < Sentdm::Internal::Type::BaseModel
       attr_accessor id: String?
@@ -17,19 +11,9 @@ module Sentdm
 
       attr_accessor slug: String?
 
-      def initialize: (
-        ?id: String?,
-        ?name: String?,
-        ?parameters: ::Hash[Symbol, String]?,
-        ?slug: String?
-      ) -> void
+      def initialize: (?id: String?, ?name: String?, ?parameters: ::Hash[Symbol, String]?, ?slug: String?) -> void
 
-      def to_hash: -> {
-        id: String?,
-        name: String?,
-        parameters: ::Hash[Symbol, String]?,
-        slug: String?
-      }
+      def to_hash: () -> {id: String?, name: String?, parameters: ::Hash[Symbol, String]?, slug: String?}
     end
   end
 end

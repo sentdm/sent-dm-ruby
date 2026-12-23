@@ -16,28 +16,14 @@ module Sentdm
       optional :name, String, nil?: true
 
       # @!attribute parameters
-      #   Template variable parameters for personalization, keyed by variable name.
-      #
-      #   Every variable the template declares is required; GET /v3/templates/{id} lists
-      #   them. Supplying a key the template does not declare is ignored.
-      #
-      #   Media headers. A template whose header is an image (designed in WhatsApp Manager
-      #   and imported into Sent) declares a reserved header_image key. Its value is a
-      #   publicly reachable https URL that Meta fetches at send time — Sent does not host
-      #   the asset, and the sample approved with the template is not reused. The key is
-      #   derived from the header's media type, so header_video and header_document follow
-      #   the same shape when those formats ship.
-      #
-      #   "parameters": { "header_image": "https://cdn.example.com/banner.jpg", "name":
-      #   "John Doe" }
+      #   Values by variable name. Omit or leave blank to use a configured default.
+      #   Missing media slots are required only when all resolved channels are WhatsApp.
       #
       #   @return [Hash{Symbol=>String}, nil]
       optional :parameters, Sentdm::Internal::Type::HashOf[String], nil?: true
 
       # @!attribute slug
-      #   Template slug (mutually exclusive with id and name): the stable name every
-      #   template on this account carries (GET /v3/templates lists them). Compared
-      #   case-insensitively.
+      #   Up to 100 characters after normalization. A UUID must be supplied as id.
       #
       #   @return [String, nil]
       optional :slug, String, nil?: true
@@ -53,9 +39,9 @@ module Sentdm
       #
       #   @param name [String, nil] Template name (mutually exclusive with id and slug)
       #
-      #   @param parameters [Hash{Symbol=>String}, nil] Template variable parameters for personalization, keyed by variable name.
+      #   @param parameters [Hash{Symbol=>String}, nil] Values by variable name. Omit or leave blank to use a configured default. Missin
       #
-      #   @param slug [String, nil] Template slug (mutually exclusive with id and name): the stable name every templ
+      #   @param slug [String, nil] Up to 100 characters after normalization. A UUID must be supplied as id.
     end
   end
 end

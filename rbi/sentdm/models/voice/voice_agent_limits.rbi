@@ -6,10 +6,7 @@ module Sentdm
 
     module Voice
       class VoiceAgentLimits < Sentdm::Internal::Type::BaseModel
-        OrHash =
-          T.type_alias do
-            T.any(Sentdm::Voice::VoiceAgentLimits, Sentdm::Internal::AnyHash)
-          end
+        OrHash = T.type_alias { T.any(Sentdm::Voice::VoiceAgentLimits, Sentdm::Internal::AnyHash) }
 
         sig { returns(T.nilable(T::Array[String])) }
         attr_accessor :allowed_countries
@@ -31,26 +28,18 @@ module Sentdm
             allowed_countries: T.nilable(T::Array[String]),
             max_call_seconds: Integer,
             max_concurrent_calls: Integer
-          ).returns(T.attached_class)
+          )
+            .returns(T.attached_class)
         end
-        def self.new(
-          allowed_countries: nil,
-          max_call_seconds: nil,
-          max_concurrent_calls: nil
-        )
-        end
+        def self.new(allowed_countries: nil, max_call_seconds: nil, max_concurrent_calls: nil); end
 
         sig do
-          override.returns(
-            {
-              allowed_countries: T.nilable(T::Array[String]),
-              max_call_seconds: Integer,
-              max_concurrent_calls: Integer
-            }
-          )
+          override
+            .returns(
+              {allowed_countries: T.nilable(T::Array[String]), max_call_seconds: Integer, max_concurrent_calls: Integer}
+            )
         end
-        def to_hash
-        end
+        def to_hash; end
       end
     end
   end

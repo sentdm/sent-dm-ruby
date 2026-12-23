@@ -6,7 +6,8 @@ module Sentdm
       # @see Sentdm::Resources::Channels::Whatsapp#create
       class APIResponseOfWhatsappChannel < Sentdm::Internal::Type::BaseModel
         # @!attribute data
-        #   The profile's WhatsApp account. Its status is Meta's verification state.
+        #   Local WhatsApp status. An active row is ACTIVE. Otherwise, a missing account or
+        #   phone number ID means ACTION_NEEDED, and having both means PROVISIONING.
         #
         #   @return [Sentdm::Models::Channels::WhatsappChannel, nil]
         optional :data, -> { Sentdm::Channels::WhatsappChannel }, nil?: true
@@ -30,9 +31,12 @@ module Sentdm
         optional :success, Sentdm::Internal::Type::Boolean
 
         # @!method initialize(data: nil, error: nil, meta: nil, success: nil)
+        #   Some parameter documentations has been truncated, see
+        #   {Sentdm::Models::Channels::APIResponseOfWhatsappChannel} for more details.
+        #
         #   Standard API response envelope for all v3 endpoints
         #
-        #   @param data [Sentdm::Models::Channels::WhatsappChannel, nil] The profile's WhatsApp account. Its status is Meta's verification state.
+        #   @param data [Sentdm::Models::Channels::WhatsappChannel, nil] Local WhatsApp status. An active row is ACTIVE. Otherwise, a missing account or
         #
         #   @param error [Sentdm::Models::ErrorDetail, nil] Error information
         #

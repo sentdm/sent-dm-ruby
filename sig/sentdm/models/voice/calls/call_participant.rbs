@@ -4,14 +4,7 @@ module Sentdm
       class CallParticipant = Calls::CallParticipant
 
       module Calls
-        type call_participant =
-          {
-            id: String,
-            duration_seconds: Integer,
-            kind: String,
-            muted: bool,
-            value: String?
-          }
+        type call_participant = {id: String, duration_seconds: Integer, kind: String, muted: bool, value: String?}
 
         class CallParticipant < Sentdm::Internal::Type::BaseModel
           attr_reader id: String?
@@ -32,21 +25,9 @@ module Sentdm
 
           attr_accessor value: String?
 
-          def initialize: (
-            ?id: String,
-            ?duration_seconds: Integer,
-            ?kind: String,
-            ?muted: bool,
-            ?value: String?
-          ) -> void
+          def initialize: (?id: String, ?duration_seconds: Integer, ?kind: String, ?muted: bool, ?value: String?) -> void
 
-          def to_hash: -> {
-            id: String,
-            duration_seconds: Integer,
-            kind: String,
-            muted: bool,
-            value: String?
-          }
+          def to_hash: () -> {id: String, duration_seconds: Integer, kind: String, muted: bool, value: String?}
         end
       end
     end

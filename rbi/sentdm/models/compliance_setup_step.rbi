@@ -3,10 +3,7 @@
 module Sentdm
   module Models
     class ComplianceSetupStep < Sentdm::Internal::Type::BaseModel
-      OrHash =
-        T.type_alias do
-          T.any(Sentdm::ComplianceSetupStep, Sentdm::Internal::AnyHash)
-        end
+      OrHash = T.type_alias { T.any(Sentdm::ComplianceSetupStep, Sentdm::Internal::AnyHash) }
 
       # Files to attach as multipart, when this call takes any. Absent when it does not.
       sig { returns(T.nilable(T::Array[Sentdm::ComplianceAttachmentTemplate])) }
@@ -35,7 +32,8 @@ module Sentdm
       sig { params(path: String).void }
       attr_writer :path
 
-      # What this call sets up: brand or channel.
+      # Always channel. Supply any required brand in compliance.brand on the same
+      # request.
       sig { returns(T.nilable(String)) }
       attr_reader :resource
 
@@ -56,60 +54,54 @@ module Sentdm
       sig { params(why: String).void }
       attr_writer :why
 
-      # One call to make, with a body that can be sent as it stands.
-      #
-      # The steps are ordered and the order is load-bearing: a channel that registers
-      # with a regime is filed against a brand, so the brand call comes first and the
-      # channel call refuses until it has been made. Doing them in order is the whole of
-      # setting a market up.
+      # A channel setup request with blanks for the caller's answers.
       sig do
         params(
-          attachments:
-            T.nilable(T::Array[Sentdm::ComplianceAttachmentTemplate::OrHash]),
+          attachments: T.nilable(T::Array[Sentdm::ComplianceAttachmentTemplate::OrHash]),
           body: T.anything,
           method_: String,
           path: String,
           resource: String,
           step: Integer,
           why: String
-        ).returns(T.attached_class)
+        )
+          .returns(T.attached_class)
       end
       def self.new(
         # Files to attach as multipart, when this call takes any. Absent when it does not.
-        attachments: nil,
+      attachments: nil,
         # The request body, with every key this market wants already present and the
-        # values left blank. Send it as it stands and the response names each blank that
-        # still has to be filled.
-        body: nil,
+      # values left blank. Send it as it stands and the response names each blank that
+      # still has to be filled.
+      body: nil,
         method_: nil,
         # Path to call. Add the x-profile-id header with an organization key to make the
-        # same call for one of your sender profiles — there is no separate path for that.
-        path: nil,
-        # What this call sets up: brand or channel.
-        resource: nil,
+      # same call for one of your sender profiles — there is no separate path for that.
+      path: nil,
+        # Always channel. Supply any required brand in compliance.brand on the same
+      # request.
+      resource: nil,
         # Position in the sequence, from 1. Steps must be performed in this order.
-        step: nil,
+      step: nil,
         # Why this market needs this call, in one sentence.
-        why: nil
-      )
-      end
+      why: nil
+      ); end
 
       sig do
-        override.returns(
-          {
-            attachments:
-              T.nilable(T::Array[Sentdm::ComplianceAttachmentTemplate]),
-            body: T.anything,
-            method_: String,
-            path: String,
-            resource: String,
-            step: Integer,
-            why: String
-          }
-        )
+        override
+          .returns(
+            {
+              attachments: T.nilable(T::Array[Sentdm::ComplianceAttachmentTemplate]),
+              body: T.anything,
+              method_: String,
+              path: String,
+              resource: String,
+              step: Integer,
+              why: String
+            }
+          )
       end
-      def to_hash
-      end
+      def to_hash; end
     end
   end
 end

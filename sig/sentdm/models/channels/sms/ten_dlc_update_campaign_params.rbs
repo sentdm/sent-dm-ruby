@@ -2,26 +2,24 @@ module Sentdm
   module Models
     module Channels
       module SMS
-        type ten_dlc_update_campaign_params =
-          {
-            campaign_id: String,
-            description: String,
-            help_keywords: String,
-            help_message: String,
-            message_flow: String,
-            opt_in_keywords: String,
-            opt_in_message: String,
-            opt_out_keywords: String,
-            opt_out_message: String,
-            privacy_policy_link: String,
-            sandbox: bool,
-            terms_and_conditions_link: String,
-            use_cases: ::Array[Sentdm::Channels::SMS::TenDlcCampaignUseCase],
-            volume: String,
-            idempotency_key: String,
-            x_profile_id: String
-          }
-          & Sentdm::Internal::Type::request_parameters
+        type ten_dlc_update_campaign_params = ({
+          campaign_id: String,
+          description: String,
+          help_keywords: String,
+          help_message: String,
+          message_flow: String,
+          opt_in_keywords: String,
+          opt_in_message: String,
+          opt_out_keywords: String,
+          opt_out_message: String,
+          privacy_policy_link: String,
+          sandbox: bool,
+          terms_and_conditions_link: String,
+          use_cases: ::Array[Sentdm::Channels::SMS::TenDlcCampaignUseCase],
+          volume: String,
+          idempotency_key: String,
+          x_profile_id: String
+        } & Sentdm::Internal::Type::request_parameters)
 
         class TenDlcUpdateCampaignParams < Sentdm::Internal::Type::BaseModel
           extend Sentdm::Internal::Type::RequestParameters::Converter
@@ -75,9 +73,7 @@ module Sentdm
 
           attr_reader use_cases: ::Array[Sentdm::Channels::SMS::TenDlcCampaignUseCase]?
 
-          def use_cases=: (
-            ::Array[Sentdm::Channels::SMS::TenDlcCampaignUseCase]
-          ) -> ::Array[Sentdm::Channels::SMS::TenDlcCampaignUseCase]
+          def use_cases=: (::Array[Sentdm::Channels::SMS::TenDlcCampaignUseCase]) -> ::Array[Sentdm::Channels::SMS::TenDlcCampaignUseCase]
 
           attr_reader volume: String?
 
@@ -91,27 +87,9 @@ module Sentdm
 
           def x_profile_id=: (String) -> String
 
-          def initialize: (
-            campaign_id: String,
-            ?description: String,
-            ?help_keywords: String,
-            ?help_message: String,
-            ?message_flow: String,
-            ?opt_in_keywords: String,
-            ?opt_in_message: String,
-            ?opt_out_keywords: String,
-            ?opt_out_message: String,
-            ?privacy_policy_link: String,
-            ?sandbox: bool,
-            ?terms_and_conditions_link: String,
-            ?use_cases: ::Array[Sentdm::Channels::SMS::TenDlcCampaignUseCase],
-            ?volume: String,
-            ?idempotency_key: String,
-            ?x_profile_id: String,
-            ?request_options: Sentdm::request_opts
-          ) -> void
+          def initialize: (campaign_id: String, ?description: String, ?help_keywords: String, ?help_message: String, ?message_flow: String, ?opt_in_keywords: String, ?opt_in_message: String, ?opt_out_keywords: String, ?opt_out_message: String, ?privacy_policy_link: String, ?sandbox: bool, ?terms_and_conditions_link: String, ?use_cases: ::Array[Sentdm::Channels::SMS::TenDlcCampaignUseCase], ?volume: String, ?idempotency_key: String, ?x_profile_id: String, ?request_options: Sentdm::request_opts) -> void
 
-          def to_hash: -> {
+          def to_hash: () -> {
             campaign_id: String,
             description: String,
             help_keywords: String,

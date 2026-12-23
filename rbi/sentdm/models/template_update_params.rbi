@@ -6,10 +6,7 @@ module Sentdm
       extend Sentdm::Internal::Type::RequestParameters::Converter
       include Sentdm::Internal::Type::RequestParameters
 
-      OrHash =
-        T.type_alias do
-          T.any(Sentdm::TemplateUpdateParams, Sentdm::Internal::AnyHash)
-        end
+      OrHash = T.type_alias { T.any(Sentdm::TemplateUpdateParams, Sentdm::Internal::AnyHash) }
 
       sig { returns(String) }
       attr_accessor :id
@@ -23,21 +20,20 @@ module Sentdm
       sig { returns(T.nilable(Sentdm::TemplateDefinition)) }
       attr_reader :definition
 
-      sig do
-        params(definition: T.nilable(Sentdm::TemplateDefinition::OrHash)).void
-      end
+      sig { params(definition: T.nilable(Sentdm::TemplateDefinition::OrHash)).void }
       attr_writer :definition
 
       # Template language code (e.g., en_US)
       sig { returns(T.nilable(String)) }
       attr_accessor :language
 
-      # Template display name
+      # Display name. Legacy templates reserve the sent\_ prefix, ignoring leading
+      # whitespace and case.
       sig { returns(T.nilable(String)) }
       attr_accessor :name
 
-      # Sandbox flag - when true, the operation is simulated without side effects Useful
-      # for testing integrations without actual execution
+      # Set to true to simulate this change. Validation can read live data. Rate limits
+      # and replay handling still apply.
       sig { returns(T.nilable(T::Boolean)) }
       attr_reader :sandbox
 
@@ -75,48 +71,49 @@ module Sentdm
           idempotency_key: String,
           x_profile_id: String,
           request_options: Sentdm::RequestOptions::OrHash
-        ).returns(T.attached_class)
+        )
+          .returns(T.attached_class)
       end
       def self.new(
         id:,
         # Template category: MARKETING, UTILITY, AUTHENTICATION
-        category: nil,
+      category: nil,
         # Complete definition of a message template including header, body, footer, and
-        # buttons
-        definition: nil,
+      # buttons
+      definition: nil,
         # Template language code (e.g., en_US)
-        language: nil,
-        # Template display name
-        name: nil,
-        # Sandbox flag - when true, the operation is simulated without side effects Useful
-        # for testing integrations without actual execution
-        sandbox: nil,
+      language: nil,
+        # Display name. Legacy templates reserve the sent\_ prefix, ignoring leading
+      # whitespace and case.
+      name: nil,
+        # Set to true to simulate this change. Validation can read live data. Rate limits
+      # and replay handling still apply.
+      sandbox: nil,
         # Whether to submit the template for review after updating (default: false)
-        submit_for_review: nil,
+      submit_for_review: nil,
         idempotency_key: nil,
         x_profile_id: nil,
         request_options: {}
-      )
-      end
+      ); end
 
       sig do
-        override.returns(
-          {
-            id: String,
-            category: T.nilable(String),
-            definition: T.nilable(Sentdm::TemplateDefinition),
-            language: T.nilable(String),
-            name: T.nilable(String),
-            sandbox: T::Boolean,
-            submit_for_review: T::Boolean,
-            idempotency_key: String,
-            x_profile_id: String,
-            request_options: Sentdm::RequestOptions
-          }
-        )
+        override
+          .returns(
+            {
+              id: String,
+              category: T.nilable(String),
+              definition: T.nilable(Sentdm::TemplateDefinition),
+              language: T.nilable(String),
+              name: T.nilable(String),
+              sandbox: T::Boolean,
+              submit_for_review: T::Boolean,
+              idempotency_key: String,
+              x_profile_id: String,
+              request_options: Sentdm::RequestOptions
+            }
+          )
       end
-      def to_hash
-      end
+      def to_hash; end
     end
   end
 end

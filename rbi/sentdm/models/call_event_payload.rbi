@@ -3,10 +3,7 @@
 module Sentdm
   module Models
     class CallEventPayload < Sentdm::Internal::Type::BaseModel
-      OrHash =
-        T.type_alias do
-          T.any(Sentdm::CallEventPayload, Sentdm::Internal::AnyHash)
-        end
+      OrHash = T.type_alias { T.any(Sentdm::CallEventPayload, Sentdm::Internal::AnyHash) }
 
       # Sent's call id, the same one the customer saw on the first question.
       sig { returns(String) }
@@ -107,62 +104,62 @@ module Sentdm
           reason: T.nilable(String),
           recording_id: T.nilable(String),
           updated_at: String
-        ).returns(T.attached_class)
+        )
+          .returns(T.attached_class)
       end
       def self.new(
         # Sent's call id, the same one the customer saw on the first question.
-        call_id:,
+      call_id:,
         # The account the call belongs to: the key's own customer, or the sender profile
-        # it acted as.
-        account_id: nil,
+      # it acted as.
+      account_id: nil,
         # The voice agent that answers the call, agent\_…. Only on an agent call.
-        agent_id: nil,
+      agent_id: nil,
         # Always voice.
-        channel: nil,
+      channel: nil,
         # The currency of price: always USD. Sent with price and omitted without it.
-        currency: nil,
+      currency: nil,
         # How long the call lasted. Only on call.completed.
-        duration_seconds: nil,
+      duration_seconds: nil,
         # inapp, a call routed by the number's callback URL, or agent, a call one of the
-        # account's voice agents answers. The same value GET /v3/voice/calls returns.
-        mode: nil,
+      # account's voice agents answers. The same value GET /v3/voice/calls returns.
+      mode: nil,
         # The customer number that owns the call, in E.164 format.
-        number: nil,
+      number: nil,
         # What the call was charged. Only on call.completed, and omitted there until
-        # billing has recorded the charge.
-        price: nil,
+      # billing has recorded the charge.
+      price: nil,
         # The machine-readable reason the call did not complete. Only on call.failed, and
-        # omitted when no reason was recorded.
-        reason: nil,
+      # omitted when no reason was recorded.
+      reason: nil,
         # The recording that became available, the same id GET
-        # /v3/voice/calls/{id}/recordings lists it under. Only on call.recording_ready,
-        # which is sent once per recording.
-        recording_id: nil,
+      # /v3/voice/calls/{id}/recordings lists it under. Only on call.recording_ready,
+      # which is sent once per recording.
+      recording_id: nil,
         # When the change happened on the call, as opposed to when the event was emitted.
-        updated_at: nil
-      )
-      end
+      updated_at: nil
+      ); end
 
       sig do
-        override.returns(
-          {
-            call_id: String,
-            account_id: String,
-            agent_id: T.nilable(String),
-            channel: String,
-            currency: T.nilable(String),
-            duration_seconds: T.nilable(Integer),
-            mode: String,
-            number: String,
-            price: T.nilable(Float),
-            reason: T.nilable(String),
-            recording_id: T.nilable(String),
-            updated_at: String
-          }
-        )
+        override
+          .returns(
+            {
+              call_id: String,
+              account_id: String,
+              agent_id: T.nilable(String),
+              channel: String,
+              currency: T.nilable(String),
+              duration_seconds: T.nilable(Integer),
+              mode: String,
+              number: String,
+              price: T.nilable(Float),
+              reason: T.nilable(String),
+              recording_id: T.nilable(String),
+              updated_at: String
+            }
+          )
       end
-      def to_hash
-      end
+      def to_hash; end
     end
   end
 end

@@ -3,13 +3,7 @@
 module Sentdm
   module Models
     class SenderProfileRcs < Sentdm::Internal::Type::BaseModel
-      OrHash =
-        T.type_alias do
-          T.any(Sentdm::SenderProfileRcs, Sentdm::Internal::AnyHash)
-        end
-
-      sig { returns(String) }
-      attr_accessor :description
+      OrHash = T.type_alias { T.any(Sentdm::SenderProfileRcs, Sentdm::Internal::AnyHash) }
 
       sig { returns(T.nilable(String)) }
       attr_accessor :agent_use_case
@@ -48,6 +42,12 @@ module Sentdm
       attr_accessor :customer_support_phone_number
 
       sig { returns(T.nilable(String)) }
+      attr_reader :description
+
+      sig { params(description: String).void }
+      attr_writer :description
+
+      sig { returns(T.nilable(String)) }
       attr_accessor :display_name
 
       sig { returns(T.nilable(String)) }
@@ -66,11 +66,7 @@ module Sentdm
       sig { returns(T.nilable(Sentdm::Channels::RcsAddress)) }
       attr_reader :official_address
 
-      sig do
-        params(
-          official_address: T.nilable(Sentdm::Channels::RcsAddress::OrHash)
-        ).void
-      end
+      sig { params(official_address: T.nilable(Sentdm::Channels::RcsAddress::OrHash)).void }
       attr_writer :official_address
 
       sig { returns(T.nilable(String)) }
@@ -109,7 +105,6 @@ module Sentdm
       # allowed.
       sig do
         params(
-          description: String,
           agent_use_case: T.nilable(String),
           banner_url: T.nilable(String),
           billing_category: T.nilable(String),
@@ -122,6 +117,7 @@ module Sentdm
           contact_name_and_title: T.nilable(String),
           customer_support_email: T.nilable(String),
           customer_support_phone_number: T.nilable(String),
+          description: String,
           display_name: T.nilable(String),
           entity_type: T.nilable(String),
           help_message: T.nilable(String),
@@ -136,10 +132,10 @@ module Sentdm
           stop_message: T.nilable(String),
           terms_and_conditions_url: T.nilable(String),
           website_url: T.nilable(String)
-        ).returns(T.attached_class)
+        )
+          .returns(T.attached_class)
       end
       def self.new(
-        description:,
         agent_use_case: nil,
         banner_url: nil,
         billing_category: nil,
@@ -152,60 +148,60 @@ module Sentdm
         contact_name_and_title: nil,
         customer_support_email: nil,
         customer_support_phone_number: nil,
+        description: nil,
         display_name: nil,
         entity_type: nil,
         help_message: nil,
         hosting_region: nil,
         logo_url: nil,
         # The registered address of the company behind the agent.
-        official_address: nil,
+      official_address: nil,
         opt_in_process_description: nil,
         # Optional — uploaded separately and its URL may not be known at submission time.
-        opt_in_screenshot_url: nil,
+      opt_in_screenshot_url: nil,
         privacy_policy_url: nil,
         sample_messages: nil,
         start_message: nil,
         stop_message: nil,
         terms_and_conditions_url: nil,
         website_url: nil
-      )
-      end
+      ); end
 
       sig do
-        override.returns(
-          {
-            description: String,
-            agent_use_case: T.nilable(String),
-            banner_url: T.nilable(String),
-            billing_category: T.nilable(String),
-            brand_color: T.nilable(String),
-            brand_email: T.nilable(String),
-            brand_name: T.nilable(String),
-            brand_phone_number: T.nilable(String),
-            brief_company_description: T.nilable(String),
-            company_ein: T.nilable(String),
-            contact_name_and_title: T.nilable(String),
-            customer_support_email: T.nilable(String),
-            customer_support_phone_number: T.nilable(String),
-            display_name: T.nilable(String),
-            entity_type: T.nilable(String),
-            help_message: T.nilable(String),
-            hosting_region: T.nilable(String),
-            logo_url: T.nilable(String),
-            official_address: T.nilable(Sentdm::Channels::RcsAddress),
-            opt_in_process_description: T.nilable(String),
-            opt_in_screenshot_url: T.nilable(String),
-            privacy_policy_url: T.nilable(String),
-            sample_messages: T.nilable(T::Array[String]),
-            start_message: T.nilable(String),
-            stop_message: T.nilable(String),
-            terms_and_conditions_url: T.nilable(String),
-            website_url: T.nilable(String)
-          }
-        )
+        override
+          .returns(
+            {
+              agent_use_case: T.nilable(String),
+              banner_url: T.nilable(String),
+              billing_category: T.nilable(String),
+              brand_color: T.nilable(String),
+              brand_email: T.nilable(String),
+              brand_name: T.nilable(String),
+              brand_phone_number: T.nilable(String),
+              brief_company_description: T.nilable(String),
+              company_ein: T.nilable(String),
+              contact_name_and_title: T.nilable(String),
+              customer_support_email: T.nilable(String),
+              customer_support_phone_number: T.nilable(String),
+              description: String,
+              display_name: T.nilable(String),
+              entity_type: T.nilable(String),
+              help_message: T.nilable(String),
+              hosting_region: T.nilable(String),
+              logo_url: T.nilable(String),
+              official_address: T.nilable(Sentdm::Channels::RcsAddress),
+              opt_in_process_description: T.nilable(String),
+              opt_in_screenshot_url: T.nilable(String),
+              privacy_policy_url: T.nilable(String),
+              sample_messages: T.nilable(T::Array[String]),
+              start_message: T.nilable(String),
+              stop_message: T.nilable(String),
+              terms_and_conditions_url: T.nilable(String),
+              website_url: T.nilable(String)
+            }
+          )
       end
-      def to_hash
-      end
+      def to_hash; end
     end
   end
 end

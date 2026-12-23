@@ -1,12 +1,6 @@
 module Sentdm
   module Models
-    type api_response_of_webhook_test =
-      {
-        data: Sentdm::WebhookTest?,
-        error: Sentdm::ErrorDetail?,
-        meta: Sentdm::APIMeta,
-        success: bool
-      }
+    type api_response_of_webhook_test = {data: Sentdm::WebhookTest?, error: Sentdm::ErrorDetail?, meta: Sentdm::APIMeta, success: bool}
 
     class APIResponseOfWebhookTest < Sentdm::Internal::Type::BaseModel
       attr_accessor data: Sentdm::WebhookTest?
@@ -21,19 +15,9 @@ module Sentdm
 
       def success=: (bool) -> bool
 
-      def initialize: (
-        ?data: Sentdm::WebhookTest?,
-        ?error: Sentdm::ErrorDetail?,
-        ?meta: Sentdm::APIMeta,
-        ?success: bool
-      ) -> void
+      def initialize: (?data: Sentdm::WebhookTest?, ?error: Sentdm::ErrorDetail?, ?meta: Sentdm::APIMeta, ?success: bool) -> void
 
-      def to_hash: -> {
-        data: Sentdm::WebhookTest?,
-        error: Sentdm::ErrorDetail?,
-        meta: Sentdm::APIMeta,
-        success: bool
-      }
+      def to_hash: () -> {data: Sentdm::WebhookTest?, error: Sentdm::ErrorDetail?, meta: Sentdm::APIMeta, success: bool}
     end
   end
 end

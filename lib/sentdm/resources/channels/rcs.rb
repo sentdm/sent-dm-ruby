@@ -81,10 +81,9 @@ module Sentdm
         # Returns **the agent** — the form as stored, plus `id` and `status`. Not your
         # other channels, which this call cannot have changed.
         #
-        # `status` is `PROVISIONING` until the agent is handed to the carriers and
-        # approved. **`GET /v3/channels` reports `rcs: null` until then** — a channel row
-        # is what routing reads to decide you are sendable, and writing one for an
-        # unapproved agent would claim a channel that cannot carry traffic.
+        # The agent starts in `PROVISIONING`. It can appear in `GET /v3/channels` at
+        # carrier handoff, with `PENDING_REVIEW` during verification or launch. Wait for
+        # `ACTIVE` before sending.
         #
         # Send `x-profile-id` with an organization key to ask for one of your profiles'
         # agents.
@@ -101,7 +100,8 @@ module Sentdm
         #
         # @param brand_name [String] Body param: The brand this agent presents over RCS.
         #
-        # @param brand_phone_number [String] Body param: The brand's own number. Also becomes the agent's canonical sending n
+        # @param brand_phone_number [String] Body param: Brand number with surrounding whitespace trimmed. The routing
+        # phone\_
         #
         # @param brief_company_description [String] Body param
         #
@@ -133,7 +133,7 @@ module Sentdm
         #
         # @param sample_messages [Array<String>] Body param: Examples of what the agent will send, for the review.
         #
-        # @param sandbox [Boolean] Body param: Sandbox flag - when true, the operation is simulated without side ef
+        # @param sandbox [Boolean] Body param: Set to true to simulate this change. Validation can read live data.
         #
         # @param start_message [String] Body param
         #
@@ -143,9 +143,9 @@ module Sentdm
         #
         # @param website_url [String] Body param: The brand's own site.
         #
-        # @param idempotency_key [String] Header param: Unique key to ensure idempotent request processing. Must be 1-255
+        # @param idempotency_key [String] Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
         #
-        # @param x_profile_id [String] Header param: Profile UUID to scope the request to a child profile. Only organiz
+        # @param x_profile_id [String] Header param: An organization can select one of its profiles. The caller's own U
         #
         # @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}, nil]
         #

@@ -6,13 +6,8 @@ module Sentdm
       # @!attribute template
       #   The body copy, with variables written as {{index:variable}}.
       #
-      #   Length cap depends on which channel this body belongs to:
-      #   TemplateContentLimits.MaxBodyLength (1024) for multiChannel, sms and whatsapp —
-      #   Meta's BODY limit, which a multiChannel body may be delivered under — and
-      #   TemplateContentLimits.MaxRcsBodyLength (3072) for an rcs body, which never
-      #   reaches Meta. The maxLength advertised on this schema is the 1024 one, because
-      #   all four channel bodies share this single schema — an rcs body between the two
-      #   is accepted.
+      #   Up to 1,024 characters for multiChannel, sms and whatsapp, 1,600 for mms and
+      #   3,072 for rcs. MMS may omit text when it supplies an attachment.
       #
       #   Meta requires every variable to carry surrounding context, so a body is refused
       #   unless it also satisfies all of the following (enforced by
@@ -27,8 +22,8 @@ module Sentdm
       #   you on board." — two variables, so at least five words are required, and the
       #   copy after the final variable contains letters.
       #
-      #   @return [String]
-      required :template, String
+      #   @return [String, nil]
+      optional :template, String
 
       # @!attribute type
       #   The type of body content. Defaults to "text" when omitted, which also fills it
@@ -45,7 +40,7 @@ module Sentdm
       #   @return [Array<Sentdm::Models::TemplateVariable>, nil]
       optional :variables, -> { Sentdm::Internal::Type::ArrayOf[Sentdm::TemplateVariable] }, nil?: true
 
-      # @!method initialize(template:, type: nil, variables: nil)
+      # @!method initialize(template: nil, type: nil, variables: nil)
       #   Some parameter documentations has been truncated, see
       #   {Sentdm::Models::TemplateBodyContent} for more details.
       #

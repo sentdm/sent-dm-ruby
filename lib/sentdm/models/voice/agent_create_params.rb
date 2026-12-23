@@ -41,8 +41,8 @@ module Sentdm
         optional :name, String, nil?: true
 
         # @!attribute sandbox
-        #   Sandbox flag - when true, the operation is simulated without side effects Useful
-        #   for testing integrations without actual execution
+        #   Set to true to simulate this change. Validation can read live data. Rate limits
+        #   and replay handling still apply.
         #
         #   @return [Boolean, nil]
         optional :sandbox, Sentdm::Internal::Type::Boolean
@@ -63,7 +63,8 @@ module Sentdm
 
         # @!attribute tools
         #   What the agent may do to the call: any of transfer, hangup, send_dtmf and hold.
-        #   Default ["hangup"]. transfer needs at least one transfer_targets entry.
+        #   Defaults to hangup and send_dtmf, plus transfer when transfer_targets has
+        #   entries.
         #
         #   @return [Array<String>, nil]
         optional :tools, Sentdm::Internal::Type::ArrayOf[String], nil?: true
@@ -86,7 +87,8 @@ module Sentdm
 
         # @!attribute websocket_url
         #   Where the gateway connects to the agent for each call: an absolute wss:// URL on
-        #   a public host, at most 2,048 characters. The handshake is signed with the
+        #   a public host, at most 2,048 characters. The host is looked up when the agent is
+        #   saved and must resolve to a public address. The handshake is signed with the
         #   agent's signing_secret. Leave it out and the agent dials in instead, connecting
         #   to the gateway with your API key.
         #
@@ -117,7 +119,7 @@ module Sentdm
         #
         #   @param name [String, nil] A name for your own reference, 1 to 100 characters.
         #
-        #   @param sandbox [Boolean] Sandbox flag - when true, the operation is simulated without side effects
+        #   @param sandbox [Boolean] Set to true to simulate this change. Validation can read live data. Rate limits
         #
         #   @param session_type [String, nil] text: Sent turns the caller's speech into text and the agent's text into speech,
         #

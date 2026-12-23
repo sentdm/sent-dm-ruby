@@ -13,14 +13,15 @@ module Sentdm
       required :profile_id, String
 
       # @!attribute web_hook_url
-      #   Webhook URL to call when profile completion finishes (success or failure)
+      #   Public HTTPS callback. Local and private destinations, numeric host shortcuts
+      #   and restricted ports are rejected.
       #
       #   @return [String]
       required :web_hook_url, String, api_name: :webHookUrl
 
       # @!attribute sandbox
-      #   Sandbox flag - when true, the operation is simulated without side effects Useful
-      #   for testing integrations without actual execution
+      #   Set to true to simulate this change. Validation can read live data. Rate limits
+      #   and replay handling still apply.
       #
       #   @return [Boolean, nil]
       optional :sandbox, Sentdm::Internal::Type::Boolean
@@ -41,9 +42,9 @@ module Sentdm
       #
       #   @param profile_id [String]
       #
-      #   @param web_hook_url [String] Webhook URL to call when profile completion finishes (success or failure)
+      #   @param web_hook_url [String] Public HTTPS callback. Local and private destinations, numeric host shortcuts an
       #
-      #   @param sandbox [Boolean] Sandbox flag - when true, the operation is simulated without side effects
+      #   @param sandbox [Boolean] Set to true to simulate this change. Validation can read live data. Rate limits
       #
       #   @param idempotency_key [String]
       #
