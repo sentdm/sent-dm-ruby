@@ -22,7 +22,7 @@ module Sentdm
       optional :name, String
 
       # @!attribute phone
-      #   Contact phone number in E.164 format
+      #   Contact phone as submitted. No specific format is enforced.
       #
       #   @return [String, nil]
       optional :phone, String, nil?: true
@@ -46,7 +46,7 @@ module Sentdm
       #
       #   @param name [String] Primary contact name
       #
-      #   @param phone [String, nil] Contact phone number in E.164 format
+      #   @param phone [String, nil] Contact phone as submitted. No specific format is enforced.
       #
       #   @param phone_country_code [String, nil] Contact phone country code (e.g., "1" for US)
       #

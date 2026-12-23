@@ -59,16 +59,16 @@ module Sentdm
             id:,
             # Body param: true to mute the participant, false to unmute them
             muted: nil,
-            # Body param: Sandbox flag - when true, the operation is simulated without side
-            # effects Useful for testing integrations without actual execution
+            # Body param: Set to true to simulate this change. Validation can read live data.
+            # Rate limits and replay handling still apply.
             sandbox: nil,
-            # Header param: Unique key to ensure idempotent request processing. Must be 1-255
-            # alphanumeric characters, hyphens, or underscores. Responses are cached for 24
-            # hours per key per customer.
+            # Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
+            # hyphens or underscores (ASCII recommended; the server also accepts Unicode
+            # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
+            # Eligible stored successes replay for 24 hours; see Idempotency.
             idempotency_key: nil,
-            # Header param: Profile UUID to scope the request to a child profile. Only
-            # organization API keys can use this header. The profile must belong to the
-            # calling organization.
+            # Header param: An organization can select one of its profiles. The caller's own
+            # UUID leaves scope unchanged. A profile key cannot select another account.
             x_profile_id: nil,
             request_options: {}
           )
@@ -91,22 +91,22 @@ module Sentdm
             # The call id from the route, as carried by call webhooks and the calls list, for
             # example call_9f2ab000-0000-4000-8000-000000000001
             id,
-            # Profile UUID to scope the request to a child profile. Only organization API keys
-            # can use this header. The profile must belong to the calling organization.
+            # An organization can select one of its profiles. The caller's own UUID leaves
+            # scope unchanged. A profile key cannot select another account.
             x_profile_id: nil,
             request_options: {}
           )
           end
 
           # Dials one of your app users or a phone number into a call that is in a
-          # conference room, and answers with the participant's own call record. The
-          # participant is a call of their own: it has its own id, can be looked up and hung
-          # up, and is billed and reported through call.completed and call.failed like any
-          # other call. Every participant needs a payment method on file and a positive
-          # balance. A phone participant is called from caller_id, which must be one of your
-          # numbers, or from the call's owning number when omitted, and needs a destination
-          # you may call. Only a call your answer connected to a conference can take
-          # participants: a call connected to a user or a number answers 409.
+          # conference room, and answers with the participant's own call record. Use
+          # `DELETE /v3/voice/calls/{id}/participants/{participantId}` to remove an app
+          # user. Hangup returns 409 for a participant without a phone leg. Every
+          # participant needs a payment method on file and a positive balance. A phone
+          # participant is called from caller_id, which must be one of your numbers, or from
+          # the call's owning number when omitted, and needs a destination you may call.
+          # Only a call your answer connected to a conference can take participants: a call
+          # connected to a user or a number answers 409.
           sig do
             params(
               id: String,
@@ -125,18 +125,18 @@ module Sentdm
             # Body param: The number shown to a phone participant as the caller, in E.164
             # format. Must be one of your numbers. The call's owning number when omitted
             caller_id: nil,
-            # Body param: Sandbox flag - when true, the operation is simulated without side
-            # effects Useful for testing integrations without actual execution
+            # Body param: Set to true to simulate this change. Validation can read live data.
+            # Rate limits and replay handling still apply.
             sandbox: nil,
             # Body param: A participant to add to a call
             to: nil,
-            # Header param: Unique key to ensure idempotent request processing. Must be 1-255
-            # alphanumeric characters, hyphens, or underscores. Responses are cached for 24
-            # hours per key per customer.
+            # Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
+            # hyphens or underscores (ASCII recommended; the server also accepts Unicode
+            # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
+            # Eligible stored successes replay for 24 hours; see Idempotency.
             idempotency_key: nil,
-            # Header param: Profile UUID to scope the request to a child profile. Only
-            # organization API keys can use this header. The profile must belong to the
-            # calling organization.
+            # Header param: An organization can select one of its profiles. The caller's own
+            # UUID leaves scope unchanged. A profile key cannot select another account.
             x_profile_id: nil,
             request_options: {}
           )
@@ -163,12 +163,11 @@ module Sentdm
             # Path param: The call id from the route, as carried by call webhooks and the
             # calls list, for example call_9f2ab000-0000-4000-8000-000000000001
             id:,
-            # Body param: Sandbox flag - when true, the operation is simulated without side
-            # effects Useful for testing integrations without actual execution
+            # Body param: Set to true to simulate this change. Validation can read live data.
+            # Rate limits and replay handling still apply.
             sandbox: nil,
-            # Header param: Profile UUID to scope the request to a child profile. Only
-            # organization API keys can use this header. The profile must belong to the
-            # calling organization.
+            # Header param: An organization can select one of its profiles. The caller's own
+            # UUID leaves scope unchanged. A profile key cannot select another account.
             x_profile_id: nil,
             request_options: {}
           )
@@ -190,12 +189,11 @@ module Sentdm
             # Path param: The call id from the route, as carried by call webhooks and the
             # calls list, for example call_9f2ab000-0000-4000-8000-000000000001
             id,
-            # Body param: Sandbox flag - when true, the operation is simulated without side
-            # effects Useful for testing integrations without actual execution
+            # Body param: Set to true to simulate this change. Validation can read live data.
+            # Rate limits and replay handling still apply.
             sandbox: nil,
-            # Header param: Profile UUID to scope the request to a child profile. Only
-            # organization API keys can use this header. The profile must belong to the
-            # calling organization.
+            # Header param: An organization can select one of its profiles. The caller's own
+            # UUID leaves scope unchanged. A profile key cannot select another account.
             x_profile_id: nil,
             request_options: {}
           )

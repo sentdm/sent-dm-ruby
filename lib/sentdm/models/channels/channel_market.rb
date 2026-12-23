@@ -64,7 +64,7 @@ module Sentdm
 
         # @!attribute status
         #   Where this market's sender stands, in terms of who is holding it up —
-        #   PROVISIONING, ACTION_NEEDED, PENDING_REVIEW or ACTIVE. Read-only.
+        #   PROVISIONING, ACTION_NEEDED, PENDING_REVIEW, ACTIVE or INACTIVE. Read-only.
         #
         #   Resolved rather than reported raw: a live sender reads ACTIVE whatever it still
         #   owes, a market with outstanding requirements or an open resubmission request
@@ -109,7 +109,7 @@ module Sentdm
         #   @param status [Symbol, Sentdm::Models::Channels::ChannelMarket::Status, nil] Where this market's sender stands, in terms of who is holding it up — PROVISIONI
 
         # Where this market's sender stands, in terms of who is holding it up —
-        # PROVISIONING, ACTION_NEEDED, PENDING_REVIEW or ACTIVE. Read-only.
+        # PROVISIONING, ACTION_NEEDED, PENDING_REVIEW, ACTIVE or INACTIVE. Read-only.
         #
         # Resolved rather than reported raw: a live sender reads ACTIVE whatever it still
         # owes, a market with outstanding requirements or an open resubmission request

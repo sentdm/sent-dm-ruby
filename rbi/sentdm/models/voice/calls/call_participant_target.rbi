@@ -22,7 +22,8 @@ module Sentdm
           sig { params(kind: String).void }
           attr_writer :kind
 
-          # The app user's identity, or the phone number in E.164 format
+          # For user, an identity matching ^[A-Za-z0-9_-]{1,200}$. For number, an E.164
+          # phone number.
           sig { returns(T.nilable(String)) }
           attr_reader :value
 
@@ -34,7 +35,8 @@ module Sentdm
           def self.new(
             # user for one of your app users, number for a phone number
             kind: nil,
-            # The app user's identity, or the phone number in E.164 format
+            # For user, an identity matching ^[A-Za-z0-9_-]{1,200}$. For number, an E.164
+            # phone number.
             value: nil
           )
           end

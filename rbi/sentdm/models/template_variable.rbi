@@ -14,13 +14,15 @@ module Sentdm
       sig { returns(String) }
       attr_accessor :name
 
+      # For variable, supply variableType and a sample (optional for authentication
+      # templates). For link, supply url. For media, supply mediaType.
       sig { returns(Sentdm::TemplateVariableProps) }
       attr_reader :props
 
       sig { params(props: Sentdm::TemplateVariableProps::OrHash).void }
       attr_writer :props
 
-      # One of variable, link or media. Decides which Props fields are required.
+      # Use variable, link or media. Each type requires different props.
       sig { returns(String) }
       attr_accessor :type
 
@@ -50,8 +52,10 @@ module Sentdm
         # parameters object. Must start with a letter and hold only letters, digits and
         # underscores.
         name:,
+        # For variable, supply variableType and a sample (optional for authentication
+        # templates). For link, supply url. For media, supply mediaType.
         props:,
-        # One of variable, link or media. Decides which Props fields are required.
+        # Use variable, link or media. Each type requires different props.
         type:,
         # The variable's index, and the number its {{index:variable}} placeholder refers
         # to.

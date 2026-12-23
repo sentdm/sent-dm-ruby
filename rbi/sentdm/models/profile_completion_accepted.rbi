@@ -16,8 +16,8 @@ module Sentdm
       attr_writer :message
 
       # Response acknowledging that profile completion has been accepted and started in
-      # the background. The provided webhook URL will be called when processing
-      # finishes.
+      # the background. Live setup attempts to report its outcome to the supplied
+      # webhook URL. Sandbox sends no callback.
       sig { params(message: String).returns(T.attached_class) }
       def self.new(
         # Human-readable message describing the accepted state.

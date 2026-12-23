@@ -30,8 +30,8 @@ module Sentdm
         #
         # POST adds them to what the market or campaign already asks for; PATCH replaces
         # that list with them, and has to cover every number already held, since none is
-        # ever released.
-        sig { returns(T::Array[T.nilable(Sentdm::Channels::SMSNumberRequest)]) }
+        # ever released. The sum of all quantities must not exceed 49.
+        sig { returns(T::Array[Sentdm::Channels::SMSNumberRequest]) }
         attr_accessor :numbers
 
         # The campaign to add the numbers to, as campaigns[].id reports it. Required on
@@ -40,8 +40,8 @@ module Sentdm
         sig { returns(T.nilable(String)) }
         attr_accessor :campaign_id
 
-        # Sandbox flag - when true, the operation is simulated without side effects Useful
-        # for testing integrations without actual execution
+        # Set to true to simulate this change. Validation can read live data. Rate limits
+        # and replay handling still apply.
         sig { returns(T.nilable(T::Boolean)) }
         attr_reader :sandbox
 
@@ -65,8 +65,7 @@ module Sentdm
             channel: String,
             country: String,
             type: String,
-            numbers:
-              T::Array[T.nilable(Sentdm::Channels::SMSNumberRequest::OrHash)],
+            numbers: T::Array[Sentdm::Channels::SMSNumberRequest::OrHash],
             campaign_id: T.nilable(String),
             sandbox: T::Boolean,
             idempotency_key: String,
@@ -84,14 +83,14 @@ module Sentdm
           #
           # POST adds them to what the market or campaign already asks for; PATCH replaces
           # that list with them, and has to cover every number already held, since none is
-          # ever released.
+          # ever released. The sum of all quantities must not exceed 49.
           numbers:,
           # The campaign to add the numbers to, as campaigns[].id reports it. Required on
           # SMS US TEN_DLC, where every number belongs to a campaign; refused on a market
           # without campaigns.
           campaign_id: nil,
-          # Sandbox flag - when true, the operation is simulated without side effects Useful
-          # for testing integrations without actual execution
+          # Set to true to simulate this change. Validation can read live data. Rate limits
+          # and replay handling still apply.
           sandbox: nil,
           idempotency_key: nil,
           x_profile_id: nil,
@@ -105,7 +104,7 @@ module Sentdm
               channel: String,
               country: String,
               type: String,
-              numbers: T::Array[T.nilable(Sentdm::Channels::SMSNumberRequest)],
+              numbers: T::Array[Sentdm::Channels::SMSNumberRequest],
               campaign_id: T.nilable(String),
               sandbox: T::Boolean,
               idempotency_key: String,
