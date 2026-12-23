@@ -1,6 +1,6 @@
 module Sentdm
   module Models
-    type tcr_brand_status = :ACTIVE | :INACTIVE | :SUSPENDED
+    type tcr_brand_status = (:ACTIVE | :INACTIVE | :SUSPENDED)
 
     module TcrBrandStatus
       extend Sentdm::Internal::Type::Enum
@@ -9,7 +9,7 @@ module Sentdm
       INACTIVE: :INACTIVE
       SUSPENDED: :SUSPENDED
 
-      def self?.values: -> ::Array[Sentdm::Models::tcr_brand_status]
+      def self?.values: () -> ::Array[Sentdm::Models::tcr_brand_status]
     end
   end
 end

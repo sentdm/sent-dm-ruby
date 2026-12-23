@@ -1,6 +1,6 @@
 module Sentdm
   module Models
-    type account_sms_channel = { configured: bool, phone_number: String? }
+    type account_sms_channel = {configured: bool, phone_number: String?}
 
     class AccountSMSChannel < Sentdm::Internal::Type::BaseModel
       attr_reader configured: bool?
@@ -11,7 +11,7 @@ module Sentdm
 
       def initialize: (?configured: bool, ?phone_number: String?) -> void
 
-      def to_hash: -> { configured: bool, phone_number: String? }
+      def to_hash: () -> {configured: bool, phone_number: String?}
     end
   end
 end

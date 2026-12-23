@@ -1,11 +1,6 @@
 module Sentdm
   module Models
-    type account_channels =
-      {
-        rcs: Sentdm::AccountRcsChannel,
-        sms: Sentdm::AccountSMSChannel,
-        whatsapp: Sentdm::AccountWhatsappChannel
-      }
+    type account_channels = {rcs: Sentdm::AccountRcsChannel, sms: Sentdm::AccountSMSChannel, whatsapp: Sentdm::AccountWhatsappChannel}
 
     class AccountChannels < Sentdm::Internal::Type::BaseModel
       attr_reader rcs: Sentdm::AccountRcsChannel?
@@ -18,21 +13,11 @@ module Sentdm
 
       attr_reader whatsapp: Sentdm::AccountWhatsappChannel?
 
-      def whatsapp=: (
-        Sentdm::AccountWhatsappChannel
-      ) -> Sentdm::AccountWhatsappChannel
+      def whatsapp=: (Sentdm::AccountWhatsappChannel) -> Sentdm::AccountWhatsappChannel
 
-      def initialize: (
-        ?rcs: Sentdm::AccountRcsChannel,
-        ?sms: Sentdm::AccountSMSChannel,
-        ?whatsapp: Sentdm::AccountWhatsappChannel
-      ) -> void
+      def initialize: (?rcs: Sentdm::AccountRcsChannel, ?sms: Sentdm::AccountSMSChannel, ?whatsapp: Sentdm::AccountWhatsappChannel) -> void
 
-      def to_hash: -> {
-        rcs: Sentdm::AccountRcsChannel,
-        sms: Sentdm::AccountSMSChannel,
-        whatsapp: Sentdm::AccountWhatsappChannel
-      }
+      def to_hash: () -> {rcs: Sentdm::AccountRcsChannel, sms: Sentdm::AccountSMSChannel, whatsapp: Sentdm::AccountWhatsappChannel}
     end
   end
 end

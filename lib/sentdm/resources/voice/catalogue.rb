@@ -41,7 +41,7 @@ module Sentdm
         #
         # @overload list(x_profile_id: nil, request_options: {})
         #
-        # @param x_profile_id [String] Profile UUID to scope the request to a child profile. Only organization API keys
+        # @param x_profile_id [String] An organization can select one of its profiles. The caller's own UUID leaves sco
         #
         # @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}, nil]
         #

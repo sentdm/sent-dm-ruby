@@ -1,13 +1,7 @@
 module Sentdm
   module Models
     module Channels
-      type api_response_of_list_of_voice_number =
-        {
-          data: ::Array[Sentdm::Channels::VoiceNumber]?,
-          error: Sentdm::ErrorDetail?,
-          meta: Sentdm::APIMeta,
-          success: bool
-        }
+      type api_response_of_list_of_voice_number = {data: ::Array[Sentdm::Channels::VoiceNumber]?, error: Sentdm::ErrorDetail?, meta: Sentdm::APIMeta, success: bool}
 
       class APIResponseOfListOfVoiceNumber < Sentdm::Internal::Type::BaseModel
         attr_accessor data: ::Array[Sentdm::Channels::VoiceNumber]?
@@ -22,19 +16,9 @@ module Sentdm
 
         def success=: (bool) -> bool
 
-        def initialize: (
-          ?data: ::Array[Sentdm::Channels::VoiceNumber]?,
-          ?error: Sentdm::ErrorDetail?,
-          ?meta: Sentdm::APIMeta,
-          ?success: bool
-        ) -> void
+        def initialize: (?data: ::Array[Sentdm::Channels::VoiceNumber]?, ?error: Sentdm::ErrorDetail?, ?meta: Sentdm::APIMeta, ?success: bool) -> void
 
-        def to_hash: -> {
-          data: ::Array[Sentdm::Channels::VoiceNumber]?,
-          error: Sentdm::ErrorDetail?,
-          meta: Sentdm::APIMeta,
-          success: bool
-        }
+        def to_hash: () -> {data: ::Array[Sentdm::Channels::VoiceNumber]?, error: Sentdm::ErrorDetail?, meta: Sentdm::APIMeta, success: bool}
       end
     end
   end

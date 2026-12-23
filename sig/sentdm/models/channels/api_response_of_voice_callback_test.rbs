@@ -1,13 +1,7 @@
 module Sentdm
   module Models
     module Channels
-      type api_response_of_voice_callback_test =
-        {
-          data: Sentdm::Channels::VoiceCallbackTest?,
-          error: Sentdm::ErrorDetail?,
-          meta: Sentdm::APIMeta,
-          success: bool
-        }
+      type api_response_of_voice_callback_test = {data: Sentdm::Channels::VoiceCallbackTest?, error: Sentdm::ErrorDetail?, meta: Sentdm::APIMeta, success: bool}
 
       class APIResponseOfVoiceCallbackTest < Sentdm::Internal::Type::BaseModel
         attr_accessor data: Sentdm::Channels::VoiceCallbackTest?
@@ -22,19 +16,9 @@ module Sentdm
 
         def success=: (bool) -> bool
 
-        def initialize: (
-          ?data: Sentdm::Channels::VoiceCallbackTest?,
-          ?error: Sentdm::ErrorDetail?,
-          ?meta: Sentdm::APIMeta,
-          ?success: bool
-        ) -> void
+        def initialize: (?data: Sentdm::Channels::VoiceCallbackTest?, ?error: Sentdm::ErrorDetail?, ?meta: Sentdm::APIMeta, ?success: bool) -> void
 
-        def to_hash: -> {
-          data: Sentdm::Channels::VoiceCallbackTest?,
-          error: Sentdm::ErrorDetail?,
-          meta: Sentdm::APIMeta,
-          success: bool
-        }
+        def to_hash: () -> {data: Sentdm::Channels::VoiceCallbackTest?, error: Sentdm::ErrorDetail?, meta: Sentdm::APIMeta, success: bool}
       end
     end
   end

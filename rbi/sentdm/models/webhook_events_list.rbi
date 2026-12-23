@@ -3,10 +3,7 @@
 module Sentdm
   module Models
     class WebhookEventsList < Sentdm::Internal::Type::BaseModel
-      OrHash =
-        T.type_alias do
-          T.any(Sentdm::WebhookEventsList, Sentdm::Internal::AnyHash)
-        end
+      OrHash = T.type_alias { T.any(Sentdm::WebhookEventsList, Sentdm::Internal::AnyHash) }
 
       # The events on this page.
       sig { returns(T.nilable(T::Array[Sentdm::WebhookDelivery])) }
@@ -24,29 +21,18 @@ module Sentdm
 
       # A paginated list of webhook delivery records.
       sig do
-        params(
-          events: T::Array[Sentdm::WebhookDelivery::OrHash],
-          pagination: Sentdm::PaginationMeta::OrHash
-        ).returns(T.attached_class)
+        params(events: T::Array[Sentdm::WebhookDelivery::OrHash], pagination: Sentdm::PaginationMeta::OrHash)
+          .returns(T.attached_class)
       end
       def self.new(
         # The events on this page.
-        events: nil,
+      events: nil,
         # Pagination metadata for list responses
-        pagination: nil
-      )
-      end
+      pagination: nil
+      ); end
 
-      sig do
-        override.returns(
-          {
-            events: T::Array[Sentdm::WebhookDelivery],
-            pagination: Sentdm::PaginationMeta
-          }
-        )
-      end
-      def to_hash
-      end
+      sig { override.returns({events: T::Array[Sentdm::WebhookDelivery], pagination: Sentdm::PaginationMeta}) }
+      def to_hash; end
     end
   end
 end

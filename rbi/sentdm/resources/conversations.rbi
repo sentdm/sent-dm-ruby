@@ -11,31 +11,30 @@ module Sentdm
     # Read-only. Sending is **Messages**; a reply arrives here and through your
     # webhooks.
     class Conversations
-      # Retrieves a paginated list of the authenticated customer's messages across all
-      # conversations, ordered by created date (most recent first).
+      # Lists messages across conversations, newest first. Recent messages can take a
+      # moment to appear. Excludes WhatsApp Business app echoes and imported history.
       sig do
         params(
           page: Integer,
           page_size: Integer,
           x_profile_id: String,
           request_options: Sentdm::RequestOptions::OrHash
-        ).returns(Sentdm::Internal::ConversationsPage[Sentdm::Message])
+        )
+          .returns(Sentdm::Internal::ConversationsPage[Sentdm::Message])
       end
       def list(
         # Query param
-        page: nil,
+      page: nil,
         # Query param
-        page_size: nil,
-        # Header param: Profile UUID to scope the request to a child profile. Only
-        # organization API keys can use this header. The profile must belong to the
-        # calling organization.
-        x_profile_id: nil,
+      page_size: nil,
+        # Header param: An organization can select one of its profiles. The caller's own
+      # UUID leaves scope unchanged. A profile key cannot select another account.
+      x_profile_id: nil,
         request_options: {}
-      )
-      end
+      ); end
 
-      # Retrieves a paginated list of the messages in a single conversation (scoped to
-      # the authenticated customer), ordered by created date (most recent first).
+      # Lists the authenticated customer's messages in one conversation, newest first.
+      # Excludes WhatsApp Business app echoes and imported history.
       sig do
         params(
           id: String,
@@ -43,27 +42,25 @@ module Sentdm
           page_size: Integer,
           x_profile_id: String,
           request_options: Sentdm::RequestOptions::OrHash
-        ).returns(Sentdm::Internal::ConversationsPage[Sentdm::Message])
+        )
+          .returns(Sentdm::Internal::ConversationsPage[Sentdm::Message])
       end
       def list_messages(
         # Path param: Conversation id from the route.
-        id,
+      id,
         # Query param
-        page: nil,
+      page: nil,
         # Query param
-        page_size: nil,
-        # Header param: Profile UUID to scope the request to a child profile. Only
-        # organization API keys can use this header. The profile must belong to the
-        # calling organization.
-        x_profile_id: nil,
+      page_size: nil,
+        # Header param: An organization can select one of its profiles. The caller's own
+      # UUID leaves scope unchanged. A profile key cannot select another account.
+      x_profile_id: nil,
         request_options: {}
-      )
-      end
+      ); end
 
       # @api private
       sig { params(client: Sentdm::Client).returns(T.attached_class) }
-      def self.new(client:)
-      end
+      def self.new(client:); end
     end
   end
 end

@@ -3,10 +3,7 @@
 module Sentdm
   module Models
     class TemplateVariable < Sentdm::Internal::Type::BaseModel
-      OrHash =
-        T.type_alias do
-          T.any(Sentdm::TemplateVariable, Sentdm::Internal::AnyHash)
-        end
+      OrHash = T.type_alias { T.any(Sentdm::TemplateVariable, Sentdm::Internal::AnyHash) }
 
       # The variable's name, and the key callers use for it in a send request's
       # parameters object. Must start with a letter and hold only letters, digits and
@@ -38,44 +35,29 @@ module Sentdm
       attr_writer :id
 
       sig do
-        params(
-          name: String,
-          props: Sentdm::TemplateVariableProps::OrHash,
-          type: String,
-          id: Integer
-        ).returns(T.attached_class)
+        params(name: String, props: Sentdm::TemplateVariableProps::OrHash, type: String, id: Integer)
+          .returns(T.attached_class)
       end
       def self.new(
         # The variable's name, and the key callers use for it in a send request's
-        # parameters object. Must start with a letter and hold only letters, digits and
-        # underscores.
-        name:,
+      # parameters object. Must start with a letter and hold only letters, digits and
+      # underscores.
+      name:,
         props:,
         # One of variable, link or media. Decides which Props fields are required.
-        type:,
+      type:,
         # The variable's index, and the number its {{index:variable}} placeholder refers
-        # to.
-        #
-        # Omitting it is only safe for a section holding a single variable. The field is a
-        # non-nullable int, so every variable that leaves it out defaults to 0, and a
-        # section with two such variables is refused by the unique-id rule ("variables
-        # must have unique IDs"). Number them from 0 in the order they appear.
-        id: nil
-      )
-      end
+      # to.
+      #
+      # Omitting it is only safe for a section holding a single variable. The field is a
+      # non-nullable int, so every variable that leaves it out defaults to 0, and a
+      # section with two such variables is refused by the unique-id rule ("variables
+      # must have unique IDs"). Number them from 0 in the order they appear.
+      id: nil
+      ); end
 
-      sig do
-        override.returns(
-          {
-            name: String,
-            props: Sentdm::TemplateVariableProps,
-            type: String,
-            id: Integer
-          }
-        )
-      end
-      def to_hash
-      end
+      sig { override.returns({name: String, props: Sentdm::TemplateVariableProps, type: String, id: Integer}) }
+      def to_hash; end
     end
   end
 end

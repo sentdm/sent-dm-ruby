@@ -1,13 +1,7 @@
 module Sentdm
   module Models
     module Voice
-      type api_response_of_call_recordings =
-        {
-          data: Sentdm::Voice::CallRecordings?,
-          error: Sentdm::ErrorDetail?,
-          meta: Sentdm::APIMeta,
-          success: bool
-        }
+      type api_response_of_call_recordings = {data: Sentdm::Voice::CallRecordings?, error: Sentdm::ErrorDetail?, meta: Sentdm::APIMeta, success: bool}
 
       class APIResponseOfCallRecordings < Sentdm::Internal::Type::BaseModel
         attr_accessor data: Sentdm::Voice::CallRecordings?
@@ -22,19 +16,9 @@ module Sentdm
 
         def success=: (bool) -> bool
 
-        def initialize: (
-          ?data: Sentdm::Voice::CallRecordings?,
-          ?error: Sentdm::ErrorDetail?,
-          ?meta: Sentdm::APIMeta,
-          ?success: bool
-        ) -> void
+        def initialize: (?data: Sentdm::Voice::CallRecordings?, ?error: Sentdm::ErrorDetail?, ?meta: Sentdm::APIMeta, ?success: bool) -> void
 
-        def to_hash: -> {
-          data: Sentdm::Voice::CallRecordings?,
-          error: Sentdm::ErrorDetail?,
-          meta: Sentdm::APIMeta,
-          success: bool
-        }
+        def to_hash: () -> {data: Sentdm::Voice::CallRecordings?, error: Sentdm::ErrorDetail?, meta: Sentdm::APIMeta, success: bool}
       end
     end
   end

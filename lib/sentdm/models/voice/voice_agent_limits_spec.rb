@@ -18,7 +18,9 @@ module Sentdm
         optional :max_call_seconds, Integer, nil?: true
 
         # @!attribute max_concurrent_calls
-        #   How many calls the agent may have going at once, from 1. Default 10.
+        #   Maximum: the lower of the account and server caps, at least one. Defaults to 10
+        #   or that maximum if smaller. PATCH can retain an existing value above a reduced
+        #   cap.
         #
         #   @return [Integer, nil]
         optional :max_concurrent_calls, Integer, nil?: true
@@ -31,7 +33,7 @@ module Sentdm
         #
         #   @param max_call_seconds [Integer, nil] The longest a call may last, 60 to 14,400 seconds. Default 3,600.
         #
-        #   @param max_concurrent_calls [Integer, nil] How many calls the agent may have going at once, from 1. Default 10.
+        #   @param max_concurrent_calls [Integer, nil] Maximum: the lower of the account and server caps, at least one. Defaults to 10
       end
     end
 

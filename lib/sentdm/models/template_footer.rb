@@ -4,7 +4,7 @@ module Sentdm
   module Models
     class TemplateFooter < Sentdm::Internal::Type::BaseModel
       # @!attribute template
-      #   The footer template text with optional variable placeholders
+      #   Nonblank literal footer text. Placeholders are rejected.
       #
       #   @return [String]
       required :template, String
@@ -16,7 +16,7 @@ module Sentdm
       optional :type, String, nil?: true
 
       # @!attribute variables
-      #   List of variables used in the footer template
+      #   Omit or pass an empty list. Footers do not support variables.
       #
       #   @return [Array<Sentdm::Models::TemplateVariable>, nil]
       optional :variables, -> { Sentdm::Internal::Type::ArrayOf[Sentdm::TemplateVariable] }, nil?: true
@@ -24,11 +24,11 @@ module Sentdm
       # @!method initialize(template:, type: nil, variables: nil)
       #   Footer section of a message template
       #
-      #   @param template [String] The footer template text with optional variable placeholders
+      #   @param template [String] Nonblank literal footer text. Placeholders are rejected.
       #
       #   @param type [String, nil] The type of footer (typically "text")
       #
-      #   @param variables [Array<Sentdm::Models::TemplateVariable>, nil] List of variables used in the footer template
+      #   @param variables [Array<Sentdm::Models::TemplateVariable>, nil] Omit or pass an empty list. Footers do not support variables.
     end
   end
 end

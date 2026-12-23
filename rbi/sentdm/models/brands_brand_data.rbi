@@ -3,10 +3,7 @@
 module Sentdm
   module Models
     class BrandsBrandData < Sentdm::Internal::Type::BaseModel
-      OrHash =
-        T.type_alias do
-          T.any(Sentdm::BrandsBrandData, Sentdm::Internal::AnyHash)
-        end
+      OrHash = T.type_alias { T.any(Sentdm::BrandsBrandData, Sentdm::Internal::AnyHash) }
 
       # Compliance and TCR information for brand registration
       sig { returns(Sentdm::BrandComplianceInfo) }
@@ -26,9 +23,7 @@ module Sentdm
       sig { returns(T.nilable(Sentdm::BrandBusinessInfo)) }
       attr_reader :business
 
-      sig do
-        params(business: T.nilable(Sentdm::BrandBusinessInfo::OrHash)).void
-      end
+      sig { params(business: T.nilable(Sentdm::BrandBusinessInfo::OrHash)).void }
       attr_writer :business
 
       # Brand and KYC data grouped into contact, business, and compliance sections
@@ -37,29 +32,29 @@ module Sentdm
           compliance: Sentdm::BrandComplianceInfo::OrHash,
           contact: Sentdm::BrandContactInfo::OrHash,
           business: T.nilable(Sentdm::BrandBusinessInfo::OrHash)
-        ).returns(T.attached_class)
+        )
+          .returns(T.attached_class)
       end
       def self.new(
         # Compliance and TCR information for brand registration
-        compliance:,
+      compliance:,
         # Contact information for brand KYC
-        contact:,
+      contact:,
         # Business details and address for brand KYC
-        business: nil
-      )
-      end
+      business: nil
+      ); end
 
       sig do
-        override.returns(
-          {
-            compliance: Sentdm::BrandComplianceInfo,
-            contact: Sentdm::BrandContactInfo,
-            business: T.nilable(Sentdm::BrandBusinessInfo)
-          }
-        )
+        override
+          .returns(
+            {
+              compliance: Sentdm::BrandComplianceInfo,
+              contact: Sentdm::BrandContactInfo,
+              business: T.nilable(Sentdm::BrandBusinessInfo)
+            }
+          )
       end
-      def to_hash
-      end
+      def to_hash; end
     end
   end
 end

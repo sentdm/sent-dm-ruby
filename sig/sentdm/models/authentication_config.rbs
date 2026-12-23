@@ -1,7 +1,6 @@
 module Sentdm
   module Models
-    type authentication_config =
-      { add_security_recommendation: bool, code_expiration_minutes: Integer? }
+    type authentication_config = {add_security_recommendation: bool, code_expiration_minutes: Integer?}
 
     class AuthenticationConfig < Sentdm::Internal::Type::BaseModel
       attr_reader add_security_recommendation: bool?
@@ -10,15 +9,9 @@ module Sentdm
 
       attr_accessor code_expiration_minutes: Integer?
 
-      def initialize: (
-        ?add_security_recommendation: bool,
-        ?code_expiration_minutes: Integer?
-      ) -> void
+      def initialize: (?add_security_recommendation: bool, ?code_expiration_minutes: Integer?) -> void
 
-      def to_hash: -> {
-        add_security_recommendation: bool,
-        code_expiration_minutes: Integer?
-      }
+      def to_hash: () -> {add_security_recommendation: bool, code_expiration_minutes: Integer?}
     end
   end
 end

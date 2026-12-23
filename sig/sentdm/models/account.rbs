@@ -1,24 +1,23 @@
 module Sentdm
   module Models
-    type account =
-      {
-        id: String,
-        channels: Sentdm::AccountChannels,
-        created_at: Time,
-        description: String?,
-        email: String?,
-        enable_template_auto_creation_for_sp: bool,
-        icon: String?,
-        name: String,
-        organization_id: String?,
-        profiles: ::Array[Sentdm::AccountProfile],
-        sending_phone_number: String?,
-        sending_phone_number_profile_id: String?,
-        settings: Sentdm::ProfileSettings?,
-        short_name: String?,
-        status: String?,
-        type: String
-      }
+    type account = {
+      id: String,
+      channels: Sentdm::AccountChannels,
+      created_at: Time,
+      description: String?,
+      email: String?,
+      enable_template_auto_creation_for_sp: bool,
+      icon: String?,
+      name: String,
+      organization_id: String?,
+      profiles: ::Array[Sentdm::AccountProfile],
+      sending_phone_number: String?,
+      sending_phone_number_profile_id: String?,
+      settings: Sentdm::ProfileSettings?,
+      short_name: String?,
+      status: String?,
+      type: String
+    }
 
     class Account < Sentdm::Internal::Type::BaseModel
       attr_reader id: String?
@@ -51,9 +50,7 @@ module Sentdm
 
       attr_reader profiles: ::Array[Sentdm::AccountProfile]?
 
-      def profiles=: (
-        ::Array[Sentdm::AccountProfile]
-      ) -> ::Array[Sentdm::AccountProfile]
+      def profiles=: (::Array[Sentdm::AccountProfile]) -> ::Array[Sentdm::AccountProfile]
 
       attr_accessor sending_phone_number: String?
 
@@ -69,26 +66,9 @@ module Sentdm
 
       def type=: (String) -> String
 
-      def initialize: (
-        ?id: String,
-        ?channels: Sentdm::AccountChannels,
-        ?created_at: Time,
-        ?description: String?,
-        ?email: String?,
-        ?enable_template_auto_creation_for_sp: bool,
-        ?icon: String?,
-        ?name: String,
-        ?organization_id: String?,
-        ?profiles: ::Array[Sentdm::AccountProfile],
-        ?sending_phone_number: String?,
-        ?sending_phone_number_profile_id: String?,
-        ?settings: Sentdm::ProfileSettings?,
-        ?short_name: String?,
-        ?status: String?,
-        ?type: String
-      ) -> void
+      def initialize: (?id: String, ?channels: Sentdm::AccountChannels, ?created_at: Time, ?description: String?, ?email: String?, ?enable_template_auto_creation_for_sp: bool, ?icon: String?, ?name: String, ?organization_id: String?, ?profiles: ::Array[Sentdm::AccountProfile], ?sending_phone_number: String?, ?sending_phone_number_profile_id: String?, ?settings: Sentdm::ProfileSettings?, ?short_name: String?, ?status: String?, ?type: String) -> void
 
-      def to_hash: -> {
+      def to_hash: () -> {
         id: String,
         channels: Sentdm::AccountChannels,
         created_at: Time,

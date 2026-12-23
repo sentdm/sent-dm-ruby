@@ -1,14 +1,6 @@
 module Sentdm
   module Models
-    type brand_contact_info =
-      {
-        name: String,
-        business_name: String?,
-        email: String?,
-        phone: String?,
-        phone_country_code: String?,
-        role: String?
-      }
+    type brand_contact_info = {name: String, business_name: String?, email: String?, phone: String?, phone_country_code: String?, role: String?}
 
     class BrandContactInfo < Sentdm::Internal::Type::BaseModel
       attr_accessor name: String
@@ -23,23 +15,9 @@ module Sentdm
 
       attr_accessor role: String?
 
-      def initialize: (
-        name: String,
-        ?business_name: String?,
-        ?email: String?,
-        ?phone: String?,
-        ?phone_country_code: String?,
-        ?role: String?
-      ) -> void
+      def initialize: (name: String, ?business_name: String?, ?email: String?, ?phone: String?, ?phone_country_code: String?, ?role: String?) -> void
 
-      def to_hash: -> {
-        name: String,
-        business_name: String?,
-        email: String?,
-        phone: String?,
-        phone_country_code: String?,
-        role: String?
-      }
+      def to_hash: () -> {name: String, business_name: String?, email: String?, phone: String?, phone_country_code: String?, role: String?}
     end
   end
 end

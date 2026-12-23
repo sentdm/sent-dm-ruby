@@ -1,16 +1,7 @@
 module Sentdm
   module Models
     module Voice
-      type token_create_params =
-        {
-          identity: String,
-          number: String?,
-          sandbox: bool,
-          ttl: Integer?,
-          idempotency_key: String,
-          x_profile_id: String
-        }
-        & Sentdm::Internal::Type::request_parameters
+      type token_create_params = ({identity: String, number: String?, sandbox: bool, ttl: Integer?, idempotency_key: String, x_profile_id: String} & Sentdm::Internal::Type::request_parameters)
 
       class TokenCreateParams < Sentdm::Internal::Type::BaseModel
         extend Sentdm::Internal::Type::RequestParameters::Converter
@@ -36,17 +27,9 @@ module Sentdm
 
         def x_profile_id=: (String) -> String
 
-        def initialize: (
-          ?identity: String,
-          ?number: String?,
-          ?sandbox: bool,
-          ?ttl: Integer?,
-          ?idempotency_key: String,
-          ?x_profile_id: String,
-          ?request_options: Sentdm::request_opts
-        ) -> void
+        def initialize: (?identity: String, ?number: String?, ?sandbox: bool, ?ttl: Integer?, ?idempotency_key: String, ?x_profile_id: String, ?request_options: Sentdm::request_opts) -> void
 
-        def to_hash: -> {
+        def to_hash: () -> {
           identity: String,
           number: String?,
           sandbox: bool,

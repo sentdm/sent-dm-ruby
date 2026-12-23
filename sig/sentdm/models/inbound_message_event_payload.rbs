@@ -1,23 +1,23 @@
 module Sentdm
   module Models
-    type inbound_message_event_payload =
-      {
-        inbound_number: String,
-        received_at: String,
-        account_id: String,
-        channel: String,
-        currency: String?,
-        media: ::Array[Sentdm::InboundMedia]?,
-        message_id: String,
-        outbound_number: String,
-        price: Float?,
-        referral: top?,
-        segments: Integer?,
-        sent_agent_id: String?,
-        sent_instance_id: String?,
-        text: String?,
-        updated_at: String
-      }
+    type inbound_message_event_payload = {
+      inbound_number: String,
+      received_at: String,
+      account_id: String,
+      channel: String,
+      currency: String?,
+      flow_response: Sentdm::InboundMessageEventPayload::FlowResponse?,
+      media: ::Array[Sentdm::InboundMedia]?,
+      message_id: String,
+      outbound_number: String,
+      price: Float?,
+      referral: top?,
+      segments: Integer?,
+      sent_agent_id: String?,
+      sent_instance_id: String?,
+      text: String?,
+      updated_at: String
+    }
 
     class InboundMessageEventPayload < Sentdm::Internal::Type::BaseModel
       attr_accessor inbound_number: String
@@ -33,6 +33,8 @@ module Sentdm
       def channel=: (String) -> String
 
       attr_accessor currency: String?
+
+      attr_accessor flow_response: Sentdm::InboundMessageEventPayload::FlowResponse?
 
       attr_accessor media: ::Array[Sentdm::InboundMedia]?
 
@@ -60,30 +62,15 @@ module Sentdm
 
       def updated_at=: (String) -> String
 
-      def initialize: (
-        inbound_number: String,
-        received_at: String,
-        ?account_id: String,
-        ?channel: String,
-        ?currency: String?,
-        ?media: ::Array[Sentdm::InboundMedia]?,
-        ?message_id: String,
-        ?outbound_number: String,
-        ?price: Float?,
-        ?referral: top?,
-        ?segments: Integer?,
-        ?sent_agent_id: String?,
-        ?sent_instance_id: String?,
-        ?text: String?,
-        ?updated_at: String
-      ) -> void
+      def initialize: (inbound_number: String, received_at: String, ?account_id: String, ?channel: String, ?currency: String?, ?flow_response: Sentdm::InboundMessageEventPayload::FlowResponse?, ?media: ::Array[Sentdm::InboundMedia]?, ?message_id: String, ?outbound_number: String, ?price: Float?, ?referral: top?, ?segments: Integer?, ?sent_agent_id: String?, ?sent_instance_id: String?, ?text: String?, ?updated_at: String) -> void
 
-      def to_hash: -> {
+      def to_hash: () -> {
         inbound_number: String,
         received_at: String,
         account_id: String,
         channel: String,
         currency: String?,
+        flow_response: Sentdm::InboundMessageEventPayload::FlowResponse?,
         media: ::Array[Sentdm::InboundMedia]?,
         message_id: String,
         outbound_number: String,
@@ -95,6 +82,24 @@ module Sentdm
         text: String?,
         updated_at: String
       }
+
+      type flow_response = {answers: top, flow_id: String?, in_reply_to: String?, template_id: String?}
+
+      class FlowResponse < Sentdm::Internal::Type::BaseModel
+        attr_reader answers: top?
+
+        def answers=: (top) -> top
+
+        attr_accessor flow_id: String?
+
+        attr_accessor in_reply_to: String?
+
+        attr_accessor template_id: String?
+
+        def initialize: (?answers: top, ?flow_id: String?, ?in_reply_to: String?, ?template_id: String?) -> void
+
+        def to_hash: () -> {answers: top, flow_id: String?, in_reply_to: String?, template_id: String?}
+      end
     end
   end
 end

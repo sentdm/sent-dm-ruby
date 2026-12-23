@@ -1,7 +1,7 @@
 module Sentdm
   module Models
     module Voice
-      type call_timeline_entry = { status: String, timestamp: Time }
+      type call_timeline_entry = {status: String, timestamp: Time}
 
       class CallTimelineEntry < Sentdm::Internal::Type::BaseModel
         attr_reader status: String?
@@ -14,7 +14,7 @@ module Sentdm
 
         def initialize: (?status: String, ?timestamp: Time) -> void
 
-        def to_hash: -> { status: String, timestamp: Time }
+        def to_hash: () -> {status: String, timestamp: Time}
       end
     end
   end

@@ -1,17 +1,16 @@
 module Sentdm
   module Models
-    type number_lookup_result =
-      {
-        carrier_name: String?,
-        country_code: String?,
-        is_ported: bool?,
-        is_valid: bool,
-        is_voip: bool?,
-        line_type: String?,
-        mobile_country_code: String?,
-        mobile_network_code: String?,
-        phone_number: String
-      }
+    type number_lookup_result = {
+      carrier_name: String?,
+      country_code: String?,
+      is_ported: bool?,
+      is_valid: bool,
+      is_voip: bool?,
+      line_type: String?,
+      mobile_country_code: String?,
+      mobile_network_code: String?,
+      phone_number: String
+    }
 
     class NumberLookupResult < Sentdm::Internal::Type::BaseModel
       attr_accessor carrier_name: String?
@@ -36,19 +35,9 @@ module Sentdm
 
       def phone_number=: (String) -> String
 
-      def initialize: (
-        ?carrier_name: String?,
-        ?country_code: String?,
-        ?is_ported: bool?,
-        ?is_valid: bool,
-        ?is_voip: bool?,
-        ?line_type: String?,
-        ?mobile_country_code: String?,
-        ?mobile_network_code: String?,
-        ?phone_number: String
-      ) -> void
+      def initialize: (?carrier_name: String?, ?country_code: String?, ?is_ported: bool?, ?is_valid: bool, ?is_voip: bool?, ?line_type: String?, ?mobile_country_code: String?, ?mobile_network_code: String?, ?phone_number: String) -> void
 
-      def to_hash: -> {
+      def to_hash: () -> {
         carrier_name: String?,
         country_code: String?,
         is_ported: bool?,

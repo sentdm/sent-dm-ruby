@@ -1,14 +1,13 @@
 module Sentdm
   module Models
-    type template_header =
-      {
-        template: String,
-        example_url: String?,
-        location: Sentdm::TemplateHeaderLocation?,
-        static_resource: bool,
-        type: String?,
-        variables: ::Array[Sentdm::TemplateVariable]?
-      }
+    type template_header = {
+      template: String,
+      example_url: String?,
+      location: Sentdm::TemplateHeaderLocation?,
+      static_resource: bool,
+      type: String?,
+      variables: ::Array[Sentdm::TemplateVariable]?
+    }
 
     class TemplateHeader < Sentdm::Internal::Type::BaseModel
       attr_accessor template: String
@@ -25,16 +24,9 @@ module Sentdm
 
       attr_accessor variables: ::Array[Sentdm::TemplateVariable]?
 
-      def initialize: (
-        template: String,
-        ?example_url: String?,
-        ?location: Sentdm::TemplateHeaderLocation?,
-        ?static_resource: bool,
-        ?type: String?,
-        ?variables: ::Array[Sentdm::TemplateVariable]?
-      ) -> void
+      def initialize: (template: String, ?example_url: String?, ?location: Sentdm::TemplateHeaderLocation?, ?static_resource: bool, ?type: String?, ?variables: ::Array[Sentdm::TemplateVariable]?) -> void
 
-      def to_hash: -> {
+      def to_hash: () -> {
         template: String,
         example_url: String?,
         location: Sentdm::TemplateHeaderLocation?,

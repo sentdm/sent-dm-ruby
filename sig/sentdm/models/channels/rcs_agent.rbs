@@ -1,37 +1,36 @@
 module Sentdm
   module Models
     module Channels
-      type rcs_agent =
-        {
-          id: String?,
-          agent_use_case: String?,
-          brand_color: String?,
-          brand_email: String?,
-          brand_name: String?,
-          brand_phone_number: String?,
-          brief_company_description: String?,
-          company_ein: String?,
-          contact_name_and_title: String?,
-          created_at: Time?,
-          customer_support_email: String?,
-          customer_support_phone_number: String?,
-          description: String?,
-          display_name: String?,
-          entity_type: String?,
-          help_message: String?,
-          official_address: Sentdm::Channels::RcsAddress?,
-          opt_in_process_description: String?,
-          phone_number: String?,
-          privacy_policy_url: String?,
-          reason: String?,
-          reason_code: String?,
-          sample_messages: ::Array[String]?,
-          start_message: String?,
-          status: Sentdm::Models::Channels::RcsAgent::status?,
-          stop_message: String?,
-          terms_and_conditions_url: String?,
-          website_url: String?
-        }
+      type rcs_agent = {
+        id: String?,
+        agent_use_case: String?,
+        brand_color: String?,
+        brand_email: String?,
+        brand_name: String?,
+        brand_phone_number: String?,
+        brief_company_description: String?,
+        company_ein: String?,
+        contact_name_and_title: String?,
+        created_at: Time?,
+        customer_support_email: String?,
+        customer_support_phone_number: String?,
+        description: String?,
+        display_name: String?,
+        entity_type: String?,
+        help_message: String?,
+        official_address: Sentdm::Channels::RcsAddress?,
+        opt_in_process_description: String?,
+        phone_number: String?,
+        privacy_policy_url: String?,
+        reason: String?,
+        reason_code: String?,
+        sample_messages: ::Array[String]?,
+        start_message: String?,
+        status: Sentdm::Models::Channels::RcsAgent::status?,
+        stop_message: String?,
+        terms_and_conditions_url: String?,
+        website_url: String?
+      }
 
       class RcsAgent < Sentdm::Internal::Type::BaseModel
         attr_accessor id: String?
@@ -90,38 +89,9 @@ module Sentdm
 
         attr_accessor website_url: String?
 
-        def initialize: (
-          ?id: String?,
-          ?agent_use_case: String?,
-          ?brand_color: String?,
-          ?brand_email: String?,
-          ?brand_name: String?,
-          ?brand_phone_number: String?,
-          ?brief_company_description: String?,
-          ?company_ein: String?,
-          ?contact_name_and_title: String?,
-          ?created_at: Time?,
-          ?customer_support_email: String?,
-          ?customer_support_phone_number: String?,
-          ?description: String?,
-          ?display_name: String?,
-          ?entity_type: String?,
-          ?help_message: String?,
-          ?official_address: Sentdm::Channels::RcsAddress?,
-          ?opt_in_process_description: String?,
-          ?phone_number: String?,
-          ?privacy_policy_url: String?,
-          ?reason: String?,
-          ?reason_code: String?,
-          ?sample_messages: ::Array[String]?,
-          ?start_message: String?,
-          ?status: Sentdm::Models::Channels::RcsAgent::status?,
-          ?stop_message: String?,
-          ?terms_and_conditions_url: String?,
-          ?website_url: String?
-        ) -> void
+        def initialize: (?id: String?, ?agent_use_case: String?, ?brand_color: String?, ?brand_email: String?, ?brand_name: String?, ?brand_phone_number: String?, ?brief_company_description: String?, ?company_ein: String?, ?contact_name_and_title: String?, ?created_at: Time?, ?customer_support_email: String?, ?customer_support_phone_number: String?, ?description: String?, ?display_name: String?, ?entity_type: String?, ?help_message: String?, ?official_address: Sentdm::Channels::RcsAddress?, ?opt_in_process_description: String?, ?phone_number: String?, ?privacy_policy_url: String?, ?reason: String?, ?reason_code: String?, ?sample_messages: ::Array[String]?, ?start_message: String?, ?status: Sentdm::Models::Channels::RcsAgent::status?, ?stop_message: String?, ?terms_and_conditions_url: String?, ?website_url: String?) -> void
 
-        def to_hash: -> {
+        def to_hash: () -> {
           id: String?,
           agent_use_case: String?,
           brand_color: String?,
@@ -152,8 +122,7 @@ module Sentdm
           website_url: String?
         }
 
-        type status =
-          :PROVISIONING | :ACTION_NEEDED | :PENDING_REVIEW | :ACTIVE | :INACTIVE
+        type status = (:PROVISIONING | :ACTION_NEEDED | :PENDING_REVIEW | :ACTIVE | :INACTIVE)
 
         module Status
           extend Sentdm::Internal::Type::Enum
@@ -170,10 +139,10 @@ module Sentdm
           # Can carry traffic now. A channel a sender profile runs on its organization's reads `ACTIVE` too — it sends, which is what the field is about.
           ACTIVE: :ACTIVE
 
-          # **It had a working sender and no longer does** — the number was released, or the campaign it carried lapsed. Distinct from `PROVISIONING`, which means it has never sent yet: the same absence of a sender, opposite news. Sends will fail until it returns to `ACTIVE`.
+          # Legacy value retained for compatibility.
           INACTIVE: :INACTIVE
 
-          def self?.values: -> ::Array[Sentdm::Models::Channels::RcsAgent::status]
+          def self?.values: () -> ::Array[Sentdm::Models::Channels::RcsAgent::status]
         end
       end
     end

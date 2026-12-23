@@ -1,18 +1,16 @@
 module Sentdm
   module Models
     module Channels
-      type market_replace_numbers_params =
-        {
-          channel: String,
-          country: String,
-          type: String,
-          numbers: ::Array[Sentdm::Channels::SMSNumberRequest?],
-          campaign_id: String?,
-          sandbox: bool,
-          idempotency_key: String,
-          x_profile_id: String
-        }
-        & Sentdm::Internal::Type::request_parameters
+      type market_replace_numbers_params = ({
+        channel: String,
+        country: String,
+        type: String,
+        numbers: ::Array[Sentdm::Channels::SMSNumberRequest],
+        campaign_id: String?,
+        sandbox: bool,
+        idempotency_key: String,
+        x_profile_id: String
+      } & Sentdm::Internal::Type::request_parameters)
 
       class MarketReplaceNumbersParams < Sentdm::Internal::Type::BaseModel
         extend Sentdm::Internal::Type::RequestParameters::Converter
@@ -24,7 +22,7 @@ module Sentdm
 
         attr_accessor type: String
 
-        attr_accessor numbers: ::Array[Sentdm::Channels::SMSNumberRequest?]
+        attr_accessor numbers: ::Array[Sentdm::Channels::SMSNumberRequest]
 
         attr_accessor campaign_id: String?
 
@@ -40,23 +38,13 @@ module Sentdm
 
         def x_profile_id=: (String) -> String
 
-        def initialize: (
-          channel: String,
-          country: String,
-          type: String,
-          numbers: ::Array[Sentdm::Channels::SMSNumberRequest?],
-          ?campaign_id: String?,
-          ?sandbox: bool,
-          ?idempotency_key: String,
-          ?x_profile_id: String,
-          ?request_options: Sentdm::request_opts
-        ) -> void
+        def initialize: (channel: String, country: String, type: String, numbers: ::Array[Sentdm::Channels::SMSNumberRequest], ?campaign_id: String?, ?sandbox: bool, ?idempotency_key: String, ?x_profile_id: String, ?request_options: Sentdm::request_opts) -> void
 
-        def to_hash: -> {
+        def to_hash: () -> {
           channel: String,
           country: String,
           type: String,
-          numbers: ::Array[Sentdm::Channels::SMSNumberRequest?],
+          numbers: ::Array[Sentdm::Channels::SMSNumberRequest],
           campaign_id: String?,
           sandbox: bool,
           idempotency_key: String,

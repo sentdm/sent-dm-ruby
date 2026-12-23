@@ -4,14 +4,15 @@ module Sentdm
   module Models
     class MessageRecipient < Sentdm::Internal::Type::BaseModel
       # @!attribute body
-      #   Resolved template body for this recipient's channel, or null when the channel is
-      #   auto-detected.
+      #   Body preview when available. Automatic routing can show an SMS preview before
+      #   the final channel is selected. Simulated recipients can omit it.
       #
       #   @return [String, nil]
       optional :body, String, nil?: true
 
       # @!attribute channel
-      #   Channel this message will be sent on — sms, whatsapp — or null to auto-detect.
+      #   Requested channel: sms, whatsapp, rcs or mms. Automatic routing returns sent on
+      #   live requests and can be null in sandbox.
       #
       #   @return [String, nil]
       optional :channel, String, nil?: true
@@ -23,7 +24,7 @@ module Sentdm
       optional :message_id, String
 
       # @!attribute to
-      #   Phone number in E.164 format.
+      #   Recipient as supplied, which can omit the leading plus.
       #
       #   @return [String, nil]
       optional :to, String
@@ -34,13 +35,13 @@ module Sentdm
       #
       #   What one recipient of a send got, as the API reports it.
       #
-      #   @param body [String, nil] Resolved template body for this recipient's channel, or null when the channel is
+      #   @param body [String, nil] Body preview when available. Automatic routing can show an SMS preview before th
       #
-      #   @param channel [String, nil] Channel this message will be sent on — sms, whatsapp — or null to auto-detect.
+      #   @param channel [String, nil] Requested channel: sms, whatsapp, rcs or mms. Automatic routing returns sent on
       #
       #   @param message_id [String] Identifier for tracking this recipient's message.
       #
-      #   @param to [String] Phone number in E.164 format.
+      #   @param to [String] Recipient as supplied, which can omit the leading plus.
     end
   end
 end

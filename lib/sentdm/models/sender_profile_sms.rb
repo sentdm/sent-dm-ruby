@@ -4,15 +4,15 @@ module Sentdm
   module Models
     class SenderProfileSMS < Sentdm::Internal::Type::BaseModel
       # @!attribute country
-      #   ISO 3166-1 alpha-2 country the sender operates in, e.g. US.
+      #   Two-letter country code after trimming.
       #
       #   @return [String]
       required :country, String
 
       # @!attribute area_codes
       #   The area codes to put this sender in, in your own order of preference, e.g.
-      #   ["415", "628"] for the US or ["20"] for London. Omit it and a number is claimed
-      #   anywhere in the country.
+      #   ["415", "628"] for the US or ["20"] for London. An empty list is treated as
+      #   absent. Blank entries are dropped.
       #
       #   Ordered, and the order is the request. The claim tries each code in turn and
       #   stops at the first that yields a number. Nothing sorts the list and a code
@@ -40,8 +40,9 @@ module Sentdm
       optional :area_codes, Sentdm::Internal::Type::ArrayOf[String], nil?: true
 
       # @!attribute number_type
-      #   Sender type: LOCAL, MOBILE, TEN_DLC, TOLL_FREE, SHORT_CODE or ALPHANUMERIC.
-      #   10DLC is accepted as a synonym of TEN_DLC. Availability varies by country.
+      #   Provisionable types: LOCAL, TEN_DLC (alias 10DLC) and ALPHANUMERIC, subject to
+      #   country availability. MOBILE, TOLL_FREE and SHORT_CODE return 422 on profile
+      #   creation.
       #
       #   @return [String, nil]
       optional :number_type, String, nil?: true
@@ -56,14 +57,11 @@ module Sentdm
       #   validated against country the same way area_codes is and may appear once, and at
       #   most one entry may leave area_code out. US TEN_DLC numbers are assigned when the
       #   campaign is approved, not at request time. Not available when the profile
-      #   inherits the organization's campaign.
+      #   inherits the organization's campaign. The sum of all quantities must not
+      #   exceed 49.
       #
       #   @return [Array<Sentdm::Models::Channels::SMSNumberRequest>, nil]
-      optional :numbers,
-               -> {
-                 Sentdm::Internal::Type::ArrayOf[Sentdm::Channels::SMSNumberRequest]
-               },
-               nil?: true
+      optional :numbers, -> { Sentdm::Internal::Type::ArrayOf[Sentdm::Channels::SMSNumberRequest] }, nil?: true
 
       # @!attribute sender_value
       #   The sender's identity, where the caller chooses it rather than the carrier
@@ -92,11 +90,11 @@ module Sentdm
       #   (country, number type), and that pair decides which fields brand accepts and
       #   what compliance is asked for.
       #
-      #   @param country [String] ISO 3166-1 alpha-2 country the sender operates in, e.g. US.
+      #   @param country [String] Two-letter country code after trimming.
       #
       #   @param area_codes [Array<String>, nil] The area codes to put this sender in, in your own order of preference, e.g. ["41
       #
-      #   @param number_type [String, nil] Sender type: LOCAL, MOBILE, TEN_DLC, TOLL_FREE, SHORT_CODE or
+      #   @param number_type [String, nil] Provisionable types: LOCAL, TEN_DLC (alias 10DLC) and ALPHANUMERIC, subject to c
       #
       #   @param numbers [Array<Sentdm::Models::Channels::SMSNumberRequest>, nil] The numbers to assign, one entry per area code, e.g.
       #

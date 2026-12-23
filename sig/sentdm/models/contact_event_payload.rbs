@@ -1,19 +1,18 @@
 module Sentdm
   module Models
-    type contact_event_payload =
-      {
-        opt_out: bool,
-        source: String,
-        account_id: String,
-        agent_id: String?,
-        channel: String,
-        contact_id: String,
-        from: String,
-        message_id: String?,
-        template_id: String?,
-        text: String?,
-        to: String?
-      }
+    type contact_event_payload = {
+      opt_out: bool,
+      source: String,
+      account_id: String,
+      agent_id: String?,
+      channel: String,
+      contact_id: String,
+      from: String,
+      message_id: String?,
+      template_id: String?,
+      text: String?,
+      to: String?
+    }
 
     class ContactEventPayload < Sentdm::Internal::Type::BaseModel
       attr_accessor opt_out: bool
@@ -46,21 +45,9 @@ module Sentdm
 
       attr_accessor to: String?
 
-      def initialize: (
-        opt_out: bool,
-        source: String,
-        ?account_id: String,
-        ?agent_id: String?,
-        ?channel: String,
-        ?contact_id: String,
-        ?from: String,
-        ?message_id: String?,
-        ?template_id: String?,
-        ?text: String?,
-        ?to: String?
-      ) -> void
+      def initialize: (opt_out: bool, source: String, ?account_id: String, ?agent_id: String?, ?channel: String, ?contact_id: String, ?from: String, ?message_id: String?, ?template_id: String?, ?text: String?, ?to: String?) -> void
 
-      def to_hash: -> {
+      def to_hash: () -> {
         opt_out: bool,
         source: String,
         account_id: String,

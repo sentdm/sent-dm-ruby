@@ -3,12 +3,9 @@
 module Sentdm
   module Models
     class TemplateFooter < Sentdm::Internal::Type::BaseModel
-      OrHash =
-        T.type_alias do
-          T.any(Sentdm::TemplateFooter, Sentdm::Internal::AnyHash)
-        end
+      OrHash = T.type_alias { T.any(Sentdm::TemplateFooter, Sentdm::Internal::AnyHash) }
 
-      # The footer template text with optional variable placeholders
+      # Nonblank literal footer text. Placeholders are rejected.
       sig { returns(String) }
       attr_accessor :template
 
@@ -16,7 +13,7 @@ module Sentdm
       sig { returns(T.nilable(String)) }
       attr_accessor :type
 
-      # List of variables used in the footer template
+      # Omit or pass an empty list. Footers do not support variables.
       sig { returns(T.nilable(T::Array[Sentdm::TemplateVariable])) }
       attr_accessor :variables
 
@@ -26,29 +23,25 @@ module Sentdm
           template: String,
           type: T.nilable(String),
           variables: T.nilable(T::Array[Sentdm::TemplateVariable::OrHash])
-        ).returns(T.attached_class)
+        )
+          .returns(T.attached_class)
       end
       def self.new(
-        # The footer template text with optional variable placeholders
-        template:,
+        # Nonblank literal footer text. Placeholders are rejected.
+      template:,
         # The type of footer (typically "text")
-        type: nil,
-        # List of variables used in the footer template
-        variables: nil
-      )
-      end
+      type: nil,
+        # Omit or pass an empty list. Footers do not support variables.
+      variables: nil
+      ); end
 
       sig do
-        override.returns(
-          {
-            template: String,
-            type: T.nilable(String),
-            variables: T.nilable(T::Array[Sentdm::TemplateVariable])
-          }
-        )
+        override
+          .returns(
+            {template: String, type: T.nilable(String), variables: T.nilable(T::Array[Sentdm::TemplateVariable])}
+          )
       end
-      def to_hash
-      end
+      def to_hash; end
     end
   end
 end

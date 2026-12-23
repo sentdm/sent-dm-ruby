@@ -1,19 +1,17 @@
 module Sentdm
   module Models
-    type template_create_params =
-      {
-        auto_create_for_sp: bool,
-        category: String?,
-        creation_source: String?,
-        definition: Sentdm::TemplateDefinition,
-        language: String?,
-        name: String?,
-        sandbox: bool,
-        submit_for_review: bool,
-        idempotency_key: String,
-        x_profile_id: String
-      }
-      & Sentdm::Internal::Type::request_parameters
+    type template_create_params = ({
+      auto_create_for_sp: bool,
+      category: String?,
+      creation_source: String?,
+      definition: Sentdm::TemplateDefinition,
+      language: String?,
+      name: String?,
+      sandbox: bool,
+      submit_for_review: bool,
+      idempotency_key: String,
+      x_profile_id: String
+    } & Sentdm::Internal::Type::request_parameters)
 
     class TemplateCreateParams < Sentdm::Internal::Type::BaseModel
       extend Sentdm::Internal::Type::RequestParameters::Converter
@@ -29,9 +27,7 @@ module Sentdm
 
       attr_reader definition: Sentdm::TemplateDefinition?
 
-      def definition=: (
-        Sentdm::TemplateDefinition
-      ) -> Sentdm::TemplateDefinition
+      def definition=: (Sentdm::TemplateDefinition) -> Sentdm::TemplateDefinition
 
       attr_accessor language: String?
 
@@ -53,21 +49,9 @@ module Sentdm
 
       def x_profile_id=: (String) -> String
 
-      def initialize: (
-        ?auto_create_for_sp: bool,
-        ?category: String?,
-        ?creation_source: String?,
-        ?definition: Sentdm::TemplateDefinition,
-        ?language: String?,
-        ?name: String?,
-        ?sandbox: bool,
-        ?submit_for_review: bool,
-        ?idempotency_key: String,
-        ?x_profile_id: String,
-        ?request_options: Sentdm::request_opts
-      ) -> void
+      def initialize: (?auto_create_for_sp: bool, ?category: String?, ?creation_source: String?, ?definition: Sentdm::TemplateDefinition, ?language: String?, ?name: String?, ?sandbox: bool, ?submit_for_review: bool, ?idempotency_key: String, ?x_profile_id: String, ?request_options: Sentdm::request_opts) -> void
 
-      def to_hash: -> {
+      def to_hash: () -> {
         auto_create_for_sp: bool,
         category: String?,
         creation_source: String?,

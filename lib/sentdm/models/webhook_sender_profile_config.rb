@@ -4,6 +4,7 @@ module Sentdm
   module Models
     class WebhookSenderProfileConfig < Sentdm::Internal::Type::BaseModel
       # @!attribute event_filters
+      #   Keys must be recognized customer event parents. Values are subtype lists.
       #
       #   @return [Hash{Symbol=>Array<String>}, nil]
       optional :event_filters,
@@ -19,7 +20,8 @@ module Sentdm
       #   Request-only, accepted and ignored: the selection sender profile copies of a
       #   webhook once received.
       #
-      #   @param event_filters [Hash{Symbol=>Array<String>}, nil]
+      #   @param event_filters [Hash{Symbol=>Array<String>}, nil] Keys must be recognized customer event parents. Values are subtype lists.
+      #
       #   @param event_types [Array<String>]
     end
   end

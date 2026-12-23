@@ -1,18 +1,18 @@
 module Sentdm
   module Models
-    type template_event_payload =
-      {
-        status: String,
-        whatsapp_template_id: String,
-        account_id: String,
-        auto_reply_action: String?,
-        category: String,
-        channel: String?,
-        language: String,
-        reason: String?,
-        template_id: String,
-        template_name: String
-      }
+    type template_event_payload = {
+      status: String,
+      whatsapp_template_id: String,
+      account_id: String,
+      auto_reply_action: String?,
+      category: String,
+      channel: String?,
+      language: String,
+      reason: String?,
+      template_id: String,
+      template_name: String,
+      version: Integer?
+    }
 
     class TemplateEventPayload < Sentdm::Internal::Type::BaseModel
       attr_accessor status: String
@@ -45,20 +45,11 @@ module Sentdm
 
       def template_name=: (String) -> String
 
-      def initialize: (
-        status: String,
-        whatsapp_template_id: String,
-        ?account_id: String,
-        ?auto_reply_action: String?,
-        ?category: String,
-        ?channel: String?,
-        ?language: String,
-        ?reason: String?,
-        ?template_id: String,
-        ?template_name: String
-      ) -> void
+      attr_accessor version: Integer?
 
-      def to_hash: -> {
+      def initialize: (status: String, whatsapp_template_id: String, ?account_id: String, ?auto_reply_action: String?, ?category: String, ?channel: String?, ?language: String, ?reason: String?, ?template_id: String, ?template_name: String, ?version: Integer?) -> void
+
+      def to_hash: () -> {
         status: String,
         whatsapp_template_id: String,
         account_id: String,
@@ -68,7 +59,8 @@ module Sentdm
         language: String,
         reason: String?,
         template_id: String,
-        template_name: String
+        template_name: String,
+        version: Integer?
       }
     end
   end
