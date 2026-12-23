@@ -78,10 +78,9 @@ module Sentdm
         # Returns **the agent** — the form as stored, plus `id` and `status`. Not your
         # other channels, which this call cannot have changed.
         #
-        # `status` is `PROVISIONING` until the agent is handed to the carriers and
-        # approved. **`GET /v3/channels` reports `rcs: null` until then** — a channel row
-        # is what routing reads to decide you are sendable, and writing one for an
-        # unapproved agent would claim a channel that cannot carry traffic.
+        # The agent starts in `PROVISIONING`. It can appear in `GET /v3/channels` at
+        # carrier handoff, with `PENDING_REVIEW` during verification or launch. Wait for
+        # `ACTIVE` before sending.
         #
         # Send `x-profile-id` with an organization key to ask for one of your profiles'
         # agents.
@@ -137,9 +136,9 @@ module Sentdm
           # on RCS than the one its 10DLC registration is filed against, and the carriers
           # vet this one.
           brand_name: nil,
-          # Body param: The brand's own number. Also becomes the agent's canonical sending
-          # number for routing, which is why it is normalised to E.164 rather than stored as
-          # sent.
+          # Body param: Brand number with surrounding whitespace trimmed. The routing
+          # phone_number also gets a leading plus when missing. Embedded spaces and
+          # punctuation are preserved.
           brand_phone_number: nil,
           # Body param
           brief_company_description: nil,
@@ -175,8 +174,8 @@ module Sentdm
           privacy_policy_url: nil,
           # Body param: Examples of what the agent will send, for the review.
           sample_messages: nil,
-          # Body param: Sandbox flag - when true, the operation is simulated without side
-          # effects Useful for testing integrations without actual execution
+          # Body param: Set to true to simulate this change. Validation can read live data.
+          # Rate limits and replay handling still apply.
           sandbox: nil,
           # Body param
           start_message: nil,
@@ -186,13 +185,13 @@ module Sentdm
           terms_and_conditions_url: nil,
           # Body param: The brand's own site.
           website_url: nil,
-          # Header param: Unique key to ensure idempotent request processing. Must be 1-255
-          # alphanumeric characters, hyphens, or underscores. Responses are cached for 24
-          # hours per key per customer.
+          # Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
+          # hyphens or underscores (ASCII recommended; the server also accepts Unicode
+          # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
+          # Eligible stored successes replay for 24 hours; see Idempotency.
           idempotency_key: nil,
-          # Header param: Profile UUID to scope the request to a child profile. Only
-          # organization API keys can use this header. The profile must belong to the
-          # calling organization.
+          # Header param: An organization can select one of its profiles. The caller's own
+          # UUID leaves scope unchanged. A profile key cannot select another account.
           x_profile_id: nil,
           request_options: {}
         )

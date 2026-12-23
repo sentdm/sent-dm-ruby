@@ -25,7 +25,8 @@ module Sentdm
       sig { returns(T.nilable(String)) }
       attr_accessor :category
 
-      # Source of template creation (default: from-api)
+      # Reserved after trimming, ignoring case: from-org-template,
+      # from-inherited-template, from-agent and from-mcp.
       sig { returns(T.nilable(String)) }
       attr_accessor :creation_source
 
@@ -47,8 +48,8 @@ module Sentdm
       sig { returns(T.nilable(String)) }
       attr_accessor :name
 
-      # Sandbox flag - when true, the operation is simulated without side effects Useful
-      # for testing integrations without actual execution
+      # Set to true to simulate this change. Validation can read live data. Rate limits
+      # and replay handling still apply.
       sig { returns(T.nilable(T::Boolean)) }
       attr_reader :sandbox
 
@@ -97,7 +98,8 @@ module Sentdm
         # Template category: MARKETING, UTILITY, AUTHENTICATION (optional, auto-detected
         # if not provided)
         category: nil,
-        # Source of template creation (default: from-api)
+        # Reserved after trimming, ignoring case: from-org-template,
+        # from-inherited-template, from-agent and from-mcp.
         creation_source: nil,
         # Complete definition of a message template including header, body, footer, and
         # buttons
@@ -108,8 +110,8 @@ module Sentdm
         # from the template's content. It can be changed afterwards with PUT
         # /v3/templates/{id}.
         name: nil,
-        # Sandbox flag - when true, the operation is simulated without side effects Useful
-        # for testing integrations without actual execution
+        # Set to true to simulate this change. Validation can read live data. Rate limits
+        # and replay handling still apply.
         sandbox: nil,
         # Whether to submit the template for review after creation (default: false)
         submit_for_review: nil,

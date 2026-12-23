@@ -59,8 +59,8 @@ module Sentdm
         sig { params(name: String).void }
         attr_writer :name
 
-        # Sandbox flag - when true, the operation is simulated without side effects Useful
-        # for testing integrations without actual execution
+        # Set to true to simulate this change. Validation can read live data. Rate limits
+        # and replay handling still apply.
         sig { returns(T.nilable(T::Boolean)) }
         attr_reader :sandbox
 
@@ -157,8 +157,8 @@ module Sentdm
           limits: nil,
           # A new name, 1 to 100 characters.
           name: nil,
-          # Sandbox flag - when true, the operation is simulated without side effects Useful
-          # for testing integrations without actual execution
+          # Set to true to simulate this change. Validation can read live data. Rate limits
+          # and replay handling still apply.
           sandbox: nil,
           # text or audio. Changing it drops the settings the other type cannot have
           # (speech, audio, greeting) unless the body sends them.

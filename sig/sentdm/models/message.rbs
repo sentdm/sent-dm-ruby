@@ -18,6 +18,7 @@ module Sentdm
         reason: String?,
         reason_code: String?,
         region_code: String,
+        scheduled_at: Time,
         status: String,
         template_category: String?,
         template_id: String?,
@@ -75,6 +76,10 @@ module Sentdm
 
       def region_code=: (String) -> String
 
+      attr_reader scheduled_at: Time?
+
+      def scheduled_at=: (Time) -> Time
+
       attr_reader status: String?
 
       def status=: (String) -> String
@@ -102,6 +107,7 @@ module Sentdm
         ?reason: String?,
         ?reason_code: String?,
         ?region_code: String,
+        ?scheduled_at: Time,
         ?status: String,
         ?template_category: String?,
         ?template_id: String?,
@@ -125,6 +131,7 @@ module Sentdm
         reason: String?,
         reason_code: String?,
         region_code: String,
+        scheduled_at: Time,
         status: String,
         template_category: String?,
         template_id: String?,

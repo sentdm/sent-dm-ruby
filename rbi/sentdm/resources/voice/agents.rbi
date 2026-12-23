@@ -82,8 +82,8 @@ module Sentdm
           limits: nil,
           # Body param: A name for your own reference, 1 to 100 characters.
           name: nil,
-          # Body param: Sandbox flag - when true, the operation is simulated without side
-          # effects Useful for testing integrations without actual execution
+          # Body param: Set to true to simulate this change. Validation can read live data.
+          # Rate limits and replay handling still apply.
           sandbox: nil,
           # Body param: text: Sent turns the caller's speech into text and the agent's text
           # into speech, so the agent exchanges text frames. audio: the agent receives and
@@ -92,8 +92,8 @@ module Sentdm
           # Body param: Text sessions only: how the caller is spoken to and listened to.
           speech: nil,
           # Body param: What the agent may do to the call: any of transfer, hangup,
-          # send_dtmf and hold. Default ["hangup"]. transfer needs at least one
-          # transfer_targets entry.
+          # send_dtmf and hold. Defaults to hangup and send_dtmf, plus transfer when
+          # transfer_targets has entries.
           tools: nil,
           # Body param
           transcripts: nil,
@@ -103,17 +103,18 @@ module Sentdm
           # a party listed here.
           transfer_targets: nil,
           # Body param: Where the gateway connects to the agent for each call: an absolute
-          # wss:// URL on a public host, at most 2,048 characters. The handshake is signed
-          # with the agent's signing_secret. Leave it out and the agent dials in instead,
-          # connecting to the gateway with your API key.
+          # wss:// URL on a public host, at most 2,048 characters. The host is looked up
+          # when the agent is saved and must resolve to a public address. The handshake is
+          # signed with the agent's signing_secret. Leave it out and the agent dials in
+          # instead, connecting to the gateway with your API key.
           websocket_url: nil,
-          # Header param: Unique key to ensure idempotent request processing. Must be 1-255
-          # alphanumeric characters, hyphens, or underscores. Responses are cached for 24
-          # hours per key per customer.
+          # Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
+          # hyphens or underscores (ASCII recommended; the server also accepts Unicode
+          # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
+          # Eligible stored successes replay for 24 hours; see Idempotency.
           idempotency_key: nil,
-          # Header param: Profile UUID to scope the request to a child profile. Only
-          # organization API keys can use this header. The profile must belong to the
-          # calling organization.
+          # Header param: An organization can select one of its profiles. The caller's own
+          # UUID leaves scope unchanged. A profile key cannot select another account.
           x_profile_id: nil,
           request_options: {}
         )
@@ -130,8 +131,8 @@ module Sentdm
         def retrieve(
           # The agent id, such as agent_9f2ab000-0000-4000-8000-000000000001
           id,
-          # Profile UUID to scope the request to a child profile. Only organization API keys
-          # can use this header. The profile must belong to the calling organization.
+          # An organization can select one of its profiles. The caller's own UUID leaves
+          # scope unchanged. A profile key cannot select another account.
           x_profile_id: nil,
           request_options: {}
         )
@@ -187,8 +188,8 @@ module Sentdm
           limits: nil,
           # Body param: A new name, 1 to 100 characters.
           name: nil,
-          # Body param: Sandbox flag - when true, the operation is simulated without side
-          # effects Useful for testing integrations without actual execution
+          # Body param: Set to true to simulate this change. Validation can read live data.
+          # Rate limits and replay handling still apply.
           sandbox: nil,
           # Body param: text or audio. Changing it drops the settings the other type cannot
           # have (speech, audio, greeting) unless the body sends them.
@@ -204,13 +205,13 @@ module Sentdm
           transfer_targets: nil,
           # Body param: A new wss:// URL, or null for an agent that dials in.
           websocket_url: nil,
-          # Header param: Unique key to ensure idempotent request processing. Must be 1-255
-          # alphanumeric characters, hyphens, or underscores. Responses are cached for 24
-          # hours per key per customer.
+          # Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
+          # hyphens or underscores (ASCII recommended; the server also accepts Unicode
+          # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
+          # Eligible stored successes replay for 24 hours; see Idempotency.
           idempotency_key: nil,
-          # Header param: Profile UUID to scope the request to a child profile. Only
-          # organization API keys can use this header. The profile must belong to the
-          # calling organization.
+          # Header param: An organization can select one of its profiles. The caller's own
+          # UUID leaves scope unchanged. A profile key cannot select another account.
           x_profile_id: nil,
           request_options: {}
         )
@@ -233,9 +234,8 @@ module Sentdm
           page: nil,
           # Query param
           page_size: nil,
-          # Header param: Profile UUID to scope the request to a child profile. Only
-          # organization API keys can use this header. The profile must belong to the
-          # calling organization.
+          # Header param: An organization can select one of its profiles. The caller's own
+          # UUID leaves scope unchanged. A profile key cannot select another account.
           x_profile_id: nil,
           request_options: {}
         )
@@ -262,12 +262,11 @@ module Sentdm
         def delete(
           # Path param: The agent id, such as agent_9f2ab000-0000-4000-8000-000000000001
           id,
-          # Body param: Sandbox flag - when true, the operation is simulated without side
-          # effects Useful for testing integrations without actual execution
+          # Body param: Set to true to simulate this change. Validation can read live data.
+          # Rate limits and replay handling still apply.
           sandbox: nil,
-          # Header param: Profile UUID to scope the request to a child profile. Only
-          # organization API keys can use this header. The profile must belong to the
-          # calling organization.
+          # Header param: An organization can select one of its profiles. The caller's own
+          # UUID leaves scope unchanged. A profile key cannot select another account.
           x_profile_id: nil,
           request_options: {}
         )
@@ -291,16 +290,16 @@ module Sentdm
         def rotate_secret(
           # Path param: The agent id, such as agent_9f2ab000-0000-4000-8000-000000000001
           id,
-          # Body param: Sandbox flag - when true, the operation is simulated without side
-          # effects Useful for testing integrations without actual execution
+          # Body param: Set to true to simulate this change. Validation can read live data.
+          # Rate limits and replay handling still apply.
           sandbox: nil,
-          # Header param: Unique key to ensure idempotent request processing. Must be 1-255
-          # alphanumeric characters, hyphens, or underscores. Responses are cached for 24
-          # hours per key per customer.
+          # Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
+          # hyphens or underscores (ASCII recommended; the server also accepts Unicode
+          # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
+          # Eligible stored successes replay for 24 hours; see Idempotency.
           idempotency_key: nil,
-          # Header param: Profile UUID to scope the request to a child profile. Only
-          # organization API keys can use this header. The profile must belong to the
-          # calling organization.
+          # Header param: An organization can select one of its profiles. The caller's own
+          # UUID leaves scope unchanged. A profile key cannot select another account.
           x_profile_id: nil,
           request_options: {}
         )

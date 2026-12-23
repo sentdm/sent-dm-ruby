@@ -29,8 +29,8 @@ module Sentdm
       sig { returns(T.nilable(String)) }
       attr_accessor :notifications
 
-      # Sandbox flag - when true, the operation is simulated without side effects Useful
-      # for testing integrations without actual execution
+      # Set to true to simulate this change. Validation can read live data. Rate limits
+      # and replay handling still apply.
       sig { returns(T.nilable(T::Boolean)) }
       attr_reader :sandbox
 
@@ -66,8 +66,8 @@ module Sentdm
         # ORGANIZATION_AND_SENDER_PROFILE. Cannot be cleared — a supplied value must be
         # one of those.
         notifications: nil,
-        # Sandbox flag - when true, the operation is simulated without side effects Useful
-        # for testing integrations without actual execution
+        # Set to true to simulate this change. Validation can read live data. Rate limits
+        # and replay handling still apply.
         sandbox: nil,
         short_name: nil,
         idempotency_key: nil,

@@ -36,7 +36,8 @@ module Sentdm
         #
         # Connects a WhatsApp Business Account shared with us through a Multi-Partner
         # Solution to the calling sender profile. Send `x-profile-id` for the profile the
-        # account belongs to.
+        # account belongs to. Sandbox checks the profile and simulates the connection
+        # without contacting Meta.
         #
         # **Two fields, because everything else is derived.** `waba_id` says which of your
         # organization's shared accounts this is — you hold one per client, and nothing
@@ -68,13 +69,13 @@ module Sentdm
         #
         # @param phone_number_id [String, nil] Body param: The Meta phone-number id of the number on WabaId, which assigns it t
         #
-        # @param sandbox [Boolean] Body param: Sandbox flag - when true, the operation is simulated without side ef
+        # @param sandbox [Boolean] Body param: Set to true to simulate this change. Validation can read live data.
         #
         # @param waba_id [String] Body param: WhatsApp Business Account id — one of the accounts shared into your
         #
-        # @param idempotency_key [String] Header param: Unique key to ensure idempotent request processing. Must be 1-255
+        # @param idempotency_key [String] Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
         #
-        # @param x_profile_id [String] Header param: Profile UUID to scope the request to a child profile. Only organiz
+        # @param x_profile_id [String] Header param: An organization can select one of its profiles. The caller's own U
         #
         # @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}, nil]
         #

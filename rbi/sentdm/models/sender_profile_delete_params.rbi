@@ -2,7 +2,7 @@
 
 module Sentdm
   module Models
-    class SenderProfileDeleteParams < Sentdm::Internal::Type::BaseModel
+    class SenderProfileDeleteParams < Sentdm::Models::MutationRequest
       extend Sentdm::Internal::Type::RequestParameters::Converter
       include Sentdm::Internal::Type::RequestParameters
 

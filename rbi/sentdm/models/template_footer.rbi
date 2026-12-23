@@ -8,7 +8,7 @@ module Sentdm
           T.any(Sentdm::TemplateFooter, Sentdm::Internal::AnyHash)
         end
 
-      # The footer template text with optional variable placeholders
+      # Nonblank literal footer text. Placeholders are rejected.
       sig { returns(String) }
       attr_accessor :template
 
@@ -16,7 +16,7 @@ module Sentdm
       sig { returns(T.nilable(String)) }
       attr_accessor :type
 
-      # List of variables used in the footer template
+      # Omit or pass an empty list. Footers do not support variables.
       sig { returns(T.nilable(T::Array[Sentdm::TemplateVariable])) }
       attr_accessor :variables
 
@@ -29,11 +29,11 @@ module Sentdm
         ).returns(T.attached_class)
       end
       def self.new(
-        # The footer template text with optional variable placeholders
+        # Nonblank literal footer text. Placeholders are rejected.
         template:,
         # The type of footer (typically "text")
         type: nil,
-        # List of variables used in the footer template
+        # Omit or pass an empty list. Footers do not support variables.
         variables: nil
       )
       end

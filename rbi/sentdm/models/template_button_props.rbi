@@ -37,6 +37,8 @@ module Sentdm
       sig { returns(String) }
       attr_accessor :text
 
+      # Static URLs have no variables. A dynamic URL ends in its single variable
+      # placeholder.
       sig { returns(String) }
       attr_accessor :url
 
@@ -96,6 +98,8 @@ module Sentdm
         # AUTHENTICATION OTP buttons are the exception: Meta auto-localizes their label
         # from the template language, and the converter drops whatever text was sent.
         text:,
+        # Static URLs have no variables. A dynamic URL ends in its single variable
+        # placeholder.
         url:,
         url_type:,
         # Variables embedded in a dynamic URL button (only when UrlType = dynamic). Count

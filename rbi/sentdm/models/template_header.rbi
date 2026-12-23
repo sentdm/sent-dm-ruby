@@ -54,13 +54,15 @@ module Sentdm
       sig { params(static_resource: T::Boolean).void }
       attr_writer :static_resource
 
-      # The kind of header. One of:
+      # Header kinds supported for Meta submission. Saving a draft can apply text rules
+      # to an unknown kind; submission rejects unsupported kinds. On creation, media
+      # headers require an s.dm sample in example_url or the media variable's sample. On
+      # update it is optional.
       #
       # text — up to 60 characters, at most one variable. image — png, jpg or jpeg.
-      # Needs ExampleUrl. video — mp4. Needs ExampleUrl. gif — mp4, max 3.5MB. WhatsApp
-      # renders larger files as an ordinary video. Needs ExampleUrl. document — pdf or
-      # docx; only the first page is shown as a thumbnail, so pdf is the practical
-      # choice. Needs ExampleUrl. location — a map pin, supplied through Location.
+      # video — mp4. gif — mp4, max 3.5MB. WhatsApp renders larger files as an ordinary
+      # video. document — pdf or docx; only the first page is shown as a thumbnail, so
+      # pdf is the practical choice. location — a map pin, supplied through Location.
       #
       # Kept lowercase because MetaToTemplateConverter writes Meta's format through
       # ToLowerInvariant() into this field on import, and the two are compared directly.
@@ -113,13 +115,15 @@ module Sentdm
         # Upload work, alongside the code that lets such a template be approved in the
         # first place.
         static_resource: nil,
-        # The kind of header. One of:
+        # Header kinds supported for Meta submission. Saving a draft can apply text rules
+        # to an unknown kind; submission rejects unsupported kinds. On creation, media
+        # headers require an s.dm sample in example_url or the media variable's sample. On
+        # update it is optional.
         #
         # text — up to 60 characters, at most one variable. image — png, jpg or jpeg.
-        # Needs ExampleUrl. video — mp4. Needs ExampleUrl. gif — mp4, max 3.5MB. WhatsApp
-        # renders larger files as an ordinary video. Needs ExampleUrl. document — pdf or
-        # docx; only the first page is shown as a thumbnail, so pdf is the practical
-        # choice. Needs ExampleUrl. location — a map pin, supplied through Location.
+        # video — mp4. gif — mp4, max 3.5MB. WhatsApp renders larger files as an ordinary
+        # video. document — pdf or docx; only the first page is shown as a thumbnail, so
+        # pdf is the practical choice. location — a map pin, supplied through Location.
         #
         # Kept lowercase because MetaToTemplateConverter writes Meta's format through
         # ToLowerInvariant() into this field on import, and the two are compared directly.

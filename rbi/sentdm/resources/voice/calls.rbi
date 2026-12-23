@@ -79,8 +79,8 @@ module Sentdm
           # The call id from the route, as carried by call webhooks and the calls list, for
           # example call_9f2ab000-0000-4000-8000-000000000001
           id,
-          # Profile UUID to scope the request to a child profile. Only organization API keys
-          # can use this header. The profile must belong to the calling organization.
+          # An organization can select one of its profiles. The caller's own UUID leaves
+          # scope unchanged. A profile key cannot select another account.
           x_profile_id: nil,
           request_options: {}
         )
@@ -132,9 +132,8 @@ module Sentdm
           status: nil,
           # Query param: Only calls started at or before this time (ISO 8601)
           to: nil,
-          # Header param: Profile UUID to scope the request to a child profile. Only
-          # organization API keys can use this header. The profile must belong to the
-          # calling organization.
+          # Header param: An organization can select one of its profiles. The caller's own
+          # UUID leaves scope unchanged. A profile key cannot select another account.
           x_profile_id: nil,
           request_options: {}
         )
@@ -158,16 +157,16 @@ module Sentdm
           # Path param: The call id from the route, as carried by call webhooks and the
           # calls list, for example call_9f2ab000-0000-4000-8000-000000000001
           id,
-          # Body param: Sandbox flag - when true, the operation is simulated without side
-          # effects Useful for testing integrations without actual execution
+          # Body param: Set to true to simulate this change. Validation can read live data.
+          # Rate limits and replay handling still apply.
           sandbox: nil,
-          # Header param: Unique key to ensure idempotent request processing. Must be 1-255
-          # alphanumeric characters, hyphens, or underscores. Responses are cached for 24
-          # hours per key per customer.
+          # Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
+          # hyphens or underscores (ASCII recommended; the server also accepts Unicode
+          # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
+          # Eligible stored successes replay for 24 hours; see Idempotency.
           idempotency_key: nil,
-          # Header param: Profile UUID to scope the request to a child profile. Only
-          # organization API keys can use this header. The profile must belong to the
-          # calling organization.
+          # Header param: An organization can select one of its profiles. The caller's own
+          # UUID leaves scope unchanged. A profile key cannot select another account.
           x_profile_id: nil,
           request_options: {}
         )
@@ -191,8 +190,8 @@ module Sentdm
           # The call id from the route, as carried by call webhooks and the calls list, for
           # example call_9f2ab000-0000-4000-8000-000000000001
           id,
-          # Profile UUID to scope the request to a child profile. Only organization API keys
-          # can use this header. The profile must belong to the calling organization.
+          # An organization can select one of its profiles. The caller's own UUID leaves
+          # scope unchanged. A profile key cannot select another account.
           x_profile_id: nil,
           request_options: {}
         )
@@ -217,18 +216,18 @@ module Sentdm
           # Path param: The call id from the route, as carried by call webhooks and the
           # calls list, for example call_9f2ab000-0000-4000-8000-000000000001
           id,
-          # Body param: start to begin recording, stop to end it
+          # Body param: start or stop, trimmed and matched ignoring case.
           action: nil,
-          # Body param: Sandbox flag - when true, the operation is simulated without side
-          # effects Useful for testing integrations without actual execution
+          # Body param: Set to true to simulate this change. Validation can read live data.
+          # Rate limits and replay handling still apply.
           sandbox: nil,
-          # Header param: Unique key to ensure idempotent request processing. Must be 1-255
-          # alphanumeric characters, hyphens, or underscores. Responses are cached for 24
-          # hours per key per customer.
+          # Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
+          # hyphens or underscores (ASCII recommended; the server also accepts Unicode
+          # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
+          # Eligible stored successes replay for 24 hours; see Idempotency.
           idempotency_key: nil,
-          # Header param: Profile UUID to scope the request to a child profile. Only
-          # organization API keys can use this header. The profile must belong to the
-          # calling organization.
+          # Header param: An organization can select one of its profiles. The caller's own
+          # UUID leaves scope unchanged. A profile key cannot select another account.
           x_profile_id: nil,
           request_options: {}
         )

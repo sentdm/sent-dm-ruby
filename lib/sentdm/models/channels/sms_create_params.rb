@@ -52,11 +52,17 @@ module Sentdm
 
         # @!attribute compliance
         #   The compliance values a market registers with. `brand` and `campaign` apply to
-        #   US `TEN_DLC`; other markets fill this map with the document keys their own
-        #   requirements name.
+        #   US `TEN_DLC`; other markets use keys from their own requirements for answers.
+        #   Upload files separately.
         #
         #   @return [Sentdm::Models::Channels::MarketCompliance, nil]
         optional :compliance, -> { Sentdm::Channels::MarketCompliance }
+
+        # @!attribute country
+        #   ISO 3166-1 alpha-2 country.
+        #
+        #   @return [String, nil]
+        optional :country, String
 
         # @!attribute numbers
         #   The numbers to assign, one entry per area code, e.g. [{"area_code": "212",
@@ -66,10 +72,10 @@ module Sentdm
         #
         #   Only with LOCAL or TEN_DLC, and not together with area_codes. Each area code is
         #   validated against country the same way area_codes is and may appear once, and at
-        #   most one entry may leave area_code out. On a LOCAL market you already hold, this
-        #   adds the numbers to it. US TEN_DLC numbers are assigned when the campaign is
-        #   approved, not at request time. Not available when the profile inherits the
-        #   organization's campaign.
+        #   most one entry may leave area_code out. For an existing LOCAL market this call
+        #   returns 409; add numbers at the market's /numbers route. US TEN_DLC numbers are
+        #   assigned when the campaign is approved. Not available when the profile inherits
+        #   the organization's campaign. The sum of all quantities must not exceed 49.
         #
         #   @return [Array<Sentdm::Models::Channels::SMSNumberRequest>, nil]
         optional :numbers,
@@ -79,8 +85,8 @@ module Sentdm
                  nil?: true
 
         # @!attribute sandbox
-        #   Sandbox flag - when true, the operation is simulated without side effects Useful
-        #   for testing integrations without actual execution
+        #   Set to true to simulate this change. Validation can read live data. Rate limits
+        #   and replay handling still apply.
         #
         #   @return [Boolean, nil]
         optional :sandbox, Sentdm::Internal::Type::Boolean
@@ -103,7 +109,7 @@ module Sentdm
         #   @return [String, nil]
         optional :x_profile_id, String
 
-        # @!method initialize(number_type:, area_codes: nil, compliance: nil, numbers: nil, sandbox: nil, sender_value: nil, idempotency_key: nil, x_profile_id: nil, request_options: {})
+        # @!method initialize(number_type:, area_codes: nil, compliance: nil, country: nil, numbers: nil, sandbox: nil, sender_value: nil, idempotency_key: nil, x_profile_id: nil, request_options: {})
         #   Some parameter documentations has been truncated, see
         #   {Sentdm::Models::Channels::SMSCreateParams} for more details.
         #
@@ -113,9 +119,11 @@ module Sentdm
         #
         #   @param compliance [Sentdm::Models::Channels::MarketCompliance] The compliance values a market registers with. `brand` and `campaign` apply to U
         #
+        #   @param country [String] ISO 3166-1 alpha-2 country.
+        #
         #   @param numbers [Array<Sentdm::Models::Channels::SMSNumberRequest>, nil] The numbers to assign, one entry per area code, e.g.
         #
-        #   @param sandbox [Boolean] Sandbox flag - when true, the operation is simulated without side effects
+        #   @param sandbox [Boolean] Set to true to simulate this change. Validation can read live data. Rate limits
         #
         #   @param sender_value [String, nil] The sender's identity where the caller chooses it. Required when number_type is
         #

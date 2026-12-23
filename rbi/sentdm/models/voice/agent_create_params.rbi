@@ -55,8 +55,8 @@ module Sentdm
         sig { returns(T.nilable(String)) }
         attr_accessor :name
 
-        # Sandbox flag - when true, the operation is simulated without side effects Useful
-        # for testing integrations without actual execution
+        # Set to true to simulate this change. Validation can read live data. Rate limits
+        # and replay handling still apply.
         sig { returns(T.nilable(T::Boolean)) }
         attr_reader :sandbox
 
@@ -81,7 +81,8 @@ module Sentdm
         attr_writer :speech
 
         # What the agent may do to the call: any of transfer, hangup, send_dtmf and hold.
-        # Default ["hangup"]. transfer needs at least one transfer_targets entry.
+        # Defaults to hangup and send_dtmf, plus transfer when transfer_targets has
+        # entries.
         sig { returns(T.nilable(T::Array[String])) }
         attr_accessor :tools
 
@@ -104,7 +105,8 @@ module Sentdm
         attr_accessor :transfer_targets
 
         # Where the gateway connects to the agent for each call: an absolute wss:// URL on
-        # a public host, at most 2,048 characters. The handshake is signed with the
+        # a public host, at most 2,048 characters. The host is looked up when the agent is
+        # saved and must resolve to a public address. The handshake is signed with the
         # agent's signing_secret. Leave it out and the agent dials in instead, connecting
         # to the gateway with your API key.
         sig { returns(T.nilable(String)) }
@@ -156,8 +158,8 @@ module Sentdm
           limits: nil,
           # A name for your own reference, 1 to 100 characters.
           name: nil,
-          # Sandbox flag - when true, the operation is simulated without side effects Useful
-          # for testing integrations without actual execution
+          # Set to true to simulate this change. Validation can read live data. Rate limits
+          # and replay handling still apply.
           sandbox: nil,
           # text: Sent turns the caller's speech into text and the agent's text into speech,
           # so the agent exchanges text frames. audio: the agent receives and sends the
@@ -166,7 +168,8 @@ module Sentdm
           # Text sessions only: how the caller is spoken to and listened to.
           speech: nil,
           # What the agent may do to the call: any of transfer, hangup, send_dtmf and hold.
-          # Default ["hangup"]. transfer needs at least one transfer_targets entry.
+          # Defaults to hangup and send_dtmf, plus transfer when transfer_targets has
+          # entries.
           tools: nil,
           transcripts: nil,
           # Where the agent may transfer a call to, up to 20 parties: a phone number (kind:
@@ -175,7 +178,8 @@ module Sentdm
           # here.
           transfer_targets: nil,
           # Where the gateway connects to the agent for each call: an absolute wss:// URL on
-          # a public host, at most 2,048 characters. The handshake is signed with the
+          # a public host, at most 2,048 characters. The host is looked up when the agent is
+          # saved and must resolve to a public address. The handshake is signed with the
           # agent's signing_secret. Leave it out and the agent dials in instead, connecting
           # to the gateway with your API key.
           websocket_url: nil,

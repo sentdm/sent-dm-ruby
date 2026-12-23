@@ -8,6 +8,7 @@ module Sentdm
           T.any(Sentdm::TemplateVariableProps, Sentdm::Internal::AnyHash)
         end
 
+      # Media format. A header media slot can supply a sample without a static URL.
       sig { returns(String) }
       attr_accessor :media_type
 
@@ -46,6 +47,7 @@ module Sentdm
         ).returns(T.attached_class)
       end
       def self.new(
+        # Media format. A header media slot can supply a sample without a static URL.
         media_type:,
         # Example value substituted into the template when previewing it and when
         # submitting it to Meta for review. Free text by nature, so the converter accepts

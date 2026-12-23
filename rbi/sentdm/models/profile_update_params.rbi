@@ -34,8 +34,9 @@ module Sentdm
       sig { returns(T.nilable(T::Boolean)) }
       attr_accessor :allow_template_sharing
 
-      # Billing contact information for a profile. Required when billing_model is
-      # "profile" or "profile_and_organization".
+      # Legacy contact validated on explicit profile billing selections at creation and
+      # on switches to profile billing. Supplying a contact does not update invoice
+      # delivery.
       sig { returns(T.nilable(Sentdm::BillingContactInfo)) }
       attr_reader :billing_contact
 
@@ -47,12 +48,13 @@ module Sentdm
       attr_writer :billing_contact
 
       # Billing model: profile, organization, or profile_and_organization (optional).
+      # Switching to either profile billing model requires billing_contact.
       #
       # - "organization": the organization's billing details are used; no profile-level
       #   billing info needed.
-      # - "profile": the profile is billed independently; billing_contact is required.
+      # - "profile": the profile is billed independently.
       # - "profile_and_organization": the profile is billed first with the organization
-      #   as fallback; billing_contact is required.
+      #   as fallback.
       sig { returns(T.nilable(String)) }
       attr_accessor :billing_model
 
@@ -89,9 +91,8 @@ module Sentdm
       sig { returns(T.nilable(String)) }
       attr_accessor :name
 
-      # Payment card details for this profile (optional). Accepted when billing_model is
-      # "profile" or "profile_and_organization". Not persisted on our servers —
-      # forwarded to the payment processor.
+      # Deprecated. Omit this field. No card is registered or forwarded to a payment
+      # processor.
       sig { returns(T.nilable(Sentdm::PaymentDetails)) }
       attr_reader :payment_details
 
@@ -100,34 +101,23 @@ module Sentdm
       end
       attr_writer :payment_details
 
-      # Sandbox flag - when true, the operation is simulated without side effects Useful
-      # for testing integrations without actual execution
+      # Set to true to simulate this change. Validation can read live data. Rate limits
+      # and replay handling still apply.
       sig { returns(T.nilable(T::Boolean)) }
       attr_reader :sandbox
 
       sig { params(sandbox: T::Boolean).void }
       attr_writer :sandbox
 
-      # Direct phone number for SMS sending (optional)
+      # Direct phone number for SMS sending (optional). Replace a US sender with another
+      # US number. Blank input leaves the current number in place and does not count as
+      # a change.
       sig { returns(T.nilable(String)) }
       attr_accessor :sending_phone_number
 
       # Deprecated. Accepted and ignored. Sender borrowing is gone: a profile cannot
-      # send from another profile's SMS number. Supplying this changes nothing and the
-      # request still succeeds.
-      #
-      # Bound rather than dropped so the property survives on the wire and in a
-      # generated client — an SDK that assigns it keeps compiling, which is the
-      # compatibility this exists for. It is deliberately not refused: a 400 here would
-      # break an integration that is otherwise working, and the capability it asks for
-      # is gone either way.
-      #
-      # The trade-off, stated plainly. A caller asking for borrowing is told it
-      # succeeded when nothing happened. What makes that survivable is the read:
-      # sending_phone_number_profile_id comes back null on every profile, so a caller
-      # that checks its own write can see it did not take. Every request that carries
-      # one is logged, so we can tell when nobody is sending it any more and the field
-      # can go for real.
+      # send from another profile's SMS number. This field reads back as null. A request
+      # with only retired fields returns 400.
       #
       # Give the profile a sender of its own instead: POST /v3/channels/sms with the
       # x-profile-id header naming it.
@@ -137,9 +127,9 @@ module Sentdm
       sig { returns(T.nilable(String)) }
       attr_accessor :sending_whatsapp_number_profile_id
 
-      # Profile short name/abbreviation (optional). Must be 3–11 characters, contain
-      # only letters, numbers, and spaces, and include at least one letter. Example:
-      # "SALES", "Mkt 2", "Support1".
+      # Set to an empty string to clear. Omit or send null to leave unchanged. A new
+      # name must be 3–11 ASCII letters, digits and spaces, including at least one
+      # letter. Whitespace alone is ignored.
       sig { returns(T.nilable(String)) }
       attr_accessor :short_name
 
@@ -203,16 +193,18 @@ module Sentdm
         # Whether number changes are allowed during onboarding (optional)
         allow_number_change_during_onboarding: nil,
         allow_template_sharing: nil,
-        # Billing contact information for a profile. Required when billing_model is
-        # "profile" or "profile_and_organization".
+        # Legacy contact validated on explicit profile billing selections at creation and
+        # on switches to profile billing. Supplying a contact does not update invoice
+        # delivery.
         billing_contact: nil,
         # Billing model: profile, organization, or profile_and_organization (optional).
+        # Switching to either profile billing model requires billing_contact.
         #
         # - "organization": the organization's billing details are used; no profile-level
         #   billing info needed.
-        # - "profile": the profile is billed independently; billing_contact is required.
+        # - "profile": the profile is billed independently.
         # - "profile_and_organization": the profile is billed first with the organization
-        #   as fallback; billing_contact is required.
+        #   as fallback.
         billing_model: nil,
         # Brand and KYC data grouped into contact, business, and compliance sections
         brand: nil,
@@ -228,39 +220,27 @@ module Sentdm
         inherit_templates: nil,
         # Profile name (optional)
         name: nil,
-        # Payment card details for this profile (optional). Accepted when billing_model is
-        # "profile" or "profile_and_organization". Not persisted on our servers —
-        # forwarded to the payment processor.
+        # Deprecated. Omit this field. No card is registered or forwarded to a payment
+        # processor.
         payment_details: nil,
-        # Sandbox flag - when true, the operation is simulated without side effects Useful
-        # for testing integrations without actual execution
+        # Set to true to simulate this change. Validation can read live data. Rate limits
+        # and replay handling still apply.
         sandbox: nil,
-        # Direct phone number for SMS sending (optional)
+        # Direct phone number for SMS sending (optional). Replace a US sender with another
+        # US number. Blank input leaves the current number in place and does not count as
+        # a change.
         sending_phone_number: nil,
         # Deprecated. Accepted and ignored. Sender borrowing is gone: a profile cannot
-        # send from another profile's SMS number. Supplying this changes nothing and the
-        # request still succeeds.
-        #
-        # Bound rather than dropped so the property survives on the wire and in a
-        # generated client — an SDK that assigns it keeps compiling, which is the
-        # compatibility this exists for. It is deliberately not refused: a 400 here would
-        # break an integration that is otherwise working, and the capability it asks for
-        # is gone either way.
-        #
-        # The trade-off, stated plainly. A caller asking for borrowing is told it
-        # succeeded when nothing happened. What makes that survivable is the read:
-        # sending_phone_number_profile_id comes back null on every profile, so a caller
-        # that checks its own write can see it did not take. Every request that carries
-        # one is logged, so we can tell when nobody is sending it any more and the field
-        # can go for real.
+        # send from another profile's SMS number. This field reads back as null. A request
+        # with only retired fields returns 400.
         #
         # Give the profile a sender of its own instead: POST /v3/channels/sms with the
         # x-profile-id header naming it.
         sending_phone_number_profile_id: nil,
         sending_whatsapp_number_profile_id: nil,
-        # Profile short name/abbreviation (optional). Must be 3–11 characters, contain
-        # only letters, numbers, and spaces, and include at least one letter. Example:
-        # "SALES", "Mkt 2", "Support1".
+        # Set to an empty string to clear. Omit or send null to leave unchanged. A new
+        # name must be 3–11 ASCII letters, digits and spaces, including at least one
+        # letter. Whitespace alone is ignored.
         short_name: nil,
         # Direct phone number for WhatsApp sending (optional)
         whatsapp_phone_number: nil,

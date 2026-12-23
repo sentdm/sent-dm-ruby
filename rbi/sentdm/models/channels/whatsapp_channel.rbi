@@ -11,13 +11,13 @@ module Sentdm
             T.any(Sentdm::Channels::WhatsappChannel, Sentdm::Internal::AnyHash)
           end
 
-        # Derived from the organization's shared-account listing, like SolutionId.
+        # Owner business from the organization's shared-account listing.
         sig { returns(T.nilable(String)) }
         attr_accessor :owner_business_id
 
         # The Meta phone-number id the profile sends from, or null when the account is
-        # connected but no number has been named yet — which is what a provisioning status
-        # means here.
+        # connected but no number has been named yet. Select a number to resolve
+        # ACTION_NEEDED.
         sig { returns(T.nilable(String)) }
         attr_accessor :phone_number_id
 
@@ -33,9 +33,8 @@ module Sentdm
         sig { returns(T.nilable(String)) }
         attr_accessor :reason_code
 
-        # Derived, not echoed. The request no longer accepts this — it is read off the
-        # organization's shared-account listing at connect time and reported back so a
-        # caller can see which partnership the account actually arrived through.
+        # The organization's recorded solution for a shared account. Null for its own
+        # account.
         sig { returns(T.nilable(String)) }
         attr_accessor :solution_id
 
@@ -52,7 +51,8 @@ module Sentdm
         sig { returns(T.nilable(String)) }
         attr_accessor :waba_id
 
-        # The profile's WhatsApp account. Its status is Meta's verification state.
+        # Local WhatsApp status. An active row is ACTIVE. Otherwise, a missing account or
+        # phone number ID means ACTION_NEEDED, and having both means PROVISIONING.
         sig do
           params(
             owner_business_id: T.nilable(String),
@@ -66,11 +66,11 @@ module Sentdm
           ).returns(T.attached_class)
         end
         def self.new(
-          # Derived from the organization's shared-account listing, like SolutionId.
+          # Owner business from the organization's shared-account listing.
           owner_business_id: nil,
           # The Meta phone-number id the profile sends from, or null when the account is
-          # connected but no number has been named yet — which is what a provisioning status
-          # means here.
+          # connected but no number has been named yet. Select a number to resolve
+          # ACTION_NEEDED.
           phone_number_id: nil,
           # A sentence for reason_code, saying what to do where it is yours. Omitted while
           # ACTIVE.
@@ -80,9 +80,8 @@ module Sentdm
           # this rather than on reason. Omitted while ACTIVE. Read-only; when nothing more
           # specific is known it is the generic reason for the status.
           reason_code: nil,
-          # Derived, not echoed. The request no longer accepts this — it is read off the
-          # organization's shared-account listing at connect time and reported back so a
-          # caller can see which partnership the account actually arrived through.
+          # The organization's recorded solution for a shared account. Null for its own
+          # account.
           solution_id: nil,
           # Read-only. Never carries a token — the row holds that and it is not returned.
           # ACTION_NEEDED when no account is connected or the account has no phone number:
@@ -137,7 +136,7 @@ module Sentdm
               Sentdm::Channels::WhatsappChannel::Status::TaggedSymbol
             )
 
-          # With a regulator or carrier — filed, or assembled and queued for us to file — and their answer is what moves it, to `ACTIVE` or back to `ACTION_NEEDED`. Nothing on your side changes it. Days for SMS, weeks for RCS.
+          # Legacy value retained for compatibility.
           PENDING_REVIEW =
             T.let(
               :PENDING_REVIEW,
@@ -151,7 +150,7 @@ module Sentdm
               Sentdm::Channels::WhatsappChannel::Status::TaggedSymbol
             )
 
-          # **It had a working sender and no longer does** — the number was released, or the campaign it carried lapsed. Distinct from `PROVISIONING`, which means it has never sent yet: the same absence of a sender, opposite news. Sends will fail until it returns to `ACTIVE`.
+          # Legacy value retained for compatibility.
           INACTIVE =
             T.let(
               :INACTIVE,

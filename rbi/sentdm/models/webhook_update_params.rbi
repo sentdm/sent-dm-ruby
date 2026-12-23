@@ -26,6 +26,7 @@ module Sentdm
       sig { params(endpoint_url: String).void }
       attr_writer :endpoint_url
 
+      # Keys must be recognized customer event parents. Values are subtype lists.
       sig { returns(T.nilable(T::Hash[Symbol, T::Array[String]])) }
       attr_accessor :event_filters
 
@@ -47,8 +48,8 @@ module Sentdm
       sig { params(retry_count: Integer).void }
       attr_writer :retry_count
 
-      # Sandbox flag - when true, the operation is simulated without side effects Useful
-      # for testing integrations without actual execution
+      # Set to true to simulate this change. Validation can read live data. Rate limits
+      # and replay handling still apply.
       sig { returns(T.nilable(T::Boolean)) }
       attr_reader :sandbox
 
@@ -106,6 +107,7 @@ module Sentdm
         id:,
         display_name: nil,
         endpoint_url: nil,
+        # Keys must be recognized customer event parents. Values are subtype lists.
         event_filters: nil,
         event_types: nil,
         # Makes this webhook inheritable by the organization's sender profiles (see
@@ -113,8 +115,8 @@ module Sentdm
         # Only a version 2 webhook can be inheritable, and never an agent's.
         is_inheritable: nil,
         retry_count: nil,
-        # Sandbox flag - when true, the operation is simulated without side effects Useful
-        # for testing integrations without actual execution
+        # Set to true to simulate this change. Validation can read live data. Rate limits
+        # and replay handling still apply.
         sandbox: nil,
         # Request-only, accepted and ignored: the selection sender profile copies of a
         # webhook once received.

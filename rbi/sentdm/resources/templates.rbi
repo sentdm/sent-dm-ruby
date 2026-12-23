@@ -39,7 +39,8 @@ module Sentdm
         # Body param: Template category: MARKETING, UTILITY, AUTHENTICATION (optional,
         # auto-detected if not provided)
         category: nil,
-        # Body param: Source of template creation (default: from-api)
+        # Body param: Reserved after trimming, ignoring case: from-org-template,
+        # from-inherited-template, from-agent and from-mcp.
         creation_source: nil,
         # Body param: Complete definition of a message template including header, body,
         # footer, and buttons
@@ -51,19 +52,19 @@ module Sentdm
         # generated from the template's content. It can be changed afterwards with PUT
         # /v3/templates/{id}.
         name: nil,
-        # Body param: Sandbox flag - when true, the operation is simulated without side
-        # effects Useful for testing integrations without actual execution
+        # Body param: Set to true to simulate this change. Validation can read live data.
+        # Rate limits and replay handling still apply.
         sandbox: nil,
         # Body param: Whether to submit the template for review after creation (default:
         # false)
         submit_for_review: nil,
-        # Header param: Unique key to ensure idempotent request processing. Must be 1-255
-        # alphanumeric characters, hyphens, or underscores. Responses are cached for 24
-        # hours per key per customer.
+        # Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
+        # hyphens or underscores (ASCII recommended; the server also accepts Unicode
+        # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
+        # Eligible stored successes replay for 24 hours; see Idempotency.
         idempotency_key: nil,
-        # Header param: Profile UUID to scope the request to a child profile. Only
-        # organization API keys can use this header. The profile must belong to the
-        # calling organization.
+        # Header param: An organization can select one of its profiles. The caller's own
+        # UUID leaves scope unchanged. A profile key cannot select another account.
         x_profile_id: nil,
         request_options: {}
       )
@@ -81,8 +82,8 @@ module Sentdm
       def retrieve(
         # Template ID from route parameter
         id,
-        # Profile UUID to scope the request to a child profile. Only organization API keys
-        # can use this header. The profile must belong to the calling organization.
+        # An organization can select one of its profiles. The caller's own UUID leaves
+        # scope unchanged. A profile key cannot select another account.
         x_profile_id: nil,
         request_options: {}
       )
@@ -102,18 +103,16 @@ module Sentdm
       # PAUSED, DISABLED or REVOKED template is accepted and answers 200, but opens no
       # review and does not move the status — only the reviewer can reinstate it.
       #
-      # Editing an APPROVED template is a live edit: the new content is stored
-      # immediately, and sending `submit_for_review: true` re-opens review, which
-      # returns the affected channels to PENDING so they stop sending until they are
-      # approved again. The previously approved content is never sent during re-review.
-      # Watch the per-channel `templates` webhook events rather than assuming the
-      # template-level status.
+      # For legacy templates, save edits first and request review separately.
+      # `submit_for_review: true` submits the stored version and can return 200 without
+      # applying other edits. Changes to approved content take effect immediately.
+      # Channels in re-review stop sending until approved again. A requested
+      # AUTHENTICATION category becomes UTILITY when the new or retained definition has
+      # a header.
       #
-      # Templates provisioned by Sent (light-onboarding templates, whose names carry the
-      # reserved `sent_` prefix) are read-only: every field is refused with 400
-      # VALIDATION*001 and the detail "This template is read-only. Only 'submit for
-      # review' is allowed.", and only `submit_for_review` is accepted. A `name`
-      # starting with `sent*` is refused for the same reason — the prefix is reserved.
+      # On content-format templates, `definition` or `submit_for_review` can return 409
+      # CONFLICT*026. Protected onboarding templates can return 400 BUSINESS_030. Legacy
+      # display names reserve the `sent*` prefix.
       sig do
         params(
           id: String,
@@ -138,21 +137,22 @@ module Sentdm
         definition: nil,
         # Body param: Template language code (e.g., en_US)
         language: nil,
-        # Body param: Template display name
+        # Body param: Display name. Legacy templates reserve the sent\_ prefix, ignoring
+        # leading whitespace and case.
         name: nil,
-        # Body param: Sandbox flag - when true, the operation is simulated without side
-        # effects Useful for testing integrations without actual execution
+        # Body param: Set to true to simulate this change. Validation can read live data.
+        # Rate limits and replay handling still apply.
         sandbox: nil,
         # Body param: Whether to submit the template for review after updating (default:
         # false)
         submit_for_review: nil,
-        # Header param: Unique key to ensure idempotent request processing. Must be 1-255
-        # alphanumeric characters, hyphens, or underscores. Responses are cached for 24
-        # hours per key per customer.
+        # Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
+        # hyphens or underscores (ASCII recommended; the server also accepts Unicode
+        # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
+        # Eligible stored successes replay for 24 hours; see Idempotency.
         idempotency_key: nil,
-        # Header param: Profile UUID to scope the request to a child profile. Only
-        # organization API keys can use this header. The profile must belong to the
-        # calling organization.
+        # Header param: An organization can select one of its profiles. The caller's own
+        # UUID leaves scope unchanged. A profile key cannot select another account.
         x_profile_id: nil,
         request_options: {}
       )
@@ -189,16 +189,18 @@ module Sentdm
         search: nil,
         # Query param: Optional status filter: APPROVED, PENDING, REJECTED
         status: nil,
-        # Header param: Profile UUID to scope the request to a child profile. Only
-        # organization API keys can use this header. The profile must belong to the
-        # calling organization.
+        # Header param: An organization can select one of its profiles. The caller's own
+        # UUID leaves scope unchanged. A profile key cannot select another account.
         x_profile_id: nil,
         request_options: {}
       )
       end
 
-      # Deletes a template by ID. Optionally, you can also delete the template from
-      # WhatsApp/Meta by setting delete_from_meta=true.
+      # Soft-deletes a template and can remove its automatic profile copies. Protected
+      # onboarding and required auto-reply templates return 400 BUSINESS_030.
+      # `delete_from_meta: true` requests best-effort Meta cleanup, skipped for
+      # non-imported drafts and previously deleted templates. A 204 confirms local
+      # deletion only.
       sig do
         params(
           id: String,
@@ -214,12 +216,11 @@ module Sentdm
         # Body param: Whether to also delete the template from WhatsApp/Meta (optional,
         # defaults to false)
         delete_from_meta: nil,
-        # Body param: Sandbox flag - when true, the operation is simulated without side
-        # effects Useful for testing integrations without actual execution
+        # Body param: Set to true to simulate this change. Validation can read live data.
+        # Rate limits and replay handling still apply.
         sandbox: nil,
-        # Header param: Profile UUID to scope the request to a child profile. Only
-        # organization API keys can use this header. The profile must belong to the
-        # calling organization.
+        # Header param: An organization can select one of its profiles. The caller's own
+        # UUID leaves scope unchanged. A profile key cannot select another account.
         x_profile_id: nil,
         request_options: {}
       )

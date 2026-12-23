@@ -61,8 +61,8 @@ module Sentdm
         sig { params(brand_name: String).void }
         attr_writer :brand_name
 
-        # The brand's own number. Also becomes the agent's canonical sending number for
-        # routing, which is why it is normalised to E.164 rather than stored as sent.
+        # Brand number with surrounding whitespace trimmed. The routing phone_number also
+        # gets a leading plus when missing. Embedded spaces and punctuation are preserved.
         sig { returns(T.nilable(String)) }
         attr_reader :brand_phone_number
 
@@ -167,8 +167,8 @@ module Sentdm
         sig { params(sample_messages: T::Array[String]).void }
         attr_writer :sample_messages
 
-        # Sandbox flag - when true, the operation is simulated without side effects Useful
-        # for testing integrations without actual execution
+        # Set to true to simulate this change. Validation can read live data. Rate limits
+        # and replay handling still apply.
         sig { returns(T.nilable(T::Boolean)) }
         attr_reader :sandbox
 
@@ -262,8 +262,8 @@ module Sentdm
           # on RCS than the one its 10DLC registration is filed against, and the carriers
           # vet this one.
           brand_name: nil,
-          # The brand's own number. Also becomes the agent's canonical sending number for
-          # routing, which is why it is normalised to E.164 rather than stored as sent.
+          # Brand number with surrounding whitespace trimmed. The routing phone_number also
+          # gets a leading plus when missing. Embedded spaces and punctuation are preserved.
           brand_phone_number: nil,
           brief_company_description: nil,
           company_ein: nil,
@@ -289,8 +289,8 @@ module Sentdm
           privacy_policy_url: nil,
           # Examples of what the agent will send, for the review.
           sample_messages: nil,
-          # Sandbox flag - when true, the operation is simulated without side effects Useful
-          # for testing integrations without actual execution
+          # Set to true to simulate this change. Validation can read live data. Rate limits
+          # and replay handling still apply.
           sandbox: nil,
           start_message: nil,
           stop_message: nil,

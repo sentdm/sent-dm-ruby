@@ -19,14 +19,15 @@ module Sentdm
       optional :field, String
 
       # @!attribute payload
-      #   Body of a template status event. Delivered when a template's review outcome
-      #   changes, so you can react without polling.
+      #   Template review, category change, quality change or deletion.
       #
       #   @return [Sentdm::Models::TemplateEventPayload, nil]
       optional :payload, -> { Sentdm::TemplateEventPayload }, nil?: true
 
       # @!attribute request_id
-      #   The event-specific body.
+      #   Groups every delivery that came from one action, so a subscriber can batch
+      #   without the feed having to send an aggregate event that averages several states.
+      #   Omitted on families that do not set it.
       #
       #   @return [String, nil]
       optional :request_id, String, nil?: true
@@ -50,9 +51,9 @@ module Sentdm
       #
       #   @param field [String] The event family, for example message, templates or contact. Route on
       #
-      #   @param payload [Sentdm::Models::TemplateEventPayload, nil] Body of a template status event. Delivered when a template's review outcome chan
+      #   @param payload [Sentdm::Models::TemplateEventPayload, nil] Template review, category change, quality change or deletion.
       #
-      #   @param request_id [String, nil] The event-specific body.
+      #   @param request_id [String, nil] Groups every delivery that came from one action, so a subscriber can batch witho
       #
       #   @param timestamp [String] When Sent emitted the event, in UTC (yyyy-MM-ddTHH:mm:ssZ). This is the emission
     end

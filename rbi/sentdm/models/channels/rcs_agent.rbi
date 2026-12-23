@@ -302,7 +302,7 @@ module Sentdm
           ACTIVE =
             T.let(:ACTIVE, Sentdm::Channels::RcsAgent::Status::TaggedSymbol)
 
-          # **It had a working sender and no longer does** — the number was released, or the campaign it carried lapsed. Distinct from `PROVISIONING`, which means it has never sent yet: the same absence of a sender, opposite news. Sends will fail until it returns to `ACTIVE`.
+          # Legacy value retained for compatibility.
           INACTIVE =
             T.let(:INACTIVE, Sentdm::Channels::RcsAgent::Status::TaggedSymbol)
 
