@@ -24,6 +24,7 @@ module Sentdm
       required :phone_number, String, api_name: :phoneNumber
 
       # @!attribute quick_reply_type
+      #   For QUICK_REPLY, use custom or pre-configured.
       #
       #   @return [String]
       required :quick_reply_type, String, api_name: :quickReplyType
@@ -45,11 +46,14 @@ module Sentdm
       required :text, String
 
       # @!attribute url
+      #   An HTTP or HTTPS address. Static URLs have no variables. A dynamic URL ends in
+      #   its single variable placeholder.
       #
       #   @return [String]
       required :url, String
 
       # @!attribute url_type
+      #   For URL, use static or dynamic.
       #
       #   @return [String]
       required :url_type, String, api_name: :urlType
@@ -86,6 +90,11 @@ module Sentdm
       #   Some parameter documentations has been truncated, see
       #   {Sentdm::Models::TemplateButtonProps} for more details.
       #
+      #   Except for OTP, include text. QUICK_REPLY needs quickReplyType, PHONE_NUMBER
+      #   needs countryCode and phoneNumber, COPY_CODE needs offerCode, VOICE_CALL needs
+      #   activeFor, and URL needs urlType and url. A dynamic URL needs one trailing
+      #   variable.
+      #
       #   @param active_for [Integer]
       #
       #   @param country_code [String]
@@ -94,13 +103,13 @@ module Sentdm
       #
       #   @param phone_number [String]
       #
-      #   @param quick_reply_type [String]
+      #   @param quick_reply_type [String] For QUICK_REPLY, use custom or pre-configured.
       #
       #   @param text [String] The button's label. Required for every button type, and capped at
       #
-      #   @param url [String]
+      #   @param url [String] An HTTP or HTTPS address. Static URLs have no variables. A dynamic URL ends in i
       #
-      #   @param url_type [String]
+      #   @param url_type [String] For URL, use static or dynamic.
       #
       #   @param variables [Array<Sentdm::Models::TemplateVariable>] Variables embedded in a dynamic URL button (only when UrlType = dynamic).
       #

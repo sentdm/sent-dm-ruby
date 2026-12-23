@@ -8,7 +8,8 @@ module Sentdm
           T.any(Sentdm::MessageHeaderMedia, Sentdm::Internal::AnyHash)
         end
 
-      # "image", "video" or "document" — taken from the header's media variable.
+      # image, video, document, gif (legacy WhatsApp header) or animation (content
+      # template).
       sig { returns(T.nilable(String)) }
       attr_reader :type
 
@@ -27,7 +28,8 @@ module Sentdm
       # The media asset that rode a message's header, recorded as sent.
       sig { params(type: String, url: String).returns(T.attached_class) }
       def self.new(
-        # "image", "video" or "document" — taken from the header's media variable.
+        # image, video, document, gif (legacy WhatsApp header) or animation (content
+        # template).
         type: nil,
         # The https URL the caller supplied for this send. Never the template's stored
         # props.sample, which is Meta's expiring header_handle rather than what was

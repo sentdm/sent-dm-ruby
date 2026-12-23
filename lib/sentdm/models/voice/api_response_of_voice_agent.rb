@@ -6,10 +6,9 @@ module Sentdm
       # @see Sentdm::Resources::Voice::Agents#create
       class APIResponseOfVoiceAgent < Sentdm::Internal::Type::BaseModel
         # @!attribute data
-        #   A voice agent as stored: what was written with every default filled in, plus the
-        #   signing secret the one time it is shown (on create, and on rotate). The one
-        #   shape every read of an agent answers with, on /v3/voice/agents and on the admin
-        #   API the dashboard uses, so the two cannot drift.
+        #   A voice agent with defaults filled in and its signing secret on create only.
+        #   Shared by /v3/voice/agents and on the admin API the dashboard uses, so the two
+        #   cannot drift.
         #
         #   @return [Sentdm::Models::Voice::VoiceAgent, nil]
         optional :data, -> { Sentdm::Voice::VoiceAgent }, nil?: true
@@ -38,7 +37,7 @@ module Sentdm
         #
         #   Standard API response envelope for all v3 endpoints
         #
-        #   @param data [Sentdm::Models::Voice::VoiceAgent, nil] A voice agent as stored: what was written with every default filled in, plus the
+        #   @param data [Sentdm::Models::Voice::VoiceAgent, nil] A voice agent with defaults filled in and its signing secret on create only. Sha
         #
         #   @param error [Sentdm::Models::ErrorDetail, nil] Error information
         #

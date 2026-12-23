@@ -8,8 +8,8 @@ module Sentdm
           T.any(Sentdm::MessageActivity, Sentdm::Internal::AnyHash)
         end
 
-      # Active contact markup applied on top of the channel cost, formatted to 4 decimal
-      # places.
+      # Total active contact markup for the message, repeated on each activity to four
+      # decimal places.
       sig { returns(T.nilable(String)) }
       attr_accessor :active_contact_price
 
@@ -26,8 +26,8 @@ module Sentdm
       sig { returns(T.nilable(String)) }
       attr_accessor :from
 
-      # Channel cost for this activity (e.g., SMS/WhatsApp provider cost), formatted to
-      # 4 decimal places.
+      # Total channel cost for the message, repeated on each activity to four decimal
+      # places.
       sig { returns(T.nilable(String)) }
       attr_accessor :price
 
@@ -44,17 +44,14 @@ module Sentdm
       sig { returns(T.nilable(String)) }
       attr_accessor :reason_code
 
-      # SCHEDULED and CANCELLED activities only, in UTC: on a SCHEDULED entry, when the
-      # held message will be released for delivery; on a CANCELLED entry, the instant
-      # that was called off. Same wire name as on the send response, the message and the
-      # webhook. Omitted on every other activity. A message that quiet hours moved at
-      # release has two SCHEDULED entries, each carrying the instant as it stood at that
-      # moment.
+      # Due time in UTC on SCHEDULED or the time called off on CANCELLED. If quiet hours
+      # move the hold, the timeline returns only the later SCHEDULED entry.
       sig { returns(T.nilable(Time)) }
       attr_accessor :scheduled_at
 
       # Activity status. Outbound: QUEUED, PROCESSED, ROUTED, SCHEDULED, SENT,
-      # DELIVERED, READ, FAILED. Inbound (from contact): RECEIVED (terminal).
+      # DELIVERED, READ, FAILED, CANCELLED, FILTERED, BLOCKED. Inbound (from contact):
+      # RECEIVED (terminal).
       sig { returns(T.nilable(String)) }
       attr_reader :status
 
@@ -70,9 +67,7 @@ module Sentdm
 
       # A single message activity event for v3 API.
       #
-      # The activity list mixes statuses, so unlike a message it is one shape rather
-      # than two: a SCHEDULED entry carries scheduled_at, and every other entry has no
-      # such key.
+      # SCHEDULED and CANCELLED can carry scheduled_at.
       sig do
         params(
           active_contact_price: T.nilable(String),
@@ -87,8 +82,8 @@ module Sentdm
         ).returns(T.attached_class)
       end
       def self.new(
-        # Active contact markup applied on top of the channel cost, formatted to 4 decimal
-        # places.
+        # Total active contact markup for the message, repeated on each activity to four
+        # decimal places.
         active_contact_price: nil,
         # Human-readable description of the activity
         description: nil,
@@ -96,8 +91,8 @@ module Sentdm
         # outbound, the external sender for inbound). Null when not reported by the
         # provider.
         from: nil,
-        # Channel cost for this activity (e.g., SMS/WhatsApp provider cost), formatted to
-        # 4 decimal places.
+        # Total channel cost for the message, repeated on each activity to four decimal
+        # places.
         price: nil,
         # A human-readable sentence for reason_code, for example "The recipient is not
         # registered on this channel" Omitted whenever reason_code is.
@@ -108,15 +103,12 @@ module Sentdm
         # rather than on reason: the code is stable, the wording may be improved. Same
         # wire name and vocabulary as on the message and the webhook.
         reason_code: nil,
-        # SCHEDULED and CANCELLED activities only, in UTC: on a SCHEDULED entry, when the
-        # held message will be released for delivery; on a CANCELLED entry, the instant
-        # that was called off. Same wire name as on the send response, the message and the
-        # webhook. Omitted on every other activity. A message that quiet hours moved at
-        # release has two SCHEDULED entries, each carrying the instant as it stood at that
-        # moment.
+        # Due time in UTC on SCHEDULED or the time called off on CANCELLED. If quiet hours
+        # move the hold, the timeline returns only the later SCHEDULED entry.
         scheduled_at: nil,
         # Activity status. Outbound: QUEUED, PROCESSED, ROUTED, SCHEDULED, SENT,
-        # DELIVERED, READ, FAILED. Inbound (from contact): RECEIVED (terminal).
+        # DELIVERED, READ, FAILED, CANCELLED, FILTERED, BLOCKED. Inbound (from contact):
+        # RECEIVED (terminal).
         status: nil,
         # When this activity occurred
         timestamp: nil
