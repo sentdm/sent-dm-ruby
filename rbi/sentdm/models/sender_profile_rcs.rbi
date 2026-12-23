@@ -5,6 +5,9 @@ module Sentdm
     class SenderProfileRcs < Sentdm::Internal::Type::BaseModel
       OrHash = T.type_alias { T.any(Sentdm::SenderProfileRcs, Sentdm::Internal::AnyHash) }
 
+      sig { returns(String) }
+      attr_accessor :description
+
       sig { returns(T.nilable(String)) }
       attr_accessor :agent_use_case
 
@@ -40,12 +43,6 @@ module Sentdm
 
       sig { returns(T.nilable(String)) }
       attr_accessor :customer_support_phone_number
-
-      sig { returns(T.nilable(String)) }
-      attr_reader :description
-
-      sig { params(description: String).void }
-      attr_writer :description
 
       sig { returns(T.nilable(String)) }
       attr_accessor :display_name
@@ -105,6 +102,7 @@ module Sentdm
       # allowed.
       sig do
         params(
+          description: String,
           agent_use_case: T.nilable(String),
           banner_url: T.nilable(String),
           billing_category: T.nilable(String),
@@ -117,7 +115,6 @@ module Sentdm
           contact_name_and_title: T.nilable(String),
           customer_support_email: T.nilable(String),
           customer_support_phone_number: T.nilable(String),
-          description: String,
           display_name: T.nilable(String),
           entity_type: T.nilable(String),
           help_message: T.nilable(String),
@@ -136,6 +133,7 @@ module Sentdm
           .returns(T.attached_class)
       end
       def self.new(
+        description:,
         agent_use_case: nil,
         banner_url: nil,
         billing_category: nil,
@@ -148,7 +146,6 @@ module Sentdm
         contact_name_and_title: nil,
         customer_support_email: nil,
         customer_support_phone_number: nil,
-        description: nil,
         display_name: nil,
         entity_type: nil,
         help_message: nil,
@@ -171,6 +168,7 @@ module Sentdm
         override
           .returns(
             {
+              description: String,
               agent_use_case: T.nilable(String),
               banner_url: T.nilable(String),
               billing_category: T.nilable(String),
@@ -183,7 +181,6 @@ module Sentdm
               contact_name_and_title: T.nilable(String),
               customer_support_email: T.nilable(String),
               customer_support_phone_number: T.nilable(String),
-              description: String,
               display_name: T.nilable(String),
               entity_type: T.nilable(String),
               help_message: T.nilable(String),

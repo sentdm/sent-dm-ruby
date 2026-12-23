@@ -5,47 +5,20 @@ module Sentdm
     class TemplateButtonProps < Sentdm::Internal::Type::BaseModel
       OrHash = T.type_alias { T.any(Sentdm::TemplateButtonProps, Sentdm::Internal::AnyHash) }
 
-      sig { returns(T.nilable(Integer)) }
-      attr_reader :active_for
+      sig { returns(Integer) }
+      attr_accessor :active_for
 
-      sig { params(active_for: Integer).void }
-      attr_writer :active_for
+      sig { returns(String) }
+      attr_accessor :country_code
 
-      sig { returns(T.nilable(String)) }
-      attr_accessor :autofill_text
+      sig { returns(String) }
+      attr_accessor :offer_code
 
-      sig { returns(T.nilable(String)) }
-      attr_reader :country_code
+      sig { returns(String) }
+      attr_accessor :phone_number
 
-      sig { params(country_code: String).void }
-      attr_writer :country_code
-
-      sig { returns(T.nilable(String)) }
-      attr_reader :offer_code
-
-      sig { params(offer_code: String).void }
-      attr_writer :offer_code
-
-      sig { returns(T.nilable(String)) }
-      attr_accessor :otp_type
-
-      sig { returns(T.nilable(String)) }
-      attr_accessor :package_name
-
-      sig { returns(T.nilable(String)) }
-      attr_reader :phone_number
-
-      sig { params(phone_number: String).void }
-      attr_writer :phone_number
-
-      sig { returns(T.nilable(String)) }
-      attr_reader :quick_reply_type
-
-      sig { params(quick_reply_type: String).void }
-      attr_writer :quick_reply_type
-
-      sig { returns(T.nilable(String)) }
-      attr_accessor :signature_hash
+      sig { returns(String) }
+      attr_accessor :quick_reply_type
 
       # The button's label. Required for every button type, and capped at
       # TemplateContentLimits.MaxButtonTextLength (25) characters.
@@ -58,63 +31,59 @@ module Sentdm
       #
       # AUTHENTICATION OTP buttons are the exception: Meta auto-localizes their label
       # from the template language, and the converter drops whatever text was sent.
-      sig { returns(T.nilable(String)) }
-      attr_reader :text
-
-      sig { params(text: String).void }
-      attr_writer :text
+      sig { returns(String) }
+      attr_accessor :text
 
       # Static URLs have no variables. A dynamic URL ends in its single variable
       # placeholder.
-      sig { returns(T.nilable(String)) }
-      attr_reader :url
+      sig { returns(String) }
+      attr_accessor :url
 
-      sig { params(url: String).void }
-      attr_writer :url
-
-      sig { returns(T.nilable(String)) }
-      attr_reader :url_type
-
-      sig { params(url_type: String).void }
-      attr_writer :url_type
+      sig { returns(String) }
+      attr_accessor :url_type
 
       # Variables embedded in a dynamic URL button (only when UrlType = dynamic). Count
       # is capped by TemplateContentLimits.MaxUrlButtonVariables; the placeholder must
       # appear at the end of Url (validated in TemplateDefinitionValidator).
-      sig { returns(T.nilable(T::Array[Sentdm::TemplateVariable])) }
-      attr_reader :variables
+      sig { returns(T::Array[Sentdm::TemplateVariable]) }
+      attr_accessor :variables
 
-      sig { params(variables: T::Array[Sentdm::TemplateVariable::OrHash]).void }
-      attr_writer :variables
+      sig { returns(T.nilable(String)) }
+      attr_accessor :autofill_text
+
+      sig { returns(T.nilable(String)) }
+      attr_accessor :otp_type
+
+      sig { returns(T.nilable(String)) }
+      attr_accessor :package_name
+
+      sig { returns(T.nilable(String)) }
+      attr_accessor :signature_hash
 
       sig do
         params(
           active_for: Integer,
-          autofill_text: T.nilable(String),
           country_code: String,
           offer_code: String,
-          otp_type: T.nilable(String),
-          package_name: T.nilable(String),
           phone_number: String,
           quick_reply_type: String,
-          signature_hash: T.nilable(String),
           text: String,
           url: String,
           url_type: String,
-          variables: T::Array[Sentdm::TemplateVariable::OrHash]
+          variables: T::Array[Sentdm::TemplateVariable::OrHash],
+          autofill_text: T.nilable(String),
+          otp_type: T.nilable(String),
+          package_name: T.nilable(String),
+          signature_hash: T.nilable(String)
         )
           .returns(T.attached_class)
       end
       def self.new(
-        active_for: nil,
-        autofill_text: nil,
-        country_code: nil,
-        offer_code: nil,
-        otp_type: nil,
-        package_name: nil,
-        phone_number: nil,
-        quick_reply_type: nil,
-        signature_hash: nil,
+        active_for:,
+        country_code:,
+        offer_code:,
+        phone_number:,
+        quick_reply_type:,
         # The button's label. Required for every button type, and capped at
       # TemplateContentLimits.MaxButtonTextLength (25) characters.
       #
@@ -126,15 +95,19 @@ module Sentdm
       #
       # AUTHENTICATION OTP buttons are the exception: Meta auto-localizes their label
       # from the template language, and the converter drops whatever text was sent.
-      text: nil,
+      text:,
         # Static URLs have no variables. A dynamic URL ends in its single variable
       # placeholder.
-      url: nil,
-        url_type: nil,
+      url:,
+        url_type:,
         # Variables embedded in a dynamic URL button (only when UrlType = dynamic). Count
       # is capped by TemplateContentLimits.MaxUrlButtonVariables; the placeholder must
       # appear at the end of Url (validated in TemplateDefinitionValidator).
-      variables: nil
+      variables:,
+        autofill_text: nil,
+        otp_type: nil,
+        package_name: nil,
+        signature_hash: nil
       ); end
 
       sig do
@@ -142,18 +115,18 @@ module Sentdm
           .returns(
             {
               active_for: Integer,
-              autofill_text: T.nilable(String),
               country_code: String,
               offer_code: String,
-              otp_type: T.nilable(String),
-              package_name: T.nilable(String),
               phone_number: String,
               quick_reply_type: String,
-              signature_hash: T.nilable(String),
               text: String,
               url: String,
               url_type: String,
-              variables: T::Array[Sentdm::TemplateVariable]
+              variables: T::Array[Sentdm::TemplateVariable],
+              autofill_text: T.nilable(String),
+              otp_type: T.nilable(String),
+              package_name: T.nilable(String),
+              signature_hash: T.nilable(String)
             }
           )
       end

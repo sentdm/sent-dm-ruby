@@ -5,6 +5,11 @@ module Sentdm
     class TemplateHeader < Sentdm::Internal::Type::BaseModel
       OrHash = T.type_alias { T.any(Sentdm::TemplateHeader, Sentdm::Internal::AnyHash) }
 
+      # The header template text with optional variable placeholders (e.g., "Welcome to
+      # {{0:variable}}")
+      sig { returns(String) }
+      attr_accessor :template
+
       # Request-only. The s.dm URL of the asset Meta's reviewers see —
       # https://s.dm/s/{ID}, eight uppercase characters, uploaded to s.dm out of band.
       # NormalizeRichHeader folds it into the synthesized media variable's Props.Sample
@@ -44,14 +49,6 @@ module Sentdm
       sig { params(static_resource: T::Boolean).void }
       attr_writer :static_resource
 
-      # The header template text with optional variable placeholders (e.g., "Welcome to
-      # {{0:variable}}")
-      sig { returns(T.nilable(String)) }
-      attr_reader :template
-
-      sig { params(template: String).void }
-      attr_writer :template
-
       # Header kinds supported for Meta submission. Saving a draft can apply text rules
       # to an unknown kind; submission rejects unsupported kinds. On creation, media
       # headers require an s.dm sample in example_url or the media variable's sample. On
@@ -74,16 +71,19 @@ module Sentdm
       # Header section of a message template
       sig do
         params(
+          template: String,
           example_url: T.nilable(String),
           location: T.nilable(Sentdm::TemplateHeaderLocation::OrHash),
           static_resource: T::Boolean,
-          template: String,
           type: T.nilable(String),
           variables: T.nilable(T::Array[Sentdm::TemplateVariable::OrHash])
         )
           .returns(T.attached_class)
       end
       def self.new(
+        # The header template text with optional variable placeholders (e.g., "Welcome to
+      # {{0:variable}}")
+      template:,
         # Request-only. The s.dm URL of the asset Meta's reviewers see —
       # https://s.dm/s/{ID}, eight uppercase characters, uploaded to s.dm out of band.
       # NormalizeRichHeader folds it into the synthesized media variable's Props.Sample
@@ -111,9 +111,6 @@ module Sentdm
       # Upload work, alongside the code that lets such a template be approved in the
       # first place.
       static_resource: nil,
-        # The header template text with optional variable placeholders (e.g., "Welcome to
-      # {{0:variable}}")
-      template: nil,
         # Header kinds supported for Meta submission. Saving a draft can apply text rules
       # to an unknown kind; submission rejects unsupported kinds. On creation, media
       # headers require an s.dm sample in example_url or the media variable's sample. On
@@ -135,10 +132,10 @@ module Sentdm
         override
           .returns(
             {
+              template: String,
               example_url: T.nilable(String),
               location: T.nilable(Sentdm::TemplateHeaderLocation),
               static_resource: T::Boolean,
-              template: String,
               type: T.nilable(String),
               variables: T.nilable(T::Array[Sentdm::TemplateVariable])
             }

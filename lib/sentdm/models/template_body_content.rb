@@ -22,8 +22,8 @@ module Sentdm
       #   you on board." — two variables, so at least five words are required, and the
       #   copy after the final variable contains letters.
       #
-      #   @return [String, nil]
-      optional :template, String
+      #   @return [String]
+      required :template, String
 
       # @!attribute type
       #   The type of body content. Defaults to "text" when omitted, which also fills it
@@ -40,7 +40,7 @@ module Sentdm
       #   @return [Array<Sentdm::Models::TemplateVariable>, nil]
       optional :variables, -> { Sentdm::Internal::Type::ArrayOf[Sentdm::TemplateVariable] }, nil?: true
 
-      # @!method initialize(template: nil, type: nil, variables: nil)
+      # @!method initialize(template:, type: nil, variables: nil)
       #   Some parameter documentations has been truncated, see
       #   {Sentdm::Models::TemplateBodyContent} for more details.
       #

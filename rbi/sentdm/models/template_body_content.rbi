@@ -22,11 +22,8 @@ module Sentdm
       # Example: "Hello {{0:variable}}! Welcome to {{1:variable}}. We are glad to have
       # you on board." — two variables, so at least five words are required, and the
       # copy after the final variable contains letters.
-      sig { returns(T.nilable(String)) }
-      attr_reader :template
-
-      sig { params(template: String).void }
-      attr_writer :template
+      sig { returns(String) }
+      attr_accessor :template
 
       # The type of body content. Defaults to "text" when omitted, which also fills it
       # in when reading stored bodies saved without it; the template editor refuses to
@@ -65,7 +62,7 @@ module Sentdm
       # Example: "Hello {{0:variable}}! Welcome to {{1:variable}}. We are glad to have
       # you on board." — two variables, so at least five words are required, and the
       # copy after the final variable contains letters.
-      template: nil,
+      template:,
         # The type of body content. Defaults to "text" when omitted, which also fills it
       # in when reading stored bodies saved without it; the template editor refuses to
       # load a body with no type.
