@@ -50,7 +50,8 @@ module Sentdm
       sig { params(name: String).void }
       attr_writer :name
 
-      # User role in the organization: admin, billing, developer
+      # Account role: admin, billing, developer or owner. Only the user list includes
+      # the owner.
       sig { returns(T.nilable(String)) }
       attr_reader :role
 
@@ -99,7 +100,8 @@ module Sentdm
         last_login_at: nil,
         # User full name
         name: nil,
-        # User role in the organization: admin, billing, developer
+        # Account role: admin, billing, developer or owner. Only the user list includes
+        # the owner.
         role: nil,
         # User status: active, invited, suspended, rejected
         status: nil,

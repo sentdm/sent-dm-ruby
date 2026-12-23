@@ -34,8 +34,23 @@ module Sentdm
       sig { returns(T.nilable(String)) }
       attr_accessor :currency
 
+      # The answers to a WhatsApp Flow and the message whose Flow was submitted.
+      sig do
+        returns(T.nilable(Sentdm::InboundMessageEventPayload::FlowResponse))
+      end
+      attr_reader :flow_response
+
+      sig do
+        params(
+          flow_response:
+            T.nilable(Sentdm::InboundMessageEventPayload::FlowResponse::OrHash)
+        ).void
+      end
+      attr_writer :flow_response
+
       # Attachments the contact sent, present only on channels that carry them (mms
-      # today) and omitted entirely otherwise.
+      # today) and omitted otherwise. Some inbound MMS routes forward text only: their
+      # attachments are unavailable both here and on the stored message.
       #
       # Each url points at the carrier's own copy of the file — sent.dm records where
       # the attachment is, not the attachment itself. The link is unauthenticated and
@@ -114,6 +129,8 @@ module Sentdm
           account_id: String,
           channel: String,
           currency: T.nilable(String),
+          flow_response:
+            T.nilable(Sentdm::InboundMessageEventPayload::FlowResponse::OrHash),
           media: T.nilable(T::Array[Sentdm::InboundMedia::OrHash]),
           message_id: String,
           outbound_number: String,
@@ -137,8 +154,11 @@ module Sentdm
         channel: nil,
         # The currency of price: always USD. Sent with price and omitted without it.
         currency: nil,
+        # The answers to a WhatsApp Flow and the message whose Flow was submitted.
+        flow_response: nil,
         # Attachments the contact sent, present only on channels that carry them (mms
-        # today) and omitted entirely otherwise.
+        # today) and omitted otherwise. Some inbound MMS routes forward text only: their
+        # attachments are unavailable both here and on the stored message.
         #
         # Each url points at the carrier's own copy of the file — sent.dm records where
         # the attachment is, not the attachment itself. The link is unauthenticated and
@@ -190,6 +210,8 @@ module Sentdm
             account_id: String,
             channel: String,
             currency: T.nilable(String),
+            flow_response:
+              T.nilable(Sentdm::InboundMessageEventPayload::FlowResponse),
             media: T.nilable(T::Array[Sentdm::InboundMedia]),
             message_id: String,
             outbound_number: String,
@@ -204,6 +226,67 @@ module Sentdm
         )
       end
       def to_hash
+      end
+
+      class FlowResponse < Sentdm::Internal::Type::BaseModel
+        OrHash =
+          T.type_alias do
+            T.any(
+              Sentdm::InboundMessageEventPayload::FlowResponse,
+              Sentdm::Internal::AnyHash
+            )
+          end
+
+        # The answers as WhatsApp returns them, keyed by the Flow's own field names.
+        sig { returns(T.nilable(T.anything)) }
+        attr_reader :answers
+
+        sig { params(answers: T.anything).void }
+        attr_writer :answers
+
+        sig { returns(T.nilable(String)) }
+        attr_accessor :flow_id
+
+        # The Sent message whose Flow was submitted; null when the reply names none this
+        # account sent.
+        sig { returns(T.nilable(String)) }
+        attr_accessor :in_reply_to
+
+        sig { returns(T.nilable(String)) }
+        attr_accessor :template_id
+
+        # The answers to a WhatsApp Flow and the message whose Flow was submitted.
+        sig do
+          params(
+            answers: T.anything,
+            flow_id: T.nilable(String),
+            in_reply_to: T.nilable(String),
+            template_id: T.nilable(String)
+          ).returns(T.attached_class)
+        end
+        def self.new(
+          # The answers as WhatsApp returns them, keyed by the Flow's own field names.
+          answers: nil,
+          flow_id: nil,
+          # The Sent message whose Flow was submitted; null when the reply names none this
+          # account sent.
+          in_reply_to: nil,
+          template_id: nil
+        )
+        end
+
+        sig do
+          override.returns(
+            {
+              answers: T.anything,
+              flow_id: T.nilable(String),
+              in_reply_to: T.nilable(String),
+              template_id: T.nilable(String)
+            }
+          )
+        end
+        def to_hash
+        end
       end
     end
   end

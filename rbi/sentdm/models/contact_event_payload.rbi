@@ -23,8 +23,9 @@ module Sentdm
 
       # How the signal reached us. INBOUND_KEYWORD means the contact sent a message
       # whose text matched one of the keywords; PROVIDER_SIGNAL means the network
-      # reported it. A provider signal usually carries no message_id or text, so read
-      # both for null rather than inferring them from this field.
+      # reported it; AGENT means a Sent agent opted the contact out. A provider signal
+      # usually carries no message_id or text, so read both for null rather than
+      # inferring them from this field.
       sig { returns(String) }
       attr_accessor :source
 
@@ -39,10 +40,8 @@ module Sentdm
       # The RCS agent the signal reached, when it reached one.
       #
       # Omitted entirely on channels that have no agent, rather than sent as null — an
-      # SMS or WhatsApp payload does not carry this key at all. On RCS it is the
-      # counterpart to To: a contact reaches an agent rather than a number, so exactly
-      # one of the two is populated and never both. If you run more than one agent, this
-      # is what tells you which of them the contact acted on.
+      # SMS or WhatsApp payload does not carry this key at all. On RCS, To is null. An
+      # agent-triggered opt-out can also omit the RCS agent ID.
       sig { returns(T.nilable(String)) }
       attr_accessor :agent_id
 
@@ -165,8 +164,9 @@ module Sentdm
         opt_out:,
         # How the signal reached us. INBOUND_KEYWORD means the contact sent a message
         # whose text matched one of the keywords; PROVIDER_SIGNAL means the network
-        # reported it. A provider signal usually carries no message_id or text, so read
-        # both for null rather than inferring them from this field.
+        # reported it; AGENT means a Sent agent opted the contact out. A provider signal
+        # usually carries no message_id or text, so read both for null rather than
+        # inferring them from this field.
         source:,
         # The account the contact belongs to. Present so one endpoint can serve several
         # accounts.
@@ -174,10 +174,8 @@ module Sentdm
         # The RCS agent the signal reached, when it reached one.
         #
         # Omitted entirely on channels that have no agent, rather than sent as null — an
-        # SMS or WhatsApp payload does not carry this key at all. On RCS it is the
-        # counterpart to To: a contact reaches an agent rather than a number, so exactly
-        # one of the two is populated and never both. If you run more than one agent, this
-        # is what tells you which of them the contact acted on.
+        # SMS or WhatsApp payload does not carry this key at all. On RCS, To is null. An
+        # agent-triggered opt-out can also omit the RCS agent ID.
         agent_id: nil,
         # The channel the signal arrived on, for example sms or whatsapp.
         channel: nil,

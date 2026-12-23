@@ -19,15 +19,16 @@ module Sentdm
       optional :field, String
 
       # @!attribute payload
-      #   Body of an outbound message lifecycle event. Delivered once per status change,
-      #   so a single message produces several of these as it moves toward a terminal
-      #   status.
+      #   Outbound lifecycle event or message charge. A positive inbound charge also
+      #   generates message.charged with status RECEIVED.
       #
       #   @return [Sentdm::Models::MessageEventPayload, nil]
       optional :payload, -> { Sentdm::MessageEventPayload }, nil?: true
 
       # @!attribute request_id
-      #   The event-specific body.
+      #   Groups every delivery that came from one action, so a subscriber can batch
+      #   without the feed having to send an aggregate event that averages several states.
+      #   Omitted on families that do not set it.
       #
       #   @return [String, nil]
       optional :request_id, String, nil?: true
@@ -51,9 +52,9 @@ module Sentdm
       #
       #   @param field [String] The event family, for example message, templates or contact. Route on
       #
-      #   @param payload [Sentdm::Models::MessageEventPayload, nil] Body of an outbound message lifecycle event. Delivered once per status change, s
+      #   @param payload [Sentdm::Models::MessageEventPayload, nil] Outbound lifecycle event or message charge. A positive inbound charge also gener
       #
-      #   @param request_id [String, nil] The event-specific body.
+      #   @param request_id [String, nil] Groups every delivery that came from one action, so a subscriber can batch witho
       #
       #   @param timestamp [String] When Sent emitted the event, in UTC (yyyy-MM-ddTHH:mm:ssZ). This is the emission
     end

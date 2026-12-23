@@ -20,8 +20,8 @@ module Sentdm
         optional :phone_number_id, String, nil?: true
 
         # @!attribute sandbox
-        #   Sandbox flag - when true, the operation is simulated without side effects Useful
-        #   for testing integrations without actual execution
+        #   Set to true to simulate this change. Validation can read live data. Rate limits
+        #   and replay handling still apply.
         #
         #   @return [Boolean, nil]
         optional :sandbox, Sentdm::Internal::Type::Boolean
@@ -50,7 +50,7 @@ module Sentdm
         #
         #   @param phone_number_id [String, nil] The Meta phone-number id of the number on WabaId, which assigns it to this profi
         #
-        #   @param sandbox [Boolean] Sandbox flag - when true, the operation is simulated without side effects
+        #   @param sandbox [Boolean] Set to true to simulate this change. Validation can read live data. Rate limits
         #
         #   @param waba_id [String] WhatsApp Business Account id — one of the accounts shared into your organization
         #
