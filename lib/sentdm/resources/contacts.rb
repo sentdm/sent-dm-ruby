@@ -22,11 +22,11 @@ module Sentdm
       #
       # @param phone_number [String] Body param: Phone number of the contact to create
       #
-      # @param sandbox [Boolean] Body param: Sandbox flag - when true, the operation is simulated without side ef
+      # @param sandbox [Boolean] Body param: Set to true to simulate this change. Validation can read live data.
       #
-      # @param idempotency_key [String] Header param: Unique key to ensure idempotent request processing. Must be 1-255
+      # @param idempotency_key [String] Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
       #
-      # @param x_profile_id [String] Header param: Profile UUID to scope the request to a child profile. Only organiz
+      # @param x_profile_id [String] Header param: An organization can select one of its profiles. The caller's own U
       #
       # @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -57,7 +57,7 @@ module Sentdm
       #
       # @param id [String] Contact ID from route parameter
       #
-      # @param x_profile_id [String] Profile UUID to scope the request to a child profile. Only organization API keys
+      # @param x_profile_id [String] An organization can select one of its profiles. The caller's own UUID leaves sco
       #
       # @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -84,15 +84,15 @@ module Sentdm
       #
       # @param id [String] Path param: Contact ID from route parameter
       #
-      # @param default_channel [String, nil] Body param: Default messaging channel: "sms" or "whatsapp"
+      # @param default_channel [String, nil] Body param: Default messaging channel, such as sms, whatsapp or rcs. The channel
       #
       # @param opt_out [Boolean, nil] Body param: Whether the contact has opted out of messaging. Single source of tru
       #
-      # @param sandbox [Boolean] Body param: Sandbox flag - when true, the operation is simulated without side ef
+      # @param sandbox [Boolean] Body param: Set to true to simulate this change. Validation can read live data.
       #
-      # @param idempotency_key [String] Header param: Unique key to ensure idempotent request processing. Must be 1-255
+      # @param idempotency_key [String] Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
       #
-      # @param x_profile_id [String] Header param: Profile UUID to scope the request to a child profile. Only organiz
+      # @param x_profile_id [String] Header param: An organization can select one of its profiles. The caller's own U
       #
       # @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -115,8 +115,9 @@ module Sentdm
       # Some parameter documentations has been truncated, see
       # {Sentdm::Models::ContactListParams} for more details.
       #
-      # Retrieves a paginated list of contacts for the authenticated customer. Supports
-      # filtering by search term, channel, or phone number.
+      # Lists contacts by search term and channel. A nonblank `phone` selects a single
+      # contact instead, bypassing those filters and paging. An unmatched phone
+      # returns 404.
       #
       # @overload list(channel: nil, page: nil, page_size: nil, phone: nil, search: nil, x_profile_id: nil, request_options: {})
       #
@@ -130,7 +131,7 @@ module Sentdm
       #
       # @param search [String, nil] Query param: Optional search term for filtering contacts
       #
-      # @param x_profile_id [String] Header param: Profile UUID to scope the request to a child profile. Only organiz
+      # @param x_profile_id [String] Header param: An organization can select one of its profiles. The caller's own U
       #
       # @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -161,10 +162,9 @@ module Sentdm
       # and expect this to be removed in a future release. It still behaves exactly as
       # before, so nothing needs to change today.
       #
-      # Opting a contact out stops every send to them, which is what deleting one was
-      # mostly used for — and it keeps the record of who they were and that they asked.
-      # A delete discards the consent history along with the contact, which is the part
-      # you need if anyone ever asks why you stopped, or why you started again.
+      # Opting out stops sends while keeping the contact visible. Deletion removes the
+      # association. Sent retains opt-out history and restores the opt-out when the
+      # contact is added again.
       #
       # Dissociates a contact from the authenticated customer.
       #
@@ -172,9 +172,9 @@ module Sentdm
       #
       # @param id [String] Path param: Contact ID from route parameter
       #
-      # @param sandbox [Boolean] Body param: Sandbox flag - when true, the operation is simulated without side ef
+      # @param sandbox [Boolean] Body param: Set to true to simulate this change. Validation can read live data.
       #
-      # @param x_profile_id [String] Header param: Profile UUID to scope the request to a child profile. Only organiz
+      # @param x_profile_id [String] Header param: An organization can select one of its profiles. The caller's own U
       #
       # @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -197,16 +197,16 @@ module Sentdm
       # Some parameter documentations has been truncated, see
       # {Sentdm::Models::ContactRetrieveMessageSummaryParams} for more details.
       #
-      # Returns aggregate message counts, time bounds, channels used, and per-channel
-      # success/fail scores (each as a percentage 0-100 of messages on that channel) for
-      # one of your contacts. Successful terminal states: SENT/DELIVERED/READ for
-      # outbound, RECEIVED for inbound. Fail: FAILED.
+      # Returns counts, time bounds and channels. Per-channel percentages exclude
+      # FILTERED, BLOCKED, SCHEDULED and CANCELLED from the denominator; counts and
+      # channels include them. Success: SENT, DELIVERED or READ outbound, RECEIVED
+      # inbound. Failure: FAILED.
       #
       # @overload retrieve_message_summary(contact_id, x_profile_id: nil, request_options: {})
       #
       # @param contact_id [String]
       #
-      # @param x_profile_id [String] Profile UUID to scope the request to a child profile. Only organization API keys
+      # @param x_profile_id [String] An organization can select one of its profiles. The caller's own UUID leaves sco
       #
       # @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}, nil]
       #

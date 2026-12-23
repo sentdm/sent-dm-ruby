@@ -28,7 +28,7 @@ module Sentdm
       #   status; a market does. Country, NumberType and SenderValue name which one, so a
       #   customer terminating only to Kosovo never receives an event about US 10DLC.
       #
-      #   Status is the stable half of the contract. It is the same four-value set GET
+      #   Status is the stable half of the contract. It is the same five-value set GET
       #   /v3/channels publishes, computed through the same code, so an event and a read
       #   of the same market cannot disagree. A subscriber that reads nothing but the
       #   status and the subject fields is a correct subscriber. The sub-type on the
@@ -44,7 +44,9 @@ module Sentdm
       optional :payload, -> { Sentdm::ChannelEventPayload }, nil?: true
 
       # @!attribute request_id
-      #   The event-specific body.
+      #   Groups every delivery that came from one action, so a subscriber can batch
+      #   without the feed having to send an aggregate event that averages several states.
+      #   Omitted on families that do not set it.
       #
       #   @return [String, nil]
       optional :request_id, String, nil?: true
@@ -70,7 +72,7 @@ module Sentdm
       #
       #   @param payload [Sentdm::Models::ChannelEventPayload, nil] Body of a channel event: where one of the customer's channels stands in provisio
       #
-      #   @param request_id [String, nil] The event-specific body.
+      #   @param request_id [String, nil] Groups every delivery that came from one action, so a subscriber can batch witho
       #
       #   @param timestamp [String] When Sent emitted the event, in UTC (yyyy-MM-ddTHH:mm:ssZ). This is the emission
     end

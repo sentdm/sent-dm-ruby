@@ -12,10 +12,9 @@ module Sentdm
             )
           end
 
-        # A voice agent as stored: what was written with every default filled in, plus the
-        # signing secret the one time it is shown (on create, and on rotate). The one
-        # shape every read of an agent answers with, on /v3/voice/agents and on the admin
-        # API the dashboard uses, so the two cannot drift.
+        # A voice agent with defaults filled in and its signing secret on create only.
+        # Shared by /v3/voice/agents and on the admin API the dashboard uses, so the two
+        # cannot drift.
         sig { returns(T.nilable(Sentdm::Voice::VoiceAgent)) }
         attr_reader :data
 
@@ -53,10 +52,9 @@ module Sentdm
           ).returns(T.attached_class)
         end
         def self.new(
-          # A voice agent as stored: what was written with every default filled in, plus the
-          # signing secret the one time it is shown (on create, and on rotate). The one
-          # shape every read of an agent answers with, on /v3/voice/agents and on the admin
-          # API the dashboard uses, so the two cannot drift.
+          # A voice agent with defaults filled in and its signing secret on create only.
+          # Shared by /v3/voice/agents and on the admin API the dashboard uses, so the two
+          # cannot drift.
           data: nil,
           # Error information
           error: nil,

@@ -25,8 +25,8 @@ module Sentdm
         attr_accessor :type
 
         # The compliance values a market registers with. `brand` and `campaign` apply to
-        # US `TEN_DLC`; other markets fill this map with the document keys their own
-        # requirements name.
+        # US `TEN_DLC`; other markets use keys from their own requirements for answers.
+        # Upload files separately.
         sig { returns(T.nilable(Sentdm::Channels::MarketCompliance)) }
         attr_reader :compliance
 
@@ -70,8 +70,8 @@ module Sentdm
           country:,
           type:,
           # The compliance values a market registers with. `brand` and `campaign` apply to
-          # US `TEN_DLC`; other markets fill this map with the document keys their own
-          # requirements name.
+          # US `TEN_DLC`; other markets use keys from their own requirements for answers.
+          # Upload files separately.
           compliance: nil,
           sandbox: nil,
           idempotency_key: nil,

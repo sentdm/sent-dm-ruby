@@ -64,8 +64,8 @@ module Sentdm
       attr_writer :channels
 
       # The compliance values a market registers with. `brand` and `campaign` apply to
-      # US `TEN_DLC`; other markets fill this map with the document keys their own
-      # requirements name.
+      # US `TEN_DLC`; other markets use keys from their own requirements for answers.
+      # Upload files separately.
       sig { returns(T.nilable(Sentdm::Channels::MarketCompliance)) }
       attr_reader :compliance
 
@@ -90,16 +90,16 @@ module Sentdm
       sig { returns(T.nilable(String)) }
       attr_accessor :notifications
 
-      # Sandbox flag - when true, the operation is simulated without side effects Useful
-      # for testing integrations without actual execution
+      # Set to true to simulate this change. Validation can read live data. Rate limits
+      # and replay handling still apply.
       sig { returns(T.nilable(T::Boolean)) }
       attr_reader :sandbox
 
       sig { params(sandbox: T::Boolean).void }
       attr_writer :sandbox
 
-      # Short name, which is also the SMS sender id — required. 3–11 characters of
-      # letters, numbers and spaces, with at least one letter.
+      # SMS sender ID. After trimming, use 3–11 ASCII letters, digits or spaces with at
+      # least one letter.
       sig { returns(T.nilable(String)) }
       attr_reader :short_name
 
@@ -163,8 +163,8 @@ module Sentdm
         # in the type, and there is no later widening to break the contract.
         channels: nil,
         # The compliance values a market registers with. `brand` and `campaign` apply to
-        # US `TEN_DLC`; other markets fill this map with the document keys their own
-        # requirements name.
+        # US `TEN_DLC`; other markets use keys from their own requirements for answers.
+        # Upload files separately.
         compliance: nil,
         description: nil,
         # Display name for the profile. Required.
@@ -173,11 +173,11 @@ module Sentdm
         # ORGANIZATION_AND_SENDER_PROFILE. Omitting it leaves the profile on the
         # Organization default.
         notifications: nil,
-        # Sandbox flag - when true, the operation is simulated without side effects Useful
-        # for testing integrations without actual execution
+        # Set to true to simulate this change. Validation can read live data. Rate limits
+        # and replay handling still apply.
         sandbox: nil,
-        # Short name, which is also the SMS sender id — required. 3–11 characters of
-        # letters, numbers and spaces, with at least one letter.
+        # SMS sender ID. After trimming, use 3–11 ASCII letters, digits or spaces with at
+        # least one letter.
         short_name: nil,
         idempotency_key: nil,
         request_options: {}

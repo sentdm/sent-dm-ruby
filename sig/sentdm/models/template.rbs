@@ -10,11 +10,13 @@ module Sentdm
         auto_reply_sender: String?,
         category: String,
         channels: ::Array[String]?,
+        content_format: String,
         created_at: Time,
         definition: Sentdm::TemplateDefinition?,
         is_published: bool,
         language: String,
         name: String,
+        pending: Sentdm::Template::Pending?,
         slug: String?,
         status: String,
         updated_at: Time?,
@@ -42,6 +44,10 @@ module Sentdm
 
       attr_accessor channels: ::Array[String]?
 
+      attr_reader content_format: String?
+
+      def content_format=: (String) -> String
+
       attr_reader created_at: Time?
 
       def created_at=: (Time) -> Time
@@ -59,6 +65,8 @@ module Sentdm
       attr_reader name: String?
 
       def name=: (String) -> String
+
+      attr_accessor pending: Sentdm::Template::Pending?
 
       attr_accessor slug: String?
 
@@ -79,11 +87,13 @@ module Sentdm
         ?auto_reply_sender: String?,
         ?category: String,
         ?channels: ::Array[String]?,
+        ?content_format: String,
         ?created_at: Time,
         ?definition: Sentdm::TemplateDefinition?,
         ?is_published: bool,
         ?language: String,
         ?name: String,
+        ?pending: Sentdm::Template::Pending?,
         ?slug: String?,
         ?status: String,
         ?updated_at: Time?,
@@ -99,16 +109,40 @@ module Sentdm
         auto_reply_sender: String?,
         category: String,
         channels: ::Array[String]?,
+        content_format: String,
         created_at: Time,
         definition: Sentdm::TemplateDefinition?,
         is_published: bool,
         language: String,
         name: String,
+        pending: Sentdm::Template::Pending?,
         slug: String?,
         status: String,
         updated_at: Time?,
         variables: ::Array[String]?
       }
+
+      type pending = { reason: String?, status: String, version: Integer }
+
+      class Pending < Sentdm::Internal::Type::BaseModel
+        attr_accessor reason: String?
+
+        attr_reader status: String?
+
+        def status=: (String) -> String
+
+        attr_reader version: Integer?
+
+        def version=: (Integer) -> Integer
+
+        def initialize: (
+          ?reason: String?,
+          ?status: String,
+          ?version: Integer
+        ) -> void
+
+        def to_hash: -> { reason: String?, status: String, version: Integer }
+      end
     end
   end
 end

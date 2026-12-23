@@ -6,6 +6,7 @@ module Sentdm
         mime_type: String?,
         size_bytes: Integer?,
         :source_hash_sha256 => String?,
+        thumbnail_url: String?,
         url: String?
       }
 
@@ -18,6 +19,8 @@ module Sentdm
 
       attr_accessor source_hash_sha256: String?
 
+      attr_accessor thumbnail_url: String?
+
       attr_accessor url: String?
 
       def initialize: (
@@ -25,6 +28,7 @@ module Sentdm
         ?mime_type: String?,
         ?size_bytes: Integer?,
         ?source_hash_sha256: String?,
+        ?thumbnail_url: String?,
         ?url: String?
       ) -> void
 
@@ -33,6 +37,7 @@ module Sentdm
         mime_type: String?,
         size_bytes: Integer?,
         :source_hash_sha256 => String?,
+        thumbnail_url: String?,
         url: String?
       }
     end

@@ -8,10 +8,9 @@ module Sentdm
           T.any(Sentdm::ChannelEventPayload, Sentdm::Internal::AnyHash)
         end
 
-      # The market's destination country as an ISO 3166-1 alpha-2 code, for example XK.
-      # Always present, and the property that identifies this payload among the
-      # delivered envelopes — see DeliveredWebhookEvents. Every event in this family
-      # reports one market, and a market has a country.
+      # ISO 3166-1 alpha-2 destination, e.g. XK. An empty string means the source
+      # supplied no country, which can occur on rejection, deactivation and WhatsApp
+      # events.
       sig { returns(String) }
       attr_accessor :country
 
@@ -70,14 +69,15 @@ module Sentdm
 
       # Why the market reached this state, as a sentence to show a person: the specific
       # explanation when one was given (a correction explained, a campaign lapse),
-      # otherwise what reason_code means for this market. Not a value to branch on.
+      # otherwise what reason_code means for this market. WhatsApp includes a reason
+      # only when one was supplied. Use the code when available.
       sig { returns(T.nilable(String)) }
       attr_accessor :reason
 
       # Why the market is not ACTIVE, as a stable code: an ErrorCodes CHANNEL_xxx value
       # such as CHANNEL_001 (something you owe) or CHANNEL_002 (a correction was
       # requested). The same code the channels resource reports for the market. Switch
-      # on this rather than on reason. Omitted while ACTIVE.
+      # on this rather than on reason. Omitted while ACTIVE and on WhatsApp events.
       sig { returns(T.nilable(String)) }
       attr_accessor :reason_code
 
@@ -128,7 +128,7 @@ module Sentdm
       # status; a market does. Country, NumberType and SenderValue name which one, so a
       # customer terminating only to Kosovo never receives an event about US 10DLC.
       #
-      # Status is the stable half of the contract. It is the same four-value set GET
+      # Status is the stable half of the contract. It is the same five-value set GET
       # /v3/channels publishes, computed through the same code, so an event and a read
       # of the same market cannot disagree. A subscriber that reads nothing but the
       # status and the subject fields is a correct subscriber. The sub-type on the
@@ -154,10 +154,9 @@ module Sentdm
         ).returns(T.attached_class)
       end
       def self.new(
-        # The market's destination country as an ISO 3166-1 alpha-2 code, for example XK.
-        # Always present, and the property that identifies this payload among the
-        # delivered envelopes — see DeliveredWebhookEvents. Every event in this family
-        # reports one market, and a market has a country.
+        # ISO 3166-1 alpha-2 destination, e.g. XK. An empty string means the source
+        # supplied no country, which can occur on rejection, deactivation and WhatsApp
+        # events.
         country:,
         # The account whose market this is, named as on every other family. When an
         # organization receives an event for one of its sender profiles this is the
@@ -193,12 +192,13 @@ module Sentdm
         number_type: nil,
         # Why the market reached this state, as a sentence to show a person: the specific
         # explanation when one was given (a correction explained, a campaign lapse),
-        # otherwise what reason_code means for this market. Not a value to branch on.
+        # otherwise what reason_code means for this market. WhatsApp includes a reason
+        # only when one was supplied. Use the code when available.
         reason: nil,
         # Why the market is not ACTIVE, as a stable code: an ErrorCodes CHANNEL_xxx value
         # such as CHANNEL_001 (something you owe) or CHANNEL_002 (a correction was
         # requested). The same code the channels resource reports for the market. Switch
-        # on this rather than on reason. Omitted while ACTIVE.
+        # on this rather than on reason. Omitted while ACTIVE and on WhatsApp events.
         reason_code: nil,
         # The sender itself — a number in E.164, or an alphanumeric sender ID.
         #

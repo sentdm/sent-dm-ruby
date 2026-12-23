@@ -16,8 +16,7 @@ module Sentdm
       optional :customer_id, String, nil?: true
 
       # @!attribute mms
-      #   The markets this profile can send MMS in, one entry per country, or empty when
-      #   none.
+      #   One entry per MMS sender. Several senders can share a country. Empty when none.
       #
       #   Appears alongside sms rather than replacing an entry in it: the two are separate
       #   senders on the same number and a caller needs to see both — a market can be live
@@ -60,7 +59,8 @@ module Sentdm
       optional :voice, -> { Sentdm::Internal::Type::ArrayOf[Sentdm::Channels::VoiceNumber] }
 
       # @!attribute whatsapp
-      #   The profile's WhatsApp account. Its status is Meta's verification state.
+      #   Local WhatsApp status. An active row is ACTIVE. Otherwise, a missing account or
+      #   phone number ID means ACTION_NEEDED, and having both means PROVISIONING.
       #
       #   @return [Sentdm::Models::Channels::WhatsappChannel, nil]
       optional :whatsapp, -> { Sentdm::Channels::WhatsappChannel }, nil?: true
@@ -75,7 +75,7 @@ module Sentdm
       #
       #   @param customer_id [String, nil] Which customer these channels belong to — the key's own, or the profile named in
       #
-      #   @param mms [Array<Sentdm::Models::MmsMarket>] The markets this profile can send MMS in, one entry per country, or empty when n
+      #   @param mms [Array<Sentdm::Models::MmsMarket>] One entry per MMS sender. Several senders can share a country. Empty when none.
       #
       #   @param rcs [Sentdm::Models::Channels::RcsAgent, nil] An RCS agent as its owner sees it: the order form back, plus where the submissio
       #
@@ -83,7 +83,7 @@ module Sentdm
       #
       #   @param voice [Array<Sentdm::Models::Channels::VoiceNumber>] The numbers this profile carries phone calls on, one entry per number, or empty
       #
-      #   @param whatsapp [Sentdm::Models::Channels::WhatsappChannel, nil] The profile's WhatsApp account. Its status is Meta's verification state.
+      #   @param whatsapp [Sentdm::Models::Channels::WhatsappChannel, nil] Local WhatsApp status. An active row is ACTIVE. Otherwise, a missing account or
     end
   end
 end

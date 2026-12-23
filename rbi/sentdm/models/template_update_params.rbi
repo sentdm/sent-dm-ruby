@@ -14,7 +14,8 @@ module Sentdm
       sig { returns(String) }
       attr_accessor :id
 
-      # Template category: MARKETING, UTILITY, AUTHENTICATION
+      # Template category: MARKETING, UTILITY, AUTHENTICATION When nonblank, use
+      # MARKETING, UTILITY or AUTHENTICATION.
       sig { returns(T.nilable(String)) }
       attr_accessor :category
 
@@ -32,12 +33,13 @@ module Sentdm
       sig { returns(T.nilable(String)) }
       attr_accessor :language
 
-      # Template display name
+      # Display name. Legacy templates reserve the sent\_ prefix, ignoring leading
+      # whitespace and case.
       sig { returns(T.nilable(String)) }
       attr_accessor :name
 
-      # Sandbox flag - when true, the operation is simulated without side effects Useful
-      # for testing integrations without actual execution
+      # Set to true to simulate this change. Validation can read live data. Rate limits
+      # and replay handling still apply.
       sig { returns(T.nilable(T::Boolean)) }
       attr_reader :sandbox
 
@@ -79,17 +81,19 @@ module Sentdm
       end
       def self.new(
         id:,
-        # Template category: MARKETING, UTILITY, AUTHENTICATION
+        # Template category: MARKETING, UTILITY, AUTHENTICATION When nonblank, use
+        # MARKETING, UTILITY or AUTHENTICATION.
         category: nil,
         # Complete definition of a message template including header, body, footer, and
         # buttons
         definition: nil,
         # Template language code (e.g., en_US)
         language: nil,
-        # Template display name
+        # Display name. Legacy templates reserve the sent\_ prefix, ignoring leading
+        # whitespace and case.
         name: nil,
-        # Sandbox flag - when true, the operation is simulated without side effects Useful
-        # for testing integrations without actual execution
+        # Set to true to simulate this change. Validation can read live data. Rate limits
+        # and replay handling still apply.
         sandbox: nil,
         # Whether to submit the template for review after updating (default: false)
         submit_for_review: nil,

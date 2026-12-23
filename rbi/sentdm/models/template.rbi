@@ -69,6 +69,14 @@ module Sentdm
       sig { returns(T.nilable(T::Array[String])) }
       attr_accessor :channels
 
+      # legacy for a template with a definition, or content for one written as content
+      # (STL)
+      sig { returns(T.nilable(String)) }
+      attr_reader :content_format
+
+      sig { params(content_format: String).void }
+      attr_writer :content_format
+
       # When the template was created
       sig { returns(T.nilable(Time)) }
       attr_reader :created_at
@@ -107,14 +115,27 @@ module Sentdm
       sig { params(name: String).void }
       attr_writer :name
 
+      # An edit of a template that is not what the template sends yet.
+      sig { returns(T.nilable(Sentdm::Template::Pending)) }
+      attr_reader :pending
+
+      sig { params(pending: T.nilable(Sentdm::Template::Pending::OrHash)).void }
+      attr_writer :pending
+
       # The template's slug: a stable, URL-safe name a send can use in place of the id
       # (template.slug on POST /v3/messages). Given at creation from the name and never
       # changed.
       sig { returns(T.nilable(String)) }
       attr_accessor :slug
 
-      # Template status: DRAFT, PENDING, APPROVED, REJECTED. A template created with
-      # submit_for_review: false starts as DRAFT and stays there until it is submitted.
+      # Template status: DRAFT, PENDING, APPROVED, REJECTED, PAUSED, DISABLED or
+      # REVOKED. A template created with submit_for_review: false starts as DRAFT and
+      # stays there until it is submitted.
+      #
+      # Describes what the template sends, as do channels and variables: while an edit
+      # of an approved template is in review, or after it was rejected, the template
+      # stays APPROVED and keeps sending its approved content, and the edit is described
+      # by pending.
       sig { returns(T.nilable(String)) }
       attr_reader :status
 
@@ -140,11 +161,13 @@ module Sentdm
           auto_reply_sender: T.nilable(String),
           category: String,
           channels: T.nilable(T::Array[String]),
+          content_format: String,
           created_at: Time,
           definition: T.nilable(Sentdm::TemplateDefinition::OrHash),
           is_published: T::Boolean,
           language: String,
           name: String,
+          pending: T.nilable(Sentdm::Template::Pending::OrHash),
           slug: T.nilable(String),
           status: String,
           updated_at: T.nilable(Time),
@@ -193,6 +216,9 @@ module Sentdm
         # needs the template approved for that channel, and MMS needs an attachment, from
         # media_urls or the template's mms body.
         channels: nil,
+        # legacy for a template with a definition, or content for one written as content
+        # (STL)
+        content_format: nil,
         # When the template was created
         created_at: nil,
         # Complete definition of a message template including header, body, footer, and
@@ -204,12 +230,20 @@ module Sentdm
         language: nil,
         # Template display name
         name: nil,
+        # An edit of a template that is not what the template sends yet.
+        pending: nil,
         # The template's slug: a stable, URL-safe name a send can use in place of the id
         # (template.slug on POST /v3/messages). Given at creation from the name and never
         # changed.
         slug: nil,
-        # Template status: DRAFT, PENDING, APPROVED, REJECTED. A template created with
-        # submit_for_review: false starts as DRAFT and stays there until it is submitted.
+        # Template status: DRAFT, PENDING, APPROVED, REJECTED, PAUSED, DISABLED or
+        # REVOKED. A template created with submit_for_review: false starts as DRAFT and
+        # stays there until it is submitted.
+        #
+        # Describes what the template sends, as do channels and variables: while an edit
+        # of an approved template is in review, or after it was rejected, the template
+        # stays APPROVED and keeps sending its approved content, and the edit is described
+        # by pending.
         status: nil,
         # When the template was last updated
         updated_at: nil,
@@ -229,11 +263,13 @@ module Sentdm
             auto_reply_sender: T.nilable(String),
             category: String,
             channels: T.nilable(T::Array[String]),
+            content_format: String,
             created_at: Time,
             definition: T.nilable(Sentdm::TemplateDefinition),
             is_published: T::Boolean,
             language: String,
             name: String,
+            pending: T.nilable(Sentdm::Template::Pending),
             slug: T.nilable(String),
             status: String,
             updated_at: T.nilable(Time),
@@ -242,6 +278,57 @@ module Sentdm
         )
       end
       def to_hash
+      end
+
+      class Pending < Sentdm::Internal::Type::BaseModel
+        OrHash =
+          T.type_alias do
+            T.any(Sentdm::Template::Pending, Sentdm::Internal::AnyHash)
+          end
+
+        # Why it was rejected
+        sig { returns(T.nilable(String)) }
+        attr_accessor :reason
+
+        # PENDING while it is in review, REJECTED once it was rejected
+        sig { returns(T.nilable(String)) }
+        attr_reader :status
+
+        sig { params(status: String).void }
+        attr_writer :status
+
+        # The edit's version number
+        sig { returns(T.nilable(Integer)) }
+        attr_reader :version
+
+        sig { params(version: Integer).void }
+        attr_writer :version
+
+        # An edit of a template that is not what the template sends yet.
+        sig do
+          params(
+            reason: T.nilable(String),
+            status: String,
+            version: Integer
+          ).returns(T.attached_class)
+        end
+        def self.new(
+          # Why it was rejected
+          reason: nil,
+          # PENDING while it is in review, REJECTED once it was rejected
+          status: nil,
+          # The edit's version number
+          version: nil
+        )
+        end
+
+        sig do
+          override.returns(
+            { reason: T.nilable(String), status: String, version: Integer }
+          )
+        end
+        def to_hash
+        end
       end
     end
   end
