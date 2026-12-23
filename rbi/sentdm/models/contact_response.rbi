@@ -96,7 +96,9 @@ module Sentdm
       sig { params(opt_out: T::Boolean).void }
       attr_writer :opt_out
 
-      # Phone number in original format
+      # Stored numbers contain digits without the leading plus. Use format_e164 for the
+      # plus-prefixed number. Sandbox creation echoes the supplied number and sandbox
+      # updates use a sample number.
       sig { returns(T.nilable(String)) }
       attr_reader :phone_number
 
@@ -163,7 +165,9 @@ module Sentdm
         # Whether the contact has opted out of messaging. Single source of truth — opt-out
         # is per-contact, not per-channel.
         opt_out: nil,
-        # Phone number in original format
+        # Stored numbers contain digits without the leading plus. Use format_e164 for the
+        # plus-prefixed number. Sandbox creation echoes the supplied number and sandbox
+        # updates use a sample number.
         phone_number: nil,
         # ISO 3166-1 alpha-2 country code (e.g., US, CA, GB)
         region_code: nil,

@@ -11,8 +11,9 @@ module Sentdm
     # a webhook.
     #
     # **A message needs a sender.** What you can send, where, and at what cost is
-    # decided by the markets under **Channels** — so a recipient in a country you hold
-    # no sender for is refused here rather than queued.
+    # decided by the markets under **Channels**. A `202` can be followed by a routing
+    # failure if there is no sender for the destination. Check the individual message
+    # status.
     #
     # **A message can be resent.** `POST /v3/messages/{id}/resend` sends a finished
     # message — typically one BLOCKED for insufficient balance — again, as a new
@@ -41,10 +42,9 @@ module Sentdm
       # **Cancelling is free**, and nothing was charged for the hold in the first place
       # — a scheduled message is only priced and billed at release.
       #
-      # **A cancellation fires `message.cancelled`** on your webhook, exactly once,
-      # carrying the `scheduled_at` that was called off so a consumer can un-record the
-      # send it was expecting. Cancelling the same message again returns this same
-      # response and fires no second event. `Idempotency-Key` is honoured.
+      # **The `message.cancelled` event** carries the original `scheduled_at`. Repeating
+      # the cancellation returns `200` without creating another event. Webhook delivery
+      # can retry. `Idempotency-Key` is honoured.
       #
       # A cancelled message cannot be resent — send a new one.
       #
@@ -53,11 +53,9 @@ module Sentdm
       # `scheduled_at` is the time it would have gone out. `GET /v3/messages/{id}` keeps
       # reporting both afterwards.
       #
-      # `events` is the message lifecycle as it stood immediately before the
-      # cancellation: the CANCELLED entry is written asynchronously and lands a moment
-      # later, so read `status` for the outcome. If you need the entry itself, re-fetch
-      # the message after a few seconds — `GET /v3/messages/{id}` is cached briefly, so
-      # an immediate re-fetch can still show the pre-cancellation state.
+      # Sent writes CANCELLED before reading the timeline, so the returned `events`
+      # includes the cancellation. A separate cached message lookup can briefly show the
+      # previous state.
       sig do
         params(
           id: String,
@@ -70,16 +68,16 @@ module Sentdm
       def cancel(
         # Path param: Message ID
         id,
-        # Body param: Sandbox flag - when true, the operation is simulated without side
-        # effects Useful for testing integrations without actual execution
+        # Body param: Set to true to simulate this change. Validation can read live data.
+        # Rate limits and replay handling still apply.
         sandbox: nil,
-        # Header param: Unique key to ensure idempotent request processing. Must be 1-255
-        # alphanumeric characters, hyphens, or underscores. Responses are cached for 24
-        # hours per key per customer.
+        # Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
+        # hyphens or underscores (ASCII recommended; the server also accepts Unicode
+        # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
+        # Eligible stored successes replay for 24 hours; see Idempotency.
         idempotency_key: nil,
-        # Header param: Profile UUID to scope the request to a child profile. Only
-        # organization API keys can use this header. The profile must belong to the
-        # calling organization.
+        # Header param: An organization can select one of its profiles. The caller's own
+        # UUID leaves scope unchanged. A profile key cannot select another account.
         x_profile_id: nil,
         request_options: {}
       )
@@ -107,14 +105,14 @@ module Sentdm
       # A message still in flight (QUEUED, PROCESSED, ROUTED), held for quiet hours
       # (SCHEDULED), or SENT less than 15 minutes ago returns 409. A message can be
       # resent more than once, one resend at a time: while an earlier resend of it is
-      # still in flight, a new resend returns 409, so a double click or a retried
-      # request does not send it twice. Each accepted resend is another new message. A
-      # resend can itself be resent; the new message's parent is still the original.
+      # still in flight, a new resend returns 409. Each accepted resend is another new
+      # message. A resend can itself be resent; the new message's parent is still the
+      # original.
       #
       # The resend keeps the channel the message was originally requested on; the
-      # channel cannot be changed on a resend — send a new message instead.
-      # `Idempotency-Key` is honoured, so a retried request replays the first accepted
-      # response instead of resending twice.
+      # channel cannot be changed on a resend. To change channels, send a new message.
+      # An identical retry with the same `Idempotency-Key` can replay a stored success.
+      # Check the outcome before retrying to avoid duplicate sends.
       #
       # The response has the same shape as `POST /v3/messages`: `recipients` has a
       # single entry whose `message_id` is the new message's id.
@@ -130,25 +128,26 @@ module Sentdm
       def resend(
         # Path param: Message ID
         id,
-        # Body param: Sandbox flag - when true, the operation is simulated without side
-        # effects Useful for testing integrations without actual execution
+        # Body param: Set to true to simulate this change. Validation can read live data.
+        # Rate limits and replay handling still apply.
         sandbox: nil,
-        # Header param: Unique key to ensure idempotent request processing. Must be 1-255
-        # alphanumeric characters, hyphens, or underscores. Responses are cached for 24
-        # hours per key per customer.
+        # Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
+        # hyphens or underscores (ASCII recommended; the server also accepts Unicode
+        # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
+        # Eligible stored successes replay for 24 hours; see Idempotency.
         idempotency_key: nil,
-        # Header param: Profile UUID to scope the request to a child profile. Only
-        # organization API keys can use this header. The profile must belong to the
-        # calling organization.
+        # Header param: An organization can select one of its profiles. The caller's own
+        # UUID leaves scope unchanged. A profile key cannot select another account.
         x_profile_id: nil,
         request_options: {}
       )
       end
 
       # Retrieves the activity log for a specific message. Activities track the message
-      # lifecycle including acceptance, processing, sending, delivery, and any errors. A
-      # SCHEDULED entry carries scheduled_at, the release instant in UTC as it stood at
-      # that moment. Other entries have no scheduled_at key.
+      # lifecycle including acceptance, processing, sending, delivery, and any errors.
+      # Only the newest entry per status is returned, including SCHEDULED, CANCELLED,
+      # FILTERED and BLOCKED. SCHEDULED and CANCELLED can carry scheduled_at, the latest
+      # hold's due time. Prices are message totals repeated on each activity.
       sig do
         params(
           id: String,
@@ -159,8 +158,8 @@ module Sentdm
       def retrieve_activities(
         # Message ID from route parameter
         id,
-        # Profile UUID to scope the request to a child profile. Only organization API keys
-        # can use this header. The profile must belong to the calling organization.
+        # An organization can select one of its profiles. The caller's own UUID leaves
+        # scope unchanged. A profile key cannot select another account.
         x_profile_id: nil,
         request_options: {}
       )
@@ -183,14 +182,15 @@ module Sentdm
       def retrieve_status(
         # Message ID
         id,
-        # Profile UUID to scope the request to a child profile. Only organization API keys
-        # can use this header. The profile must belong to the calling organization.
+        # An organization can select one of its profiles. The caller's own UUID leaves
+        # scope unchanged. A profile key cannot select another account.
         x_profile_id: nil,
         request_options: {}
       )
       end
 
-      # Sends a message to one or more recipients using a template. Supports
+      # Sends a template or plain text to one or more recipients. A `202` confirms
+      # acceptance. A missing SMS route can cause a later delivery failure. Supports
       # multi-channel broadcast — when multiple channels are specified (e.g. ["sms",
       # "whatsapp"]), a separate message is created for each (recipient, channel) pair.
       # To choose which of your own numbers a send goes out from, use 'channels':
@@ -216,17 +216,26 @@ module Sentdm
       # the message.blocked webhook. To send later, set scheduled_at (ISO-8601 with an
       # explicit UTC offset; a value without one is rejected) between 1 minute and 30
       # days ahead: the response is a ScheduledSendMessageResponse (the same fields plus
-      # scheduled_at; status is still QUEUED), each message then moves to SCHEDULED, is
-      # held and released at that time (within a few minutes), and a message.scheduled
-      # webhook fires once it is held. Balance and template approval are evaluated at
-      # release, not at acceptance. Quiet hours are not checked when the request is
-      # accepted: if the time falls inside a legally protected quiet-hours window for a
-      # recipient, that message is moved to the next allowed time at release and a
-      # second message.scheduled webhook reports the new scheduled_at. An account may
-      # hold at most 1,000,000 scheduled messages at once: a message scheduled past that
-      # is reported as BLOCKED (LIMIT_001) instead of being held.
+      # scheduled_at; status is still QUEUED). A message held as SCHEDULED becomes
+      # eligible for asynchronous release at that time, and a message.scheduled webhook
+      # fires once it is held. Balance and template approval are evaluated at release,
+      # not at acceptance. Quiet hours are not checked when the request is accepted: if
+      # the time falls inside a legally protected quiet-hours window for a recipient,
+      # that message is moved to the next allowed time at release and a second
+      # message.scheduled webhook reports the new scheduled_at. An account may hold at
+      # most 1,000,000 scheduled messages at once: a message scheduled past that is
+      # reported as BLOCKED (LIMIT_001) instead of being held. Pass an optional agent_id
+      # (UUID of one of your non-retired Sent Agents) to hand off each recipient to that
+      # agent once their message is accepted by the provider (SENT). For scheduled
+      # messages, enrollment runs after release when the message is sent; cancelled,
+      # blocked, or failed sends (including carrier failures received before enrollment
+      # runs) are not enrolled, and a carrier failure arriving after enrollment ends the
+      # newly created instance if no turn has started yet. The agent's configured mode
+      # governs routing and wakes, and the transactional send does not count against the
+      # agent's spend cap.
       sig do
         params(
+          agent_id: T.nilable(String),
           channel: T.nilable(T::Array[String]),
           channels:
             T.nilable(
@@ -245,6 +254,16 @@ module Sentdm
         ).returns(Sentdm::MessageSendResponse)
       end
       def send_(
+        # Body param: Optional Sent Agent ID to hand this conversation off to. The agent
+        # must belong to your account and must not be stopped or archived. Each recipient
+        # is enrolled with the agent asynchronously once their message is accepted by the
+        # provider (SENT), including when a scheduled message is released, and the agent's
+        # configured mode governs routing and wakes. Cancelled, blocked, or failed sends
+        # (including carrier failures received before enrollment runs) are not enrolled,
+        # and a carrier failure arriving after enrollment ends the newly created instance
+        # if no turn has started yet. Transactional sends with agent_id do not count
+        # against the agent's spend cap or billing.
+        agent_id: nil,
         # Body param: Channels to broadcast on, e.g. ["whatsapp", "sms"]. Each channel
         # produces a separate message per recipient. "sent" = auto-detect. Defaults to
         # ["sent"] (auto-detect) if omitted.
@@ -290,19 +309,19 @@ module Sentdm
         # stay publicly reachable — a link that expires, or one behind auth, arrives as a
         # failed message.
         media_urls: nil,
-        # Body param: Sandbox flag - when true, the operation is simulated without side
-        # effects Useful for testing integrations without actual execution
+        # Body param: Set to true to simulate this change. Validation can read live data.
+        # Rate limits and replay handling still apply.
         sandbox: nil,
         # Body param: Optional future send time as an ISO-8601 timestamp with an explicit
         # UTC offset, e.g. 2026-10-01T09:00:00+02:00 or 2026-10-01T07:00:00Z. A value
         # without an offset is rejected (400) rather than read in the server's zone. The
         # offset only fixes the instant: it is stored and echoed in UTC as scheduled_at.
         # Omit to send now. Must be at least one minute ahead and at most 30 days ahead.
-        # Accepted messages report SCHEDULED and are released for delivery at this time.
-        # Quiet hours, balance and template approval are evaluated at release, not at
-        # acceptance: a message whose time falls inside a recipient's protected
-        # quiet-hours window is moved to the next allowed time and a second
-        # message.scheduled webhook reports the new scheduled_at.
+        # The initial response is QUEUED. A held message becomes SCHEDULED and eligible
+        # for asynchronous release at that time. Quiet hours, balance and template
+        # approval are evaluated at release, not at acceptance: a message whose time falls
+        # inside a recipient's protected quiet-hours window is moved to the next allowed
+        # time and a second message.scheduled webhook reports the new scheduled_at.
         scheduled_at: nil,
         # Body param: Subject line for this send, overriding the template's. MMS only;
         # ignored on every other channel. Most handsets render it above the body, some
@@ -314,16 +333,17 @@ module Sentdm
         # Body param: Plain-text (free-form) message body. Provide either Template or
         # this.
         text: nil,
-        # Body param: List of recipient phone numbers in E.164 format (multi-recipient
-        # fan-out)
+        # Body param: Recipient numbers that can be normalized to E.164. Responses can
+        # echo the input without a leading plus. The deployment's recipient limit applies
+        # (default 1,000 per request).
         to: nil,
-        # Header param: Unique key to ensure idempotent request processing. Must be 1-255
-        # alphanumeric characters, hyphens, or underscores. Responses are cached for 24
-        # hours per key per customer.
+        # Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
+        # hyphens or underscores (ASCII recommended; the server also accepts Unicode
+        # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
+        # Eligible stored successes replay for 24 hours; see Idempotency.
         idempotency_key: nil,
-        # Header param: Profile UUID to scope the request to a child profile. Only
-        # organization API keys can use this header. The profile must belong to the
-        # calling organization.
+        # Header param: An organization can select one of its profiles. The caller's own
+        # UUID leaves scope unchanged. A profile key cannot select another account.
         x_profile_id: nil,
         request_options: {}
       )

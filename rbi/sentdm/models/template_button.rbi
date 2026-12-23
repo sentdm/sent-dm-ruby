@@ -8,14 +8,18 @@ module Sentdm
           T.any(Sentdm::TemplateButton, Sentdm::Internal::AnyHash)
         end
 
-      # Properties specific to the button type
+      # Except for OTP, include text. QUICK_REPLY needs quickReplyType, PHONE_NUMBER
+      # needs countryCode and phoneNumber, COPY_CODE needs offerCode, VOICE_CALL needs
+      # activeFor, and URL needs urlType and url. A dynamic URL needs one trailing
+      # variable.
       sig { returns(Sentdm::TemplateButtonProps) }
       attr_reader :props
 
       sig { params(props: Sentdm::TemplateButtonProps::OrHash).void }
       attr_writer :props
 
-      # The type of button (e.g., QUICK_REPLY, URL, PHONE_NUMBER, VOICE_CALL, COPY_CODE)
+      # Use QUICK_REPLY, URL, VOICE_CALL, PHONE_NUMBER, COPY_CODE or OTP. Button types
+      # are case-sensitive.
       sig { returns(String) }
       attr_accessor :type
 
@@ -41,9 +45,13 @@ module Sentdm
         ).returns(T.attached_class)
       end
       def self.new(
-        # Properties specific to the button type
+        # Except for OTP, include text. QUICK_REPLY needs quickReplyType, PHONE_NUMBER
+        # needs countryCode and phoneNumber, COPY_CODE needs offerCode, VOICE_CALL needs
+        # activeFor, and URL needs urlType and url. A dynamic URL needs one trailing
+        # variable.
         props:,
-        # The type of button (e.g., QUICK_REPLY, URL, PHONE_NUMBER, VOICE_CALL, COPY_CODE)
+        # Use QUICK_REPLY, URL, VOICE_CALL, PHONE_NUMBER, COPY_CODE or OTP. Button types
+        # are case-sensitive.
         type:,
         # The button's identifier (1-based index), unique within the template.
         #

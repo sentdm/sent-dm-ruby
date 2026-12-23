@@ -47,7 +47,8 @@ module Sentdm
       optional :name, String
 
       # @!attribute role
-      #   User role in the organization: admin, billing, developer
+      #   Account role: admin, billing, developer or owner. Only the user list includes
+      #   the owner.
       #
       #   @return [String, nil]
       optional :role, String
@@ -84,7 +85,7 @@ module Sentdm
       #
       #   @param name [String] User full name
       #
-      #   @param role [String] User role in the organization: admin, billing, developer
+      #   @param role [String] Account role: admin, billing, developer or owner. Only the user list includes th
       #
       #   @param status [String] User status: active, invited, suspended, rejected
       #

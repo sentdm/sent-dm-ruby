@@ -4,13 +4,7 @@ module Sentdm
   module Models
     class TemplateBody < Sentdm::Internal::Type::BaseModel
       # @!attribute mms
-      #   MMS-specific content — subject, text and attachments.
-      #
-      #   Like Rcs, an override that cannot stand on its own: a template still needs a
-      #   MultiChannel body or the Sms + Whatsapp pair to be deliverable at all. Without
-      #   this slot MMS renders the shared or SMS body, so it is only needed for
-      #   MMS-specific copy, a subject or attachments. When present it replaces that body
-      #   on MMS rather than adding to it.
+      #   Supply nonblank template text, one media item, or both.
       #
       #   @return [Sentdm::Models::TemplateMmsBodyContent, nil]
       optional :mms, -> { Sentdm::TemplateMmsBodyContent }, nil?: true
@@ -56,7 +50,7 @@ module Sentdm
       #   channel. rcs is the one true override: it may accompany either strategy to vary
       #   the copy, but cannot stand alone.
       #
-      #   @param mms [Sentdm::Models::TemplateMmsBodyContent, nil] MMS-specific content — subject, text and attachments.
+      #   @param mms [Sentdm::Models::TemplateMmsBodyContent, nil] Supply nonblank template text, one media item, or both.
       #
       #   @param multi_channel [Sentdm::Models::TemplateBodyContent, nil] The shared body, used for every channel. One half of the choice described above.
       #

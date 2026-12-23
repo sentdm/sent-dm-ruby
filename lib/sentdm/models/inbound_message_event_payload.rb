@@ -33,9 +33,16 @@ module Sentdm
       #   @return [String, nil]
       optional :currency, String, nil?: true
 
+      # @!attribute flow_response
+      #   The answers to a WhatsApp Flow and the message whose Flow was submitted.
+      #
+      #   @return [Sentdm::Models::InboundMessageEventPayload::FlowResponse, nil]
+      optional :flow_response, -> { Sentdm::InboundMessageEventPayload::FlowResponse }, nil?: true
+
       # @!attribute media
       #   Attachments the contact sent, present only on channels that carry them (mms
-      #   today) and omitted entirely otherwise.
+      #   today) and omitted otherwise. Some inbound MMS routes forward text only: their
+      #   attachments are unavailable both here and on the stored message.
       #
       #   Each url points at the carrier's own copy of the file — sent.dm records where
       #   the attachment is, not the attachment itself. The link is unauthenticated and
@@ -115,7 +122,7 @@ module Sentdm
       #   @return [String, nil]
       optional :updated_at, String
 
-      # @!method initialize(inbound_number:, received_at:, account_id: nil, channel: nil, currency: nil, media: nil, message_id: nil, outbound_number: nil, price: nil, referral: nil, segments: nil, sent_agent_id: nil, sent_instance_id: nil, text: nil, updated_at: nil)
+      # @!method initialize(inbound_number:, received_at:, account_id: nil, channel: nil, currency: nil, flow_response: nil, media: nil, message_id: nil, outbound_number: nil, price: nil, referral: nil, segments: nil, sent_agent_id: nil, sent_instance_id: nil, text: nil, updated_at: nil)
       #   Some parameter documentations has been truncated, see
       #   {Sentdm::Models::InboundMessageEventPayload} for more details.
       #
@@ -131,6 +138,8 @@ module Sentdm
       #   @param channel [String] The channel the message arrived on, for example sms or mms.
       #
       #   @param currency [String, nil] The currency of price: always USD. Sent with price and omitted without it.
+      #
+      #   @param flow_response [Sentdm::Models::InboundMessageEventPayload::FlowResponse, nil] The answers to a WhatsApp Flow and the message whose Flow was submitted.
       #
       #   @param media [Array<Sentdm::Models::InboundMedia>, nil] Attachments the contact sent, present only on channels that carry them (mms toda
       #
@@ -151,6 +160,46 @@ module Sentdm
       #   @param text [String, nil] The message body. Sent as null when the inbound message carried no text, for
       #
       #   @param updated_at [String] When the message was received, in UTC (yyyy-MM-ddTHH:mm:ssZ). Same value as
+
+      # @see Sentdm::Models::InboundMessageEventPayload#flow_response
+      class FlowResponse < Sentdm::Internal::Type::BaseModel
+        # @!attribute answers
+        #   The answers as WhatsApp returns them, keyed by the Flow's own field names.
+        #
+        #   @return [Object, nil]
+        optional :answers, Sentdm::Internal::Type::Unknown
+
+        # @!attribute flow_id
+        #
+        #   @return [String, nil]
+        optional :flow_id, String, nil?: true
+
+        # @!attribute in_reply_to
+        #   The Sent message whose Flow was submitted; null when the reply names none this
+        #   account sent.
+        #
+        #   @return [String, nil]
+        optional :in_reply_to, String, nil?: true
+
+        # @!attribute template_id
+        #
+        #   @return [String, nil]
+        optional :template_id, String, nil?: true
+
+        # @!method initialize(answers: nil, flow_id: nil, in_reply_to: nil, template_id: nil)
+        #   Some parameter documentations has been truncated, see
+        #   {Sentdm::Models::InboundMessageEventPayload::FlowResponse} for more details.
+        #
+        #   The answers to a WhatsApp Flow and the message whose Flow was submitted.
+        #
+        #   @param answers [Object] The answers as WhatsApp returns them, keyed by the Flow's own field names.
+        #
+        #   @param flow_id [String, nil]
+        #
+        #   @param in_reply_to [String, nil] The Sent message whose Flow was submitted; null when the reply names none this a
+        #
+        #   @param template_id [String, nil]
+      end
     end
   end
 end

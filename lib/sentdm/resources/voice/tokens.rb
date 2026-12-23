@@ -40,7 +40,8 @@ module Sentdm
         # register. The identity is bound to the given number, or to your default app-call
         # number when omitted, and calls placed by that identity are routed through the
         # bound number. Minting again re-binds the identity, so an identity can move
-        # between numbers.
+        # between numbers. Live tokens are never stored for replay. A retry can mint a new
+        # token. Sandbox responses can be replayed.
         #
         # @overload create(identity: nil, number: nil, sandbox: nil, ttl: nil, idempotency_key: nil, x_profile_id: nil, request_options: {})
         #
@@ -48,13 +49,13 @@ module Sentdm
         #
         # @param number [String, nil] Body param: One of your voice-enabled phone numbers in E.164 format. Calls place
         #
-        # @param sandbox [Boolean] Body param: Sandbox flag - when true, the operation is simulated without side ef
+        # @param sandbox [Boolean] Body param: Set to true to simulate this change. Validation can read live data.
         #
         # @param ttl [Integer, nil] Body param: Token lifetime in seconds. Defaults to 600 and cannot exceed 3600.
         #
-        # @param idempotency_key [String] Header param: Unique key to ensure idempotent request processing. Must be 1-255
+        # @param idempotency_key [String] Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
         #
-        # @param x_profile_id [String] Header param: Profile UUID to scope the request to a child profile. Only organiz
+        # @param x_profile_id [String] Header param: An organization can select one of its profiles. The caller's own U
         #
         # @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}, nil]
         #

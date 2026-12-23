@@ -4,10 +4,9 @@ module Sentdm
   module Models
     class ChannelEventPayload < Sentdm::Internal::Type::BaseModel
       # @!attribute country
-      #   The market's destination country as an ISO 3166-1 alpha-2 code, for example XK.
-      #   Always present, and the property that identifies this payload among the
-      #   delivered envelopes — see DeliveredWebhookEvents. Every event in this family
-      #   reports one market, and a market has a country.
+      #   ISO 3166-1 alpha-2 destination, e.g. XK. An empty string means the source
+      #   supplied no country, which can occur on rejection, deactivation and WhatsApp
+      #   events.
       #
       #   @return [String]
       required :country, String
@@ -63,7 +62,8 @@ module Sentdm
       # @!attribute reason
       #   Why the market reached this state, as a sentence to show a person: the specific
       #   explanation when one was given (a correction explained, a campaign lapse),
-      #   otherwise what reason_code means for this market. Not a value to branch on.
+      #   otherwise what reason_code means for this market. WhatsApp includes a reason
+      #   only when one was supplied. Use the code when available.
       #
       #   @return [String, nil]
       optional :reason, String, nil?: true
@@ -72,7 +72,7 @@ module Sentdm
       #   Why the market is not ACTIVE, as a stable code: an ErrorCodes CHANNEL_xxx value
       #   such as CHANNEL_001 (something you owe) or CHANNEL_002 (a correction was
       #   requested). The same code the channels resource reports for the market. Switch
-      #   on this rather than on reason. Omitted while ACTIVE.
+      #   on this rather than on reason. Omitted while ACTIVE and on WhatsApp events.
       #
       #   @return [String, nil]
       optional :reason_code, String, nil?: true
@@ -128,7 +128,7 @@ module Sentdm
       #   status; a market does. Country, NumberType and SenderValue name which one, so a
       #   customer terminating only to Kosovo never receives an event about US 10DLC.
       #
-      #   Status is the stable half of the contract. It is the same four-value set GET
+      #   Status is the stable half of the contract. It is the same five-value set GET
       #   /v3/channels publishes, computed through the same code, so an event and a read
       #   of the same market cannot disagree. A subscriber that reads nothing but the
       #   status and the subject fields is a correct subscriber. The sub-type on the
@@ -140,7 +140,7 @@ module Sentdm
       #   routing rule, without either showing up here. Those are separate surfaces and
       #   deliberately not modelled on this payload.
       #
-      #   @param country [String] The market's destination country as an ISO 3166-1 alpha-2 code, for example XK.
+      #   @param country [String] ISO 3166-1 alpha-2 destination, e.g. XK. An empty string means the source suppli
       #
       #   @param account_id [String] The account whose market this is, named as on every other family. When an organi
       #
