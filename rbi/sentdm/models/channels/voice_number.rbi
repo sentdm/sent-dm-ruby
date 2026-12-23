@@ -55,6 +55,13 @@ module Sentdm
         sig { params(routes_to: String).void }
         attr_writer :routes_to
 
+        # The voice sender's UUID, usable in agent channels.sender_ids.
+        sig { returns(T.nilable(String)) }
+        attr_reader :sender_id
+
+        sig { params(sender_id: String).void }
+        attr_writer :sender_id
+
         # ACTIVE while the number carries calls, INACTIVE once it was turned off. Nothing
         # provisions: a number the customer holds can carry calls the moment voice is
         # turned on for it.
@@ -79,6 +86,7 @@ module Sentdm
             default_for_app_calls: T::Boolean,
             number: String,
             routes_to: String,
+            sender_id: String,
             status: String,
             updated_at: Time
           ).returns(T.attached_class)
@@ -106,6 +114,8 @@ module Sentdm
           # possibly unanswered until then; callback, your callback_url; or none, in which
           # case calls to it are declined.
           routes_to: nil,
+          # The voice sender's UUID, usable in agent channels.sender_ids.
+          sender_id: nil,
           # ACTIVE while the number carries calls, INACTIVE once it was turned off. Nothing
           # provisions: a number the customer holds can carry calls the moment voice is
           # turned on for it.
@@ -123,6 +133,7 @@ module Sentdm
               default_for_app_calls: T::Boolean,
               number: String,
               routes_to: String,
+              sender_id: String,
               status: String,
               updated_at: Time
             }

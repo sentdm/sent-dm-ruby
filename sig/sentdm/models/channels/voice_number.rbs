@@ -9,6 +9,7 @@ module Sentdm
           default_for_app_calls: bool,
           number: String,
           routes_to: String,
+          sender_id: String,
           status: String,
           updated_at: Time
         }
@@ -34,6 +35,10 @@ module Sentdm
 
         def routes_to=: (String) -> String
 
+        attr_reader sender_id: String?
+
+        def sender_id=: (String) -> String
+
         attr_reader status: String?
 
         def status=: (String) -> String
@@ -49,6 +54,7 @@ module Sentdm
           ?default_for_app_calls: bool,
           ?number: String,
           ?routes_to: String,
+          ?sender_id: String,
           ?status: String,
           ?updated_at: Time
         ) -> void
@@ -60,6 +66,7 @@ module Sentdm
           default_for_app_calls: bool,
           number: String,
           routes_to: String,
+          sender_id: String,
           status: String,
           updated_at: Time
         }
