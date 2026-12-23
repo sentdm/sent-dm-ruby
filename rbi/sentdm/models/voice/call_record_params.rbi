@@ -15,15 +15,15 @@ module Sentdm
         sig { returns(String) }
         attr_accessor :id
 
-        # start to begin recording, stop to end it
+        # start or stop, trimmed and matched ignoring case.
         sig { returns(T.nilable(String)) }
         attr_reader :action
 
         sig { params(action: String).void }
         attr_writer :action
 
-        # Sandbox flag - when true, the operation is simulated without side effects Useful
-        # for testing integrations without actual execution
+        # Set to true to simulate this change. Validation can read live data. Rate limits
+        # and replay handling still apply.
         sig { returns(T.nilable(T::Boolean)) }
         attr_reader :sandbox
 
@@ -54,10 +54,10 @@ module Sentdm
         end
         def self.new(
           id:,
-          # start to begin recording, stop to end it
+          # start or stop, trimmed and matched ignoring case.
           action: nil,
-          # Sandbox flag - when true, the operation is simulated without side effects Useful
-          # for testing integrations without actual execution
+          # Set to true to simulate this change. Validation can read live data. Rate limits
+          # and replay handling still apply.
           sandbox: nil,
           idempotency_key: nil,
           x_profile_id: nil,

@@ -29,8 +29,8 @@ module Sentdm
       optional :created_at, Time
 
       # @!attribute customer_id
-      #   Which customer owns this — the key's own, or the profile named in x-profile-id.
-      #   Says whose resource this is, which the resource's own id does not.
+      #   Customer that owns the webhook. An inherited webhook belongs to the
+      #   organization, even when a sender profile reads it.
       #
       #   @return [String, nil]
       optional :customer_id, String
@@ -130,7 +130,7 @@ module Sentdm
       #
       #   @param created_at [Time]
       #
-      #   @param customer_id [String] Which customer owns this — the key's own, or the profile named in x-profile-id.
+      #   @param customer_id [String] Customer that owns the webhook. An inherited webhook belongs to the organization
       #
       #   @param display_name [String]
       #

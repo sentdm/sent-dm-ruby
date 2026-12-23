@@ -20,8 +20,8 @@ module Sentdm
       sig { params(event_type: String).void }
       attr_writer :event_type
 
-      # Sandbox flag - when true, the operation is simulated without side effects Useful
-      # for testing integrations without actual execution
+      # Set to true to simulate this change. Validation can read live data. Rate limits
+      # and replay handling still apply.
       sig { returns(T.nilable(T::Boolean)) }
       attr_reader :sandbox
 
@@ -53,8 +53,8 @@ module Sentdm
       def self.new(
         id:,
         event_type: nil,
-        # Sandbox flag - when true, the operation is simulated without side effects Useful
-        # for testing integrations without actual execution
+        # Set to true to simulate this change. Validation can read live data. Rate limits
+        # and replay handling still apply.
         sandbox: nil,
         idempotency_key: nil,
         x_profile_id: nil,

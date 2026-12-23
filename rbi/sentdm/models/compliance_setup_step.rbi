@@ -35,7 +35,8 @@ module Sentdm
       sig { params(path: String).void }
       attr_writer :path
 
-      # What this call sets up: brand or channel.
+      # Always channel. Supply any required brand in compliance.brand on the same
+      # request.
       sig { returns(T.nilable(String)) }
       attr_reader :resource
 
@@ -56,12 +57,7 @@ module Sentdm
       sig { params(why: String).void }
       attr_writer :why
 
-      # One call to make, with a body that can be sent as it stands.
-      #
-      # The steps are ordered and the order is load-bearing: a channel that registers
-      # with a regime is filed against a brand, so the brand call comes first and the
-      # channel call refuses until it has been made. Doing them in order is the whole of
-      # setting a market up.
+      # A channel setup request with blanks for the caller's answers.
       sig do
         params(
           attachments:
@@ -85,7 +81,8 @@ module Sentdm
         # Path to call. Add the x-profile-id header with an organization key to make the
         # same call for one of your sender profiles — there is no separate path for that.
         path: nil,
-        # What this call sets up: brand or channel.
+        # Always channel. Supply any required brand in compliance.brand on the same
+        # request.
         resource: nil,
         # Position in the sequence, from 1. Steps must be performed in this order.
         step: nil,

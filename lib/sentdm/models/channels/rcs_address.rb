@@ -30,7 +30,8 @@ module Sentdm
         optional :street, String, nil?: true
 
         # @!method initialize(city: nil, country: nil, postal_code: nil, state: nil, street: nil)
-        #   The registered address of the company behind the agent.
+        #   For a new application supply street, city, state, postal_code and country. Older
+        #   records may omit address fields.
         #
         #   @param city [String, nil]
         #   @param country [String, nil]

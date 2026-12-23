@@ -63,8 +63,8 @@ module Sentdm
       optional :contact_phone_number, String, nil?: true
 
       # @!attribute data
-      #   The event's own fields (outcome, reason, ...), exactly as the agent service
-      #   recorded them.
+      #   Event fields. For a pending plan decision with an ID, Sent can add the
+      #   decision's reasoning.
       #
       #   @return [Object, nil]
       optional :data, Sentdm::Internal::Type::Unknown
@@ -110,7 +110,7 @@ module Sentdm
       #
       #   @param contact_phone_number [String, nil] The contact's phone number, in E.164, so a receiver knows who the event is about
       #
-      #   @param data [Object] The event's own fields (outcome, reason, ...), exactly as the agent service reco
+      #   @param data [Object] Event fields. For a pending plan decision with an ID, Sent can add the decision'
       #
       #   @param instance_id [String, nil] The conversation (agent × contact) the event belongs to; absent on agent-level e
       #
