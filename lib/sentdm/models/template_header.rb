@@ -67,7 +67,7 @@ module Sentdm
       optional :type, String, nil?: true
 
       # @!attribute variables
-      #   List of variables used in the header template
+      #   A text header accepts one variable. A location header can contain four.
       #
       #   @return [Array<Sentdm::Models::TemplateVariable>, nil]
       optional :variables, -> { Sentdm::Internal::Type::ArrayOf[Sentdm::TemplateVariable] }, nil?: true
@@ -88,7 +88,7 @@ module Sentdm
       #
       #   @param type [String, nil] Header kinds supported for Meta submission. Saving a draft can apply text rules
       #
-      #   @param variables [Array<Sentdm::Models::TemplateVariable>, nil] List of variables used in the header template
+      #   @param variables [Array<Sentdm::Models::TemplateVariable>, nil] A text header accepts one variable. A location header can contain four.
     end
   end
 end

@@ -29,7 +29,7 @@ module Sentdm
       #
       # @param display_name [String] Body param
       #
-      # @param endpoint_url [String] Body param
+      # @param endpoint_url [String] Body param: Supply an absolute HTTP or HTTPS URL.
       #
       # @param event_filters [Hash{Symbol=>Array<String>}, nil] Body param: Keys must be recognized customer event parents. Values are subtype l
       #
@@ -110,7 +110,7 @@ module Sentdm
       #
       # @param display_name [String] Body param
       #
-      # @param endpoint_url [String] Body param
+      # @param endpoint_url [String] Body param: Supply an absolute HTTP or HTTPS URL.
       #
       # @param event_filters [Hash{Symbol=>Array<String>}, nil] Body param: Keys must be recognized customer event parents. Values are subtype l
       #
@@ -190,8 +190,11 @@ module Sentdm
       # Some parameter documentations has been truncated, see
       # {Sentdm::Models::WebhookDeleteParams} for more details.
       #
-      # Deletes a webhook you own. A sandbox request returns 204 without deleting
-      # anything. Inherited webhooks return 409 CONFLICT_016. Use the owning
+      # Deletes a webhook you own. Omit the body for a live deletion. Set
+      # `sandbox: true` in an application/json body or use `?sandbox=true` to simulate.
+      # True in either place prevents deletion and returns 204 with `X-Sandbox: true`.
+      # Malformed JSON, unsupported body types and invalid or repeated sandbox query
+      # values are refused. Inherited webhooks return 409 CONFLICT_016. Use the owning
       # organization's credentials.
       #
       # @overload delete(id, sandbox: nil, x_profile_id: nil, request_options: {})

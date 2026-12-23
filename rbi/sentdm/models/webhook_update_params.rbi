@@ -20,6 +20,7 @@ module Sentdm
       sig { params(display_name: String).void }
       attr_writer :display_name
 
+      # Supply an absolute HTTP or HTTPS URL.
       sig { returns(T.nilable(String)) }
       attr_reader :endpoint_url
 
@@ -106,6 +107,7 @@ module Sentdm
       def self.new(
         id:,
         display_name: nil,
+        # Supply an absolute HTTP or HTTPS URL.
         endpoint_url: nil,
         # Keys must be recognized customer event parents. Values are subtype lists.
         event_filters: nil,

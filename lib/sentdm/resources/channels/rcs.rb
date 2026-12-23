@@ -123,7 +123,7 @@ module Sentdm
         #
         # @param logo_url [String] Body param: Publicly reachable logo. It has to be fetchable without authenticati
         #
-        # @param official_address [Sentdm::Models::Channels::RcsAddress] Body param: The registered address of the company behind the agent.
+        # @param official_address [Sentdm::Models::Channels::RcsAddress] Body param: For a new application supply street, city, state, postal_code and co
         #
         # @param opt_in_process_description [String] Body param: How recipients opt in, in prose. The carriers read this one.
         #

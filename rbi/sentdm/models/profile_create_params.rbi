@@ -45,15 +45,9 @@ module Sentdm
       end
       attr_writer :billing_contact
 
-      # Billing model: profile, organization, or profile_and_organization (default:
-      # profile). Explicitly selecting either profile billing model requires
-      # billing_contact. Omitting the model does not.
-      #
-      # - "organization": the organization's billing details are used; no profile-level
-      #   billing info needed.
-      # - "profile": the profile is billed independently.
-      # - "profile_and_organization": the profile is billed first with the organization
-      #   as fallback.
+      # Omission defaults to profile without requiring billing_contact. Explicit profile
+      # or profile_and_organization requires billing_contact. Use organization for
+      # organization billing.
       sig { returns(T.nilable(String)) }
       attr_accessor :billing_model
 
@@ -68,7 +62,7 @@ module Sentdm
       sig { returns(T.nilable(String)) }
       attr_accessor :description
 
-      # Profile icon URL (optional)
+      # HTTP or HTTPS icon URL. On PATCH, an empty string clears it.
       sig { returns(T.nilable(String)) }
       attr_accessor :icon
 
@@ -196,21 +190,15 @@ module Sentdm
         # on switches to profile billing. Supplying a contact does not update invoice
         # delivery.
         billing_contact: nil,
-        # Billing model: profile, organization, or profile_and_organization (default:
-        # profile). Explicitly selecting either profile billing model requires
-        # billing_contact. Omitting the model does not.
-        #
-        # - "organization": the organization's billing details are used; no profile-level
-        #   billing info needed.
-        # - "profile": the profile is billed independently.
-        # - "profile_and_organization": the profile is billed first with the organization
-        #   as fallback.
+        # Omission defaults to profile without requiring billing_contact. Explicit profile
+        # or profile_and_organization requires billing_contact. Use organization for
+        # organization billing.
         billing_model: nil,
         # Brand and KYC data grouped into contact, business, and compliance sections
         brand: nil,
         # Profile description (optional)
         description: nil,
-        # Profile icon URL (optional)
+        # HTTP or HTTPS icon URL. On PATCH, an empty string clears it.
         icon: nil,
         inherit_contacts: nil,
         # Whether this profile inherits TCR brand from organization (default: false)

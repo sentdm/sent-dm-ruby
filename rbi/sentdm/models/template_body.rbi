@@ -6,13 +6,7 @@ module Sentdm
       OrHash =
         T.type_alias { T.any(Sentdm::TemplateBody, Sentdm::Internal::AnyHash) }
 
-      # MMS-specific content — subject, text and attachments.
-      #
-      # Like Rcs, an override that cannot stand on its own: a template still needs a
-      # MultiChannel body or the Sms + Whatsapp pair to be deliverable at all. Without
-      # this slot MMS renders the shared or SMS body, so it is only needed for
-      # MMS-specific copy, a subject or attachments. When present it replaces that body
-      # on MMS rather than adding to it.
+      # Supply nonblank template text, one media item, or both.
       sig { returns(T.nilable(Sentdm::TemplateMmsBodyContent)) }
       attr_reader :mms
 
@@ -77,13 +71,7 @@ module Sentdm
         ).returns(T.attached_class)
       end
       def self.new(
-        # MMS-specific content — subject, text and attachments.
-        #
-        # Like Rcs, an override that cannot stand on its own: a template still needs a
-        # MultiChannel body or the Sms + Whatsapp pair to be deliverable at all. Without
-        # this slot MMS renders the shared or SMS body, so it is only needed for
-        # MMS-specific copy, a subject or attachments. When present it replaces that body
-        # on MMS rather than adding to it.
+        # Supply nonblank template text, one media item, or both.
         mms: nil,
         # The shared body, used for every channel. One half of the choice described above.
         multi_channel: nil,

@@ -65,11 +65,12 @@ module Sentdm
         ).returns(Sentdm::APIResponseOfUser)
       end
       def invite(
-        # Body param: User email address (required)
+        # Body param: One email address, up to 254 characters after trimming. No display
+        # name, internal whitespace, controls, commas or semicolons.
         email: nil,
         # Body param: User full name (required)
         name: nil,
-        # Body param: User role: admin, billing, or developer (required)
+        # Body param: Required: admin, billing or developer. Matched ignoring case.
         role: nil,
         # Body param: Set to true to simulate this change. Validation can read live data.
         # Rate limits and replay handling still apply.
@@ -126,7 +127,7 @@ module Sentdm
       def update_role(
         # Path param: User ID from route parameter
         user_id,
-        # Body param: User role: admin, billing, or developer (required)
+        # Body param: Required: admin, billing or developer. Matched ignoring case.
         role: nil,
         # Body param: Set to true to simulate this change. Validation can read live data.
         # Rate limits and replay handling still apply.

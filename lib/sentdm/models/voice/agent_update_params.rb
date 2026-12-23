@@ -26,7 +26,7 @@ module Sentdm
         optional :fallback, -> { Sentdm::Voice::VoiceAgentPartySpec }, nil?: true
 
         # @!attribute greeting
-        #   A new greeting, or null for none.
+        #   A new greeting, or null for none. Up to 4096 characters after trimming.
         #
         #   @return [String, nil]
         optional :greeting, String, nil?: true
@@ -38,7 +38,7 @@ module Sentdm
         optional :limits, -> { Sentdm::Voice::VoiceAgentLimitsSpec }, nil?: true
 
         # @!attribute name
-        #   A new name, 1 to 100 characters.
+        #   A new name, 1 to 100 characters. Up to 100 characters after trimming.
         #
         #   @return [String, nil]
         optional :name, String
@@ -52,7 +52,8 @@ module Sentdm
 
         # @!attribute session_type
         #   text or audio. Changing it drops the settings the other type cannot have
-        #   (speech, audio, greeting) unless the body sends them.
+        #   (speech, audio, greeting) unless the body sends them. Use text or audio. Trimmed
+        #   and matched ignoring case.
         #
         #   @return [String, nil]
         optional :session_type, String
@@ -85,7 +86,8 @@ module Sentdm
                  nil?: true
 
         # @!attribute websocket_url
-        #   A new wss:// URL, or null for an agent that dials in.
+        #   A new wss:// URL, or null for an agent that dials in. Up to 2048 characters
+        #   after trimming.
         #
         #   @return [String, nil]
         optional :websocket_url, String, nil?: true
@@ -110,11 +112,11 @@ module Sentdm
         #
         #   @param fallback [Sentdm::Models::Voice::VoiceAgentPartySpec, nil] A new fallback party, or null for none.
         #
-        #   @param greeting [String, nil] A new greeting, or null for none.
+        #   @param greeting [String, nil] A new greeting, or null for none. Up to 4096 characters after trimming.
         #
         #   @param limits [Sentdm::Models::Voice::VoiceAgentLimitsSpec, nil] The whole limits object; null restores the defaults.
         #
-        #   @param name [String] A new name, 1 to 100 characters.
+        #   @param name [String] A new name, 1 to 100 characters. Up to 100 characters after trimming.
         #
         #   @param sandbox [Boolean] Set to true to simulate this change. Validation can read live data. Rate limits
         #
@@ -128,7 +130,7 @@ module Sentdm
         #
         #   @param transfer_targets [Array<Sentdm::Models::Voice::VoiceAgentPartySpec>, nil] The whole list of parties; null clears it.
         #
-        #   @param websocket_url [String, nil] A new wss:// URL, or null for an agent that dials in.
+        #   @param websocket_url [String, nil] A new wss:// URL, or null for an agent that dials in. Up to 2048 characters afte
         #
         #   @param idempotency_key [String]
         #

@@ -69,7 +69,7 @@ module Sentdm
       sig { returns(T.nilable(String)) }
       attr_accessor :type
 
-      # List of variables used in the header template
+      # A text header accepts one variable. A location header can contain four.
       sig { returns(T.nilable(T::Array[Sentdm::TemplateVariable])) }
       attr_accessor :variables
 
@@ -128,7 +128,7 @@ module Sentdm
         # Kept lowercase because MetaToTemplateConverter writes Meta's format through
         # ToLowerInvariant() into this field on import, and the two are compared directly.
         type: nil,
-        # List of variables used in the header template
+        # A text header accepts one variable. A location header can contain four.
         variables: nil
       )
       end

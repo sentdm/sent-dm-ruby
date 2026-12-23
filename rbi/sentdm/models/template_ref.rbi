@@ -19,7 +19,8 @@ module Sentdm
       sig { returns(T.nilable(T::Hash[Symbol, String])) }
       attr_accessor :parameters
 
-      # Up to 100 characters after normalization. A UUID must be supplied as id.
+      # Trimmed and lowercased. If nonblank, use up to 100 letters, digits and
+      # underscores, starting with a letter or digit. A UUID must be supplied as id.
       sig { returns(T.nilable(String)) }
       attr_accessor :slug
 
@@ -41,7 +42,8 @@ module Sentdm
         # Values by variable name. Omit or leave blank to use a configured default.
         # Missing media slots are required only when all resolved channels are WhatsApp.
         parameters: nil,
-        # Up to 100 characters after normalization. A UUID must be supplied as id.
+        # Trimmed and lowercased. If nonblank, use up to 100 letters, digits and
+        # underscores, starting with a letter or digit. A UUID must be supplied as id.
         slug: nil
       )
       end

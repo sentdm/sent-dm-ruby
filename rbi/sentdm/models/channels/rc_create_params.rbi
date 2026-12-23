@@ -133,7 +133,8 @@ module Sentdm
         sig { params(logo_url: String).void }
         attr_writer :logo_url
 
-        # The registered address of the company behind the agent.
+        # For a new application supply street, city, state, postal_code and country. Older
+        # records may omit address fields.
         sig { returns(T.nilable(Sentdm::Channels::RcsAddress)) }
         attr_reader :official_address
 
@@ -279,7 +280,8 @@ module Sentdm
           # Publicly reachable logo. It has to be fetchable without authentication at review
           # time, so a URL behind a login passes this call and fails the review.
           logo_url: nil,
-          # The registered address of the company behind the agent.
+          # For a new application supply street, city, state, postal_code and country. Older
+          # records may omit address fields.
           official_address: nil,
           # How recipients opt in, in prose. The carriers read this one.
           opt_in_process_description: nil,

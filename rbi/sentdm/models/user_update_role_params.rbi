@@ -14,7 +14,7 @@ module Sentdm
       sig { returns(String) }
       attr_accessor :user_id
 
-      # User role: admin, billing, or developer (required)
+      # Required: admin, billing or developer. Matched ignoring case.
       sig { returns(T.nilable(String)) }
       attr_reader :role
 
@@ -53,7 +53,7 @@ module Sentdm
       end
       def self.new(
         user_id:,
-        # User role: admin, billing, or developer (required)
+        # Required: admin, billing or developer. Matched ignoring case.
         role: nil,
         # Set to true to simulate this change. Validation can read live data. Rate limits
         # and replay handling still apply.

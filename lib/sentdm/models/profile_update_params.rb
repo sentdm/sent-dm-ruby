@@ -75,7 +75,7 @@ module Sentdm
       optional :description, String, nil?: true
 
       # @!attribute icon
-      #   Profile icon URL (optional)
+      #   HTTP or HTTPS icon URL. On PATCH, an empty string clears it.
       #
       #   @return [String, nil]
       optional :icon, String, nil?: true
@@ -128,8 +128,11 @@ module Sentdm
 
       # @!attribute sending_phone_number
       #   Direct phone number for SMS sending (optional). Replace a US sender with another
-      #   US number. Blank input leaves the current number in place and does not count as
-      #   a change.
+      #   US number. With no US sender, a first non-US assignment appears in GET
+      #   /v3/channels/sms and leaves the profile's US sending_phone_number null. An empty
+      #   string alongside another supported edit releases the current US sender. Empty
+      #   input alone returns 400. Omission, null and whitespace leave the number
+      #   unchanged.
       #
       #   @return [String, nil]
       optional :sending_phone_number, String, nil?: true
@@ -162,7 +165,9 @@ module Sentdm
       optional :short_name, String, nil?: true
 
       # @!attribute whatsapp_phone_number
-      #   Direct phone number for WhatsApp sending (optional)
+      #   Direct phone number for WhatsApp sending (optional). An empty string clears it.
+      #   The profile changes after the inventory transfer succeeds. A replacement needs
+      #   its own Meta registration before it can send.
       #
       #   @return [String, nil]
       optional :whatsapp_phone_number, String, nil?: true
@@ -197,7 +202,7 @@ module Sentdm
       #
       #   @param description [String, nil] Profile description (optional)
       #
-      #   @param icon [String, nil] Profile icon URL (optional)
+      #   @param icon [String, nil] HTTP or HTTPS icon URL. On PATCH, an empty string clears it.
       #
       #   @param inherit_contacts [Boolean, nil]
       #
@@ -221,7 +226,7 @@ module Sentdm
       #
       #   @param short_name [String, nil] Set to an empty string to clear. Omit or send null to leave unchanged. A new nam
       #
-      #   @param whatsapp_phone_number [String, nil] Direct phone number for WhatsApp sending (optional)
+      #   @param whatsapp_phone_number [String, nil] Direct phone number for WhatsApp sending (optional). An empty string clears it.
       #
       #   @param idempotency_key [String]
       #

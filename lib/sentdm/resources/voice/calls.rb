@@ -109,11 +109,11 @@ module Sentdm
         #
         # @param agent_id [String, nil] Query param: Optional filter on the voice agent that answered the call, such as
         #
-        # @param direction [String, nil] Query param: Optional direction filter: outbound for calls placed from your app,
+        # @param direction [String, nil] Query param: Filter by direction: outbound, inbound. Trimmed and matched ignorin
         #
         # @param from [Time, nil] Query param: Only calls started at or after this time (ISO 8601)
         #
-        # @param mode [String, nil] Query param: Optional mode filter: inapp for calls routed by your number's callb
+        # @param mode [String, nil] Query param: Filter by mode: inapp, agent. Trimmed and matched ignoring case.
         #
         # @param number [String, nil] Query param: Optional filter on the number that owns the call, one of your voice
         #
@@ -121,7 +121,7 @@ module Sentdm
         #
         # @param page_size [Integer] Query param: Number of items per page
         #
-        # @param status [String, nil] Query param: Optional status filter: initiated, ringing, answered, completed, fa
+        # @param status [String, nil] Query param: Filter by status: INITIATED, RINGING, ANSWERED, COMPLETED, FAILED,
         #
         # @param to [Time, nil] Query param: Only calls started at or before this time (ISO 8601)
         #

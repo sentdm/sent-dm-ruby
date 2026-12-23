@@ -14,7 +14,8 @@ module Sentdm
       sig { returns(String) }
       attr_accessor :id
 
-      # Template category: MARKETING, UTILITY, AUTHENTICATION
+      # Template category: MARKETING, UTILITY, AUTHENTICATION When nonblank, use
+      # MARKETING, UTILITY or AUTHENTICATION.
       sig { returns(T.nilable(String)) }
       attr_accessor :category
 
@@ -80,7 +81,8 @@ module Sentdm
       end
       def self.new(
         id:,
-        # Template category: MARKETING, UTILITY, AUTHENTICATION
+        # Template category: MARKETING, UTILITY, AUTHENTICATION When nonblank, use
+        # MARKETING, UTILITY or AUTHENTICATION.
         category: nil,
         # Complete definition of a message template including header, body, footer, and
         # buttons

@@ -13,7 +13,8 @@ module Sentdm
       required :id, String
 
       # @!attribute category
-      #   Template category: MARKETING, UTILITY, AUTHENTICATION
+      #   Template category: MARKETING, UTILITY, AUTHENTICATION When nonblank, use
+      #   MARKETING, UTILITY or AUTHENTICATION.
       #
       #   @return [String, nil]
       optional :category, String, nil?: true
@@ -67,7 +68,7 @@ module Sentdm
       #
       #   @param id [String]
       #
-      #   @param category [String, nil] Template category: MARKETING, UTILITY, AUTHENTICATION
+      #   @param category [String, nil] Template category: MARKETING, UTILITY, AUTHENTICATION When nonblank, use MARKETI
       #
       #   @param definition [Sentdm::Models::TemplateDefinition, nil] Complete definition of a message template including header, body, footer, and bu
       #

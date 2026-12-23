@@ -38,6 +38,8 @@ module Sentdm
       optional :sandbox, Sentdm::Internal::Type::Boolean
 
       # @!attribute short_name
+      #   SMS sender ID. After trimming, use 3–11 ASCII letters, digits or spaces with at
+      #   least one letter.
       #
       #   @return [String, nil]
       optional :short_name, String, nil?: true
@@ -61,7 +63,7 @@ module Sentdm
       #
       #   @param sandbox [Boolean] Set to true to simulate this change. Validation can read live data. Rate limits
       #
-      #   @param short_name [String, nil]
+      #   @param short_name [String, nil] SMS sender ID. After trimming, use 3–11 ASCII letters, digits or spaces with at
       #
       #   @param idempotency_key [String]
       #

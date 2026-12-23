@@ -163,7 +163,8 @@ module Sentdm
           # authentication at review time, so a URL behind a login passes this call and
           # fails the review.
           logo_url: nil,
-          # Body param: The registered address of the company behind the agent.
+          # Body param: For a new application supply street, city, state, postal_code and
+          # country. Older records may omit address fields.
           official_address: nil,
           # Body param: How recipients opt in, in prose. The carriers read this one.
           opt_in_process_description: nil,

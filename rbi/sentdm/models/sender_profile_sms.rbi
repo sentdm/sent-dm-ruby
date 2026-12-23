@@ -40,9 +40,8 @@ module Sentdm
       sig { returns(T.nilable(T::Array[String])) }
       attr_accessor :area_codes
 
-      # Provisionable types: LOCAL, TEN_DLC (alias 10DLC) and ALPHANUMERIC, subject to
-      # country availability. MOBILE, TOLL_FREE and SHORT_CODE return 422 on profile
-      # creation.
+      # Sender type, case-insensitive: TEN_DLC, 10DLC, LOCAL or ALPHANUMERIC.
+      # Availability depends on the market.
       sig { returns(T.nilable(String)) }
       attr_accessor :number_type
 
@@ -119,9 +118,8 @@ module Sentdm
         # require address or business documents before a local number can be bought, which
         # can delay or prevent the fill.
         area_codes: nil,
-        # Provisionable types: LOCAL, TEN_DLC (alias 10DLC) and ALPHANUMERIC, subject to
-        # country availability. MOBILE, TOLL_FREE and SHORT_CODE return 422 on profile
-        # creation.
+        # Sender type, case-insensitive: TEN_DLC, 10DLC, LOCAL or ALPHANUMERIC.
+        # Availability depends on the market.
         number_type: nil,
         # The numbers to assign, one entry per area code, e.g. [{"area_code": "212",
         # "quantity": 2}, {"area_code": "415"}, {"quantity": 1}]: two numbers in 212, one

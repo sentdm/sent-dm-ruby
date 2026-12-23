@@ -21,7 +21,7 @@ module Sentdm
       attr_writer :auto_create_for_sp
 
       # Template category: MARKETING, UTILITY, AUTHENTICATION (optional, auto-detected
-      # if not provided)
+      # if not provided) When nonblank, use MARKETING, UTILITY or AUTHENTICATION.
       sig { returns(T.nilable(String)) }
       attr_accessor :category
 
@@ -44,7 +44,7 @@ module Sentdm
 
       # Template display name (optional). When omitted or blank, a name is generated
       # from the template's content. It can be changed afterwards with PUT
-      # /v3/templates/{id}.
+      # /v3/templates/{id}. Up to 255 characters after trimming.
       sig { returns(T.nilable(String)) }
       attr_accessor :name
 
@@ -96,7 +96,7 @@ module Sentdm
         # been enabled for it, and only at creation — it cannot be changed afterwards.
         auto_create_for_sp: nil,
         # Template category: MARKETING, UTILITY, AUTHENTICATION (optional, auto-detected
-        # if not provided)
+        # if not provided) When nonblank, use MARKETING, UTILITY or AUTHENTICATION.
         category: nil,
         # Reserved after trimming, ignoring case: from-org-template,
         # from-inherited-template, from-agent and from-mcp.
@@ -108,7 +108,7 @@ module Sentdm
         language: nil,
         # Template display name (optional). When omitted or blank, a name is generated
         # from the template's content. It can be changed afterwards with PUT
-        # /v3/templates/{id}.
+        # /v3/templates/{id}. Up to 255 characters after trimming.
         name: nil,
         # Set to true to simulate this change. Validation can read live data. Rate limits
         # and replay handling still apply.

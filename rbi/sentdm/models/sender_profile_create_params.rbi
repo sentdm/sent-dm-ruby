@@ -98,8 +98,8 @@ module Sentdm
       sig { params(sandbox: T::Boolean).void }
       attr_writer :sandbox
 
-      # Short name, which is also the SMS sender id — required. 3–11 characters of
-      # letters, numbers and spaces, with at least one letter.
+      # SMS sender ID. After trimming, use 3–11 ASCII letters, digits or spaces with at
+      # least one letter.
       sig { returns(T.nilable(String)) }
       attr_reader :short_name
 
@@ -176,8 +176,8 @@ module Sentdm
         # Set to true to simulate this change. Validation can read live data. Rate limits
         # and replay handling still apply.
         sandbox: nil,
-        # Short name, which is also the SMS sender id — required. 3–11 characters of
-        # letters, numbers and spaces, with at least one letter.
+        # SMS sender ID. After trimming, use 3–11 ASCII letters, digits or spaces with at
+        # least one letter.
         short_name: nil,
         idempotency_key: nil,
         request_options: {}

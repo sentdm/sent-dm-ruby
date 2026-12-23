@@ -61,7 +61,7 @@ module Sentdm
         #
         # @param limits [Sentdm::Models::Voice::VoiceAgentLimitsSpec, nil] Body param
         #
-        # @param name [String, nil] Body param: A name for your own reference, 1 to 100 characters.
+        # @param name [String, nil] Body param: A name for your own reference, 1 to 100 characters. Up to 100 charac
         #
         # @param sandbox [Boolean] Body param: Set to true to simulate this change. Validation can read live data.
         #
@@ -153,11 +153,11 @@ module Sentdm
         #
         # @param fallback [Sentdm::Models::Voice::VoiceAgentPartySpec, nil] Body param: A new fallback party, or null for none.
         #
-        # @param greeting [String, nil] Body param: A new greeting, or null for none.
+        # @param greeting [String, nil] Body param: A new greeting, or null for none. Up to 4096 characters after trimmi
         #
         # @param limits [Sentdm::Models::Voice::VoiceAgentLimitsSpec, nil] Body param: The whole limits object; null restores the defaults.
         #
-        # @param name [String] Body param: A new name, 1 to 100 characters.
+        # @param name [String] Body param: A new name, 1 to 100 characters. Up to 100 characters after trimming
         #
         # @param sandbox [Boolean] Body param: Set to true to simulate this change. Validation can read live data.
         #
@@ -171,7 +171,7 @@ module Sentdm
         #
         # @param transfer_targets [Array<Sentdm::Models::Voice::VoiceAgentPartySpec>, nil] Body param: The whole list of parties; null clears it.
         #
-        # @param websocket_url [String, nil] Body param: A new wss:// URL, or null for an agent that dials in.
+        # @param websocket_url [String, nil] Body param: A new wss:// URL, or null for an agent that dials in. Up to 2048 cha
         #
         # @param idempotency_key [String] Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
         #

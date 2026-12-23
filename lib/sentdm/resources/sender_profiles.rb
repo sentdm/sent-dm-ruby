@@ -258,7 +258,7 @@ module Sentdm
       #
       # @param sandbox [Boolean] Body param: Set to true to simulate this change. Validation can read live data.
       #
-      # @param short_name [String] Body param: Short name, which is also the SMS sender id — required. 3–11 charact
+      # @param short_name [String] Body param: SMS sender ID. After trimming, use 3–11 ASCII letters, digits or spa
       #
       # @param idempotency_key [String] Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
       #
@@ -363,7 +363,7 @@ module Sentdm
       #
       # @param sandbox [Boolean] Body param: Set to true to simulate this change. Validation can read live data.
       #
-      # @param short_name [String, nil] Body param
+      # @param short_name [String, nil] Body param: SMS sender ID. After trimming, use 3–11 ASCII letters, digits or spa
       #
       # @param idempotency_key [String] Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
       #

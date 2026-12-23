@@ -17,7 +17,7 @@ module Sentdm
 
       # @!attribute category
       #   Template category: MARKETING, UTILITY, AUTHENTICATION (optional, auto-detected
-      #   if not provided)
+      #   if not provided) When nonblank, use MARKETING, UTILITY or AUTHENTICATION.
       #
       #   @return [String, nil]
       optional :category, String, nil?: true
@@ -45,7 +45,7 @@ module Sentdm
       # @!attribute name
       #   Template display name (optional). When omitted or blank, a name is generated
       #   from the template's content. It can be changed afterwards with PUT
-      #   /v3/templates/{id}.
+      #   /v3/templates/{id}. Up to 255 characters after trimming.
       #
       #   @return [String, nil]
       optional :name, String, nil?: true

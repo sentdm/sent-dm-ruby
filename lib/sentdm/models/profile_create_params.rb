@@ -44,15 +44,9 @@ module Sentdm
       optional :billing_contact, -> { Sentdm::BillingContactInfo }, nil?: true
 
       # @!attribute billing_model
-      #   Billing model: profile, organization, or profile_and_organization (default:
-      #   profile). Explicitly selecting either profile billing model requires
-      #   billing_contact. Omitting the model does not.
-      #
-      #   - "organization": the organization's billing details are used; no profile-level
-      #     billing info needed.
-      #   - "profile": the profile is billed independently.
-      #   - "profile_and_organization": the profile is billed first with the organization
-      #     as fallback.
+      #   Omission defaults to profile without requiring billing_contact. Explicit profile
+      #   or profile_and_organization requires billing_contact. Use organization for
+      #   organization billing.
       #
       #   @return [String, nil]
       optional :billing_model, String, nil?: true
@@ -70,7 +64,7 @@ module Sentdm
       optional :description, String, nil?: true
 
       # @!attribute icon
-      #   Profile icon URL (optional)
+      #   HTTP or HTTPS icon URL. On PATCH, an empty string clears it.
       #
       #   @return [String, nil]
       optional :icon, String, nil?: true
@@ -160,13 +154,13 @@ module Sentdm
       #
       #   @param billing_contact [Sentdm::Models::BillingContactInfo, nil] Legacy contact validated on explicit profile billing selections at creation and
       #
-      #   @param billing_model [String, nil] Billing model: profile, organization, or profile_and_organization (default: prof
+      #   @param billing_model [String, nil] Omission defaults to profile without requiring billing_contact. Explicit profile
       #
       #   @param brand [Sentdm::Models::BrandsBrandData, nil] Brand and KYC data grouped into contact, business, and compliance sections
       #
       #   @param description [String, nil] Profile description (optional)
       #
-      #   @param icon [String, nil] Profile icon URL (optional)
+      #   @param icon [String, nil] HTTP or HTTPS icon URL. On PATCH, an empty string clears it.
       #
       #   @param inherit_contacts [Boolean, nil]
       #

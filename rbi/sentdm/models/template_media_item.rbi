@@ -12,7 +12,8 @@ module Sentdm
       sig { returns(T.nilable(String)) }
       attr_accessor :media_type
 
-      # Public HTTPS URL with a DNS hostname. IP literals are refused.
+      # When supplied, use a public HTTPS URL with a DNS hostname. IP literals are
+      # refused.
       sig { returns(T.nilable(String)) }
       attr_reader :url
 
@@ -28,7 +29,8 @@ module Sentdm
       def self.new(
         # Optional, case-insensitive: image, video, document or contact.
         media_type: nil,
-        # Public HTTPS URL with a DNS hostname. IP literals are refused.
+        # When supplied, use a public HTTPS URL with a DNS hostname. IP literals are
+        # refused.
         url: nil
       )
       end

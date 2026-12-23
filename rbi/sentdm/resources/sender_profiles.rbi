@@ -301,8 +301,8 @@ module Sentdm
         # Body param: Set to true to simulate this change. Validation can read live data.
         # Rate limits and replay handling still apply.
         sandbox: nil,
-        # Body param: Short name, which is also the SMS sender id — required. 3–11
-        # characters of letters, numbers and spaces, with at least one letter.
+        # Body param: SMS sender ID. After trimming, use 3–11 ASCII letters, digits or
+        # spaces with at least one letter.
         short_name: nil,
         # Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
         # hyphens or underscores (ASCII recommended; the server also accepts Unicode
@@ -400,7 +400,8 @@ module Sentdm
         # Body param: Set to true to simulate this change. Validation can read live data.
         # Rate limits and replay handling still apply.
         sandbox: nil,
-        # Body param
+        # Body param: SMS sender ID. After trimming, use 3–11 ASCII letters, digits or
+        # spaces with at least one letter.
         short_name: nil,
         # Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
         # hyphens or underscores (ASCII recommended; the server also accepts Unicode

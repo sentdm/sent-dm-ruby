@@ -65,7 +65,8 @@ module Sentdm
         sig { returns(T.nilable(String)) }
         attr_accessor :help_message
 
-        # The registered address of the company behind the agent.
+        # For a new application supply street, city, state, postal_code and country. Older
+        # records may omit address fields.
         sig { returns(T.nilable(Sentdm::Channels::RcsAddress)) }
         attr_reader :official_address
 
@@ -195,7 +196,8 @@ module Sentdm
           display_name: nil,
           entity_type: nil,
           help_message: nil,
-          # The registered address of the company behind the agent.
+          # For a new application supply street, city, state, postal_code and country. Older
+          # records may omit address fields.
           official_address: nil,
           opt_in_process_description: nil,
           # The number the agent sends from, derived from brand_phone_number.

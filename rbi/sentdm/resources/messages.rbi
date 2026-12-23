@@ -334,7 +334,8 @@ module Sentdm
         # this.
         text: nil,
         # Body param: Recipient numbers that can be normalized to E.164. Responses can
-        # echo the input without a leading plus.
+        # echo the input without a leading plus. The deployment's recipient limit applies
+        # (default 1,000 per request).
         to: nil,
         # Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
         # hyphens or underscores (ASCII recommended; the server also accepts Unicode

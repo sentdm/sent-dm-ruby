@@ -37,7 +37,7 @@ module Sentdm
         end
         attr_writer :fallback
 
-        # A new greeting, or null for none.
+        # A new greeting, or null for none. Up to 4096 characters after trimming.
         sig { returns(T.nilable(String)) }
         attr_accessor :greeting
 
@@ -52,7 +52,7 @@ module Sentdm
         end
         attr_writer :limits
 
-        # A new name, 1 to 100 characters.
+        # A new name, 1 to 100 characters. Up to 100 characters after trimming.
         sig { returns(T.nilable(String)) }
         attr_reader :name
 
@@ -68,7 +68,8 @@ module Sentdm
         attr_writer :sandbox
 
         # text or audio. Changing it drops the settings the other type cannot have
-        # (speech, audio, greeting) unless the body sends them.
+        # (speech, audio, greeting) unless the body sends them. Use text or audio. Trimmed
+        # and matched ignoring case.
         sig { returns(T.nilable(String)) }
         attr_reader :session_type
 
@@ -107,7 +108,8 @@ module Sentdm
         sig { returns(T.nilable(T::Array[Sentdm::Voice::VoiceAgentPartySpec])) }
         attr_accessor :transfer_targets
 
-        # A new wss:// URL, or null for an agent that dials in.
+        # A new wss:// URL, or null for an agent that dials in. Up to 2048 characters
+        # after trimming.
         sig { returns(T.nilable(String)) }
         attr_accessor :websocket_url
 
@@ -151,17 +153,18 @@ module Sentdm
           audio: nil,
           # A new fallback party, or null for none.
           fallback: nil,
-          # A new greeting, or null for none.
+          # A new greeting, or null for none. Up to 4096 characters after trimming.
           greeting: nil,
           # The whole limits object; null restores the defaults.
           limits: nil,
-          # A new name, 1 to 100 characters.
+          # A new name, 1 to 100 characters. Up to 100 characters after trimming.
           name: nil,
           # Set to true to simulate this change. Validation can read live data. Rate limits
           # and replay handling still apply.
           sandbox: nil,
           # text or audio. Changing it drops the settings the other type cannot have
-          # (speech, audio, greeting) unless the body sends them.
+          # (speech, audio, greeting) unless the body sends them. Use text or audio. Trimmed
+          # and matched ignoring case.
           session_type: nil,
           # Text sessions: { setting, voice, language }, replaced whole; null restores the
           # defaults.
@@ -172,7 +175,8 @@ module Sentdm
           transcripts: nil,
           # The whole list of parties; null clears it.
           transfer_targets: nil,
-          # A new wss:// URL, or null for an agent that dials in.
+          # A new wss:// URL, or null for an agent that dials in. Up to 2048 characters
+          # after trimming.
           websocket_url: nil,
           idempotency_key: nil,
           x_profile_id: nil,

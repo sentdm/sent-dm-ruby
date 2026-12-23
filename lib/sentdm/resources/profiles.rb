@@ -66,13 +66,13 @@ module Sentdm
       #
       # @param billing_contact [Sentdm::Models::BillingContactInfo, nil] Body param: Legacy contact validated on explicit profile billing selections at c
       #
-      # @param billing_model [String, nil] Body param: Billing model: profile, organization, or profile_and_organization (d
+      # @param billing_model [String, nil] Body param: Omission defaults to profile without requiring billing_contact. Expl
       #
       # @param brand [Sentdm::Models::BrandsBrandData, nil] Body param: Brand and KYC data grouped into contact, business, and compliance se
       #
       # @param description [String, nil] Body param: Profile description (optional)
       #
-      # @param icon [String, nil] Body param: Profile icon URL (optional)
+      # @param icon [String, nil] Body param: HTTP or HTTPS icon URL. On PATCH, an empty string clears it.
       #
       # @param inherit_contacts [Boolean, nil] Body param
       #
@@ -166,8 +166,17 @@ module Sentdm
       # Number transfers involve separate operations. If release or association fails,
       # other profile edits may already be saved and the old number may have been
       # released. Check assignments before retrying. Replace an existing US SMS sender
-      # with a US number. Blank SMS input is ignored. Set `short_name` to `""` to clear
-      # it. Omission, null and whitespace-only input leave it unchanged.
+      # with a US number. Without a US sender, a first non-US assignment adds a sender
+      # in that market and `sending_phone_number` stays null. Check
+      # `GET /v3/channels/sms` for market senders. A number being released cannot be the
+      # final sender on the other channel. A WhatsApp-only change cannot release a
+      # number used by SMS in any market, MMS or voice. Configure WhatsApp on the
+      # profile before assigning a WhatsApp number. Changing the number clears its old
+      # Meta phone number ID. The new number needs registration before it can send. An
+      # empty `sending_phone_number` releases the current US sender when paired with
+      # another supported edit. Empty input alone returns 400. Whitespace alone is
+      # ignored. Set `short_name` to `""` to clear it. Omission, null and
+      # whitespace-only input leave it unchanged.
       #
       # ## Brand Management
       #
@@ -181,9 +190,11 @@ module Sentdm
       #
       # Only `billing_model` changes billing. Switching to `profile` or
       # `profile_and_organization` requires `billing_contact`. It is validated for
-      # compatibility but does not change the invoice recipient. A request with only
-      # `billing_contact` returns `400`. Do not send `payment_details`: this route does
-      # not register a card. Manage payment methods in the dashboard.
+      # compatibility but does not change the invoice recipient. Sandbox checks billing
+      # transitions only for an existing profile you administer in this organization. A
+      # request with only `billing_contact` returns `400`. Do not send
+      # `payment_details`: this route does not register a card. Manage payment methods
+      # in the dashboard.
       #
       # ## Deprecated fields
       #
@@ -216,7 +227,7 @@ module Sentdm
       #
       # @param description [String, nil] Body param: Profile description (optional)
       #
-      # @param icon [String, nil] Body param: Profile icon URL (optional)
+      # @param icon [String, nil] Body param: HTTP or HTTPS icon URL. On PATCH, an empty string clears it.
       #
       # @param inherit_contacts [Boolean, nil] Body param
       #
@@ -240,7 +251,7 @@ module Sentdm
       #
       # @param short_name [String, nil] Body param: Set to an empty string to clear. Omit or send null to leave unchange
       #
-      # @param whatsapp_phone_number [String, nil] Body param: Direct phone number for WhatsApp sending (optional)
+      # @param whatsapp_phone_number [String, nil] Body param: Direct phone number for WhatsApp sending (optional). An empty string
       #
       # @param idempotency_key [String] Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
       #

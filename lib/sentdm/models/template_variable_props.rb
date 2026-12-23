@@ -25,6 +25,7 @@ module Sentdm
       required :url, String
 
       # @!attribute variable_type
+      #   Variable type: text, link, image or file.
       #
       #   @return [String]
       required :variable_type, String, api_name: :variableType
@@ -48,13 +49,16 @@ module Sentdm
       #   Some parameter documentations has been truncated, see
       #   {Sentdm::Models::TemplateVariableProps} for more details.
       #
+      #   For variable, supply variableType and a sample (optional for authentication
+      #   templates). For link, supply url. For media, supply mediaType.
+      #
       #   @param media_type [String] Media format. A header media slot can supply a sample without a static URL.
       #
       #   @param sample [String] Example value substituted into the template when previewing it and when submitti
       #
       #   @param url [String]
       #
-      #   @param variable_type [String]
+      #   @param variable_type [String] Variable type: text, link, image or file.
       #
       #   @param alt [String, nil]
       #

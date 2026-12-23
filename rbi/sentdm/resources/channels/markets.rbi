@@ -86,12 +86,12 @@ module Sentdm
           ).returns(Sentdm::Channels::APIResponseOfChannelMarket)
         end
         def retrieve(
-          # Path param: Sender type: local, mobile, 10dlc (or ten_dlc), toll_free,
-          # short_code, alphanumeric. Matched ignoring case.
+          # Path param: Sender type, case-insensitive: LOCAL, TOLL_FREE, SHORT_CODE,
+          # ALPHANUMERIC, TEN_DLC, MOBILE, 10DLC.
           type,
-          # Path param: The channel: `sms`. Other channels are `501` until they have markets
+          # Path param: Use sms. Other recognized channels return 501.
           channel:,
-          # Path param: ISO 3166-1 alpha-2 country code, e.g. us
+          # Path param: Use a two-letter ISO 3166-1 country code.
           country:,
           # Header param: An organization can select one of its profiles. The caller's own
           # UUID leaves scope unchanged. A profile key cannot select another account.
@@ -181,27 +181,26 @@ module Sentdm
             type: String,
             channel: String,
             country: String,
-            compliance: Sentdm::Channels::MarketCompliance::OrHash,
-            sandbox: T::Boolean,
+            body: Sentdm::Channels::MarketUpdateParams::Body::OrHash,
             idempotency_key: String,
             x_profile_id: String,
             request_options: Sentdm::RequestOptions::OrHash
           ).returns(Sentdm::Channels::APIResponseOfChannelMarket)
         end
         def update(
-          # Path param: Sender type, e.g. 10dlc (or ten_dlc), local or alphanumeric. Only
-          # 10dlc in us declares a brand; every market takes its answers.
+          # Path param: Sender type, case-insensitive: LOCAL, TOLL_FREE, SHORT_CODE,
+          # ALPHANUMERIC, TEN_DLC, MOBILE, 10DLC.
           type,
-          # Path param: The channel: `sms`. Other channels are `501` until they have markets
+          # Path param: Use sms. Other recognized channels return 501.
           channel:,
-          # Path param: ISO 3166-1 alpha-2 country code, e.g. us
+          # Path param: Use a two-letter ISO 3166-1 country code.
           country:,
-          # Body param: The compliance values a market registers with. `brand` and
-          # `campaign` apply to US `TEN_DLC`; other markets use keys from their own
-          # requirements for answers. Upload files separately.
-          compliance: nil,
-          # Body param
-          sandbox: nil,
+          # Body param: Base for v3 request DTOs. The API key is not bound here:
+          # CustomerV3AuthenticationHandler reads it from the headers and endpoints read the
+          # customer from the CustomerId claim. An endpoint that takes no input uses
+          # FastEndpoints' EmptyRequest, because a request DTO with nothing to bind fails on
+          # its first request.
+          body:,
           # Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
           # hyphens or underscores (ASCII recommended; the server also accepts Unicode
           # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
@@ -231,7 +230,7 @@ module Sentdm
           ).returns(Sentdm::Channels::APIResponseOfListOfChannelMarket)
         end
         def list(
-          # The channel: `sms`. Other channels are `501` until they have markets
+          # Use sms. Other recognized channels return 501.
           channel,
           # An organization can select one of its profiles. The caller's own UUID leaves
           # scope unchanged. A profile key cannot select another account.
@@ -283,12 +282,12 @@ module Sentdm
           ).returns(Sentdm::Channels::APIResponseOfChannelMarket)
         end
         def add_numbers(
-          # Path param: Sender type: `ten_dlc` (or `10dlc`) or `local`
+          # Path param: Sender type, case-insensitive: LOCAL, TOLL_FREE, SHORT_CODE,
+          # ALPHANUMERIC, TEN_DLC, MOBILE, 10DLC.
           type,
-          # Path param: The channel: `sms`. Other channels are `501` until their numbers are
-          # available
+          # Path param: Use sms. Other recognized channels return 501.
           channel:,
-          # Path param: ISO 3166-1 alpha-2 country code, e.g. `US`
+          # Path param: Use a two-letter ISO 3166-1 country code.
           country:,
           # Body param: The numbers, one entry per area code, e.g. [{"area_code": "415",
           # "quantity": 2}, {"quantity": 1}]. quantity defaults to 1, and an entry without
@@ -335,13 +334,12 @@ module Sentdm
           ).returns(Sentdm::Channels::APIResponseOfMarketNumbers)
         end
         def list_numbers(
-          # Path param: Sender type: `ten_dlc` (or `10dlc`), `local`, `mobile`, `toll_free`,
-          # `short_code`, `alphanumeric`
+          # Path param: Sender type, case-insensitive: LOCAL, TOLL_FREE, SHORT_CODE,
+          # ALPHANUMERIC, TEN_DLC, MOBILE, 10DLC.
           type,
-          # Path param: The channel: `sms`. Other channels are `501` until their numbers are
-          # available
+          # Path param: Use sms. Other recognized channels return 501.
           channel:,
-          # Path param: ISO 3166-1 country code, e.g. `US`
+          # Path param: Use a two-letter ISO 3166-1 country code.
           country:,
           # Query param: Only the numbers of this campaign (US TEN_DLC); all of the market's
           # when absent.
@@ -394,12 +392,12 @@ module Sentdm
           ).returns(Sentdm::Channels::APIResponseOfChannelMarket)
         end
         def replace_numbers(
-          # Path param: Sender type: `ten_dlc` (or `10dlc`) or `local`
+          # Path param: Sender type, case-insensitive: LOCAL, TOLL_FREE, SHORT_CODE,
+          # ALPHANUMERIC, TEN_DLC, MOBILE, 10DLC.
           type,
-          # Path param: The channel: `sms`. Other channels are `501` until their numbers are
-          # available
+          # Path param: Use sms. Other recognized channels return 501.
           channel:,
-          # Path param: ISO 3166-1 alpha-2 country code, e.g. `US`
+          # Path param: Use a two-letter ISO 3166-1 country code.
           country:,
           # Body param: The numbers, one entry per area code, e.g. [{"area_code": "415",
           # "quantity": 2}, {"quantity": 1}]. quantity defaults to 1, and an entry without

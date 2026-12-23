@@ -13,7 +13,7 @@ module Sentdm
       required :user_id, String
 
       # @!attribute role
-      #   User role: admin, billing, or developer (required)
+      #   Required: admin, billing or developer. Matched ignoring case.
       #
       #   @return [String, nil]
       optional :role, String
@@ -41,7 +41,7 @@ module Sentdm
       #
       #   @param user_id [String]
       #
-      #   @param role [String] User role: admin, billing, or developer (required)
+      #   @param role [String] Required: admin, billing or developer. Matched ignoring case.
       #
       #   @param sandbox [Boolean] Set to true to simulate this change. Validation can read live data. Rate limits
       #

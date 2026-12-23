@@ -69,7 +69,7 @@ module Sentdm
       sig { returns(T.nilable(String)) }
       attr_accessor :description
 
-      # Profile icon URL (optional)
+      # HTTP or HTTPS icon URL. On PATCH, an empty string clears it.
       sig { returns(T.nilable(String)) }
       attr_accessor :icon
 
@@ -110,8 +110,11 @@ module Sentdm
       attr_writer :sandbox
 
       # Direct phone number for SMS sending (optional). Replace a US sender with another
-      # US number. Blank input leaves the current number in place and does not count as
-      # a change.
+      # US number. With no US sender, a first non-US assignment appears in GET
+      # /v3/channels/sms and leaves the profile's US sending_phone_number null. An empty
+      # string alongside another supported edit releases the current US sender. Empty
+      # input alone returns 400. Omission, null and whitespace leave the number
+      # unchanged.
       sig { returns(T.nilable(String)) }
       attr_accessor :sending_phone_number
 
@@ -133,7 +136,9 @@ module Sentdm
       sig { returns(T.nilable(String)) }
       attr_accessor :short_name
 
-      # Direct phone number for WhatsApp sending (optional)
+      # Direct phone number for WhatsApp sending (optional). An empty string clears it.
+      # The profile changes after the inventory transfer succeeds. A replacement needs
+      # its own Meta registration before it can send.
       sig { returns(T.nilable(String)) }
       attr_accessor :whatsapp_phone_number
 
@@ -210,7 +215,7 @@ module Sentdm
         brand: nil,
         # Profile description (optional)
         description: nil,
-        # Profile icon URL (optional)
+        # HTTP or HTTPS icon URL. On PATCH, an empty string clears it.
         icon: nil,
         inherit_contacts: nil,
         # Whether this profile inherits TCR brand from organization (optional)
@@ -227,8 +232,11 @@ module Sentdm
         # and replay handling still apply.
         sandbox: nil,
         # Direct phone number for SMS sending (optional). Replace a US sender with another
-        # US number. Blank input leaves the current number in place and does not count as
-        # a change.
+        # US number. With no US sender, a first non-US assignment appears in GET
+        # /v3/channels/sms and leaves the profile's US sending_phone_number null. An empty
+        # string alongside another supported edit releases the current US sender. Empty
+        # input alone returns 400. Omission, null and whitespace leave the number
+        # unchanged.
         sending_phone_number: nil,
         # Deprecated. Accepted and ignored. Sender borrowing is gone: a profile cannot
         # send from another profile's SMS number. This field reads back as null. A request
@@ -242,7 +250,9 @@ module Sentdm
         # name must be 3–11 ASCII letters, digits and spaces, including at least one
         # letter. Whitespace alone is ignored.
         short_name: nil,
-        # Direct phone number for WhatsApp sending (optional)
+        # Direct phone number for WhatsApp sending (optional). An empty string clears it.
+        # The profile changes after the inventory transfer succeeds. A replacement needs
+        # its own Meta registration before it can send.
         whatsapp_phone_number: nil,
         idempotency_key: nil,
         x_profile_id: nil,

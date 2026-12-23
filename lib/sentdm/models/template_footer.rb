@@ -16,7 +16,7 @@ module Sentdm
       optional :type, String, nil?: true
 
       # @!attribute variables
-      #   Omit or pass an empty list. Footers do not support variables.
+      #   Footer text cannot contain variables. Omit this list or leave it empty.
       #
       #   @return [Array<Sentdm::Models::TemplateVariable>, nil]
       optional :variables, -> { Sentdm::Internal::Type::ArrayOf[Sentdm::TemplateVariable] }, nil?: true
@@ -28,7 +28,7 @@ module Sentdm
       #
       #   @param type [String, nil] The type of footer (typically "text")
       #
-      #   @param variables [Array<Sentdm::Models::TemplateVariable>, nil] Omit or pass an empty list. Footers do not support variables.
+      #   @param variables [Array<Sentdm::Models::TemplateVariable>, nil] Footer text cannot contain variables. Omit this list or leave it empty.
     end
   end
 end

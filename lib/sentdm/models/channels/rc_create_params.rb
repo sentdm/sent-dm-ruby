@@ -105,7 +105,8 @@ module Sentdm
         optional :logo_url, String
 
         # @!attribute official_address
-        #   The registered address of the company behind the agent.
+        #   For a new application supply street, city, state, postal_code and country. Older
+        #   records may omit address fields.
         #
         #   @return [Sentdm::Models::Channels::RcsAddress, nil]
         optional :official_address, -> { Sentdm::Channels::RcsAddress }
@@ -208,7 +209,7 @@ module Sentdm
         #
         #   @param logo_url [String] Publicly reachable logo. It has to be fetchable without authentication at review
         #
-        #   @param official_address [Sentdm::Models::Channels::RcsAddress] The registered address of the company behind the agent.
+        #   @param official_address [Sentdm::Models::Channels::RcsAddress] For a new application supply street, city, state, postal_code and country. Older
         #
         #   @param opt_in_process_description [String] How recipients opt in, in prose. The carriers read this one.
         #

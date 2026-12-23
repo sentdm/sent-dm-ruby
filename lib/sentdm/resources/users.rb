@@ -78,11 +78,11 @@ module Sentdm
       #
       # @overload invite(email: nil, name: nil, role: nil, sandbox: nil, idempotency_key: nil, x_profile_id: nil, request_options: {})
       #
-      # @param email [String] Body param: User email address (required)
+      # @param email [String] Body param: One email address, up to 254 characters after trimming. No display n
       #
       # @param name [String] Body param: User full name (required)
       #
-      # @param role [String] Body param: User role: admin, billing, or developer (required)
+      # @param role [String] Body param: Required: admin, billing or developer. Matched ignoring case.
       #
       # @param sandbox [Boolean] Body param: Set to true to simulate this change. Validation can read live data.
       #
@@ -152,7 +152,7 @@ module Sentdm
       #
       # @param user_id [String] Path param: User ID from route parameter
       #
-      # @param role [String] Body param: User role: admin, billing, or developer (required)
+      # @param role [String] Body param: Required: admin, billing or developer. Matched ignoring case.
       #
       # @param sandbox [Boolean] Body param: Set to true to simulate this change. Validation can read live data.
       #

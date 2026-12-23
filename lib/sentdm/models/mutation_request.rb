@@ -14,6 +14,8 @@ module Sentdm
       #   Some parameter documentations has been truncated, see
       #   {Sentdm::Models::MutationRequest} for more details.
       #
+      #   Base request for mutations that support sandbox mode, including DELETE.
+      #
       #   @param sandbox [Boolean] Set to true to simulate this change. Validation can read live data. Rate limits
     end
   end

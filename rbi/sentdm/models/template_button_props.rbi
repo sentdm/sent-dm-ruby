@@ -20,6 +20,7 @@ module Sentdm
       sig { returns(String) }
       attr_accessor :phone_number
 
+      # For QUICK_REPLY, use custom or pre-configured.
       sig { returns(String) }
       attr_accessor :quick_reply_type
 
@@ -37,11 +38,12 @@ module Sentdm
       sig { returns(String) }
       attr_accessor :text
 
-      # Static URLs have no variables. A dynamic URL ends in its single variable
-      # placeholder.
+      # An HTTP or HTTPS address. Static URLs have no variables. A dynamic URL ends in
+      # its single variable placeholder.
       sig { returns(String) }
       attr_accessor :url
 
+      # For URL, use static or dynamic.
       sig { returns(String) }
       attr_accessor :url_type
 
@@ -63,6 +65,10 @@ module Sentdm
       sig { returns(T.nilable(String)) }
       attr_accessor :signature_hash
 
+      # Except for OTP, include text. QUICK_REPLY needs quickReplyType, PHONE_NUMBER
+      # needs countryCode and phoneNumber, COPY_CODE needs offerCode, VOICE_CALL needs
+      # activeFor, and URL needs urlType and url. A dynamic URL needs one trailing
+      # variable.
       sig do
         params(
           active_for: Integer,
@@ -85,6 +91,7 @@ module Sentdm
         country_code:,
         offer_code:,
         phone_number:,
+        # For QUICK_REPLY, use custom or pre-configured.
         quick_reply_type:,
         # The button's label. Required for every button type, and capped at
         # TemplateContentLimits.MaxButtonTextLength (25) characters.
@@ -98,9 +105,10 @@ module Sentdm
         # AUTHENTICATION OTP buttons are the exception: Meta auto-localizes their label
         # from the template language, and the converter drops whatever text was sent.
         text:,
-        # Static URLs have no variables. A dynamic URL ends in its single variable
-        # placeholder.
+        # An HTTP or HTTPS address. Static URLs have no variables. A dynamic URL ends in
+        # its single variable placeholder.
         url:,
+        # For URL, use static or dynamic.
         url_type:,
         # Variables embedded in a dynamic URL button (only when UrlType = dynamic). Count
         # is capped by TemplateContentLimits.MaxUrlButtonVariables; the placeholder must

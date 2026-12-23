@@ -37,7 +37,8 @@ module Sentdm
         # changed afterwards.
         auto_create_for_sp: nil,
         # Body param: Template category: MARKETING, UTILITY, AUTHENTICATION (optional,
-        # auto-detected if not provided)
+        # auto-detected if not provided) When nonblank, use MARKETING, UTILITY or
+        # AUTHENTICATION.
         category: nil,
         # Body param: Reserved after trimming, ignoring case: from-org-template,
         # from-inherited-template, from-agent and from-mcp.
@@ -50,7 +51,7 @@ module Sentdm
         language: nil,
         # Body param: Template display name (optional). When omitted or blank, a name is
         # generated from the template's content. It can be changed afterwards with PUT
-        # /v3/templates/{id}.
+        # /v3/templates/{id}. Up to 255 characters after trimming.
         name: nil,
         # Body param: Set to true to simulate this change. Validation can read live data.
         # Rate limits and replay handling still apply.
@@ -130,7 +131,8 @@ module Sentdm
       def update(
         # Path param: Template ID from route parameter
         id,
-        # Body param: Template category: MARKETING, UTILITY, AUTHENTICATION
+        # Body param: Template category: MARKETING, UTILITY, AUTHENTICATION When nonblank,
+        # use MARKETING, UTILITY or AUTHENTICATION.
         category: nil,
         # Body param: Complete definition of a message template including header, body,
         # footer, and buttons

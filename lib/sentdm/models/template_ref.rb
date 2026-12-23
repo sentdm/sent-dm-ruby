@@ -23,7 +23,8 @@ module Sentdm
       optional :parameters, Sentdm::Internal::Type::HashOf[String], nil?: true
 
       # @!attribute slug
-      #   Up to 100 characters after normalization. A UUID must be supplied as id.
+      #   Trimmed and lowercased. If nonblank, use up to 100 letters, digits and
+      #   underscores, starting with a letter or digit. A UUID must be supplied as id.
       #
       #   @return [String, nil]
       optional :slug, String, nil?: true
@@ -41,7 +42,7 @@ module Sentdm
       #
       #   @param parameters [Hash{Symbol=>String}, nil] Values by variable name. Omit or leave blank to use a configured default. Missin
       #
-      #   @param slug [String, nil] Up to 100 characters after normalization. A UUID must be supplied as id.
+      #   @param slug [String, nil] Trimmed and lowercased. If nonblank, use up to 100 letters, digits and underscor
     end
   end
 end

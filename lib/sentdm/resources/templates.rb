@@ -119,7 +119,7 @@ module Sentdm
       #
       # @param id [String] Path param: Template ID from route parameter
       #
-      # @param category [String, nil] Body param: Template category: MARKETING, UTILITY, AUTHENTICATION
+      # @param category [String, nil] Body param: Template category: MARKETING, UTILITY, AUTHENTICATION When nonblank,
       #
       # @param definition [Sentdm::Models::TemplateDefinition, nil] Body param: Complete definition of a message template including header, body, fo
       #

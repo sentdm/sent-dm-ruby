@@ -16,6 +16,7 @@ module Sentdm
       sig { params(sandbox: T::Boolean).void }
       attr_writer :sandbox
 
+      # Base request for mutations that support sandbox mode, including DELETE.
       sig { params(sandbox: T::Boolean).returns(T.attached_class) }
       def self.new(
         # Set to true to simulate this change. Validation can read live data. Rate limits

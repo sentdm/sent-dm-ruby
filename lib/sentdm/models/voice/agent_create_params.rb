@@ -24,7 +24,7 @@ module Sentdm
         # @!attribute greeting
         #   Text sessions only: what the caller hears as soon as the call is answered,
         #   before the agent's first turn. 1 to 4,096 characters. Omit it and the agent
-        #   speaks first.
+        #   speaks first. Up to 4096 characters after trimming.
         #
         #   @return [String, nil]
         optional :greeting, String, nil?: true
@@ -35,7 +35,8 @@ module Sentdm
         optional :limits, -> { Sentdm::Voice::VoiceAgentLimitsSpec }, nil?: true
 
         # @!attribute name
-        #   A name for your own reference, 1 to 100 characters.
+        #   A name for your own reference, 1 to 100 characters. Up to 100 characters after
+        #   trimming.
         #
         #   @return [String, nil]
         optional :name, String, nil?: true
@@ -50,7 +51,7 @@ module Sentdm
         # @!attribute session_type
         #   text: Sent turns the caller's speech into text and the agent's text into speech,
         #   so the agent exchanges text frames. audio: the agent receives and sends the
-        #   sound itself.
+        #   sound itself. Use text or audio. Trimmed and matched ignoring case.
         #
         #   @return [String, nil]
         optional :session_type, String, nil?: true
@@ -90,7 +91,7 @@ module Sentdm
         #   a public host, at most 2,048 characters. The host is looked up when the agent is
         #   saved and must resolve to a public address. The handshake is signed with the
         #   agent's signing_secret. Leave it out and the agent dials in instead, connecting
-        #   to the gateway with your API key.
+        #   to the gateway with your API key. Up to 2048 characters after trimming.
         #
         #   @return [String, nil]
         optional :websocket_url, String, nil?: true
@@ -117,7 +118,7 @@ module Sentdm
         #
         #   @param limits [Sentdm::Models::Voice::VoiceAgentLimitsSpec, nil]
         #
-        #   @param name [String, nil] A name for your own reference, 1 to 100 characters.
+        #   @param name [String, nil] A name for your own reference, 1 to 100 characters. Up to 100 characters after t
         #
         #   @param sandbox [Boolean] Set to true to simulate this change. Validation can read live data. Rate limits
         #

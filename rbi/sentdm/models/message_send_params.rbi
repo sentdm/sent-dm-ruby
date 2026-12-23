@@ -118,7 +118,8 @@ module Sentdm
       attr_accessor :text
 
       # Recipient numbers that can be normalized to E.164. Responses can echo the input
-      # without a leading plus.
+      # without a leading plus. The deployment's recipient limit applies (default 1,000
+      # per request).
       sig { returns(T.nilable(T::Array[String])) }
       attr_reader :to
 
@@ -237,7 +238,8 @@ module Sentdm
         # Plain-text (free-form) message body. Provide either Template or this.
         text: nil,
         # Recipient numbers that can be normalized to E.164. Responses can echo the input
-        # without a leading plus.
+        # without a leading plus. The deployment's recipient limit applies (default 1,000
+        # per request).
         to: nil,
         idempotency_key: nil,
         x_profile_id: nil,

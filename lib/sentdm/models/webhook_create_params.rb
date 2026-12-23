@@ -22,6 +22,7 @@ module Sentdm
       optional :display_name, String
 
       # @!attribute endpoint_url
+      #   Supply an absolute HTTP or HTTPS URL.
       #
       #   @return [String, nil]
       optional :endpoint_url, String
@@ -100,7 +101,7 @@ module Sentdm
       #
       #   @param display_name [String]
       #
-      #   @param endpoint_url [String]
+      #   @param endpoint_url [String] Supply an absolute HTTP or HTTPS URL.
       #
       #   @param event_filters [Hash{Symbol=>Array<String>}, nil] Keys must be recognized customer event parents. Values are subtype lists.
       #
