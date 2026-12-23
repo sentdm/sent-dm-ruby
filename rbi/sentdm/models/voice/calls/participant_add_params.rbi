@@ -24,8 +24,8 @@ module Sentdm
           sig { returns(T.nilable(String)) }
           attr_accessor :caller_id
 
-          # Sandbox flag - when true, the operation is simulated without side effects Useful
-          # for testing integrations without actual execution
+          # Set to true to simulate this change. Validation can read live data. Rate limits
+          # and replay handling still apply.
           sig { returns(T.nilable(T::Boolean)) }
           attr_reader :sandbox
 
@@ -71,8 +71,8 @@ module Sentdm
             # The number shown to a phone participant as the caller, in E.164 format. Must be
             # one of your numbers. The call's owning number when omitted
             caller_id: nil,
-            # Sandbox flag - when true, the operation is simulated without side effects Useful
-            # for testing integrations without actual execution
+            # Set to true to simulate this change. Validation can read live data. Rate limits
+            # and replay handling still apply.
             sandbox: nil,
             # A participant to add to a call
             to: nil,

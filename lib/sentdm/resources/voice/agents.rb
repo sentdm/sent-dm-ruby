@@ -61,9 +61,9 @@ module Sentdm
         #
         # @param limits [Sentdm::Models::Voice::VoiceAgentLimitsSpec, nil] Body param
         #
-        # @param name [String, nil] Body param: A name for your own reference, 1 to 100 characters.
+        # @param name [String, nil] Body param: A name for your own reference, 1 to 100 characters. Up to 100 charac
         #
-        # @param sandbox [Boolean] Body param: Sandbox flag - when true, the operation is simulated without side ef
+        # @param sandbox [Boolean] Body param: Set to true to simulate this change. Validation can read live data.
         #
         # @param session_type [String, nil] Body param: text: Sent turns the caller's speech into text and the agent's text
         #
@@ -77,9 +77,9 @@ module Sentdm
         #
         # @param websocket_url [String, nil] Body param: Where the gateway connects to the agent for each call: an absolute w
         #
-        # @param idempotency_key [String] Header param: Unique key to ensure idempotent request processing. Must be 1-255
+        # @param idempotency_key [String] Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
         #
-        # @param x_profile_id [String] Header param: Profile UUID to scope the request to a child profile. Only organiz
+        # @param x_profile_id [String] Header param: An organization can select one of its profiles. The caller's own U
         #
         # @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -108,7 +108,7 @@ module Sentdm
         #
         # @param id [String] The agent id, such as agent_9f2ab000-0000-4000-8000-000000000001
         #
-        # @param x_profile_id [String] Profile UUID to scope the request to a child profile. Only organization API keys
+        # @param x_profile_id [String] An organization can select one of its profiles. The caller's own UUID leaves sco
         #
         # @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -153,13 +153,13 @@ module Sentdm
         #
         # @param fallback [Sentdm::Models::Voice::VoiceAgentPartySpec, nil] Body param: A new fallback party, or null for none.
         #
-        # @param greeting [String, nil] Body param: A new greeting, or null for none.
+        # @param greeting [String, nil] Body param: A new greeting, or null for none. Up to 4096 characters after trimmi
         #
         # @param limits [Sentdm::Models::Voice::VoiceAgentLimitsSpec, nil] Body param: The whole limits object; null restores the defaults.
         #
-        # @param name [String] Body param: A new name, 1 to 100 characters.
+        # @param name [String] Body param: A new name, 1 to 100 characters. Up to 100 characters after trimming
         #
-        # @param sandbox [Boolean] Body param: Sandbox flag - when true, the operation is simulated without side ef
+        # @param sandbox [Boolean] Body param: Set to true to simulate this change. Validation can read live data.
         #
         # @param session_type [String] Body param: text or audio. Changing it drops the settings the other type cannot
         #
@@ -171,11 +171,11 @@ module Sentdm
         #
         # @param transfer_targets [Array<Sentdm::Models::Voice::VoiceAgentPartySpec>, nil] Body param: The whole list of parties; null clears it.
         #
-        # @param websocket_url [String, nil] Body param: A new wss:// URL, or null for an agent that dials in.
+        # @param websocket_url [String, nil] Body param: A new wss:// URL, or null for an agent that dials in. Up to 2048 cha
         #
-        # @param idempotency_key [String] Header param: Unique key to ensure idempotent request processing. Must be 1-255
+        # @param idempotency_key [String] Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
         #
-        # @param x_profile_id [String] Header param: Profile UUID to scope the request to a child profile. Only organiz
+        # @param x_profile_id [String] Header param: An organization can select one of its profiles. The caller's own U
         #
         # @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -207,7 +207,7 @@ module Sentdm
         #
         # @param page_size [Integer] Query param
         #
-        # @param x_profile_id [String] Header param: Profile UUID to scope the request to a child profile. Only organiz
+        # @param x_profile_id [String] Header param: An organization can select one of its profiles. The caller's own U
         #
         # @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -247,9 +247,9 @@ module Sentdm
         #
         # @param id [String] Path param: The agent id, such as agent_9f2ab000-0000-4000-8000-000000000001
         #
-        # @param sandbox [Boolean] Body param: Sandbox flag - when true, the operation is simulated without side ef
+        # @param sandbox [Boolean] Body param: Set to true to simulate this change. Validation can read live data.
         #
-        # @param x_profile_id [String] Header param: Profile UUID to scope the request to a child profile. Only organiz
+        # @param x_profile_id [String] Header param: An organization can select one of its profiles. The caller's own U
         #
         # @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -283,11 +283,11 @@ module Sentdm
         #
         # @param id [String] Path param: The agent id, such as agent_9f2ab000-0000-4000-8000-000000000001
         #
-        # @param sandbox [Boolean] Body param: Sandbox flag - when true, the operation is simulated without side ef
+        # @param sandbox [Boolean] Body param: Set to true to simulate this change. Validation can read live data.
         #
-        # @param idempotency_key [String] Header param: Unique key to ensure idempotent request processing. Must be 1-255
+        # @param idempotency_key [String] Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
         #
-        # @param x_profile_id [String] Header param: Profile UUID to scope the request to a child profile. Only organiz
+        # @param x_profile_id [String] Header param: An organization can select one of its profiles. The caller's own U
         #
         # @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}, nil]
         #

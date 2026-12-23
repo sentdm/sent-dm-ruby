@@ -26,8 +26,8 @@ module Sentdm
           optional :muted, Sentdm::Internal::Type::Boolean
 
           # @!attribute sandbox
-          #   Sandbox flag - when true, the operation is simulated without side effects Useful
-          #   for testing integrations without actual execution
+          #   Set to true to simulate this change. Validation can read live data. Rate limits
+          #   and replay handling still apply.
           #
           #   @return [Boolean, nil]
           optional :sandbox, Sentdm::Internal::Type::Boolean
@@ -52,7 +52,7 @@ module Sentdm
           #
           #   @param muted [Boolean] true to mute the participant, false to unmute them
           #
-          #   @param sandbox [Boolean] Sandbox flag - when true, the operation is simulated without side effects
+          #   @param sandbox [Boolean] Set to true to simulate this change. Validation can read live data. Rate limits
           #
           #   @param idempotency_key [String]
           #

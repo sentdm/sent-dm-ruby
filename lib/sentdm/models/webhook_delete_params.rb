@@ -3,7 +3,7 @@
 module Sentdm
   module Models
     # @see Sentdm::Resources::Webhooks#delete
-    class WebhookDeleteParams < Sentdm::Internal::Type::BaseModel
+    class WebhookDeleteParams < Sentdm::Models::MutationRequest
       extend Sentdm::Internal::Type::RequestParameters::Converter
       include Sentdm::Internal::Type::RequestParameters
 
