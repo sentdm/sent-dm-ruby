@@ -14,8 +14,8 @@ module Sentdm
       # Some parameter documentations has been truncated, see
       # {Sentdm::Models::ConversationListParams} for more details.
       #
-      # Retrieves a paginated list of the authenticated customer's messages across all
-      # conversations, ordered by created date (most recent first).
+      # Lists messages across conversations, newest first. Recent messages can take a
+      # moment to appear. Excludes WhatsApp Business app echoes and imported history.
       #
       # @overload list(page: nil, page_size: nil, x_profile_id: nil, request_options: {})
       #
@@ -23,7 +23,7 @@ module Sentdm
       #
       # @param page_size [Integer] Query param
       #
-      # @param x_profile_id [String] Header param: Profile UUID to scope the request to a child profile. Only organiz
+      # @param x_profile_id [String] Header param: An organization can select one of its profiles. The caller's own U
       #
       # @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -48,8 +48,8 @@ module Sentdm
       # Some parameter documentations has been truncated, see
       # {Sentdm::Models::ConversationListMessagesParams} for more details.
       #
-      # Retrieves a paginated list of the messages in a single conversation (scoped to
-      # the authenticated customer), ordered by created date (most recent first).
+      # Lists the authenticated customer's messages in one conversation, newest first.
+      # Excludes WhatsApp Business app echoes and imported history.
       #
       # @overload list_messages(id, page: nil, page_size: nil, x_profile_id: nil, request_options: {})
       #
@@ -59,7 +59,7 @@ module Sentdm
       #
       # @param page_size [Integer] Query param
       #
-      # @param x_profile_id [String] Header param: Profile UUID to scope the request to a child profile. Only organiz
+      # @param x_profile_id [String] Header param: An organization can select one of its profiles. The caller's own U
       #
       # @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}, nil]
       #

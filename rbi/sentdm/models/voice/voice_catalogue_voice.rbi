@@ -6,10 +6,7 @@ module Sentdm
 
     module Voice
       class VoiceCatalogueVoice < Sentdm::Internal::Type::BaseModel
-        OrHash =
-          T.type_alias do
-            T.any(Sentdm::Voice::VoiceCatalogueVoice, Sentdm::Internal::AnyHash)
-          end
+        OrHash = T.type_alias { T.any(Sentdm::Voice::VoiceCatalogueVoice, Sentdm::Internal::AnyHash) }
 
         # Whether this is the voice used when an agent names none.
         sig { returns(T.nilable(T::Boolean)) }
@@ -38,37 +35,19 @@ module Sentdm
         sig { params(name: String).void }
         attr_writer :name
 
-        sig do
-          params(
-            default: T::Boolean,
-            description: String,
-            language: String,
-            name: String
-          ).returns(T.attached_class)
-        end
+        sig { params(default: T::Boolean, description: String, language: String, name: String).returns(T.attached_class) }
         def self.new(
           # Whether this is the voice used when an agent names none.
-          default: nil,
+        default: nil,
           description: nil,
           # The language the voice speaks.
-          language: nil,
+        language: nil,
           # The value to send as speech.voice.
-          name: nil
-        )
-        end
+        name: nil
+        ); end
 
-        sig do
-          override.returns(
-            {
-              default: T::Boolean,
-              description: String,
-              language: String,
-              name: String
-            }
-          )
-        end
-        def to_hash
-        end
+        sig { override.returns({default: T::Boolean, description: String, language: String, name: String}) }
+        def to_hash; end
       end
     end
   end

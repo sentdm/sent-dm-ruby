@@ -1,7 +1,6 @@
 module Sentdm
   module Models
-    type template_button =
-      { props: Sentdm::TemplateButtonProps, type: String, id: Integer }
+    type template_button = {props: Sentdm::TemplateButtonProps, type: String, id: Integer}
 
     class TemplateButton < Sentdm::Internal::Type::BaseModel
       attr_accessor props: Sentdm::TemplateButtonProps
@@ -12,17 +11,9 @@ module Sentdm
 
       def id=: (Integer) -> Integer
 
-      def initialize: (
-        props: Sentdm::TemplateButtonProps,
-        type: String,
-        ?id: Integer
-      ) -> void
+      def initialize: (props: Sentdm::TemplateButtonProps, type: String, ?id: Integer) -> void
 
-      def to_hash: -> {
-        props: Sentdm::TemplateButtonProps,
-        type: String,
-        id: Integer
-      }
+      def to_hash: () -> {props: Sentdm::TemplateButtonProps, type: String, id: Integer}
     end
   end
 end

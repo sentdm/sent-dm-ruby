@@ -1,21 +1,18 @@
 module Sentdm
   module Models
-    type contact_message_summary =
-      {
-        channel_scores: ::Array[Sentdm::ChannelScore],
-        channels_used: ::Array[String],
-        contact_id: String,
-        first_message_at: Time?,
-        last_message_at: Time?,
-        message_count: Integer
-      }
+    type contact_message_summary = {
+      channel_scores: ::Array[Sentdm::ChannelScore],
+      channels_used: ::Array[String],
+      contact_id: String,
+      first_message_at: Time?,
+      last_message_at: Time?,
+      message_count: Integer
+    }
 
     class ContactMessageSummary < Sentdm::Internal::Type::BaseModel
       attr_reader channel_scores: ::Array[Sentdm::ChannelScore]?
 
-      def channel_scores=: (
-        ::Array[Sentdm::ChannelScore]
-      ) -> ::Array[Sentdm::ChannelScore]
+      def channel_scores=: (::Array[Sentdm::ChannelScore]) -> ::Array[Sentdm::ChannelScore]
 
       attr_reader channels_used: ::Array[String]?
 
@@ -33,16 +30,9 @@ module Sentdm
 
       def message_count=: (Integer) -> Integer
 
-      def initialize: (
-        ?channel_scores: ::Array[Sentdm::ChannelScore],
-        ?channels_used: ::Array[String],
-        ?contact_id: String,
-        ?first_message_at: Time?,
-        ?last_message_at: Time?,
-        ?message_count: Integer
-      ) -> void
+      def initialize: (?channel_scores: ::Array[Sentdm::ChannelScore], ?channels_used: ::Array[String], ?contact_id: String, ?first_message_at: Time?, ?last_message_at: Time?, ?message_count: Integer) -> void
 
-      def to_hash: -> {
+      def to_hash: () -> {
         channel_scores: ::Array[Sentdm::ChannelScore],
         channels_used: ::Array[String],
         contact_id: String,

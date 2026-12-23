@@ -13,12 +13,10 @@ module Sentdm
         abstract!
 
         sig { params(other: T.anything).returns(T::Boolean) }
-        def self.===(other)
-        end
+        def self.===(other); end
 
         sig { params(other: T.anything).returns(T::Boolean) }
-        def self.==(other)
-        end
+        def self.==(other); end
 
         class << self
           # @api private
@@ -26,31 +24,22 @@ module Sentdm
           # Coerce value to Boolean if possible, otherwise return the original value.
           sig do
             override
-              .params(
-                value: T.any(T::Boolean, T.anything),
-                state: Sentdm::Internal::Type::Converter::CoerceState
-              )
+              .params(value: T.any(T::Boolean, T.anything), state: Sentdm::Internal::Type::Converter::CoerceState)
               .returns(T.any(T::Boolean, T.anything))
           end
-          def coerce(value, state:)
-          end
+          def coerce(value, state:); end
 
           # @api private
           sig do
             override
-              .params(
-                value: T.any(T::Boolean, T.anything),
-                state: Sentdm::Internal::Type::Converter::DumpState
-              )
+              .params(value: T.any(T::Boolean, T.anything), state: Sentdm::Internal::Type::Converter::DumpState)
               .returns(T.any(T::Boolean, T.anything))
           end
-          def dump(value, state:)
-          end
+          def dump(value, state:); end
 
           # @api private
           sig { returns(T.anything) }
-          def to_sorbet_type
-          end
+          def to_sorbet_type; end
         end
       end
     end

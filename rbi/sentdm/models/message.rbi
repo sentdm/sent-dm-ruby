@@ -3,8 +3,7 @@
 module Sentdm
   module Models
     class Message < Sentdm::Internal::Type::BaseModel
-      OrHash =
-        T.type_alias { T.any(Sentdm::Message, Sentdm::Internal::AnyHash) }
+      OrHash = T.type_alias { T.any(Sentdm::Message, Sentdm::Internal::AnyHash) }
 
       sig { returns(T.nilable(String)) }
       attr_reader :id
@@ -104,6 +103,10 @@ module Sentdm
       sig { params(region_code: String).void }
       attr_writer :region_code
 
+      # UTC release time when the message was scheduled. Omitted for immediate sends.
+      sig { returns(T.nilable(Time)) }
+      attr_accessor :scheduled_at
+
       sig { returns(T.nilable(String)) }
       attr_reader :status
 
@@ -143,11 +146,13 @@ module Sentdm
           reason: T.nilable(String),
           reason_code: T.nilable(String),
           region_code: String,
+          scheduled_at: T.nilable(Time),
           status: String,
           template_category: T.nilable(String),
           template_id: T.nilable(String),
           template_name: T.nilable(String)
-        ).returns(T.attached_class)
+        )
+          .returns(T.attached_class)
       end
       def self.new(
         id: nil,
@@ -159,68 +164,70 @@ module Sentdm
         direction: nil,
         events: nil,
         # Structured message body format for database storage. Preserves channel-specific
-        # components (header, header media, body, footer, buttons, MMS subject and media).
-        #
-        # Persisted as the messageBody jsonb column on Messages. Every write path goes
-        # through MessageUtils.MessageBodyJsonOptions, which writes nulls, so the envelope
-        # shape is stable regardless of channel or status. Anything that rebuilds this
-        # object field by field — the four IMessageBodyStrategy implementations and
-        # MessageUtils.BuildSegmentBody — has to carry every member, or that member is
-        # silently dropped on whichever path forgot it.
-        message_body: nil,
+      # components (header, header media, body, footer, buttons, MMS subject and media).
+      #
+      # Persisted as the messageBody jsonb column on Messages. Every write path goes
+      # through MessageUtils.MessageBodyJsonOptions, which writes nulls, so the envelope
+      # shape is stable regardless of channel or status. Anything that rebuilds this
+      # object field by field — the four IMessageBodyStrategy implementations and
+      # MessageUtils.BuildSegmentBody — has to carry every member, or that member is
+      # silently dropped on whichever path forgot it.
+      message_body: nil,
         # When this message is another send of a message you sent earlier, the id of that
-        # original message; null for every other message. Always the first message,
-        # however many sends lie between them.
-        parent_message_id: nil,
+      # original message; null for every other message. Always the first message,
+      # however many sends lie between them.
+      parent_message_id: nil,
         phone: nil,
         phone_international: nil,
         price: nil,
         # A human-readable sentence for reason_code, for example "Insufficient balance".
-        # Omitted whenever reason_code is.
-        reason: nil,
+      # Omitted whenever reason_code is.
+      reason: nil,
         # Why the message is at its current status, as a stable platform code such as
-        # DELIVERY_007, BUSINESS_003 or DELIVERY_003. Present when the current status is
-        # FAILED, FILTERED or BLOCKED and the lifecycle was loaded; omitted otherwise.
-        # Switch on this rather than on reason: the code is stable, the wording may be
-        # improved. It is the platform's classification of the outcome, never a carrier or
-        # vendor code.
-        reason_code: nil,
+      # DELIVERY_007, BUSINESS_003 or DELIVERY_003. Present when the current status is
+      # FAILED, FILTERED or BLOCKED and the lifecycle was loaded; omitted otherwise.
+      # Switch on this rather than on reason: the code is stable, the wording may be
+      # improved. It is the platform's classification of the outcome, never a carrier or
+      # vendor code.
+      reason_code: nil,
         region_code: nil,
+        # UTC release time when the message was scheduled. Omitted for immediate sends.
+      scheduled_at: nil,
         status: nil,
         template_category: nil,
         template_id: nil,
         template_name: nil
-      )
-      end
+      ); end
 
       sig do
-        override.returns(
-          {
-            id: String,
-            active_contact_price: T.nilable(Float),
-            channel: String,
-            contact_id: String,
-            created_at: Time,
-            customer_id: String,
-            direction: String,
-            events: T.nilable(T::Array[Sentdm::MessageStatusEvent]),
-            message_body: T.nilable(Sentdm::MessageBody),
-            parent_message_id: T.nilable(String),
-            phone: String,
-            phone_international: String,
-            price: T.nilable(Float),
-            reason: T.nilable(String),
-            reason_code: T.nilable(String),
-            region_code: String,
-            status: String,
-            template_category: T.nilable(String),
-            template_id: T.nilable(String),
-            template_name: T.nilable(String)
-          }
-        )
+        override
+          .returns(
+            {
+              id: String,
+              active_contact_price: T.nilable(Float),
+              channel: String,
+              contact_id: String,
+              created_at: Time,
+              customer_id: String,
+              direction: String,
+              events: T.nilable(T::Array[Sentdm::MessageStatusEvent]),
+              message_body: T.nilable(Sentdm::MessageBody),
+              parent_message_id: T.nilable(String),
+              phone: String,
+              phone_international: String,
+              price: T.nilable(Float),
+              reason: T.nilable(String),
+              reason_code: T.nilable(String),
+              region_code: String,
+              scheduled_at: T.nilable(Time),
+              status: String,
+              template_category: T.nilable(String),
+              template_id: T.nilable(String),
+              template_name: T.nilable(String)
+            }
+          )
       end
-      def to_hash
-      end
+      def to_hash; end
     end
   end
 end

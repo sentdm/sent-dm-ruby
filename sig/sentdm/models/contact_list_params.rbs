@@ -1,15 +1,6 @@
 module Sentdm
   module Models
-    type contact_list_params =
-      {
-        channel: String?,
-        page: Integer,
-        page_size: Integer,
-        phone: String?,
-        search: String?,
-        x_profile_id: String
-      }
-      & Sentdm::Internal::Type::request_parameters
+    type contact_list_params = ({channel: String?, page: Integer, page_size: Integer, phone: String?, search: String?, x_profile_id: String} & Sentdm::Internal::Type::request_parameters)
 
     class ContactListParams < Sentdm::Internal::Type::BaseModel
       extend Sentdm::Internal::Type::RequestParameters::Converter
@@ -33,17 +24,9 @@ module Sentdm
 
       def x_profile_id=: (String) -> String
 
-      def initialize: (
-        ?channel: String?,
-        ?page: Integer,
-        ?page_size: Integer,
-        ?phone: String?,
-        ?search: String?,
-        ?x_profile_id: String,
-        ?request_options: Sentdm::request_opts
-      ) -> void
+      def initialize: (?channel: String?, ?page: Integer, ?page_size: Integer, ?phone: String?, ?search: String?, ?x_profile_id: String, ?request_options: Sentdm::request_opts) -> void
 
-      def to_hash: -> {
+      def to_hash: () -> {
         channel: String?,
         page: Integer,
         page_size: Integer,

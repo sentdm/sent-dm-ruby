@@ -55,8 +55,8 @@ module Sentdm
 
       # @!attribute compliance
       #   The compliance values a market registers with. `brand` and `campaign` apply to
-      #   US `TEN_DLC`; other markets fill this map with the document keys their own
-      #   requirements name.
+      #   US `TEN_DLC`; other markets use keys from their own requirements for answers.
+      #   Upload files separately.
       #
       #   @return [Sentdm::Models::Channels::MarketCompliance, nil]
       optional :compliance, -> { Sentdm::Channels::MarketCompliance }
@@ -81,8 +81,8 @@ module Sentdm
       optional :notifications, String, nil?: true
 
       # @!attribute sandbox
-      #   Sandbox flag - when true, the operation is simulated without side effects Useful
-      #   for testing integrations without actual execution
+      #   Set to true to simulate this change. Validation can read live data. Rate limits
+      #   and replay handling still apply.
       #
       #   @return [Boolean, nil]
       optional :sandbox, Sentdm::Internal::Type::Boolean
@@ -117,7 +117,7 @@ module Sentdm
       #
       #   @param notifications [String, nil] Who is notified about this profile's events: ORGANIZATION, SENDER_PROFILE, or
       #
-      #   @param sandbox [Boolean] Sandbox flag - when true, the operation is simulated without side effects
+      #   @param sandbox [Boolean] Set to true to simulate this change. Validation can read live data. Rate limits
       #
       #   @param short_name [String] Short name, which is also the SMS sender id — required. 3–11 characters of lette
       #

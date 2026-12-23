@@ -69,15 +69,7 @@ module Sentdm
             [name_sym, setter].each { undef_method(_1) } if known_fields.key?(name_sym)
 
             known_fields[name_sym] =
-              {
-                mode: @mode,
-                api_name: api_name,
-                required: required,
-                nilable: nilable,
-                const: const,
-                type_fn: type_fn,
-                meta: meta
-              }
+              {mode: @mode, api_name: api_name, required: required, nilable: nilable, const: const, type_fn: type_fn, meta: meta}
 
             define_method(setter) do |value|
               target = type_fn.call
@@ -103,32 +95,14 @@ module Sentdm
               in true | false if Sentdm::Internal::Type::Converter === target
                 @data.fetch(name_sym)
               in ::StandardError => e
-                raise Sentdm::Errors::ConversionError.new(
-                  on: self.class,
-                  method: __method__,
-                  target: target,
-                  value: @data.fetch(name_sym),
-                  cause: e
-                )
+                raise Sentdm::Errors::ConversionError.new(on: self.class, method: __method__, target: target, value: @data.fetch(name_sym), cause: e)
               else
                 Kernel.then do
                   value = @data.fetch(name_sym) { const == Sentdm::Internal::OMIT ? nil : const }
                   state = Sentdm::Internal::Type::Converter.new_coerce_state(translate_names: false)
-                  if (nilable || !required) && value.nil?
-                    nil
-                  else
-                    Sentdm::Internal::Type::Converter.coerce(
-                      target, value, state: state
-                    )
-                  end
+                  (nilable || !required) && value.nil? ? nil : Sentdm::Internal::Type::Converter.coerce(target, value, state: state)
                 rescue StandardError => e
-                  raise Sentdm::Errors::ConversionError.new(
-                    on: self.class,
-                    method: __method__,
-                    target: target,
-                    value: value,
-                    cause: e
-                  )
+                  raise Sentdm::Errors::ConversionError.new(on: self.class, method: __method__, target: target, value: value, cause: e)
                 end
               end
             end
@@ -182,9 +156,9 @@ module Sentdm
           # @param blk [Proc]
           private def request_only(&blk)
             @mode = :dump
-            blk.call
-          ensure
-            @mode = nil
+              blk.call
+            ensure
+              @mode = nil
           end
 
           # @api private
@@ -194,9 +168,9 @@ module Sentdm
           # @param blk [Proc]
           private def response_only(&blk)
             @mode = :coerce
-            blk.call
-          ensure
-            @mode = nil
+              blk.call
+            ensure
+              @mode = nil
           end
 
           # @api public
@@ -205,7 +179,9 @@ module Sentdm
           #
           # @return [Boolean]
           def ==(other)
+            # rubocop:disable Layout/LineLength
             other.is_a?(Class) && other <= Sentdm::Internal::Type::BaseModel && other.fields == fields
+            # rubocop:enable Layout/LineLength
           end
 
           # @api public
@@ -317,7 +293,7 @@ module Sentdm
           # @return [Hash{Object=>Object}, Object]
           def dump(value, state:)
             unless (coerced = Sentdm::Internal::Util.coerce_hash(value)).is_a?(Hash)
-              return super
+              return super(value, state: state)
             end
 
             acc = {}
@@ -493,6 +469,7 @@ module Sentdm
           #
           # @return [String]
           def inspect(depth: 0)
+            # rubocop:disable Layout/LineLength
             return super() if depth.positive?
 
             depth = depth.succ
@@ -506,6 +483,7 @@ module Sentdm
             end
 
             "#{name}[#{deferred.inspect}]"
+            # rubocop:enable Layout/LineLength
           end
         end
 

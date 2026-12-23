@@ -103,6 +103,12 @@ module Sentdm
       #   @return [String, nil]
       optional :region_code, String
 
+      # @!attribute scheduled_at
+      #   UTC release time when the message was scheduled. Omitted for immediate sends.
+      #
+      #   @return [Time, nil]
+      optional :scheduled_at, Time, nil?: true
+
       # @!attribute status
       #
       #   @return [String, nil]
@@ -123,7 +129,7 @@ module Sentdm
       #   @return [String, nil]
       optional :template_name, String, nil?: true
 
-      # @!method initialize(id: nil, active_contact_price: nil, channel: nil, contact_id: nil, created_at: nil, customer_id: nil, direction: nil, events: nil, message_body: nil, parent_message_id: nil, phone: nil, phone_international: nil, price: nil, reason: nil, reason_code: nil, region_code: nil, status: nil, template_category: nil, template_id: nil, template_name: nil)
+      # @!method initialize(id: nil, active_contact_price: nil, channel: nil, contact_id: nil, created_at: nil, customer_id: nil, direction: nil, events: nil, message_body: nil, parent_message_id: nil, phone: nil, phone_international: nil, price: nil, reason: nil, reason_code: nil, region_code: nil, scheduled_at: nil, status: nil, template_category: nil, template_id: nil, template_name: nil)
       #   Some parameter documentations has been truncated, see {Sentdm::Models::Message}
       #   for more details.
       #
@@ -165,6 +171,8 @@ module Sentdm
       #   @param reason_code [String, nil] Why the message is at its current status, as a stable platform code such as
       #
       #   @param region_code [String]
+      #
+      #   @param scheduled_at [Time, nil] UTC release time when the message was scheduled. Omitted for immediate sends.
       #
       #   @param status [String]
       #

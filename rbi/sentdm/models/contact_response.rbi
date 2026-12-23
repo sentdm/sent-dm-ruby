@@ -3,10 +3,7 @@
 module Sentdm
   module Models
     class ContactResponse < Sentdm::Internal::Type::BaseModel
-      OrHash =
-        T.type_alias do
-          T.any(Sentdm::ContactResponse, Sentdm::Internal::AnyHash)
-        end
+      OrHash = T.type_alias { T.any(Sentdm::ContactResponse, Sentdm::Internal::AnyHash) }
 
       # Unique identifier for the contact
       sig { returns(T.nilable(String)) }
@@ -96,7 +93,9 @@ module Sentdm
       sig { params(opt_out: T::Boolean).void }
       attr_writer :opt_out
 
-      # Phone number in original format
+      # Stored numbers contain digits without the leading plus. Use format_e164 for the
+      # plus-prefixed number. Sandbox creation echoes the supplied number and sandbox
+      # updates use a sample number.
       sig { returns(T.nilable(String)) }
       attr_reader :phone_number
 
@@ -132,69 +131,71 @@ module Sentdm
           phone_number: String,
           region_code: String,
           updated_at: T.nilable(Time)
-        ).returns(T.attached_class)
+        )
+          .returns(T.attached_class)
       end
       def self.new(
         # Unique identifier for the contact
-        id: nil,
+      id: nil,
         # Comma-separated list of available messaging channels (e.g., "sms,whatsapp")
-        available_channels: nil,
+      available_channels: nil,
         # Country calling code (e.g., 1 for US/Canada)
-        country_code: nil,
+      country_code: nil,
         # When the contact was created
-        created_at: nil,
+      created_at: nil,
         # Which customer owns this — the key's own, or the profile named in x-profile-id.
-        # Says whose resource this is, which the resource's own id does not.
-        customer_id: nil,
+      # Says whose resource this is, which the resource's own id does not.
+      customer_id: nil,
         # Default messaging channel to use (e.g., "sms" or "whatsapp")
-        default_channel: nil,
+      default_channel: nil,
         # Phone number in E.164 format (e.g., +1234567890)
-        format_e164: nil,
+      format_e164: nil,
         # Phone number in international format (e.g., +1 234-567-890)
-        format_international: nil,
+      format_international: nil,
         # Phone number in national format (e.g., (234) 567-890)
-        format_national: nil,
+      format_national: nil,
         # Phone number in RFC 3966 format (e.g., tel:+1-234-567-890)
-        format_rfc: nil,
+      format_rfc: nil,
         # Always false. Contacts are no longer shared or inherited between sender profiles
-        # — a profile sees only the contacts it owns. Retained so existing v3 clients
-        # reading is_inherited keep deserializing; it carries no information.
-        is_inherited: nil,
+      # — a profile sees only the contacts it owns. Retained so existing v3 clients
+      # reading is_inherited keep deserializing; it carries no information.
+      is_inherited: nil,
         # Whether the contact has opted out of messaging. Single source of truth — opt-out
-        # is per-contact, not per-channel.
-        opt_out: nil,
-        # Phone number in original format
-        phone_number: nil,
+      # is per-contact, not per-channel.
+      opt_out: nil,
+        # Stored numbers contain digits without the leading plus. Use format_e164 for the
+      # plus-prefixed number. Sandbox creation echoes the supplied number and sandbox
+      # updates use a sample number.
+      phone_number: nil,
         # ISO 3166-1 alpha-2 country code (e.g., US, CA, GB)
-        region_code: nil,
+      region_code: nil,
         # When the contact was last updated
-        updated_at: nil
-      )
-      end
+      updated_at: nil
+      ); end
 
       sig do
-        override.returns(
-          {
-            id: String,
-            available_channels: String,
-            country_code: String,
-            created_at: Time,
-            customer_id: String,
-            default_channel: String,
-            format_e164: String,
-            format_international: String,
-            format_national: String,
-            format_rfc: String,
-            is_inherited: T::Boolean,
-            opt_out: T::Boolean,
-            phone_number: String,
-            region_code: String,
-            updated_at: T.nilable(Time)
-          }
-        )
+        override
+          .returns(
+            {
+              id: String,
+              available_channels: String,
+              country_code: String,
+              created_at: Time,
+              customer_id: String,
+              default_channel: String,
+              format_e164: String,
+              format_international: String,
+              format_national: String,
+              format_rfc: String,
+              is_inherited: T::Boolean,
+              opt_out: T::Boolean,
+              phone_number: String,
+              region_code: String,
+              updated_at: T.nilable(Time)
+            }
+          )
       end
-      def to_hash
-      end
+      def to_hash; end
     end
   end
 end

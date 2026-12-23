@@ -1,20 +1,19 @@
 module Sentdm
   module Models
-    type call_event_payload =
-      {
-        call_id: String,
-        account_id: String,
-        agent_id: String?,
-        channel: String,
-        currency: String?,
-        duration_seconds: Integer?,
-        mode: String,
-        number: String,
-        price: Float?,
-        reason: String?,
-        recording_id: String?,
-        updated_at: String
-      }
+    type call_event_payload = {
+      call_id: String,
+      account_id: String,
+      agent_id: String?,
+      channel: String,
+      currency: String?,
+      duration_seconds: Integer?,
+      mode: String,
+      number: String,
+      price: Float?,
+      reason: String?,
+      recording_id: String?,
+      updated_at: String
+    }
 
     class CallEventPayload < Sentdm::Internal::Type::BaseModel
       attr_accessor call_id: String
@@ -51,22 +50,9 @@ module Sentdm
 
       def updated_at=: (String) -> String
 
-      def initialize: (
-        call_id: String,
-        ?account_id: String,
-        ?agent_id: String?,
-        ?channel: String,
-        ?currency: String?,
-        ?duration_seconds: Integer?,
-        ?mode: String,
-        ?number: String,
-        ?price: Float?,
-        ?reason: String?,
-        ?recording_id: String?,
-        ?updated_at: String
-      ) -> void
+      def initialize: (call_id: String, ?account_id: String, ?agent_id: String?, ?channel: String, ?currency: String?, ?duration_seconds: Integer?, ?mode: String, ?number: String, ?price: Float?, ?reason: String?, ?recording_id: String?, ?updated_at: String) -> void
 
-      def to_hash: -> {
+      def to_hash: () -> {
         call_id: String,
         account_id: String,
         agent_id: String?,

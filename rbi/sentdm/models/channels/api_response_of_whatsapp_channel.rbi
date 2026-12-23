@@ -7,22 +7,14 @@ module Sentdm
     module Channels
       class APIResponseOfWhatsappChannel < Sentdm::Internal::Type::BaseModel
         OrHash =
-          T.type_alias do
-            T.any(
-              Sentdm::Channels::APIResponseOfWhatsappChannel,
-              Sentdm::Internal::AnyHash
-            )
-          end
+          T.type_alias { T.any(Sentdm::Channels::APIResponseOfWhatsappChannel, Sentdm::Internal::AnyHash) }
 
-        # The profile's WhatsApp account. Its status is Meta's verification state.
+        # Local WhatsApp status. An active row is ACTIVE. Otherwise, a missing account or
+        # phone number ID means ACTION_NEEDED, and having both means PROVISIONING.
         sig { returns(T.nilable(Sentdm::Channels::WhatsappChannel)) }
         attr_reader :data
 
-        sig do
-          params(
-            data: T.nilable(Sentdm::Channels::WhatsappChannel::OrHash)
-          ).void
-        end
+        sig { params(data: T.nilable(Sentdm::Channels::WhatsappChannel::OrHash)).void }
         attr_writer :data
 
         # Error information
@@ -53,32 +45,33 @@ module Sentdm
             error: T.nilable(Sentdm::ErrorDetail::OrHash),
             meta: Sentdm::APIMeta::OrHash,
             success: T::Boolean
-          ).returns(T.attached_class)
+          )
+            .returns(T.attached_class)
         end
         def self.new(
-          # The profile's WhatsApp account. Its status is Meta's verification state.
-          data: nil,
+          # Local WhatsApp status. An active row is ACTIVE. Otherwise, a missing account or
+        # phone number ID means ACTION_NEEDED, and having both means PROVISIONING.
+        data: nil,
           # Error information
-          error: nil,
+        error: nil,
           # Request and response metadata
-          meta: nil,
+        meta: nil,
           # Indicates whether the request was successful
-          success: nil
-        )
-        end
+        success: nil
+        ); end
 
         sig do
-          override.returns(
-            {
-              data: T.nilable(Sentdm::Channels::WhatsappChannel),
-              error: T.nilable(Sentdm::ErrorDetail),
-              meta: Sentdm::APIMeta,
-              success: T::Boolean
-            }
-          )
+          override
+            .returns(
+              {
+                data: T.nilable(Sentdm::Channels::WhatsappChannel),
+                error: T.nilable(Sentdm::ErrorDetail),
+                meta: Sentdm::APIMeta,
+                success: T::Boolean
+              }
+            )
         end
-        def to_hash
-        end
+        def to_hash; end
       end
     end
   end

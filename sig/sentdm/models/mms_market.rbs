@@ -1,12 +1,6 @@
 module Sentdm
   module Models
-    type mms_market =
-      {
-        country: String?,
-        number_type: String?,
-        sender_value: String?,
-        status: String?
-      }
+    type mms_market = {country: String?, number_type: String?, sender_value: String?, status: String?}
 
     class MmsMarket < Sentdm::Internal::Type::BaseModel
       attr_accessor country: String?
@@ -17,19 +11,9 @@ module Sentdm
 
       attr_accessor status: String?
 
-      def initialize: (
-        ?country: String?,
-        ?number_type: String?,
-        ?sender_value: String?,
-        ?status: String?
-      ) -> void
+      def initialize: (?country: String?, ?number_type: String?, ?sender_value: String?, ?status: String?) -> void
 
-      def to_hash: -> {
-        country: String?,
-        number_type: String?,
-        sender_value: String?,
-        status: String?
-      }
+      def to_hash: () -> {country: String?, number_type: String?, sender_value: String?, status: String?}
     end
   end
 end

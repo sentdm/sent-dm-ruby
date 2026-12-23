@@ -3,10 +3,7 @@
 module Sentdm
   module Models
     class ComplianceAttachmentTemplate < Sentdm::Internal::Type::BaseModel
-      OrHash =
-        T.type_alias do
-          T.any(Sentdm::ComplianceAttachmentTemplate, Sentdm::Internal::AnyHash)
-        end
+      OrHash = T.type_alias { T.any(Sentdm::ComplianceAttachmentTemplate, Sentdm::Internal::AnyHash) }
 
       # The multipart field name to attach the file under.
       sig { returns(T.nilable(String)) }
@@ -29,28 +26,16 @@ module Sentdm
       # Separate from compliance because a file is not JSON: the channel call accepts
       # multipart, and each file is named after the key it satisfies. Listing documents
       # among the JSON entries would describe a request nobody could send.
-      sig do
-        params(
-          field_name: String,
-          label: T.nilable(String),
-          required: T::Boolean
-        ).returns(T.attached_class)
-      end
+      sig { params(field_name: String, label: T.nilable(String), required: T::Boolean).returns(T.attached_class) }
       def self.new(
         # The multipart field name to attach the file under.
-        field_name: nil,
+      field_name: nil,
         label: nil,
         required: nil
-      )
-      end
+      ); end
 
-      sig do
-        override.returns(
-          { field_name: String, label: T.nilable(String), required: T::Boolean }
-        )
-      end
-      def to_hash
-      end
+      sig { override.returns({field_name: String, label: T.nilable(String), required: T::Boolean}) }
+      def to_hash; end
     end
   end
 end

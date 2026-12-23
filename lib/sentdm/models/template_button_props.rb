@@ -45,6 +45,8 @@ module Sentdm
       required :text, String
 
       # @!attribute url
+      #   Static URLs have no variables. A dynamic URL ends in its single variable
+      #   placeholder.
       #
       #   @return [String]
       required :url, String
@@ -98,7 +100,7 @@ module Sentdm
       #
       #   @param text [String] The button's label. Required for every button type, and capped at
       #
-      #   @param url [String]
+      #   @param url [String] Static URLs have no variables. A dynamic URL ends in its single variable placeho
       #
       #   @param url_type [String]
       #

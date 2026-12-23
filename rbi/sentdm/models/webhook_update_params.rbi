@@ -6,10 +6,7 @@ module Sentdm
       extend Sentdm::Internal::Type::RequestParameters::Converter
       include Sentdm::Internal::Type::RequestParameters
 
-      OrHash =
-        T.type_alias do
-          T.any(Sentdm::WebhookUpdateParams, Sentdm::Internal::AnyHash)
-        end
+      OrHash = T.type_alias { T.any(Sentdm::WebhookUpdateParams, Sentdm::Internal::AnyHash) }
 
       sig { returns(String) }
       attr_accessor :id
@@ -26,6 +23,7 @@ module Sentdm
       sig { params(endpoint_url: String).void }
       attr_writer :endpoint_url
 
+      # Keys must be recognized customer event parents. Values are subtype lists.
       sig { returns(T.nilable(T::Hash[Symbol, T::Array[String]])) }
       attr_accessor :event_filters
 
@@ -47,8 +45,8 @@ module Sentdm
       sig { params(retry_count: Integer).void }
       attr_writer :retry_count
 
-      # Sandbox flag - when true, the operation is simulated without side effects Useful
-      # for testing integrations without actual execution
+      # Set to true to simulate this change. Validation can read live data. Rate limits
+      # and replay handling still apply.
       sig { returns(T.nilable(T::Boolean)) }
       attr_reader :sandbox
 
@@ -60,11 +58,7 @@ module Sentdm
       sig { returns(T.nilable(Sentdm::WebhookSenderProfileConfig)) }
       attr_reader :sender_profile
 
-      sig do
-        params(
-          sender_profile: T.nilable(Sentdm::WebhookSenderProfileConfig::OrHash)
-        ).void
-      end
+      sig { params(sender_profile: T.nilable(Sentdm::WebhookSenderProfileConfig::OrHash)).void }
       attr_writer :sender_profile
 
       sig { returns(T.nilable(Integer)) }
@@ -100,53 +94,54 @@ module Sentdm
           idempotency_key: String,
           x_profile_id: String,
           request_options: Sentdm::RequestOptions::OrHash
-        ).returns(T.attached_class)
+        )
+          .returns(T.attached_class)
       end
       def self.new(
         id:,
         display_name: nil,
         endpoint_url: nil,
-        event_filters: nil,
+        # Keys must be recognized customer event parents. Values are subtype lists.
+      event_filters: nil,
         event_types: nil,
         # Makes this webhook inheritable by the organization's sender profiles (see
-        # create), or stops it being inheritable. Omit or pass null to keep it as it is.
-        # Only a version 2 webhook can be inheritable, and never an agent's.
-        is_inheritable: nil,
+      # create), or stops it being inheritable. Omit or pass null to keep it as it is.
+      # Only a version 2 webhook can be inheritable, and never an agent's.
+      is_inheritable: nil,
         retry_count: nil,
-        # Sandbox flag - when true, the operation is simulated without side effects Useful
-        # for testing integrations without actual execution
-        sandbox: nil,
+        # Set to true to simulate this change. Validation can read live data. Rate limits
+      # and replay handling still apply.
+      sandbox: nil,
         # Request-only, accepted and ignored: the selection sender profile copies of a
-        # webhook once received.
-        sender_profile: nil,
+      # webhook once received.
+      sender_profile: nil,
         timeout_seconds: nil,
         idempotency_key: nil,
         x_profile_id: nil,
         request_options: {}
-      )
-      end
+      ); end
 
       sig do
-        override.returns(
-          {
-            id: String,
-            display_name: String,
-            endpoint_url: String,
-            event_filters: T.nilable(T::Hash[Symbol, T::Array[String]]),
-            event_types: T::Array[String],
-            is_inheritable: T.nilable(T::Boolean),
-            retry_count: Integer,
-            sandbox: T::Boolean,
-            sender_profile: T.nilable(Sentdm::WebhookSenderProfileConfig),
-            timeout_seconds: Integer,
-            idempotency_key: String,
-            x_profile_id: String,
-            request_options: Sentdm::RequestOptions
-          }
-        )
+        override
+          .returns(
+            {
+              id: String,
+              display_name: String,
+              endpoint_url: String,
+              event_filters: T.nilable(T::Hash[Symbol, T::Array[String]]),
+              event_types: T::Array[String],
+              is_inheritable: T.nilable(T::Boolean),
+              retry_count: Integer,
+              sandbox: T::Boolean,
+              sender_profile: T.nilable(Sentdm::WebhookSenderProfileConfig),
+              timeout_seconds: Integer,
+              idempotency_key: String,
+              x_profile_id: String,
+              request_options: Sentdm::RequestOptions
+            }
+          )
       end
-      def to_hash
-      end
+      def to_hash; end
     end
   end
 end

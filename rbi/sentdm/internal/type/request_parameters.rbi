@@ -15,13 +15,8 @@ module Sentdm
         # @api private
         module Converter
           # @api private
-          sig do
-            params(params: T.anything).returns(
-              [T.anything, Sentdm::Internal::AnyHash]
-            )
-          end
-          def dump_request(params)
-          end
+          sig { params(params: T.anything).returns([T.anything, Sentdm::Internal::AnyHash]) }
+          def dump_request(params); end
         end
       end
     end

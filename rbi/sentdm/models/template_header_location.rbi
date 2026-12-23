@@ -3,10 +3,7 @@
 module Sentdm
   module Models
     class TemplateHeaderLocation < Sentdm::Internal::Type::BaseModel
-      OrHash =
-        T.type_alias do
-          T.any(Sentdm::TemplateHeaderLocation, Sentdm::Internal::AnyHash)
-        end
+      OrHash = T.type_alias { T.any(Sentdm::TemplateHeaderLocation, Sentdm::Internal::AnyHash) }
 
       sig { returns(String) }
       attr_accessor :address
@@ -24,24 +21,11 @@ module Sentdm
       # component is just {"type":"header","format":"location"} — so these values exist
       # for Sent: a preview, and the default a StaticResource header falls back to at
       # send.
-      sig do
-        params(
-          address: String,
-          latitude: String,
-          longitude: String,
-          name: String
-        ).returns(T.attached_class)
-      end
-      def self.new(address:, latitude:, longitude:, name:)
-      end
+      sig { params(address: String, latitude: String, longitude: String, name: String).returns(T.attached_class) }
+      def self.new(address:, latitude:, longitude:, name:); end
 
-      sig do
-        override.returns(
-          { address: String, latitude: String, longitude: String, name: String }
-        )
-      end
-      def to_hash
-      end
+      sig { override.returns({address: String, latitude: String, longitude: String, name: String}) }
+      def to_hash; end
     end
   end
 end

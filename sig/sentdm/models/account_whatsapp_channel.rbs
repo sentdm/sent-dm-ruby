@@ -1,7 +1,6 @@
 module Sentdm
   module Models
-    type account_whatsapp_channel =
-      { business_name: String?, configured: bool, phone_number: String? }
+    type account_whatsapp_channel = {business_name: String?, configured: bool, phone_number: String?}
 
     class AccountWhatsappChannel < Sentdm::Internal::Type::BaseModel
       attr_accessor business_name: String?
@@ -12,17 +11,9 @@ module Sentdm
 
       attr_accessor phone_number: String?
 
-      def initialize: (
-        ?business_name: String?,
-        ?configured: bool,
-        ?phone_number: String?
-      ) -> void
+      def initialize: (?business_name: String?, ?configured: bool, ?phone_number: String?) -> void
 
-      def to_hash: -> {
-        business_name: String?,
-        configured: bool,
-        phone_number: String?
-      }
+      def to_hash: () -> {business_name: String?, configured: bool, phone_number: String?}
     end
   end
 end

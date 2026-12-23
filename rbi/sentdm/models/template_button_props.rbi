@@ -3,10 +3,7 @@
 module Sentdm
   module Models
     class TemplateButtonProps < Sentdm::Internal::Type::BaseModel
-      OrHash =
-        T.type_alias do
-          T.any(Sentdm::TemplateButtonProps, Sentdm::Internal::AnyHash)
-        end
+      OrHash = T.type_alias { T.any(Sentdm::TemplateButtonProps, Sentdm::Internal::AnyHash) }
 
       sig { returns(Integer) }
       attr_accessor :active_for
@@ -37,6 +34,8 @@ module Sentdm
       sig { returns(String) }
       attr_accessor :text
 
+      # Static URLs have no variables. A dynamic URL ends in its single variable
+      # placeholder.
       sig { returns(String) }
       attr_accessor :url
 
@@ -76,7 +75,8 @@ module Sentdm
           otp_type: T.nilable(String),
           package_name: T.nilable(String),
           signature_hash: T.nilable(String)
-        ).returns(T.attached_class)
+        )
+          .returns(T.attached_class)
       end
       def self.new(
         active_for:,
@@ -85,51 +85,52 @@ module Sentdm
         phone_number:,
         quick_reply_type:,
         # The button's label. Required for every button type, and capped at
-        # TemplateContentLimits.MaxButtonTextLength (25) characters.
-        #
-        # Meta accepts only static text here, so a label is refused when it contains a
-        # {{...}} variable placeholder, a newline, an emoji, or WhatsApp formatting markup
-        # (\*, \_, ~) — enforced by ApplyButtonLabelContentRules in
-        # TemplateButtonValidator. Meta reports all four as one error: "Buttons can't have
-        # any variables, newlines, emojis, or formatting characters."
-        #
-        # AUTHENTICATION OTP buttons are the exception: Meta auto-localizes their label
-        # from the template language, and the converter drops whatever text was sent.
-        text:,
-        url:,
+      # TemplateContentLimits.MaxButtonTextLength (25) characters.
+      #
+      # Meta accepts only static text here, so a label is refused when it contains a
+      # {{...}} variable placeholder, a newline, an emoji, or WhatsApp formatting markup
+      # (\*, \_, ~) — enforced by ApplyButtonLabelContentRules in
+      # TemplateButtonValidator. Meta reports all four as one error: "Buttons can't have
+      # any variables, newlines, emojis, or formatting characters."
+      #
+      # AUTHENTICATION OTP buttons are the exception: Meta auto-localizes their label
+      # from the template language, and the converter drops whatever text was sent.
+      text:,
+        # Static URLs have no variables. A dynamic URL ends in its single variable
+      # placeholder.
+      url:,
         url_type:,
         # Variables embedded in a dynamic URL button (only when UrlType = dynamic). Count
-        # is capped by TemplateContentLimits.MaxUrlButtonVariables; the placeholder must
-        # appear at the end of Url (validated in TemplateDefinitionValidator).
-        variables:,
+      # is capped by TemplateContentLimits.MaxUrlButtonVariables; the placeholder must
+      # appear at the end of Url (validated in TemplateDefinitionValidator).
+      variables:,
         autofill_text: nil,
         otp_type: nil,
         package_name: nil,
         signature_hash: nil
-      )
-      end
+      ); end
 
       sig do
-        override.returns(
-          {
-            active_for: Integer,
-            country_code: String,
-            offer_code: String,
-            phone_number: String,
-            quick_reply_type: String,
-            text: String,
-            url: String,
-            url_type: String,
-            variables: T::Array[Sentdm::TemplateVariable],
-            autofill_text: T.nilable(String),
-            otp_type: T.nilable(String),
-            package_name: T.nilable(String),
-            signature_hash: T.nilable(String)
-          }
-        )
+        override
+          .returns(
+            {
+              active_for: Integer,
+              country_code: String,
+              offer_code: String,
+              phone_number: String,
+              quick_reply_type: String,
+              text: String,
+              url: String,
+              url_type: String,
+              variables: T::Array[Sentdm::TemplateVariable],
+              autofill_text: T.nilable(String),
+              otp_type: T.nilable(String),
+              package_name: T.nilable(String),
+              signature_hash: T.nilable(String)
+            }
+          )
       end
-      def to_hash
-      end
+      def to_hash; end
     end
   end
 end

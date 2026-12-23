@@ -1,7 +1,6 @@
 module Sentdm
   module Models
-    type conversation_messages_list =
-      { messages: ::Array[Sentdm::Message], pagination: Sentdm::PaginationMeta }
+    type conversation_messages_list = {messages: ::Array[Sentdm::Message], pagination: Sentdm::PaginationMeta}
 
     class ConversationMessagesList < Sentdm::Internal::Type::BaseModel
       attr_reader messages: ::Array[Sentdm::Message]?
@@ -12,15 +11,9 @@ module Sentdm
 
       def pagination=: (Sentdm::PaginationMeta) -> Sentdm::PaginationMeta
 
-      def initialize: (
-        ?messages: ::Array[Sentdm::Message],
-        ?pagination: Sentdm::PaginationMeta
-      ) -> void
+      def initialize: (?messages: ::Array[Sentdm::Message], ?pagination: Sentdm::PaginationMeta) -> void
 
-      def to_hash: -> {
-        messages: ::Array[Sentdm::Message],
-        pagination: Sentdm::PaginationMeta
-      }
+      def to_hash: () -> {messages: ::Array[Sentdm::Message], pagination: Sentdm::PaginationMeta}
     end
   end
 end

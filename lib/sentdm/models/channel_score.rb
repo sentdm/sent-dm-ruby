@@ -9,14 +9,15 @@ module Sentdm
       optional :channel, String
 
       # @!attribute fail_score
-      #   Percentage (0-100) of messages on this channel that ended in FAILED.
+      #   Percentage ending in FAILED. Excludes FILTERED, BLOCKED, SCHEDULED and CANCELLED
+      #   from the denominator.
       #
       #   @return [Integer, nil]
       optional :fail_score, Integer
 
       # @!attribute success_score
-      #   Percentage (0-100) of messages on this channel that reached a successful
-      #   terminal state: SENT/DELIVERED/READ for outbound, RECEIVED for inbound.
+      #   Percentage reaching SENT/DELIVERED/READ outbound or RECEIVED inbound. Excludes
+      #   FILTERED, BLOCKED, SCHEDULED and CANCELLED from the denominator.
       #
       #   @return [Integer, nil]
       optional :success_score, Integer
@@ -27,9 +28,9 @@ module Sentdm
       #
       #   @param channel [String]
       #
-      #   @param fail_score [Integer] Percentage (0-100) of messages on this channel that ended in FAILED.
+      #   @param fail_score [Integer] Percentage ending in FAILED. Excludes FILTERED, BLOCKED, SCHEDULED and CANCELLED
       #
-      #   @param success_score [Integer] Percentage (0-100) of messages on this channel that reached a successful termina
+      #   @param success_score [Integer] Percentage reaching SENT/DELIVERED/READ outbound or RECEIVED inbound. Excludes F
     end
   end
 end

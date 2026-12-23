@@ -1,18 +1,17 @@
 module Sentdm
   module Models
-    type channel_event_payload =
-      {
-        country: String,
-        account_id: String,
-        channel: String,
-        compliance: Sentdm::Channels::SuppliedCompliance?,
-        number_type: String?,
-        reason: String?,
-        reason_code: String?,
-        sender_value: String?,
-        status: String,
-        updated_at: String
-      }
+    type channel_event_payload = {
+      country: String,
+      account_id: String,
+      channel: String,
+      compliance: Sentdm::Channels::SuppliedCompliance?,
+      number_type: String?,
+      reason: String?,
+      reason_code: String?,
+      sender_value: String?,
+      status: String,
+      updated_at: String
+    }
 
     class ChannelEventPayload < Sentdm::Internal::Type::BaseModel
       attr_accessor country: String
@@ -43,20 +42,9 @@ module Sentdm
 
       def updated_at=: (String) -> String
 
-      def initialize: (
-        country: String,
-        ?account_id: String,
-        ?channel: String,
-        ?compliance: Sentdm::Channels::SuppliedCompliance?,
-        ?number_type: String?,
-        ?reason: String?,
-        ?reason_code: String?,
-        ?sender_value: String?,
-        ?status: String,
-        ?updated_at: String
-      ) -> void
+      def initialize: (country: String, ?account_id: String, ?channel: String, ?compliance: Sentdm::Channels::SuppliedCompliance?, ?number_type: String?, ?reason: String?, ?reason_code: String?, ?sender_value: String?, ?status: String, ?updated_at: String) -> void
 
-      def to_hash: -> {
+      def to_hash: () -> {
         country: String,
         account_id: String,
         channel: String,

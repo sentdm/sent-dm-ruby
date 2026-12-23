@@ -1,7 +1,6 @@
 module Sentdm
   module Models
-    type compliance_attachment_template =
-      { field_name: String, label: String?, required: bool }
+    type compliance_attachment_template = {field_name: String, label: String?, required: bool}
 
     class ComplianceAttachmentTemplate < Sentdm::Internal::Type::BaseModel
       attr_reader field_name: String?
@@ -14,13 +13,9 @@ module Sentdm
 
       def required=: (bool) -> bool
 
-      def initialize: (
-        ?field_name: String,
-        ?label: String?,
-        ?required: bool
-      ) -> void
+      def initialize: (?field_name: String, ?label: String?, ?required: bool) -> void
 
-      def to_hash: -> { field_name: String, label: String?, required: bool }
+      def to_hash: () -> {field_name: String, label: String?, required: bool}
     end
   end
 end

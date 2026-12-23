@@ -1,22 +1,21 @@
 module Sentdm
   module Models
-    type brand_with_kyc =
-      {
-        id: String,
-        business: Sentdm::BrandBusiness?,
-        compliance: Sentdm::BrandCompliance?,
-        contact: Sentdm::BrandContact?,
-        created_at: Time,
-        csp_id: String?,
-        identity_status: Sentdm::Models::tcr_brand_identity_status?,
-        is_inherited: bool,
-        status: Sentdm::Models::tcr_brand_status?,
-        submitted_at: Time?,
-        submitted_to_tcr: bool,
-        tcr_brand_id: String?,
-        universal_ein: String?,
-        updated_at: Time?
-      }
+    type brand_with_kyc = {
+      id: String,
+      business: Sentdm::BrandBusiness?,
+      compliance: Sentdm::BrandCompliance?,
+      contact: Sentdm::BrandContact?,
+      created_at: Time,
+      csp_id: String?,
+      identity_status: Sentdm::Models::tcr_brand_identity_status?,
+      is_inherited: bool,
+      status: Sentdm::Models::tcr_brand_status?,
+      submitted_at: Time?,
+      submitted_to_tcr: bool,
+      tcr_brand_id: String?,
+      universal_ein: String?,
+      updated_at: Time?
+    }
 
     class BrandWithKYC < Sentdm::Internal::Type::BaseModel
       attr_reader id: String?
@@ -55,24 +54,9 @@ module Sentdm
 
       attr_accessor updated_at: Time?
 
-      def initialize: (
-        ?id: String,
-        ?business: Sentdm::BrandBusiness?,
-        ?compliance: Sentdm::BrandCompliance?,
-        ?contact: Sentdm::BrandContact?,
-        ?created_at: Time,
-        ?csp_id: String?,
-        ?identity_status: Sentdm::Models::tcr_brand_identity_status?,
-        ?is_inherited: bool,
-        ?status: Sentdm::Models::tcr_brand_status?,
-        ?submitted_at: Time?,
-        ?submitted_to_tcr: bool,
-        ?tcr_brand_id: String?,
-        ?universal_ein: String?,
-        ?updated_at: Time?
-      ) -> void
+      def initialize: (?id: String, ?business: Sentdm::BrandBusiness?, ?compliance: Sentdm::BrandCompliance?, ?contact: Sentdm::BrandContact?, ?created_at: Time, ?csp_id: String?, ?identity_status: Sentdm::Models::tcr_brand_identity_status?, ?is_inherited: bool, ?status: Sentdm::Models::tcr_brand_status?, ?submitted_at: Time?, ?submitted_to_tcr: bool, ?tcr_brand_id: String?, ?universal_ein: String?, ?updated_at: Time?) -> void
 
-      def to_hash: -> {
+      def to_hash: () -> {
         id: String,
         business: Sentdm::BrandBusiness?,
         compliance: Sentdm::BrandCompliance?,

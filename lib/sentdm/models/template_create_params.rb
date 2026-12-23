@@ -23,7 +23,8 @@ module Sentdm
       optional :category, String, nil?: true
 
       # @!attribute creation_source
-      #   Source of template creation (default: from-api)
+      #   Reserved after trimming, ignoring case: from-org-template,
+      #   from-inherited-template, from-agent and from-mcp.
       #
       #   @return [String, nil]
       optional :creation_source, String, nil?: true
@@ -50,8 +51,8 @@ module Sentdm
       optional :name, String, nil?: true
 
       # @!attribute sandbox
-      #   Sandbox flag - when true, the operation is simulated without side effects Useful
-      #   for testing integrations without actual execution
+      #   Set to true to simulate this change. Validation can read live data. Rate limits
+      #   and replay handling still apply.
       #
       #   @return [Boolean, nil]
       optional :sandbox, Sentdm::Internal::Type::Boolean
@@ -80,7 +81,7 @@ module Sentdm
       #
       #   @param category [String, nil] Template category: MARKETING, UTILITY, AUTHENTICATION (optional, auto-detected i
       #
-      #   @param creation_source [String, nil] Source of template creation (default: from-api)
+      #   @param creation_source [String, nil] Reserved after trimming, ignoring case: from-org-template, from-inherited-templa
       #
       #   @param definition [Sentdm::Models::TemplateDefinition] Complete definition of a message template including header, body, footer, and bu
       #
@@ -88,7 +89,7 @@ module Sentdm
       #
       #   @param name [String, nil] Template display name (optional). When omitted or blank, a name is generated fro
       #
-      #   @param sandbox [Boolean] Sandbox flag - when true, the operation is simulated without side effects
+      #   @param sandbox [Boolean] Set to true to simulate this change. Validation can read live data. Rate limits
       #
       #   @param submit_for_review [Boolean] Whether to submit the template for review after creation (default: false)
       #

@@ -4,6 +4,7 @@ module Sentdm
   module Models
     class TemplateVariableProps < Sentdm::Internal::Type::BaseModel
       # @!attribute media_type
+      #   Media format. A header media slot can supply a sample without a static URL.
       #
       #   @return [String]
       required :media_type, String, api_name: :mediaType
@@ -47,7 +48,7 @@ module Sentdm
       #   Some parameter documentations has been truncated, see
       #   {Sentdm::Models::TemplateVariableProps} for more details.
       #
-      #   @param media_type [String]
+      #   @param media_type [String] Media format. A header media slot can supply a sample without a static URL.
       #
       #   @param sample [String] Example value substituted into the template when previewing it and when submitti
       #

@@ -3,81 +3,17 @@ module Sentdm
     class Profiles
       attr_reader campaigns: Sentdm::Resources::Profiles::Campaigns
 
-      def create: (
-        ?allow_contact_sharing: bool?,
-        ?allow_template_sharing: bool?,
-        ?billing_contact: Sentdm::BillingContactInfo?,
-        ?billing_model: String?,
-        ?brand: Sentdm::BrandsBrandData?,
-        ?description: String?,
-        ?icon: String?,
-        ?inherit_contacts: bool?,
-        ?inherit_tcr_brand: bool?,
-        ?inherit_tcr_campaign: bool?,
-        ?inherit_templates: bool?,
-        ?name: String,
-        ?payment_details: Sentdm::PaymentDetails?,
-        ?sandbox: bool,
-        ?short_name: String?,
-        ?whatsapp_business_account: Sentdm::ProfileCreateParams::WhatsappBusinessAccount?,
-        ?idempotency_key: String,
-        ?x_profile_id: String,
-        ?request_options: Sentdm::request_opts
-      ) -> Sentdm::APIResponseOfProfileDetail
+      def create: (?allow_contact_sharing: bool?, ?allow_template_sharing: bool?, ?billing_contact: Sentdm::BillingContactInfo?, ?billing_model: String?, ?brand: Sentdm::BrandsBrandData?, ?description: String?, ?icon: String?, ?inherit_contacts: bool?, ?inherit_tcr_brand: bool?, ?inherit_tcr_campaign: bool?, ?inherit_templates: bool?, ?name: String, ?payment_details: Sentdm::PaymentDetails?, ?sandbox: bool, ?short_name: String?, ?whatsapp_business_account: Sentdm::ProfileCreateParams::WhatsappBusinessAccount?, ?idempotency_key: String, ?x_profile_id: String, ?request_options: Sentdm::request_opts) -> Sentdm::APIResponseOfProfileDetail
 
-      def retrieve: (
-        String profile_id,
-        ?x_profile_id: String,
-        ?request_options: Sentdm::request_opts
-      ) -> Sentdm::APIResponseOfProfileDetail
+      def retrieve: (String profile_id, ?x_profile_id: String, ?request_options: Sentdm::request_opts) -> Sentdm::APIResponseOfProfileDetail
 
-      def update: (
-        String profile_id,
-        ?allow_contact_sharing: bool?,
-        ?allow_number_change_during_onboarding: bool?,
-        ?allow_template_sharing: bool?,
-        ?billing_contact: Sentdm::BillingContactInfo?,
-        ?billing_model: String?,
-        ?brand: Sentdm::BrandsBrandData?,
-        ?description: String?,
-        ?icon: String?,
-        ?inherit_contacts: bool?,
-        ?inherit_tcr_brand: bool?,
-        ?inherit_tcr_campaign: bool?,
-        ?inherit_templates: bool?,
-        ?name: String?,
-        ?payment_details: Sentdm::PaymentDetails?,
-        ?sandbox: bool,
-        ?sending_phone_number: String?,
-        ?sending_phone_number_profile_id: String?,
-        ?sending_whatsapp_number_profile_id: String?,
-        ?short_name: String?,
-        ?whatsapp_phone_number: String?,
-        ?idempotency_key: String,
-        ?x_profile_id: String,
-        ?request_options: Sentdm::request_opts
-      ) -> Sentdm::APIResponseOfProfileDetail
+      def update: (String profile_id, ?allow_contact_sharing: bool?, ?allow_number_change_during_onboarding: bool?, ?allow_template_sharing: bool?, ?billing_contact: Sentdm::BillingContactInfo?, ?billing_model: String?, ?brand: Sentdm::BrandsBrandData?, ?description: String?, ?icon: String?, ?inherit_contacts: bool?, ?inherit_tcr_brand: bool?, ?inherit_tcr_campaign: bool?, ?inherit_templates: bool?, ?name: String?, ?payment_details: Sentdm::PaymentDetails?, ?sandbox: bool, ?sending_phone_number: String?, ?sending_phone_number_profile_id: String?, ?sending_whatsapp_number_profile_id: String?, ?short_name: String?, ?whatsapp_phone_number: String?, ?idempotency_key: String, ?x_profile_id: String, ?request_options: Sentdm::request_opts) -> Sentdm::APIResponseOfProfileDetail
 
-      def list: (
-        ?x_profile_id: String,
-        ?request_options: Sentdm::request_opts
-      ) -> Sentdm::APIResponseOfProfilesList
+      def list: (?x_profile_id: String, ?request_options: Sentdm::request_opts) -> Sentdm::APIResponseOfProfilesList
 
-      def delete: (
-        String profile_id,
-        ?sandbox: bool,
-        ?x_profile_id: String,
-        ?request_options: Sentdm::request_opts
-      ) -> nil
+      def delete: (String profile_id, ?sandbox: bool, ?x_profile_id: String, ?request_options: Sentdm::request_opts) -> nil
 
-      def complete: (
-        String profile_id,
-        web_hook_url: String,
-        ?sandbox: bool,
-        ?idempotency_key: String,
-        ?x_profile_id: String,
-        ?request_options: Sentdm::request_opts
-      ) -> Sentdm::APIResponseOfProfileCompletionResult
+      def complete: (String profile_id, web_hook_url: String, ?sandbox: bool, ?idempotency_key: String, ?x_profile_id: String, ?request_options: Sentdm::request_opts) -> Sentdm::APIResponseOfProfileCompletionResult
 
       def initialize: (client: Sentdm::Client) -> void
     end
