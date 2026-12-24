@@ -8,9 +8,8 @@ module Sentdm
       include Sentdm::Internal::Type::RequestParameters
 
       # @!attribute channel
-      #   Channel the sender is for: sms, whatsapp or rcs. Defaults to sms, which is the
-      #   only one answered today — the other two are 501 until their requirements are
-      #   declared.
+      #   Defaults to sms. Other recognized channels, including mms, whatsapp and rcs,
+      #   return 501.
       #
       #   @return [String, nil]
       optional :channel, String, nil?: true
@@ -38,7 +37,7 @@ module Sentdm
       #   Some parameter documentations has been truncated, see
       #   {Sentdm::Models::ComplianceRetrieveRequirementsParams} for more details.
       #
-      #   @param channel [String, nil] Channel the sender is for: sms, whatsapp or rcs. Defaults to sms, which is the o
+      #   @param channel [String, nil] Defaults to sms. Other recognized channels, including mms, whatsapp and rcs, ret
       #
       #   @param country [String, nil] ISO 3166-1 alpha-2 country code, e.g. US, XK, IN
       #

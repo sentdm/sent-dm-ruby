@@ -12,15 +12,17 @@ module Sentdm
       # Some parameter documentations has been truncated, see
       # {Sentdm::Models::NumberLookupParams} for more details.
       #
-      # Retrieves detailed information about a phone number including carrier, line
-      # type, porting status, and VoIP detection. Uses the customer's messaging provider
-      # for rich data, with fallback to the internal index.
+      # Looks up a normalized phone number. Available fields depend on the provider: a
+      # carrier name can be available without line type, porting or VoIP data. The
+      # internal fallback can create an index contact and seed channel records for a new
+      # number, returning 200 with number, validity, line type and country code when
+      # available.
       #
       # @overload lookup(phone_number, x_profile_id: nil, request_options: {})
       #
       # @param phone_number [String]
       #
-      # @param x_profile_id [String] Profile UUID to scope the request to a child profile. Only organization API keys
+      # @param x_profile_id [String] An organization can select one of its profiles. The caller's own UUID leaves sco
       #
       # @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}, nil]
       #

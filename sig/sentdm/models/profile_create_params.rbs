@@ -119,11 +119,11 @@ module Sentdm
         { access_token: String, waba_id: String, phone_number_id: String? }
 
       class WhatsappBusinessAccount < Sentdm::Internal::Type::BaseModel
-        attr_accessor access_token: String
-
         attr_accessor waba_id: String
 
         attr_accessor phone_number_id: String?
+
+        attr_accessor access_token: String
 
         def initialize: (
           access_token: String,

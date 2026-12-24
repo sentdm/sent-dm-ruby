@@ -20,6 +20,13 @@ module Sentdm
         #   @return [String, nil]
         optional :campaign_id, String, nil?: true
 
+        # @!attribute sender_id
+        #   The sender row's UUID, usable in channels.sender_ids; null while the number is
+        #   still owed.
+        #
+        #   @return [String, nil]
+        optional :sender_id, String, nil?: true
+
         # @!attribute sender_value
         #   The number, or null while it is still to be assigned.
         #
@@ -33,7 +40,7 @@ module Sentdm
         #   @return [String, nil]
         optional :status, String, nil?: true
 
-        # @!method initialize(area_code: nil, campaign_id: nil, sender_value: nil, status: nil)
+        # @!method initialize(area_code: nil, campaign_id: nil, sender_id: nil, sender_value: nil, status: nil)
         #   Some parameter documentations has been truncated, see
         #   {Sentdm::Models::Channels::SMSNumber} for more details.
         #
@@ -42,6 +49,8 @@ module Sentdm
         #   @param area_code [String, nil] The number's area code, e.g. 212. While the number is still to be assigned, the
         #
         #   @param campaign_id [String, nil] The campaign the number is on, or is owed for: the id of its entry in compliance
+        #
+        #   @param sender_id [String, nil] The sender row's UUID, usable in channels.sender_ids; null while the number is s
         #
         #   @param sender_value [String, nil] The number, or null while it is still to be assigned.
         #

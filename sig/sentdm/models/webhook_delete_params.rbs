@@ -4,15 +4,17 @@ module Sentdm
       { id: String, x_profile_id: String }
       & Sentdm::Internal::Type::request_parameters
 
-    class WebhookDeleteParams < Sentdm::Internal::Type::BaseModel
+    class WebhookDeleteParams < Sentdm::Models::MutationRequest
       extend Sentdm::Internal::Type::RequestParameters::Converter
       include Sentdm::Internal::Type::RequestParameters
 
-      attr_accessor id: String
+      def id: -> String
 
-      attr_reader x_profile_id: String?
+      def id=: (String _) -> String
 
-      def x_profile_id=: (String) -> String
+      def x_profile_id: -> String?
+
+      def x_profile_id=: (String _) -> String
 
       def initialize: (
         id: String,
