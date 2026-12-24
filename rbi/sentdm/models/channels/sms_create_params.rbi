@@ -51,8 +51,8 @@ module Sentdm
         attr_accessor :area_codes
 
         # The compliance values a market registers with. `brand` and `campaign` apply to
-        # US `TEN_DLC`; other markets fill this map with the document keys their own
-        # requirements name.
+        # US `TEN_DLC`; other markets use keys from their own requirements for answers.
+        # Upload files separately.
         sig { returns(T.nilable(Sentdm::Channels::MarketCompliance)) }
         attr_reader :compliance
 
@@ -61,6 +61,15 @@ module Sentdm
         end
         attr_writer :compliance
 
+        # ISO 3166-1 alpha-2 country the sender operates in. Required on
+        # `POST /v3/channels/sms`. On `POST /v3/channels/{channel}/{country}/{type}` the
+        # market is the path, and the path's country is used over this one.
+        sig { returns(T.nilable(String)) }
+        attr_reader :country
+
+        sig { params(country: String).void }
+        attr_writer :country
+
         # The numbers to assign, one entry per area code, e.g. [{"area_code": "212",
         # "quantity": 2}, {"area_code": "415"}, {"quantity": 1}]: two numbers in 212, one
         # in 415 and one in any area code. quantity defaults to 1, and an entry without
@@ -68,15 +77,15 @@ module Sentdm
         #
         # Only with LOCAL or TEN_DLC, and not together with area_codes. Each area code is
         # validated against country the same way area_codes is and may appear once, and at
-        # most one entry may leave area_code out. On a LOCAL market you already hold, this
-        # adds the numbers to it. US TEN_DLC numbers are assigned when the campaign is
-        # approved, not at request time. Not available when the profile inherits the
-        # organization's campaign.
+        # most one entry may leave area_code out. For an existing LOCAL market this call
+        # returns 409; add numbers at the market's /numbers route. US TEN_DLC numbers are
+        # assigned when the campaign is approved. Not available when the profile inherits
+        # the organization's campaign. The sum of all quantities must not exceed 49.
         sig { returns(T.nilable(T::Array[Sentdm::Channels::SMSNumberRequest])) }
         attr_accessor :numbers
 
-        # Sandbox flag - when true, the operation is simulated without side effects Useful
-        # for testing integrations without actual execution
+        # Set to true to simulate this change. Validation can read live data. Rate limits
+        # and replay handling still apply.
         sig { returns(T.nilable(T::Boolean)) }
         attr_reader :sandbox
 
@@ -107,6 +116,7 @@ module Sentdm
               Sentdm::Channels::SMSCreateParams::NumberType::OrSymbol,
             area_codes: T.nilable(T::Array[String]),
             compliance: Sentdm::Channels::MarketCompliance::OrHash,
+            country: String,
             numbers:
               T.nilable(T::Array[Sentdm::Channels::SMSNumberRequest::OrHash]),
             sandbox: T::Boolean,
@@ -152,9 +162,13 @@ module Sentdm
           # can delay or prevent the fill.
           area_codes: nil,
           # The compliance values a market registers with. `brand` and `campaign` apply to
-          # US `TEN_DLC`; other markets fill this map with the document keys their own
-          # requirements name.
+          # US `TEN_DLC`; other markets use keys from their own requirements for answers.
+          # Upload files separately.
           compliance: nil,
+          # ISO 3166-1 alpha-2 country the sender operates in. Required on
+          # `POST /v3/channels/sms`. On `POST /v3/channels/{channel}/{country}/{type}` the
+          # market is the path, and the path's country is used over this one.
+          country: nil,
           # The numbers to assign, one entry per area code, e.g. [{"area_code": "212",
           # "quantity": 2}, {"area_code": "415"}, {"quantity": 1}]: two numbers in 212, one
           # in 415 and one in any area code. quantity defaults to 1, and an entry without
@@ -162,13 +176,13 @@ module Sentdm
           #
           # Only with LOCAL or TEN_DLC, and not together with area_codes. Each area code is
           # validated against country the same way area_codes is and may appear once, and at
-          # most one entry may leave area_code out. On a LOCAL market you already hold, this
-          # adds the numbers to it. US TEN_DLC numbers are assigned when the campaign is
-          # approved, not at request time. Not available when the profile inherits the
-          # organization's campaign.
+          # most one entry may leave area_code out. For an existing LOCAL market this call
+          # returns 409; add numbers at the market's /numbers route. US TEN_DLC numbers are
+          # assigned when the campaign is approved. Not available when the profile inherits
+          # the organization's campaign. The sum of all quantities must not exceed 49.
           numbers: nil,
-          # Sandbox flag - when true, the operation is simulated without side effects Useful
-          # for testing integrations without actual execution
+          # Set to true to simulate this change. Validation can read live data. Rate limits
+          # and replay handling still apply.
           sandbox: nil,
           # The sender's identity where the caller chooses it. Required when number_type is
           # ALPHANUMERIC; optional for carrier-assigned types, which are procured
@@ -187,6 +201,7 @@ module Sentdm
                 Sentdm::Channels::SMSCreateParams::NumberType::OrSymbol,
               area_codes: T.nilable(T::Array[String]),
               compliance: Sentdm::Channels::MarketCompliance,
+              country: String,
               numbers: T.nilable(T::Array[Sentdm::Channels::SMSNumberRequest]),
               sandbox: T::Boolean,
               sender_value: T.nilable(String),

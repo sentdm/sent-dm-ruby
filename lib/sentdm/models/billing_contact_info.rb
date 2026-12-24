@@ -4,7 +4,8 @@ module Sentdm
   module Models
     class BillingContactInfo < Sentdm::Internal::Type::BaseModel
       # @!attribute email
-      #   Email address where invoices will be sent (required)
+      #   Required for validation. This legacy field does not change the invoice
+      #   recipient.
       #
       #   @return [String]
       required :email, String
@@ -32,10 +33,11 @@ module Sentdm
       #   Some parameter documentations has been truncated, see
       #   {Sentdm::Models::BillingContactInfo} for more details.
       #
-      #   Billing contact information for a profile. Required when billing_model is
-      #   "profile" or "profile_and_organization".
+      #   Legacy contact validated on explicit profile billing selections at creation and
+      #   on switches to profile billing. Supplying a contact does not update invoice
+      #   delivery.
       #
-      #   @param email [String] Email address where invoices will be sent (required)
+      #   @param email [String] Required for validation. This legacy field does not change the invoice recipient
       #
       #   @param name [String] Full name of the billing contact or company (required)
       #

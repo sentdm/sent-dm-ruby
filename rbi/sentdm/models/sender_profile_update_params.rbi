@@ -29,14 +29,16 @@ module Sentdm
       sig { returns(T.nilable(String)) }
       attr_accessor :notifications
 
-      # Sandbox flag - when true, the operation is simulated without side effects Useful
-      # for testing integrations without actual execution
+      # Set to true to simulate this change. Validation can read live data. Rate limits
+      # and replay handling still apply.
       sig { returns(T.nilable(T::Boolean)) }
       attr_reader :sandbox
 
       sig { params(sandbox: T::Boolean).void }
       attr_writer :sandbox
 
+      # SMS sender ID. After trimming, use 3–11 ASCII letters, digits or spaces with at
+      # least one letter.
       sig { returns(T.nilable(String)) }
       attr_accessor :short_name
 
@@ -66,9 +68,11 @@ module Sentdm
         # ORGANIZATION_AND_SENDER_PROFILE. Cannot be cleared — a supplied value must be
         # one of those.
         notifications: nil,
-        # Sandbox flag - when true, the operation is simulated without side effects Useful
-        # for testing integrations without actual execution
+        # Set to true to simulate this change. Validation can read live data. Rate limits
+        # and replay handling still apply.
         sandbox: nil,
+        # SMS sender ID. After trimming, use 3–11 ASCII letters, digits or spaces with at
+        # least one letter.
         short_name: nil,
         idempotency_key: nil,
         request_options: {}

@@ -3,12 +3,7 @@ module Sentdm
     class Channels
       class Voice
         def create: (
-          ?agent_id: String?,
-          ?area_code: String?,
-          ?callback_url: String?,
-          ?default_for_app_calls: bool?,
-          ?number: String?,
-          ?sandbox: bool,
+          body: Sentdm::Channels::VoiceCreateParams::Body,
           ?idempotency_key: String,
           ?x_profile_id: String,
           ?request_options: Sentdm::request_opts

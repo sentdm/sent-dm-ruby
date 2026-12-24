@@ -14,7 +14,8 @@ module Sentdm
             )
           end
 
-        # The profile's WhatsApp account. Its status is Meta's verification state.
+        # Local WhatsApp status. An active row is ACTIVE. Otherwise, a missing account or
+        # phone number ID means ACTION_NEEDED, and having both means PROVISIONING.
         sig { returns(T.nilable(Sentdm::Channels::WhatsappChannel)) }
         attr_reader :data
 
@@ -56,7 +57,8 @@ module Sentdm
           ).returns(T.attached_class)
         end
         def self.new(
-          # The profile's WhatsApp account. Its status is Meta's verification state.
+          # Local WhatsApp status. An active row is ACTIVE. Otherwise, a missing account or
+          # phone number ID means ACTION_NEEDED, and having both means PROVISIONING.
           data: nil,
           # Error information
           error: nil,

@@ -30,15 +30,7 @@ module Sentdm
       ) -> Sentdm::APIResponseOfMessage
 
       def send_: (
-        ?channel: ::Array[String]?,
-        ?channels: ::Hash[Symbol, ::Array[Sentdm::MessageChannelOptions]]?,
-        ?media_urls: ::Array[String]?,
-        ?sandbox: bool,
-        ?scheduled_at: Time?,
-        ?subject: String?,
-        ?template: Sentdm::TemplateRef?,
-        ?text: String?,
-        ?to: ::Array[String],
+        body: Sentdm::MessageSendParams::Body,
         ?idempotency_key: String,
         ?x_profile_id: String,
         ?request_options: Sentdm::request_opts

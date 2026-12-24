@@ -8,7 +8,8 @@ module Sentdm
       include Sentdm::Internal::Type::RequestParameters
 
       # @!attribute email
-      #   User email address (required)
+      #   One email address, up to 254 characters after trimming. No display name,
+      #   internal whitespace, controls, commas or semicolons.
       #
       #   @return [String, nil]
       optional :email, String
@@ -20,14 +21,14 @@ module Sentdm
       optional :name, String
 
       # @!attribute role
-      #   User role: admin, billing, or developer (required)
+      #   Required: admin, billing or developer. Matched ignoring case.
       #
       #   @return [String, nil]
       optional :role, String
 
       # @!attribute sandbox
-      #   Sandbox flag - when true, the operation is simulated without side effects Useful
-      #   for testing integrations without actual execution
+      #   Set to true to simulate this change. Validation can read live data. Rate limits
+      #   and replay handling still apply.
       #
       #   @return [Boolean, nil]
       optional :sandbox, Sentdm::Internal::Type::Boolean
@@ -46,13 +47,13 @@ module Sentdm
       #   Some parameter documentations has been truncated, see
       #   {Sentdm::Models::UserInviteParams} for more details.
       #
-      #   @param email [String] User email address (required)
+      #   @param email [String] One email address, up to 254 characters after trimming. No display name, interna
       #
       #   @param name [String] User full name (required)
       #
-      #   @param role [String] User role: admin, billing, or developer (required)
+      #   @param role [String] Required: admin, billing or developer. Matched ignoring case.
       #
-      #   @param sandbox [Boolean] Sandbox flag - when true, the operation is simulated without side effects
+      #   @param sandbox [Boolean] Set to true to simulate this change. Validation can read live data. Rate limits
       #
       #   @param idempotency_key [String]
       #
