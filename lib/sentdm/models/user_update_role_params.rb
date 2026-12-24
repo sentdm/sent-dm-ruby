@@ -13,14 +13,14 @@ module Sentdm
       required :user_id, String
 
       # @!attribute role
-      #   User role: admin, billing, or developer (required)
+      #   Required: admin, billing or developer. Matched ignoring case.
       #
       #   @return [String, nil]
       optional :role, String
 
       # @!attribute sandbox
-      #   Sandbox flag - when true, the operation is simulated without side effects Useful
-      #   for testing integrations without actual execution
+      #   Set to true to simulate this change. Validation can read live data. Rate limits
+      #   and replay handling still apply.
       #
       #   @return [Boolean, nil]
       optional :sandbox, Sentdm::Internal::Type::Boolean
@@ -41,9 +41,9 @@ module Sentdm
       #
       #   @param user_id [String]
       #
-      #   @param role [String] User role: admin, billing, or developer (required)
+      #   @param role [String] Required: admin, billing or developer. Matched ignoring case.
       #
-      #   @param sandbox [Boolean] Sandbox flag - when true, the operation is simulated without side effects
+      #   @param sandbox [Boolean] Set to true to simulate this change. Validation can read live data. Rate limits
       #
       #   @param idempotency_key [String]
       #

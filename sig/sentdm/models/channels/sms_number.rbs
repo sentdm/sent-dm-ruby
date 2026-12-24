@@ -5,6 +5,7 @@ module Sentdm
         {
           area_code: String?,
           campaign_id: String?,
+          sender_id: String?,
           sender_value: String?,
           status: String?
         }
@@ -14,6 +15,8 @@ module Sentdm
 
         attr_accessor campaign_id: String?
 
+        attr_accessor sender_id: String?
+
         attr_accessor sender_value: String?
 
         attr_accessor status: String?
@@ -21,6 +24,7 @@ module Sentdm
         def initialize: (
           ?area_code: String?,
           ?campaign_id: String?,
+          ?sender_id: String?,
           ?sender_value: String?,
           ?status: String?
         ) -> void
@@ -28,6 +32,7 @@ module Sentdm
         def to_hash: -> {
           area_code: String?,
           campaign_id: String?,
+          sender_id: String?,
           sender_value: String?,
           status: String?
         }

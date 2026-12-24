@@ -205,8 +205,8 @@ module Sentdm
         ).returns(Sentdm::APIResponseOfChannelsState)
       end
       def list(
-        # Profile UUID to scope the request to a child profile. Only organization API keys
-        # can use this header. The profile must belong to the calling organization.
+        # An organization can select one of its profiles. The caller's own UUID leaves
+        # scope unchanged. A profile key cannot select another account.
         x_profile_id: nil,
         request_options: {}
       )

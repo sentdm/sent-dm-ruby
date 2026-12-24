@@ -9,11 +9,42 @@ module Sentdm
       sig { returns(T.nilable(T::Array[Sentdm::MessageButton])) }
       attr_accessor :buttons
 
+      # How many RCS rich cards the message sent in its card message: one is a
+      # standalone card, more is a carousel. Null on every other message, and on a card
+      # message recorded before it was kept (RcsBillingUnits then counts CardMedia).
+      # CardMedia cannot say it, as a card needs no image.
+      sig { returns(T.nilable(Integer)) }
+      attr_accessor :card_count
+
+      # The images and videos of the RCS rich cards a message sent, in card order; null
+      # on every other message. The cards' titles and descriptions are lines of Content
+      # and their suggestions are in Buttons, so history and the inbox show them as they
+      # show any message.
+      #
+      # Not Media: a replay resends that as the request's attachments
+      # (MessageReplayCommandBuilder), which would turn a card's picture into an MMS
+      # attachment or a WhatsApp header on the next attempt.
+      sig { returns(T.nilable(T::Array[Sentdm::MessageMedia])) }
+      attr_accessor :card_media
+
       sig { returns(T.nilable(String)) }
       attr_reader :content
 
       sig { params(content: String).void }
       attr_writer :content
+
+      # The answers to a WhatsApp Flow, with the message the contact answered. The
+      # answers are kept as WhatsApp returned them, keyed by the Flow's own field names,
+      # which only the customer who built the Flow knows the meaning of.
+      sig { returns(T.nilable(Sentdm::MessageBody::FlowResponse)) }
+      attr_reader :flow_response
+
+      sig do
+        params(
+          flow_response: T.nilable(Sentdm::MessageBody::FlowResponse::OrHash)
+        ).void
+      end
+      attr_writer :flow_response
 
       sig { returns(T.nilable(String)) }
       attr_accessor :footer
@@ -30,8 +61,8 @@ module Sentdm
       end
       attr_writer :header_media
 
-      # MMS attachments, as the publicly fetchable URLs handed to the carrier. Null on
-      # every other channel.
+      # Media recorded with the message, including MMS attachments, RCS files and
+      # template media, and captured inbound attachments.
       #
       # Persisted rather than derived because a resend and a curfew release rebuild the
       # send from the stored row — MessageReplayCommandBuilder reads templateId and
@@ -56,7 +87,10 @@ module Sentdm
       sig do
         params(
           buttons: T.nilable(T::Array[Sentdm::MessageButton::OrHash]),
+          card_count: T.nilable(Integer),
+          card_media: T.nilable(T::Array[Sentdm::MessageMedia::OrHash]),
           content: String,
+          flow_response: T.nilable(Sentdm::MessageBody::FlowResponse::OrHash),
           footer: T.nilable(String),
           header: T.nilable(String),
           header_media: T.nilable(Sentdm::MessageHeaderMedia::OrHash),
@@ -66,13 +100,31 @@ module Sentdm
       end
       def self.new(
         buttons: nil,
+        # How many RCS rich cards the message sent in its card message: one is a
+        # standalone card, more is a carousel. Null on every other message, and on a card
+        # message recorded before it was kept (RcsBillingUnits then counts CardMedia).
+        # CardMedia cannot say it, as a card needs no image.
+        card_count: nil,
+        # The images and videos of the RCS rich cards a message sent, in card order; null
+        # on every other message. The cards' titles and descriptions are lines of Content
+        # and their suggestions are in Buttons, so history and the inbox show them as they
+        # show any message.
+        #
+        # Not Media: a replay resends that as the request's attachments
+        # (MessageReplayCommandBuilder), which would turn a card's picture into an MMS
+        # attachment or a WhatsApp header on the next attempt.
+        card_media: nil,
         content: nil,
+        # The answers to a WhatsApp Flow, with the message the contact answered. The
+        # answers are kept as WhatsApp returned them, keyed by the Flow's own field names,
+        # which only the customer who built the Flow knows the meaning of.
+        flow_response: nil,
         footer: nil,
         header: nil,
         # The media asset that rode a message's header, recorded as sent.
         header_media: nil,
-        # MMS attachments, as the publicly fetchable URLs handed to the carrier. Null on
-        # every other channel.
+        # Media recorded with the message, including MMS attachments, RCS files and
+        # template media, and captured inbound attachments.
         #
         # Persisted rather than derived because a resend and a curfew release rebuild the
         # send from the stored row — MessageReplayCommandBuilder reads templateId and
@@ -88,7 +140,10 @@ module Sentdm
         override.returns(
           {
             buttons: T.nilable(T::Array[Sentdm::MessageButton]),
+            card_count: T.nilable(Integer),
+            card_media: T.nilable(T::Array[Sentdm::MessageMedia]),
             content: String,
+            flow_response: T.nilable(Sentdm::MessageBody::FlowResponse),
             footer: T.nilable(String),
             header: T.nilable(String),
             header_media: T.nilable(Sentdm::MessageHeaderMedia),
@@ -98,6 +153,68 @@ module Sentdm
         )
       end
       def to_hash
+      end
+
+      class FlowResponse < Sentdm::Internal::Type::BaseModel
+        OrHash =
+          T.type_alias do
+            T.any(Sentdm::MessageBody::FlowResponse, Sentdm::Internal::AnyHash)
+          end
+
+        sig { returns(T.nilable(T.anything)) }
+        attr_reader :answers
+
+        sig { params(answers: T.anything).void }
+        attr_writer :answers
+
+        # The Flow the message's button opened, as the message recorded it.
+        sig { returns(T.nilable(String)) }
+        attr_accessor :flow_id
+
+        # The message whose Flow was submitted; null when the reply names none this
+        # customer sent.
+        sig { returns(T.nilable(String)) }
+        attr_accessor :in_reply_to
+
+        # The template that message was sent from.
+        sig { returns(T.nilable(String)) }
+        attr_accessor :template_id
+
+        # The answers to a WhatsApp Flow, with the message the contact answered. The
+        # answers are kept as WhatsApp returned them, keyed by the Flow's own field names,
+        # which only the customer who built the Flow knows the meaning of.
+        sig do
+          params(
+            answers: T.anything,
+            flow_id: T.nilable(String),
+            in_reply_to: T.nilable(String),
+            template_id: T.nilable(String)
+          ).returns(T.attached_class)
+        end
+        def self.new(
+          answers: nil,
+          # The Flow the message's button opened, as the message recorded it.
+          flow_id: nil,
+          # The message whose Flow was submitted; null when the reply names none this
+          # customer sent.
+          in_reply_to: nil,
+          # The template that message was sent from.
+          template_id: nil
+        )
+        end
+
+        sig do
+          override.returns(
+            {
+              answers: T.anything,
+              flow_id: T.nilable(String),
+              in_reply_to: T.nilable(String),
+              template_id: T.nilable(String)
+            }
+          )
+        end
+        def to_hash
+        end
       end
     end
   end

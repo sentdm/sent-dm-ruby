@@ -13,7 +13,8 @@ module Sentdm
       required :id, String
 
       # @!attribute default_channel
-      #   Default messaging channel: "sms" or "whatsapp"
+      #   Default messaging channel, such as sms, whatsapp or rcs. The channel must be
+      #   available for this contact.
       #
       #   @return [String, nil]
       optional :default_channel, String, nil?: true
@@ -26,8 +27,8 @@ module Sentdm
       optional :opt_out, Sentdm::Internal::Type::Boolean, nil?: true
 
       # @!attribute sandbox
-      #   Sandbox flag - when true, the operation is simulated without side effects Useful
-      #   for testing integrations without actual execution
+      #   Set to true to simulate this change. Validation can read live data. Rate limits
+      #   and replay handling still apply.
       #
       #   @return [Boolean, nil]
       optional :sandbox, Sentdm::Internal::Type::Boolean
@@ -48,11 +49,11 @@ module Sentdm
       #
       #   @param id [String]
       #
-      #   @param default_channel [String, nil] Default messaging channel: "sms" or "whatsapp"
+      #   @param default_channel [String, nil] Default messaging channel, such as sms, whatsapp or rcs. The channel must be ava
       #
       #   @param opt_out [Boolean, nil] Whether the contact has opted out of messaging. Single source of truth — opt-out
       #
-      #   @param sandbox [Boolean] Sandbox flag - when true, the operation is simulated without side effects
+      #   @param sandbox [Boolean] Set to true to simulate this change. Validation can read live data. Rate limits
       #
       #   @param idempotency_key [String]
       #

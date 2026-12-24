@@ -30,26 +30,28 @@ module Sentdm
       optional :error_message, String, nil?: true
 
       # @!attribute event_data
-      #   The exact event body that was delivered, or attempted, for this record. One of
-      #   the six webhook envelopes:
+      #   The original event body, or null when the delivery provider no longer has it.
+      #   One of the eight webhook envelopes:
       #
       #   message — an outbound message changed status. message with event:
       #   message.received — someone replied to you. templates — a template was approved,
       #   rejected, paused or similar. channel — one of your markets moved in provisioning
       #   or compliance. contact — a consent signal: opt-in, opt-out or help. link — a
       #   tracked short link was clicked or a hosted file downloaded, or one expired or
-      #   was revoked.
+      #   was revoked. call — a phone call changed state or a recording became available.
+      #   agent — a Sent agent changed status, performed an activity, or awaits a
+      #   decision.
       #
       #   Read field and event to tell which, the same way your endpoint does. The two
       #   message envelopes are the reason that is two fields and not one: they share a
       #   field and differ by event.
       #
-      #   Treat the list as open. It has grown twice — channel and then link — and a
-      #   handler that rejects an envelope it does not recognise will break on the next
-      #   addition rather than ignore it.
+      #   Treat the list as open. New families are added over time, and a handler that
+      #   rejects an envelope it does not recognise will break on the next addition rather
+      #   than ignore it.
       #
       #   @return [Sentdm::Models::MessageEvent, Sentdm::Models::InboundMessageEvent, Sentdm::Models::TemplateEvent, Sentdm::Models::ChannelEvent, Sentdm::Models::ContactEvent, Sentdm::Models::LinkEvent, Sentdm::Models::CallEvent, Sentdm::Models::AgentEvent, nil]
-      optional :event_data, union: -> { Sentdm::WebhookDelivery::EventData }
+      optional :event_data, union: -> { Sentdm::WebhookDelivery::EventData }, nil?: true
 
       # @!attribute event_type
       #
@@ -90,7 +92,7 @@ module Sentdm
       #
       #   @param error_message [String, nil]
       #
-      #   @param event_data [Sentdm::Models::MessageEvent, Sentdm::Models::InboundMessageEvent, Sentdm::Models::TemplateEvent, Sentdm::Models::ChannelEvent, Sentdm::Models::ContactEvent, Sentdm::Models::LinkEvent, Sentdm::Models::CallEvent, Sentdm::Models::AgentEvent] The exact event body that was delivered, or attempted, for this record. One of t
+      #   @param event_data [Sentdm::Models::MessageEvent, Sentdm::Models::InboundMessageEvent, Sentdm::Models::TemplateEvent, Sentdm::Models::ChannelEvent, Sentdm::Models::ContactEvent, Sentdm::Models::LinkEvent, Sentdm::Models::CallEvent, Sentdm::Models::AgentEvent, nil] The original event body, or null when the delivery provider no longer has it. On
       #
       #   @param event_type [String]
       #
@@ -102,23 +104,25 @@ module Sentdm
       #
       #   @param response_body [String, nil]
 
-      # The exact event body that was delivered, or attempted, for this record. One of
-      # the six webhook envelopes:
+      # The original event body, or null when the delivery provider no longer has it.
+      # One of the eight webhook envelopes:
       #
       # message — an outbound message changed status. message with event:
       # message.received — someone replied to you. templates — a template was approved,
       # rejected, paused or similar. channel — one of your markets moved in provisioning
       # or compliance. contact — a consent signal: opt-in, opt-out or help. link — a
       # tracked short link was clicked or a hosted file downloaded, or one expired or
-      # was revoked.
+      # was revoked. call — a phone call changed state or a recording became available.
+      # agent — a Sent agent changed status, performed an activity, or awaits a
+      # decision.
       #
       # Read field and event to tell which, the same way your endpoint does. The two
       # message envelopes are the reason that is two fields and not one: they share a
       # field and differ by event.
       #
-      # Treat the list as open. It has grown twice — channel and then link — and a
-      # handler that rejects an envelope it does not recognise will break on the next
-      # addition rather than ignore it.
+      # Treat the list as open. New families are added over time, and a handler that
+      # rejects an envelope it does not recognise will break on the next addition rather
+      # than ignore it.
       #
       # @see Sentdm::Models::WebhookDelivery#event_data
       module EventData

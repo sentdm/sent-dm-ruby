@@ -24,8 +24,8 @@ module Sentdm
         optional :number, String, nil?: true
 
         # @!attribute sandbox
-        #   Sandbox flag - when true, the operation is simulated without side effects Useful
-        #   for testing integrations without actual execution
+        #   Set to true to simulate this change. Validation can read live data. Rate limits
+        #   and replay handling still apply.
         #
         #   @return [Boolean, nil]
         optional :sandbox, Sentdm::Internal::Type::Boolean
@@ -54,7 +54,7 @@ module Sentdm
         #
         #   @param number [String, nil] One of your voice-enabled phone numbers in E.164 format. Calls placed by this id
         #
-        #   @param sandbox [Boolean] Sandbox flag - when true, the operation is simulated without side effects
+        #   @param sandbox [Boolean] Set to true to simulate this change. Validation can read live data. Rate limits
         #
         #   @param ttl [Integer, nil] Token lifetime in seconds. Defaults to 600 and cannot exceed 3600.
         #

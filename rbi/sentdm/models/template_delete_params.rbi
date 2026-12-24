@@ -19,8 +19,8 @@ module Sentdm
       sig { returns(T.nilable(T::Boolean)) }
       attr_accessor :delete_from_meta
 
-      # Sandbox flag - when true, the operation is simulated without side effects Useful
-      # for testing integrations without actual execution
+      # Set to true to simulate this change. Validation can read live data. Rate limits
+      # and replay handling still apply.
       sig { returns(T.nilable(T::Boolean)) }
       attr_reader :sandbox
 
@@ -47,8 +47,8 @@ module Sentdm
         # Whether to also delete the template from WhatsApp/Meta (optional, defaults to
         # false)
         delete_from_meta: nil,
-        # Sandbox flag - when true, the operation is simulated without side effects Useful
-        # for testing integrations without actual execution
+        # Set to true to simulate this change. Validation can read live data. Rate limits
+        # and replay handling still apply.
         sandbox: nil,
         x_profile_id: nil,
         request_options: {}
