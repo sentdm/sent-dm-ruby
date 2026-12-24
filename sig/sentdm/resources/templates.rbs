@@ -4,8 +4,9 @@ module Sentdm
       def create: (
         ?auto_create_for_sp: bool,
         ?category: String?,
+        ?channel_definitions: ::Hash[Symbol, top?]?,
         ?creation_source: String?,
-        ?definition: Sentdm::TemplateDefinition,
+        ?definition: Sentdm::Models::TemplateCreateParams::definition,
         ?language: String?,
         ?name: String?,
         ?sandbox: bool,
@@ -17,6 +18,7 @@ module Sentdm
 
       def retrieve: (
         String id,
+        ?version: Integer?,
         ?x_profile_id: String,
         ?request_options: Sentdm::request_opts
       ) -> Sentdm::APIResponseTemplate
@@ -24,7 +26,8 @@ module Sentdm
       def update: (
         String id,
         ?category: String?,
-        ?definition: Sentdm::TemplateDefinition?,
+        ?channel_definitions: ::Hash[Symbol, top?]?,
+        ?definition: Sentdm::Models::TemplateUpdateParams::definition?,
         ?language: String?,
         ?name: String?,
         ?sandbox: bool,

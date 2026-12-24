@@ -2,6 +2,7 @@ module Sentdm
   module Models
     type message_send_params =
       {
+        agent_id: String?,
         channel: ::Array[String]?,
         channels: ::Hash[Symbol, ::Array[Sentdm::MessageChannelOptions]]?,
         media_urls: ::Array[String]?,
@@ -19,6 +20,8 @@ module Sentdm
     class MessageSendParams < Sentdm::Internal::Type::BaseModel
       extend Sentdm::Internal::Type::RequestParameters::Converter
       include Sentdm::Internal::Type::RequestParameters
+
+      attr_accessor agent_id: String?
 
       attr_accessor channel: ::Array[String]?
 
@@ -51,6 +54,7 @@ module Sentdm
       def x_profile_id=: (String) -> String
 
       def initialize: (
+        ?agent_id: String?,
         ?channel: ::Array[String]?,
         ?channels: ::Hash[Symbol, ::Array[Sentdm::MessageChannelOptions]]?,
         ?media_urls: ::Array[String]?,
@@ -66,6 +70,7 @@ module Sentdm
       ) -> void
 
       def to_hash: -> {
+        agent_id: String?,
         channel: ::Array[String]?,
         channels: ::Hash[Symbol, ::Array[Sentdm::MessageChannelOptions]]?,
         media_urls: ::Array[String]?,

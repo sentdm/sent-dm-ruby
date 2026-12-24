@@ -52,6 +52,7 @@ module Sentdm
 
       def delete: (
         String id,
+        ?sandbox: bool,
         ?x_profile_id: String,
         ?request_options: Sentdm::request_opts
       ) -> nil

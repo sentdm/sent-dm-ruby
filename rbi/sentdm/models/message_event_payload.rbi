@@ -108,8 +108,9 @@ module Sentdm
       sig { returns(T.nilable(String)) }
       attr_accessor :scheduled_at
 
-      # The SMS segments Price was charged for; 1 on every other channel. Sent with
-      # price and omitted with it or when not known.
+      # The units Price was charged for: SMS segments, the units of every content type
+      # of an outbound RCS message, 1 on every other channel. Sent with price and
+      # omitted with it or when not known.
       sig { returns(T.nilable(Integer)) }
       attr_accessor :segments
 
@@ -141,9 +142,8 @@ module Sentdm
       sig { params(updated_at: String).void }
       attr_writer :updated_at
 
-      # Body of an outbound message lifecycle event. Delivered once per status change,
-      # so a single message produces several of these as it moves toward a terminal
-      # status.
+      # Outbound lifecycle event or message charge. A positive inbound charge also
+      # generates message.charged with status RECEIVED.
       sig do
         params(
           message_status: String,
@@ -228,8 +228,9 @@ module Sentdm
         # before and after. A consumer that recorded a future send from the first event
         # has what it needs to un-record it from the second. Omitted on every other event.
         scheduled_at: nil,
-        # The SMS segments Price was charged for; 1 on every other channel. Sent with
-        # price and omitted with it or when not known.
+        # The units Price was charged for: SMS segments, the units of every content type
+        # of an outbound RCS message, 1 on every other channel. Sent with price and
+        # omitted with it or when not known.
         segments: nil,
         # The Sent agent (Sent Agents) that sent this message, when one did. Not the RCS
         # agent_id above: that names the RCS sender agent, this names the autonomous agent

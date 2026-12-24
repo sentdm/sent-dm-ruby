@@ -40,7 +40,9 @@ module Sentdm
       optional :payload, -> { Sentdm::CallEventPayload }, nil?: true
 
       # @!attribute request_id
-      #   The event-specific body.
+      #   Groups every delivery that came from one action, so a subscriber can batch
+      #   without the feed having to send an aggregate event that averages several states.
+      #   Omitted on families that do not set it.
       #
       #   @return [String, nil]
       optional :request_id, String, nil?: true
@@ -66,7 +68,7 @@ module Sentdm
       #
       #   @param payload [Sentdm::Models::CallEventPayload, nil] Body of a call.initiated, call.answered, call.agent_connected, call.completed,
       #
-      #   @param request_id [String, nil] The event-specific body.
+      #   @param request_id [String, nil] Groups every delivery that came from one action, so a subscriber can batch witho
       #
       #   @param timestamp [String] When Sent emitted the event, in UTC (yyyy-MM-ddTHH:mm:ssZ). This is the emission
     end

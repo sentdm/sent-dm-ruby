@@ -67,8 +67,8 @@ module Sentdm
         attr_writer :session_type
 
         # The whsec\_ secret the gateway signs its handshake to websocket_url with.
-        # Present on create and after a rotate-secret; absent on every other read. Store
-        # it now.
+        # Present on create, null on reads and updates. Rotation returns the new secret in
+        # a separate response. Store it immediately.
         sig { returns(T.nilable(String)) }
         attr_accessor :signing_secret
 
@@ -115,10 +115,9 @@ module Sentdm
         sig { returns(T.nilable(String)) }
         attr_accessor :websocket_url
 
-        # A voice agent as stored: what was written with every default filled in, plus the
-        # signing secret the one time it is shown (on create, and on rotate). The one
-        # shape every read of an agent answers with, on /v3/voice/agents and on the admin
-        # API the dashboard uses, so the two cannot drift.
+        # A voice agent with defaults filled in and its signing secret on create only.
+        # Shared by /v3/voice/agents and on the admin API the dashboard uses, so the two
+        # cannot drift.
         sig do
           params(
             id: String,
@@ -152,8 +151,8 @@ module Sentdm
           # text or audio.
           session_type: nil,
           # The whsec\_ secret the gateway signs its handshake to websocket_url with.
-          # Present on create and after a rotate-secret; absent on every other read. Store
-          # it now.
+          # Present on create, null on reads and updates. Rotation returns the new secret in
+          # a separate response. Store it immediately.
           signing_secret: nil,
           # Text sessions: the speech setting, voice and language in use.
           speech: nil,

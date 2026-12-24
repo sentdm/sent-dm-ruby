@@ -1,7 +1,7 @@
 module Sentdm
   module Models
     type template_retrieve_params =
-      { id: String, x_profile_id: String }
+      { id: String, version: Integer?, x_profile_id: String }
       & Sentdm::Internal::Type::request_parameters
 
     class TemplateRetrieveParams < Sentdm::Internal::Type::BaseModel
@@ -10,18 +10,22 @@ module Sentdm
 
       attr_accessor id: String
 
+      attr_accessor version: Integer?
+
       attr_reader x_profile_id: String?
 
       def x_profile_id=: (String) -> String
 
       def initialize: (
         id: String,
+        ?version: Integer?,
         ?x_profile_id: String,
         ?request_options: Sentdm::request_opts
       ) -> void
 
       def to_hash: -> {
         id: String,
+        version: Integer?,
         x_profile_id: String,
         request_options: Sentdm::RequestOptions
       }
