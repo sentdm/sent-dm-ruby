@@ -33,7 +33,8 @@ module Sentdm
       class Whatsapp
         # Connects a WhatsApp Business Account shared with us through a Multi-Partner
         # Solution to the calling sender profile. Send `x-profile-id` for the profile the
-        # account belongs to.
+        # account belongs to. Sandbox checks the profile and simulates the connection
+        # without contacting Meta.
         #
         # **Two fields, because everything else is derived.** `waba_id` says which of your
         # organization's shared accounts this is — you hold one per client, and nothing
@@ -79,20 +80,20 @@ module Sentdm
           # Optional: omit it to connect the account and settle the number later. Nothing
           # picks one on your behalf.
           phone_number_id: nil,
-          # Body param: Sandbox flag - when true, the operation is simulated without side
-          # effects Useful for testing integrations without actual execution
+          # Body param: Set to true to simulate this change. Validation can read live data.
+          # Rate limits and replay handling still apply.
           sandbox: nil,
           # Body param: WhatsApp Business Account id — one of the accounts shared into your
           # organization. Required: the organization holds one per client, and nothing but
           # the caller says which is meant here.
           waba_id: nil,
-          # Header param: Unique key to ensure idempotent request processing. Must be 1-255
-          # alphanumeric characters, hyphens, or underscores. Responses are cached for 24
-          # hours per key per customer.
+          # Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
+          # hyphens or underscores (ASCII recommended; the server also accepts Unicode
+          # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
+          # Eligible stored successes replay for 24 hours; see Idempotency.
           idempotency_key: nil,
-          # Header param: Profile UUID to scope the request to a child profile. Only
-          # organization API keys can use this header. The profile must belong to the
-          # calling organization.
+          # Header param: An organization can select one of its profiles. The caller's own
+          # UUID leaves scope unchanged. A profile key cannot select another account.
           x_profile_id: nil,
           request_options: {}
         )

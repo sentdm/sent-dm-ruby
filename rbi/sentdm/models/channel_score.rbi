@@ -12,15 +12,16 @@ module Sentdm
       sig { params(channel: String).void }
       attr_writer :channel
 
-      # Percentage (0-100) of messages on this channel that ended in FAILED.
+      # Percentage ending in FAILED. Excludes FILTERED, BLOCKED, SCHEDULED and CANCELLED
+      # from the denominator.
       sig { returns(T.nilable(Integer)) }
       attr_reader :fail_score
 
       sig { params(fail_score: Integer).void }
       attr_writer :fail_score
 
-      # Percentage (0-100) of messages on this channel that reached a successful
-      # terminal state: SENT/DELIVERED/READ for outbound, RECEIVED for inbound.
+      # Percentage reaching SENT/DELIVERED/READ outbound or RECEIVED inbound. Excludes
+      # FILTERED, BLOCKED, SCHEDULED and CANCELLED from the denominator.
       sig { returns(T.nilable(Integer)) }
       attr_reader :success_score
 
@@ -36,10 +37,11 @@ module Sentdm
       end
       def self.new(
         channel: nil,
-        # Percentage (0-100) of messages on this channel that ended in FAILED.
+        # Percentage ending in FAILED. Excludes FILTERED, BLOCKED, SCHEDULED and CANCELLED
+        # from the denominator.
         fail_score: nil,
-        # Percentage (0-100) of messages on this channel that reached a successful
-        # terminal state: SENT/DELIVERED/READ for outbound, RECEIVED for inbound.
+        # Percentage reaching SENT/DELIVERED/READ outbound or RECEIVED inbound. Excludes
+        # FILTERED, BLOCKED, SCHEDULED and CANCELLED from the denominator.
         success_score: nil
       )
       end

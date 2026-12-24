@@ -57,8 +57,9 @@ module Sentdm
           # give it some. **The campaign you already have, and its numbers, are not
           # touched** — including a campaign you run on from your organization.
           #
-          # **Each call files a new campaign**, which is charged when it is submitted. Send
-          # an `Idempotency-Key` so a retried request does not file a second one.
+          # **Each accepted creation adds a new campaign**, charged on submission. Reuse an
+          # `Idempotency-Key` to replay a stored success. If the outcome is unclear, check
+          # the market before retrying.
           #
           # To change a campaign, use
           # `PATCH /v3/channels/sms/US/TEN_DLC/campaigns/{campaignId}`;
@@ -92,62 +93,52 @@ module Sentdm
             # Body param: What this programme sends. TCR description: what recipients will get
             # and why, in a sentence. The only one of these TCR takes verbatim as a
             # description of the programme, which is why it is asked for rather than derived
-            # from the customer's name. Required when `compliance.campaign.inherit != true`.
+            # from the customer's name.
             description:,
             # Body param: Help keywords. TCR helpKeywords, comma separated, e.g. HELP,INFO.
-            # Required when `compliance.campaign.inherit != true`.
             help_keywords:,
             # Body param: Help reply. TCR helpMessage. Its presence is what sets
-            # subscriberHelp. Required when `compliance.campaign.inherit != true`.
+            # subscriberHelp.
             help_message:,
             # Body param: Consent narrative. TCR messageFlow: how recipients opt in, in prose.
             # Under 40 characters is refused, and carriers reject vague descriptions — say
             # where opt-in happens, that the box is unchecked by default, and that consent is
-            # not a condition of purchase. Required when
-            # `compliance.campaign.inherit != true`.
+            # not a condition of purchase.
             message_flow:,
             # Body param: Opt-in keywords. TCR optinKeywords, comma separated, e.g. START,YES.
-            # Required when `compliance.campaign.inherit != true`.
             opt_in_keywords:,
             # Body param: Opt-in confirmation. TCR optinMessage. Should state message
             # frequency and that rates may apply. Its presence is what sets subscriberOptin.
-            # Required when `compliance.campaign.inherit != true`.
             opt_in_message:,
             # Body param: Opt-out keywords. TCR optoutKeywords, comma separated. STOP, END,
             # CANCEL, UNSUBSCRIBE and QUIT are honoured regardless of what is declared.
-            # Required when `compliance.campaign.inherit != true`.
             opt_out_keywords:,
             # Body param: Opt-out confirmation. TCR optoutMessage. Its presence is what sets
-            # subscriberOptout. Required when `compliance.campaign.inherit != true`.
+            # subscriberOptout.
             opt_out_message:,
-            # Body param: Privacy policy URL. TCR privacyPolicyLink. Required when
-            # `compliance.campaign.inherit != true`.
+            # Body param: Privacy policy URL. TCR privacyPolicyLink.
             privacy_policy_link:,
-            # Body param: Terms and conditions URL. TCR termsAndConditionsLink. Required when
-            # `compliance.campaign.inherit != true`.
+            # Body param: Terms and conditions URL. TCR termsAndConditionsLink.
             terms_and_conditions_link:,
             # Body param: Use cases. What the campaign sends, and an example of each. One to
-            # five entries; how they register is decided by volume, never declared. Required
-            # when `compliance.campaign.inherit != true`.
+            # five entries; how they register is decided by volume, never declared.
             use_cases:,
-            # Body param: Expected monthly volume. Required whenever the campaign's fields are
-            # written. A whole number of messages, e.g. 1000 or 10000. Decides how the
-            # campaign registers and which fee tier applies: below the low-volume threshold it
-            # registers as LOW_VOLUME with sub-use-cases, above it as a single use case or
-            # MIXED. Omitting it registers the campaign at the higher-fee standard tier.
-            # Required when `compliance.campaign.inherit != true`, whenever its block is
-            # written.
+            # Body param: Expected monthly volume. Required when submitting a campaign. Omit
+            # on a partial update to keep the stored value. A whole number of messages, e.g.
+            # 1000 or 10000. Decides how the campaign registers and which fee tier applies:
+            # below the low-volume threshold it registers as LOW_VOLUME with sub-use-cases,
+            # above it as a single use case or MIXED.
             volume:,
-            # Header param: Unique key to ensure idempotent request processing. Must be 1-255
-            # alphanumeric characters, hyphens, or underscores. Responses are cached for 24
-            # hours per key per customer.
+            # Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
+            # hyphens or underscores (ASCII recommended; the server also accepts Unicode
+            # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
+            # Eligible stored successes replay for 24 hours; see Idempotency.
             idempotency_key:,
-            # Body param: Sandbox flag - when true, the operation is simulated without side
-            # effects Useful for testing integrations without actual execution
+            # Body param: Set to true to simulate this change. Validation can read live data.
+            # Rate limits and replay handling still apply.
             sandbox: nil,
-            # Header param: Profile UUID to scope the request to a child profile. Only
-            # organization API keys can use this header. The profile must belong to the
-            # calling organization.
+            # Header param: An organization can select one of its profiles. The caller's own
+            # UUID leaves scope unchanged. A profile key cannot select another account.
             x_profile_id: nil,
             request_options: {}
           )
@@ -176,8 +167,8 @@ module Sentdm
             )
           end
           def list_campaigns(
-            # Profile UUID to scope the request to a child profile. Only organization API keys
-            # can use this header. The profile must belong to the calling organization.
+            # An organization can select one of its profiles. The caller's own UUID leaves
+            # scope unchanged. A profile key cannot select another account.
             x_profile_id: nil,
             request_options: {}
           )
@@ -235,62 +226,52 @@ module Sentdm
             # Body param: What this programme sends. TCR description: what recipients will get
             # and why, in a sentence. The only one of these TCR takes verbatim as a
             # description of the programme, which is why it is asked for rather than derived
-            # from the customer's name. Required when `compliance.campaign.inherit != true`.
+            # from the customer's name.
             description: nil,
             # Body param: Help keywords. TCR helpKeywords, comma separated, e.g. HELP,INFO.
-            # Required when `compliance.campaign.inherit != true`.
             help_keywords: nil,
             # Body param: Help reply. TCR helpMessage. Its presence is what sets
-            # subscriberHelp. Required when `compliance.campaign.inherit != true`.
+            # subscriberHelp.
             help_message: nil,
             # Body param: Consent narrative. TCR messageFlow: how recipients opt in, in prose.
             # Under 40 characters is refused, and carriers reject vague descriptions — say
             # where opt-in happens, that the box is unchecked by default, and that consent is
-            # not a condition of purchase. Required when
-            # `compliance.campaign.inherit != true`.
+            # not a condition of purchase.
             message_flow: nil,
             # Body param: Opt-in keywords. TCR optinKeywords, comma separated, e.g. START,YES.
-            # Required when `compliance.campaign.inherit != true`.
             opt_in_keywords: nil,
             # Body param: Opt-in confirmation. TCR optinMessage. Should state message
             # frequency and that rates may apply. Its presence is what sets subscriberOptin.
-            # Required when `compliance.campaign.inherit != true`.
             opt_in_message: nil,
             # Body param: Opt-out keywords. TCR optoutKeywords, comma separated. STOP, END,
             # CANCEL, UNSUBSCRIBE and QUIT are honoured regardless of what is declared.
-            # Required when `compliance.campaign.inherit != true`.
             opt_out_keywords: nil,
             # Body param: Opt-out confirmation. TCR optoutMessage. Its presence is what sets
-            # subscriberOptout. Required when `compliance.campaign.inherit != true`.
+            # subscriberOptout.
             opt_out_message: nil,
-            # Body param: Privacy policy URL. TCR privacyPolicyLink. Required when
-            # `compliance.campaign.inherit != true`.
+            # Body param: Privacy policy URL. TCR privacyPolicyLink.
             privacy_policy_link: nil,
-            # Body param: Sandbox flag - when true, the operation is simulated without side
-            # effects Useful for testing integrations without actual execution
+            # Body param: Set to true to simulate this change. Validation can read live data.
+            # Rate limits and replay handling still apply.
             sandbox: nil,
-            # Body param: Terms and conditions URL. TCR termsAndConditionsLink. Required when
-            # `compliance.campaign.inherit != true`.
+            # Body param: Terms and conditions URL. TCR termsAndConditionsLink.
             terms_and_conditions_link: nil,
             # Body param: Use cases. What the campaign sends, and an example of each. One to
-            # five entries; how they register is decided by volume, never declared. Required
-            # when `compliance.campaign.inherit != true`.
+            # five entries; how they register is decided by volume, never declared.
             use_cases: nil,
-            # Body param: Expected monthly volume. Required whenever the campaign's fields are
-            # written. A whole number of messages, e.g. 1000 or 10000. Decides how the
-            # campaign registers and which fee tier applies: below the low-volume threshold it
-            # registers as LOW_VOLUME with sub-use-cases, above it as a single use case or
-            # MIXED. Omitting it registers the campaign at the higher-fee standard tier.
-            # Required when `compliance.campaign.inherit != true`, whenever its block is
-            # written.
+            # Body param: Expected monthly volume. Required when submitting a campaign. Omit
+            # on a partial update to keep the stored value. A whole number of messages, e.g.
+            # 1000 or 10000. Decides how the campaign registers and which fee tier applies:
+            # below the low-volume threshold it registers as LOW_VOLUME with sub-use-cases,
+            # above it as a single use case or MIXED.
             volume: nil,
-            # Header param: Unique key to ensure idempotent request processing. Must be 1-255
-            # alphanumeric characters, hyphens, or underscores. Responses are cached for 24
-            # hours per key per customer.
+            # Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
+            # hyphens or underscores (ASCII recommended; the server also accepts Unicode
+            # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
+            # Eligible stored successes replay for 24 hours; see Idempotency.
             idempotency_key: nil,
-            # Header param: Profile UUID to scope the request to a child profile. Only
-            # organization API keys can use this header. The profile must belong to the
-            # calling organization.
+            # Header param: An organization can select one of its profiles. The caller's own
+            # UUID leaves scope unchanged. A profile key cannot select another account.
             x_profile_id: nil,
             request_options: {}
           )

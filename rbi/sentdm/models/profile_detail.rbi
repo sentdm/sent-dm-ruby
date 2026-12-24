@@ -19,7 +19,7 @@ module Sentdm
       sig { returns(T.nilable(T::Boolean)) }
       attr_accessor :allow_contact_sharing
 
-      # Whether number changes are allowed during onboarding
+      # Whether number changes are allowed during onboarding. Populated on writes only.
       sig { returns(T.nilable(T::Boolean)) }
       attr_accessor :allow_number_change_during_onboarding
 
@@ -109,7 +109,7 @@ module Sentdm
       sig { returns(T.nilable(String)) }
       attr_accessor :organization_id
 
-      # Direct SMS phone number
+      # SMS number when available on create or update. Unset on list and detail reads.
       sig { returns(T.nilable(String)) }
       attr_accessor :sending_phone_number
 
@@ -139,7 +139,7 @@ module Sentdm
       sig { returns(T.nilable(String)) }
       attr_accessor :short_name
 
-      # Profile setup status: incomplete, pending_review, approved, rejected
+      # Profile setup status: incomplete, processing, pending_review or approved.
       sig { returns(T.nilable(String)) }
       attr_reader :status
 
@@ -150,12 +150,13 @@ module Sentdm
       sig { returns(T.nilable(Time)) }
       attr_accessor :updated_at
 
-      # WhatsApp Business Account ID associated with this profile. Present whether the
-      # WABA is inherited from the organization or configured directly.
+      # WhatsApp Business Account ID on live creation with supplied credentials. Unset
+      # on reads and updates.
       sig { returns(T.nilable(String)) }
       attr_accessor :waba_id
 
-      # Direct WhatsApp phone number
+      # WhatsApp number when available on create or update. Unset on list and detail
+      # reads.
       sig { returns(T.nilable(String)) }
       attr_accessor :whatsapp_phone_number
 
@@ -196,7 +197,7 @@ module Sentdm
         # sees only what it owns. Retained so existing v3 clients reading
         # allow_contact_sharing keep deserializing; it carries no information.
         allow_contact_sharing: nil,
-        # Whether number changes are allowed during onboarding
+        # Whether number changes are allowed during onboarding. Populated on writes only.
         allow_number_change_during_onboarding: nil,
         # Always false. A profile no longer shares templates with sibling profiles.
         # Retained so existing v3 clients reading allow_template_sharing keep
@@ -233,7 +234,7 @@ module Sentdm
         name: nil,
         # Parent organization ID
         organization_id: nil,
-        # Direct SMS phone number
+        # SMS number when available on create or update. Unset on list and detail reads.
         sending_phone_number: nil,
         # Deprecated. Always null. Sender borrowing is gone: a profile no longer points at
         # another profile for its SMS sender, and every profile owns the sender it sends
@@ -255,14 +256,15 @@ module Sentdm
         # Profile short name/abbreviation. 3–11 characters: letters, numbers, and spaces
         # only, with at least one letter.
         short_name: nil,
-        # Profile setup status: incomplete, pending_review, approved, rejected
+        # Profile setup status: incomplete, processing, pending_review or approved.
         status: nil,
         # When the profile was last updated
         updated_at: nil,
-        # WhatsApp Business Account ID associated with this profile. Present whether the
-        # WABA is inherited from the organization or configured directly.
+        # WhatsApp Business Account ID on live creation with supplied credentials. Unset
+        # on reads and updates.
         waba_id: nil,
-        # Direct WhatsApp phone number
+        # WhatsApp number when available on create or update. Unset on list and detail
+        # reads.
         whatsapp_phone_number: nil
       )
       end

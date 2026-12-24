@@ -26,16 +26,16 @@ module Sentdm
       def create(
         # Body param: Phone number of the contact to create
         phone_number:,
-        # Body param: Sandbox flag - when true, the operation is simulated without side
-        # effects Useful for testing integrations without actual execution
+        # Body param: Set to true to simulate this change. Validation can read live data.
+        # Rate limits and replay handling still apply.
         sandbox: nil,
-        # Header param: Unique key to ensure idempotent request processing. Must be 1-255
-        # alphanumeric characters, hyphens, or underscores. Responses are cached for 24
-        # hours per key per customer.
+        # Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
+        # hyphens or underscores (ASCII recommended; the server also accepts Unicode
+        # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
+        # Eligible stored successes replay for 24 hours; see Idempotency.
         idempotency_key: nil,
-        # Header param: Profile UUID to scope the request to a child profile. Only
-        # organization API keys can use this header. The profile must belong to the
-        # calling organization.
+        # Header param: An organization can select one of its profiles. The caller's own
+        # UUID leaves scope unchanged. A profile key cannot select another account.
         x_profile_id: nil,
         request_options: {}
       )
@@ -54,8 +54,8 @@ module Sentdm
       def retrieve(
         # Contact ID from route parameter
         id,
-        # Profile UUID to scope the request to a child profile. Only organization API keys
-        # can use this header. The profile must belong to the calling organization.
+        # An organization can select one of its profiles. The caller's own UUID leaves
+        # scope unchanged. A profile key cannot select another account.
         x_profile_id: nil,
         request_options: {}
       )
@@ -76,28 +76,30 @@ module Sentdm
       def update(
         # Path param: Contact ID from route parameter
         id,
-        # Body param: Default messaging channel: "sms" or "whatsapp"
+        # Body param: Default messaging channel, such as sms, whatsapp or rcs. The channel
+        # must be available for this contact.
         default_channel: nil,
         # Body param: Whether the contact has opted out of messaging. Single source of
         # truth — opt-out is per-contact, not per-channel.
         opt_out: nil,
-        # Body param: Sandbox flag - when true, the operation is simulated without side
-        # effects Useful for testing integrations without actual execution
+        # Body param: Set to true to simulate this change. Validation can read live data.
+        # Rate limits and replay handling still apply.
         sandbox: nil,
-        # Header param: Unique key to ensure idempotent request processing. Must be 1-255
-        # alphanumeric characters, hyphens, or underscores. Responses are cached for 24
-        # hours per key per customer.
+        # Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
+        # hyphens or underscores (ASCII recommended; the server also accepts Unicode
+        # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
+        # Eligible stored successes replay for 24 hours; see Idempotency.
         idempotency_key: nil,
-        # Header param: Profile UUID to scope the request to a child profile. Only
-        # organization API keys can use this header. The profile must belong to the
-        # calling organization.
+        # Header param: An organization can select one of its profiles. The caller's own
+        # UUID leaves scope unchanged. A profile key cannot select another account.
         x_profile_id: nil,
         request_options: {}
       )
       end
 
-      # Retrieves a paginated list of contacts for the authenticated customer. Supports
-      # filtering by search term, channel, or phone number.
+      # Lists contacts by search term and channel. A nonblank `phone` selects a single
+      # contact instead, bypassing those filters and paging. An unmatched phone
+      # returns 404.
       sig do
         params(
           channel: T.nilable(String),
@@ -120,9 +122,8 @@ module Sentdm
         phone: nil,
         # Query param: Optional search term for filtering contacts
         search: nil,
-        # Header param: Profile UUID to scope the request to a child profile. Only
-        # organization API keys can use this header. The profile must belong to the
-        # calling organization.
+        # Header param: An organization can select one of its profiles. The caller's own
+        # UUID leaves scope unchanged. A profile key cannot select another account.
         x_profile_id: nil,
         request_options: {}
       )
@@ -132,10 +133,9 @@ module Sentdm
       # and expect this to be removed in a future release. It still behaves exactly as
       # before, so nothing needs to change today.
       #
-      # Opting a contact out stops every send to them, which is what deleting one was
-      # mostly used for — and it keeps the record of who they were and that they asked.
-      # A delete discards the consent history along with the contact, which is the part
-      # you need if anyone ever asks why you stopped, or why you started again.
+      # Opting out stops sends while keeping the contact visible. Deletion removes the
+      # association. Sent retains opt-out history and restores the opt-out when the
+      # contact is added again.
       #
       # Dissociates a contact from the authenticated customer.
       sig do
@@ -149,21 +149,20 @@ module Sentdm
       def delete(
         # Path param: Contact ID from route parameter
         id,
-        # Body param: Sandbox flag - when true, the operation is simulated without side
-        # effects Useful for testing integrations without actual execution
+        # Body param: Set to true to simulate this change. Validation can read live data.
+        # Rate limits and replay handling still apply.
         sandbox: nil,
-        # Header param: Profile UUID to scope the request to a child profile. Only
-        # organization API keys can use this header. The profile must belong to the
-        # calling organization.
+        # Header param: An organization can select one of its profiles. The caller's own
+        # UUID leaves scope unchanged. A profile key cannot select another account.
         x_profile_id: nil,
         request_options: {}
       )
       end
 
-      # Returns aggregate message counts, time bounds, channels used, and per-channel
-      # success/fail scores (each as a percentage 0-100 of messages on that channel) for
-      # one of your contacts. Successful terminal states: SENT/DELIVERED/READ for
-      # outbound, RECEIVED for inbound. Fail: FAILED.
+      # Returns counts, time bounds and channels. Per-channel percentages exclude
+      # FILTERED, BLOCKED, SCHEDULED and CANCELLED from the denominator; counts and
+      # channels include them. Success: SENT, DELIVERED or READ outbound, RECEIVED
+      # inbound. Failure: FAILED.
       sig do
         params(
           contact_id: String,
@@ -173,8 +172,8 @@ module Sentdm
       end
       def retrieve_message_summary(
         contact_id,
-        # Profile UUID to scope the request to a child profile. Only organization API keys
-        # can use this header. The profile must belong to the calling organization.
+        # An organization can select one of its profiles. The caller's own UUID leaves
+        # scope unchanged. A profile key cannot select another account.
         x_profile_id: nil,
         request_options: {}
       )

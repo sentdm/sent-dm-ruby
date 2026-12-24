@@ -32,15 +32,7 @@ sent = Sentdm::Client.new(
   api_key: ENV["SENT_DM_API_KEY"] # This is the default and can be omitted
 )
 
-message_send_response = sent.messages.send_(
-  channel: ["sms", "whatsapp"],
-  template: {
-    id: "7ba7b820-9dad-11d1-80b4-00c04fd430c8",
-    name: "order_confirmation",
-    parameters: {name: "John Doe", order_id: "12345"}
-  },
-  to: ["+14155551234", "+14155555678"]
-)
+message_send_response = sent.messages.send_
 
 puts(message_send_response.data)
 ```
@@ -79,15 +71,7 @@ When the library is unable to connect to the API, or if the API returns a non-su
 
 ```ruby
 begin
-  message = sent.messages.send_(
-    channel: ["sms"],
-    template: {
-      id: "7ba7b820-9dad-11d1-80b4-00c04fd430c8",
-      name: "order_confirmation",
-      parameters: {name: "John Doe", order_id: "12345"}
-    },
-    to: ["+14155551234"]
-  )
+  message = sent.messages.send_
 rescue Sentdm::Errors::APIConnectionError => e
   puts("The server could not be reached")
   puts(e.cause)  # an underlying Exception, likely raised within `net/http`
@@ -130,16 +114,7 @@ sent = Sentdm::Client.new(
 )
 
 # Or, configure per-request:
-sent.messages.send_(
-  channel: ["sms"],
-  template: {
-    id: "7ba7b820-9dad-11d1-80b4-00c04fd430c8",
-    name: "order_confirmation",
-    parameters: {name: "John Doe", order_id: "12345"}
-  },
-  to: ["+14155551234"],
-  request_options: {max_retries: 5}
-)
+sent.messages.send_(request_options: {max_retries: 5})
 ```
 
 ### Timeouts
@@ -153,16 +128,7 @@ sent = Sentdm::Client.new(
 )
 
 # Or, configure per-request:
-sent.messages.send_(
-  channel: ["sms"],
-  template: {
-    id: "7ba7b820-9dad-11d1-80b4-00c04fd430c8",
-    name: "order_confirmation",
-    parameters: {name: "John Doe", order_id: "12345"}
-  },
-  to: ["+14155551234"],
-  request_options: {timeout: 5}
-)
+sent.messages.send_(request_options: {timeout: 5})
 ```
 
 On timeout, `Sentdm::Errors::APITimeoutError` is raised.
@@ -194,13 +160,6 @@ Note: the `extra_` parameters of the same name overrides the documented paramete
 ```ruby
 message_send_response =
   sent.messages.send_(
-    channel: ["sms"],
-    template: {
-      id: "7ba7b820-9dad-11d1-80b4-00c04fd430c8",
-      name: "order_confirmation",
-      parameters: {name: "John Doe", order_id: "12345"}
-    },
-    to: ["+14155551234"],
     request_options: {
       extra_query: {my_query_parameter: value},
       extra_body: {my_body_parameter: value},
@@ -246,41 +205,17 @@ This library provides comprehensive [RBI](https://sorbet.org/docs/rbi) definitio
 You can provide typesafe request parameters like so:
 
 ```ruby
-sent.messages.send_(
-  channel: ["sms", "whatsapp"],
-  template: Sentdm::TemplateRef.new(
-    id: "7ba7b820-9dad-11d1-80b4-00c04fd430c8",
-    name: "order_confirmation",
-    parameters: {name: "John Doe", order_id: "12345"}
-  ),
-  to: ["+14155551234", "+14155555678"]
-)
+sent.messages.send_
 ```
 
 Or, equivalently:
 
 ```ruby
 # Hashes work, but are not typesafe:
-sent.messages.send_(
-  channel: ["sms", "whatsapp"],
-  template: {
-    id: "7ba7b820-9dad-11d1-80b4-00c04fd430c8",
-    name: "order_confirmation",
-    parameters: {name: "John Doe", order_id: "12345"}
-  },
-  to: ["+14155551234", "+14155555678"]
-)
+sent.messages.send_
 
 # You can also splat a full Params class:
-params = Sentdm::MessageSendParams.new(
-  channel: ["sms", "whatsapp"],
-  template: Sentdm::TemplateRef.new(
-    id: "7ba7b820-9dad-11d1-80b4-00c04fd430c8",
-    name: "order_confirmation",
-    parameters: {name: "John Doe", order_id: "12345"}
-  ),
-  to: ["+14155551234", "+14155555678"]
-)
+params = Sentdm::MessageSendParams.new
 sent.messages.send_(**params)
 ```
 

@@ -32,8 +32,9 @@ module Sentdm
       sig { returns(T.nilable(T::Boolean)) }
       attr_accessor :allow_template_sharing
 
-      # Billing contact information for a profile. Required when billing_model is
-      # "profile" or "profile_and_organization".
+      # Legacy contact validated on explicit profile billing selections at creation and
+      # on switches to profile billing. Supplying a contact does not update invoice
+      # delivery.
       sig { returns(T.nilable(Sentdm::BillingContactInfo)) }
       attr_reader :billing_contact
 
@@ -44,14 +45,9 @@ module Sentdm
       end
       attr_writer :billing_contact
 
-      # Billing model: profile, organization, or profile_and_organization (default:
-      # profile).
-      #
-      # - "organization": the organization's billing details are used; no profile-level
-      #   billing info needed.
-      # - "profile": the profile is billed independently; billing_contact is required.
-      # - "profile_and_organization": the profile is billed first with the organization
-      #   as fallback; billing_contact is required.
+      # Omission defaults to profile without requiring billing_contact. Explicit profile
+      # or profile_and_organization requires billing_contact. Use organization for
+      # organization billing.
       sig { returns(T.nilable(String)) }
       attr_accessor :billing_model
 
@@ -66,7 +62,7 @@ module Sentdm
       sig { returns(T.nilable(String)) }
       attr_accessor :description
 
-      # Profile icon URL (optional)
+      # HTTP or HTTPS icon URL. On PATCH, an empty string clears it.
       sig { returns(T.nilable(String)) }
       attr_accessor :icon
 
@@ -91,9 +87,8 @@ module Sentdm
       sig { params(name: String).void }
       attr_writer :name
 
-      # Payment card details for this profile (optional). Accepted when billing_model is
-      # "profile" or "profile_and_organization". Not persisted on our servers —
-      # forwarded to the payment processor.
+      # Deprecated. Omit this field. No card is registered or forwarded to a payment
+      # processor.
       sig { returns(T.nilable(Sentdm::PaymentDetails)) }
       attr_reader :payment_details
 
@@ -102,8 +97,8 @@ module Sentdm
       end
       attr_writer :payment_details
 
-      # Sandbox flag - when true, the operation is simulated without side effects Useful
-      # for testing integrations without actual execution
+      # Set to true to simulate this change. Validation can read live data. Rate limits
+      # and replay handling still apply.
       sig { returns(T.nilable(T::Boolean)) }
       attr_reader :sandbox
 
@@ -116,11 +111,10 @@ module Sentdm
       sig { returns(T.nilable(String)) }
       attr_accessor :short_name
 
-      # Direct WhatsApp Business Account credentials for a profile. Use this when the
-      # profile should have its own WhatsApp Business Account instead of inheriting from
-      # the organization. Credentials must be obtained from Meta Business Manager by
-      # creating a System User with whatsapp_business_messaging and
-      # whatsapp_business_management scopes.
+      # Direct WhatsApp Business Account credentials for a profile. An omitted account
+      # leaves WhatsApp unconfigured; it is never inherited. Credentials must be
+      # obtained from Meta Business Manager by creating a System User with
+      # whatsapp_business_messaging and whatsapp_business_management scopes.
       sig do
         returns(T.nilable(Sentdm::ProfileCreateParams::WhatsappBusinessAccount))
       end
@@ -192,23 +186,19 @@ module Sentdm
         # can go for real.
         allow_contact_sharing: nil,
         allow_template_sharing: nil,
-        # Billing contact information for a profile. Required when billing_model is
-        # "profile" or "profile_and_organization".
+        # Legacy contact validated on explicit profile billing selections at creation and
+        # on switches to profile billing. Supplying a contact does not update invoice
+        # delivery.
         billing_contact: nil,
-        # Billing model: profile, organization, or profile_and_organization (default:
-        # profile).
-        #
-        # - "organization": the organization's billing details are used; no profile-level
-        #   billing info needed.
-        # - "profile": the profile is billed independently; billing_contact is required.
-        # - "profile_and_organization": the profile is billed first with the organization
-        #   as fallback; billing_contact is required.
+        # Omission defaults to profile without requiring billing_contact. Explicit profile
+        # or profile_and_organization requires billing_contact. Use organization for
+        # organization billing.
         billing_model: nil,
         # Brand and KYC data grouped into contact, business, and compliance sections
         brand: nil,
         # Profile description (optional)
         description: nil,
-        # Profile icon URL (optional)
+        # HTTP or HTTPS icon URL. On PATCH, an empty string clears it.
         icon: nil,
         inherit_contacts: nil,
         # Whether this profile inherits TCR brand from organization (default: false)
@@ -218,22 +208,20 @@ module Sentdm
         inherit_templates: nil,
         # Profile name (required)
         name: nil,
-        # Payment card details for this profile (optional). Accepted when billing_model is
-        # "profile" or "profile_and_organization". Not persisted on our servers —
-        # forwarded to the payment processor.
+        # Deprecated. Omit this field. No card is registered or forwarded to a payment
+        # processor.
         payment_details: nil,
-        # Sandbox flag - when true, the operation is simulated without side effects Useful
-        # for testing integrations without actual execution
+        # Set to true to simulate this change. Validation can read live data. Rate limits
+        # and replay handling still apply.
         sandbox: nil,
         # Profile short name/abbreviation (optional). Must be 3–11 characters, contain
         # only letters, numbers, and spaces, and include at least one letter. Example:
         # "SALES", "Mkt 2", "Support1".
         short_name: nil,
-        # Direct WhatsApp Business Account credentials for a profile. Use this when the
-        # profile should have its own WhatsApp Business Account instead of inheriting from
-        # the organization. Credentials must be obtained from Meta Business Manager by
-        # creating a System User with whatsapp_business_messaging and
-        # whatsapp_business_management scopes.
+        # Direct WhatsApp Business Account credentials for a profile. An omitted account
+        # leaves WhatsApp unconfigured; it is never inherited. Credentials must be
+        # obtained from Meta Business Manager by creating a System User with
+        # whatsapp_business_messaging and whatsapp_business_management scopes.
         whatsapp_business_account: nil,
         idempotency_key: nil,
         x_profile_id: nil,
@@ -279,12 +267,6 @@ module Sentdm
             )
           end
 
-        # System User access token with whatsapp_business_messaging and
-        # whatsapp_business_management permissions. This value is stored securely and
-        # never returned in API responses.
-        sig { returns(String) }
-        attr_accessor :access_token
-
         # WhatsApp Business Account ID from Meta Business Manager
         sig { returns(String) }
         attr_accessor :waba_id
@@ -296,11 +278,16 @@ module Sentdm
         sig { returns(T.nilable(String)) }
         attr_accessor :phone_number_id
 
-        # Direct WhatsApp Business Account credentials for a profile. Use this when the
-        # profile should have its own WhatsApp Business Account instead of inheriting from
-        # the organization. Credentials must be obtained from Meta Business Manager by
-        # creating a System User with whatsapp_business_messaging and
-        # whatsapp_business_management scopes.
+        # System User access token with whatsapp_business_messaging and
+        # whatsapp_business_management permissions. This value is stored securely and
+        # never returned in API responses.
+        sig { returns(String) }
+        attr_accessor :access_token
+
+        # Direct WhatsApp Business Account credentials for a profile. An omitted account
+        # leaves WhatsApp unconfigured; it is never inherited. Credentials must be
+        # obtained from Meta Business Manager by creating a System User with
+        # whatsapp_business_messaging and whatsapp_business_management scopes.
         sig do
           params(
             access_token: String,
