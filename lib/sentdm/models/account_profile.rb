@@ -34,8 +34,7 @@ module Sentdm
       optional :name, String
 
       # @!attribute role
-      #   User's role in this profile: admin, billing, developer (inherited from
-      #   organization if not explicitly set)
+      #   Reserved. The account summary leaves the role null.
       #
       #   @return [String, nil]
       optional :role, String, nil?: true
@@ -53,15 +52,12 @@ module Sentdm
       optional :short_name, String, nil?: true
 
       # @!attribute status
-      #   Profile setup status: incomplete, pending_review, approved, rejected
+      #   Profile setup status: incomplete, processing, pending_review or approved.
       #
       #   @return [String, nil]
       optional :status, String, nil?: true
 
       # @!method initialize(id: nil, created_at: nil, description: nil, icon: nil, name: nil, role: nil, settings: nil, short_name: nil, status: nil)
-      #   Some parameter documentations has been truncated, see
-      #   {Sentdm::Models::AccountProfile} for more details.
-      #
       #   Profile (sender profile) response for v3 API
       #
       #   @param id [String] Profile unique identifier
@@ -74,13 +70,13 @@ module Sentdm
       #
       #   @param name [String] Profile name
       #
-      #   @param role [String, nil] User's role in this profile: admin, billing, developer (inherited from organizat
+      #   @param role [String, nil] Reserved. The account summary leaves the role null.
       #
       #   @param settings [Sentdm::Models::ProfileSettings] Profile configuration settings
       #
       #   @param short_name [String, nil] Profile short name (abbreviation)
       #
-      #   @param status [String, nil] Profile setup status: incomplete, pending_review, approved, rejected
+      #   @param status [String, nil] Profile setup status: incomplete, processing, pending_review or approved.
     end
   end
 end

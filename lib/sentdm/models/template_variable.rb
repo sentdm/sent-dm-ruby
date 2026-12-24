@@ -12,12 +12,14 @@ module Sentdm
       required :name, String
 
       # @!attribute props
+      #   For variable, supply variableType and a sample (optional for authentication
+      #   templates). For link, supply url. For media, supply mediaType.
       #
       #   @return [Sentdm::Models::TemplateVariableProps]
       required :props, -> { Sentdm::TemplateVariableProps }
 
       # @!attribute type
-      #   One of variable, link or media. Decides which Props fields are required.
+      #   Use variable, link or media. Each type requires different props.
       #
       #   @return [String]
       required :type, String
@@ -40,9 +42,9 @@ module Sentdm
       #
       #   @param name [String] The variable's name, and the key callers use for it in a send request's paramete
       #
-      #   @param props [Sentdm::Models::TemplateVariableProps]
+      #   @param props [Sentdm::Models::TemplateVariableProps] For variable, supply variableType and a sample (optional for authentication temp
       #
-      #   @param type [String] One of variable, link or media. Decides which Props fields
+      #   @param type [String] Use variable, link or media. Each type requires different props.
       #
       #   @param id [Integer] The variable's index, and the number its {{index:variable}} placeholder refers t
     end

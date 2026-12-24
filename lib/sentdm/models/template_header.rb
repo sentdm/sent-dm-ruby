@@ -50,13 +50,15 @@ module Sentdm
       optional :static_resource, Sentdm::Internal::Type::Boolean
 
       # @!attribute type
-      #   The kind of header. One of:
+      #   Header kinds supported for Meta submission. Saving a draft can apply text rules
+      #   to an unknown kind; submission rejects unsupported kinds. On creation, media
+      #   headers require an s.dm sample in example_url or the media variable's sample. On
+      #   update it is optional.
       #
       #   text — up to 60 characters, at most one variable. image — png, jpg or jpeg.
-      #   Needs ExampleUrl. video — mp4. Needs ExampleUrl. gif — mp4, max 3.5MB. WhatsApp
-      #   renders larger files as an ordinary video. Needs ExampleUrl. document — pdf or
-      #   docx; only the first page is shown as a thumbnail, so pdf is the practical
-      #   choice. Needs ExampleUrl. location — a map pin, supplied through Location.
+      #   video — mp4. gif — mp4, max 3.5MB. WhatsApp renders larger files as an ordinary
+      #   video. document — pdf or docx; only the first page is shown as a thumbnail, so
+      #   pdf is the practical choice. location — a map pin, supplied through Location.
       #
       #   Kept lowercase because MetaToTemplateConverter writes Meta's format through
       #   ToLowerInvariant() into this field on import, and the two are compared directly.
@@ -65,7 +67,7 @@ module Sentdm
       optional :type, String, nil?: true
 
       # @!attribute variables
-      #   List of variables used in the header template
+      #   A text header accepts one variable. A location header can contain four.
       #
       #   @return [Array<Sentdm::Models::TemplateVariable>, nil]
       optional :variables, -> { Sentdm::Internal::Type::ArrayOf[Sentdm::TemplateVariable] }, nil?: true
@@ -84,9 +86,9 @@ module Sentdm
       #
       #   @param static_resource [Boolean] Whether the asset registered at creation is reused when a caller omits the heade
       #
-      #   @param type [String, nil] The kind of header. One of:
+      #   @param type [String, nil] Header kinds supported for Meta submission. Saving a draft can apply text rules
       #
-      #   @param variables [Array<Sentdm::Models::TemplateVariable>, nil] List of variables used in the header template
+      #   @param variables [Array<Sentdm::Models::TemplateVariable>, nil] A text header accepts one variable. A location header can contain four.
     end
   end
 end

@@ -2,38 +2,44 @@ module Sentdm
   module Models
     type message_send_response =
       {
-        data: Sentdm::MessageSendResult?,
-        error: Sentdm::ErrorDetail?,
+        data: Sentdm::MessageSendResult,
         meta: Sentdm::APIMeta,
-        success: bool
+        success: Sentdm::Models::MessageSendResponse::success,
+        error: Sentdm::ErrorDetail?
       }
 
     class MessageSendResponse < Sentdm::Internal::Type::BaseModel
-      attr_accessor data: Sentdm::MessageSendResult?
+      attr_accessor data: Sentdm::MessageSendResult
+
+      attr_accessor meta: Sentdm::APIMeta
+
+      attr_accessor success: Sentdm::Models::MessageSendResponse::success
 
       attr_accessor error: Sentdm::ErrorDetail?
 
-      attr_reader meta: Sentdm::APIMeta?
-
-      def meta=: (Sentdm::APIMeta) -> Sentdm::APIMeta
-
-      attr_reader success: bool?
-
-      def success=: (bool) -> bool
-
       def initialize: (
-        ?data: Sentdm::MessageSendResult?,
-        ?error: Sentdm::ErrorDetail?,
-        ?meta: Sentdm::APIMeta,
-        ?success: bool
+        data: Sentdm::MessageSendResult,
+        meta: Sentdm::APIMeta,
+        success: Sentdm::Models::MessageSendResponse::success,
+        ?error: Sentdm::ErrorDetail?
       ) -> void
 
       def to_hash: -> {
-        data: Sentdm::MessageSendResult?,
-        error: Sentdm::ErrorDetail?,
+        data: Sentdm::MessageSendResult,
         meta: Sentdm::APIMeta,
-        success: bool
+        success: Sentdm::Models::MessageSendResponse::success,
+        error: Sentdm::ErrorDetail?
       }
+
+      type success = true
+
+      module Success
+        extend Sentdm::Internal::Type::Enum
+
+        TRUE: true
+
+        def self?.values: -> ::Array[Sentdm::Models::MessageSendResponse::success]
+      end
     end
   end
 end

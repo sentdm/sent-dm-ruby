@@ -141,9 +141,8 @@ module Sentdm
       sig { params(updated_at: String).void }
       attr_writer :updated_at
 
-      # Body of an outbound message lifecycle event. Delivered once per status change,
-      # so a single message produces several of these as it moves toward a terminal
-      # status.
+      # Outbound lifecycle event or message charge. A positive inbound charge also
+      # generates message.charged with status RECEIVED.
       sig do
         params(
           message_status: String,

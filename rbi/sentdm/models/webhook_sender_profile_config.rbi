@@ -8,6 +8,7 @@ module Sentdm
           T.any(Sentdm::WebhookSenderProfileConfig, Sentdm::Internal::AnyHash)
         end
 
+      # Keys must be recognized customer event parents. Values are subtype lists.
       sig { returns(T.nilable(T::Hash[Symbol, T::Array[String]])) }
       attr_accessor :event_filters
 
@@ -25,7 +26,11 @@ module Sentdm
           event_types: T::Array[String]
         ).returns(T.attached_class)
       end
-      def self.new(event_filters: nil, event_types: nil)
+      def self.new(
+        # Keys must be recognized customer event parents. Values are subtype lists.
+        event_filters: nil,
+        event_types: nil
+      )
       end
 
       sig do

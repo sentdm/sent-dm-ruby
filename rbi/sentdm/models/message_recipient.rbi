@@ -8,28 +8,23 @@ module Sentdm
           T.any(Sentdm::MessageRecipient, Sentdm::Internal::AnyHash)
         end
 
-      # Resolved template body for this recipient's channel, or null when the channel is
-      # auto-detected.
+      # Body preview when available. Automatic routing can show an SMS preview before
+      # the final channel is selected. Simulated recipients can omit it.
       sig { returns(T.nilable(String)) }
       attr_accessor :body
 
-      # Channel this message will be sent on — sms, whatsapp — or null to auto-detect.
+      # Requested channel: sms, whatsapp, rcs or mms. Automatic routing returns sent on
+      # live requests and can be null in sandbox.
       sig { returns(T.nilable(String)) }
       attr_accessor :channel
 
       # Identifier for tracking this recipient's message.
-      sig { returns(T.nilable(String)) }
-      attr_reader :message_id
+      sig { returns(String) }
+      attr_accessor :message_id
 
-      sig { params(message_id: String).void }
-      attr_writer :message_id
-
-      # Phone number in E.164 format.
-      sig { returns(T.nilable(String)) }
-      attr_reader :to
-
-      sig { params(to: String).void }
-      attr_writer :to
+      # Recipient as supplied, which can omit the leading plus.
+      sig { returns(String) }
+      attr_accessor :to
 
       # What one recipient of a send got, as the API reports it.
       sig do
@@ -41,15 +36,16 @@ module Sentdm
         ).returns(T.attached_class)
       end
       def self.new(
-        # Resolved template body for this recipient's channel, or null when the channel is
-        # auto-detected.
-        body: nil,
-        # Channel this message will be sent on — sms, whatsapp — or null to auto-detect.
-        channel: nil,
+        # Body preview when available. Automatic routing can show an SMS preview before
+        # the final channel is selected. Simulated recipients can omit it.
+        body:,
+        # Requested channel: sms, whatsapp, rcs or mms. Automatic routing returns sent on
+        # live requests and can be null in sandbox.
+        channel:,
         # Identifier for tracking this recipient's message.
-        message_id: nil,
-        # Phone number in E.164 format.
-        to: nil
+        message_id:,
+        # Recipient as supplied, which can omit the leading plus.
+        to:
       )
       end
 

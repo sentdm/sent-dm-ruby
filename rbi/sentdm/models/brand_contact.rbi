@@ -21,7 +21,7 @@ module Sentdm
       sig { params(name: String).void }
       attr_writer :name
 
-      # Contact phone number in E.164 format
+      # Contact phone as submitted. No specific format is enforced.
       sig { returns(T.nilable(String)) }
       attr_accessor :phone
 
@@ -50,7 +50,7 @@ module Sentdm
         email: nil,
         # Primary contact name
         name: nil,
-        # Contact phone number in E.164 format
+        # Contact phone as submitted. No specific format is enforced.
         phone: nil,
         # Contact phone country code (e.g., "1" for US)
         phone_country_code: nil,

@@ -9,6 +9,8 @@ module Sentdm
       required :description, String
 
       # @!attribute agent_use_case
+      #   Use case after trimming, case-insensitive: VERIFICATION, NOTIFICATIONS,
+      #   MARKETING, MULTI_USE.
       #
       #   @return [String, nil]
       optional :agent_use_case, String, nil?: true
@@ -19,6 +21,8 @@ module Sentdm
       optional :banner_url, String, nil?: true
 
       # @!attribute billing_category
+      #   Billing category after trimming, case-insensitive: CONVERSATIONAL,
+      #   SINGLE_MESSAGE, BASIC_MESSAGE.
       #
       #   @return [String, nil]
       optional :billing_category, String, nil?: true
@@ -84,6 +88,7 @@ module Sentdm
       optional :help_message, String, nil?: true
 
       # @!attribute hosting_region
+      #   Region after trimming, case-insensitive: us, eu.
       #
       #   @return [String, nil]
       optional :hosting_region, String, nil?: true
@@ -94,7 +99,8 @@ module Sentdm
       optional :logo_url, String, nil?: true
 
       # @!attribute official_address
-      #   The registered address of the company behind the agent.
+      #   For a new application supply street, city, state, postal_code and country. Older
+      #   records may omit address fields.
       #
       #   @return [Sentdm::Models::Channels::RcsAddress, nil]
       optional :official_address, -> { Sentdm::Channels::RcsAddress }, nil?: true
@@ -141,23 +147,21 @@ module Sentdm
       optional :website_url, String, nil?: true
 
       # @!method initialize(description:, agent_use_case: nil, banner_url: nil, billing_category: nil, brand_color: nil, brand_email: nil, brand_name: nil, brand_phone_number: nil, brief_company_description: nil, company_ein: nil, contact_name_and_title: nil, customer_support_email: nil, customer_support_phone_number: nil, display_name: nil, entity_type: nil, help_message: nil, hosting_region: nil, logo_url: nil, official_address: nil, opt_in_process_description: nil, opt_in_screenshot_url: nil, privacy_policy_url: nil, sample_messages: nil, start_message: nil, stop_message: nil, terms_and_conditions_url: nil, website_url: nil)
-      #   Asks for an RCS agent of the profile's own, optionally with the full order form
-      #   inline.
+      #   Some parameter documentations has been truncated, see
+      #   {Sentdm::Models::SenderProfileRcs} for more details.
       #
-      #   Two modes, distinguished by whether any field is populated: "rcs": {} — intent
-      #   only. Records that the profile wants its own agent; the order form is submitted
-      #   separately through POST /v3/channels/rcs once the fields are ready. "rcs": {
-      #   ...fields... } — full form. All required fields must be present; the agent is
-      #   created alongside the profile in one call. Omitting opt_in_screenshot_url is
-      #   allowed.
+      #   An empty object or an object with only null values defers setup. For a full
+      #   application supply every field except hosting_region, billing_category and
+      #   opt_in_screenshot_url. Supply nonblank text, a complete official address, HTTP
+      #   or HTTPS URLs and at least one sample message.
       #
       #   @param description [String]
       #
-      #   @param agent_use_case [String, nil]
+      #   @param agent_use_case [String, nil] Use case after trimming, case-insensitive: VERIFICATION, NOTIFICATIONS, MARKETIN
       #
       #   @param banner_url [String, nil]
       #
-      #   @param billing_category [String, nil]
+      #   @param billing_category [String, nil] Billing category after trimming, case-insensitive: CONVERSATIONAL, SINGLE_MESSAG
       #
       #   @param brand_color [String, nil]
       #
@@ -183,11 +187,11 @@ module Sentdm
       #
       #   @param help_message [String, nil]
       #
-      #   @param hosting_region [String, nil]
+      #   @param hosting_region [String, nil] Region after trimming, case-insensitive: us, eu.
       #
       #   @param logo_url [String, nil]
       #
-      #   @param official_address [Sentdm::Models::Channels::RcsAddress, nil] The registered address of the company behind the agent.
+      #   @param official_address [Sentdm::Models::Channels::RcsAddress, nil] For a new application supply street, city, state, postal_code and country. Older
       #
       #   @param opt_in_process_description [String, nil]
       #

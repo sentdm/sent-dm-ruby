@@ -23,7 +23,9 @@ module Sentdm
         sig { returns(T.nilable(Integer)) }
         attr_accessor :max_call_seconds
 
-        # How many calls the agent may have going at once, from 1. Default 10.
+        # Maximum: the lower of the account and server caps, at least one. Defaults to 10
+        # or that maximum if smaller. PATCH can retain an existing value above a reduced
+        # cap.
         sig { returns(T.nilable(Integer)) }
         attr_accessor :max_concurrent_calls
 
@@ -40,7 +42,9 @@ module Sentdm
           allowed_countries: nil,
           # The longest a call may last, 60 to 14,400 seconds. Default 3,600.
           max_call_seconds: nil,
-          # How many calls the agent may have going at once, from 1. Default 10.
+          # Maximum: the lower of the account and server caps, at least one. Defaults to 10
+          # or that maximum if smaller. PATCH can retain an existing value above a reduced
+          # cap.
           max_concurrent_calls: nil
         )
         end

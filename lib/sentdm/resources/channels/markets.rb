@@ -82,13 +82,13 @@ module Sentdm
         #
         # @overload retrieve(type, channel:, country:, x_profile_id: nil, request_options: {})
         #
-        # @param type [String] Path param: Sender type: local, mobile, 10dlc (or ten_dlc), toll_free, short_cod
+        # @param type [String] Path param: Sender type, case-insensitive: LOCAL, TOLL_FREE, SHORT_CODE, ALPHANU
         #
-        # @param channel [String] Path param: The channel: `sms`. Other channels are `501` until they have markets
+        # @param channel [String] Path param: Use sms. Other recognized channels return 501.
         #
-        # @param country [String] Path param: ISO 3166-1 alpha-2 country code, e.g. us
+        # @param country [String] Path param: Use a two-letter ISO 3166-1 country code.
         #
-        # @param x_profile_id [String] Header param: Profile UUID to scope the request to a child profile. Only organiz
+        # @param x_profile_id [String] Header param: An organization can select one of its profiles. The caller's own U
         #
         # @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -196,19 +196,19 @@ module Sentdm
         #
         # @overload update(type, channel:, country:, compliance: nil, sandbox: nil, idempotency_key: nil, x_profile_id: nil, request_options: {})
         #
-        # @param type [String] Path param: Sender type, e.g. 10dlc (or ten_dlc), local or alphanumeric. Only 10
+        # @param type [String] Path param: Sender type, case-insensitive: LOCAL, TOLL_FREE, SHORT_CODE, ALPHANU
         #
-        # @param channel [String] Path param: The channel: `sms`. Other channels are `501` until they have markets
+        # @param channel [String] Path param: Use sms. Other recognized channels return 501.
         #
-        # @param country [String] Path param: ISO 3166-1 alpha-2 country code, e.g. us
+        # @param country [String] Path param: Use a two-letter ISO 3166-1 country code.
         #
         # @param compliance [Sentdm::Models::Channels::MarketCompliance] Body param: The compliance values a market registers with. `brand` and `campaign
         #
         # @param sandbox [Boolean] Body param
         #
-        # @param idempotency_key [String] Header param: Unique key to ensure idempotent request processing. Must be 1-255
+        # @param idempotency_key [String] Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
         #
-        # @param x_profile_id [String] Header param: Profile UUID to scope the request to a child profile. Only organiz
+        # @param x_profile_id [String] Header param: An organization can select one of its profiles. The caller's own U
         #
         # @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -251,9 +251,9 @@ module Sentdm
         #
         # @overload list(channel, x_profile_id: nil, request_options: {})
         #
-        # @param channel [String] The channel: `sms`. Other channels are `501` until they have markets
+        # @param channel [String] Use sms. Other recognized channels return 501.
         #
-        # @param x_profile_id [String] Profile UUID to scope the request to a child profile. Only organization API keys
+        # @param x_profile_id [String] An organization can select one of its profiles. The caller's own UUID leaves sco
         #
         # @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -306,21 +306,21 @@ module Sentdm
         #
         # @overload add_numbers(type, channel:, country:, numbers:, idempotency_key:, campaign_id: nil, sandbox: nil, x_profile_id: nil, request_options: {})
         #
-        # @param type [String] Path param: Sender type: `ten_dlc` (or `10dlc`) or `local`
+        # @param type [String] Path param: Sender type, case-insensitive: LOCAL, TOLL_FREE, SHORT_CODE, ALPHANU
         #
-        # @param channel [String] Path param: The channel: `sms`. Other channels are `501` until their numbers are
+        # @param channel [String] Path param: Use sms. Other recognized channels return 501.
         #
-        # @param country [String] Path param: ISO 3166-1 alpha-2 country code, e.g. `US`
+        # @param country [String] Path param: Use a two-letter ISO 3166-1 country code.
         #
-        # @param numbers [Array<Sentdm::Models::Channels::SMSNumberRequest, nil>] Body param: The numbers, one entry per area code, e.g. [{"area_code": "415", "qu
+        # @param numbers [Array<Sentdm::Models::Channels::SMSNumberRequest>] Body param: The numbers, one entry per area code, e.g. [{"area_code": "415", "qu
         #
-        # @param idempotency_key [String] Header param: Unique key to ensure idempotent request processing. Must be 1-255
+        # @param idempotency_key [String] Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
         #
         # @param campaign_id [String, nil] Body param: The campaign to add the numbers to, as campaigns[].id reports it. Re
         #
-        # @param sandbox [Boolean] Body param: Sandbox flag - when true, the operation is simulated without side ef
+        # @param sandbox [Boolean] Body param: Set to true to simulate this change. Validation can read live data.
         #
-        # @param x_profile_id [String] Header param: Profile UUID to scope the request to a child profile. Only organiz
+        # @param x_profile_id [String] Header param: An organization can select one of its profiles. The caller's own U
         #
         # @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -361,15 +361,15 @@ module Sentdm
         #
         # @overload list_numbers(type, channel:, country:, campaign_id: nil, x_profile_id: nil, request_options: {})
         #
-        # @param type [String] Path param: Sender type: `ten_dlc` (or `10dlc`), `local`, `mobile`, `toll_free`,
+        # @param type [String] Path param: Sender type, case-insensitive: LOCAL, TOLL_FREE, SHORT_CODE, ALPHANU
         #
-        # @param channel [String] Path param: The channel: `sms`. Other channels are `501` until their numbers are
+        # @param channel [String] Path param: Use sms. Other recognized channels return 501.
         #
-        # @param country [String] Path param: ISO 3166-1 country code, e.g. `US`
+        # @param country [String] Path param: Use a two-letter ISO 3166-1 country code.
         #
         # @param campaign_id [String, nil] Query param: Only the numbers of this campaign (US TEN_DLC); all of the market's
         #
-        # @param x_profile_id [String] Header param: Profile UUID to scope the request to a child profile. Only organiz
+        # @param x_profile_id [String] Header param: An organization can select one of its profiles. The caller's own U
         #
         # @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -431,21 +431,21 @@ module Sentdm
         #
         # @overload replace_numbers(type, channel:, country:, numbers:, campaign_id: nil, sandbox: nil, idempotency_key: nil, x_profile_id: nil, request_options: {})
         #
-        # @param type [String] Path param: Sender type: `ten_dlc` (or `10dlc`) or `local`
+        # @param type [String] Path param: Sender type, case-insensitive: LOCAL, TOLL_FREE, SHORT_CODE, ALPHANU
         #
-        # @param channel [String] Path param: The channel: `sms`. Other channels are `501` until their numbers are
+        # @param channel [String] Path param: Use sms. Other recognized channels return 501.
         #
-        # @param country [String] Path param: ISO 3166-1 alpha-2 country code, e.g. `US`
+        # @param country [String] Path param: Use a two-letter ISO 3166-1 country code.
         #
-        # @param numbers [Array<Sentdm::Models::Channels::SMSNumberRequest, nil>] Body param: The numbers, one entry per area code, e.g. [{"area_code": "415", "qu
+        # @param numbers [Array<Sentdm::Models::Channels::SMSNumberRequest>] Body param: The numbers, one entry per area code, e.g. [{"area_code": "415", "qu
         #
         # @param campaign_id [String, nil] Body param: The campaign to add the numbers to, as campaigns[].id reports it. Re
         #
-        # @param sandbox [Boolean] Body param: Sandbox flag - when true, the operation is simulated without side ef
+        # @param sandbox [Boolean] Body param: Set to true to simulate this change. Validation can read live data.
         #
-        # @param idempotency_key [String] Header param: Unique key to ensure idempotent request processing. Must be 1-255
+        # @param idempotency_key [String] Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
         #
-        # @param x_profile_id [String] Header param: Profile UUID to scope the request to a child profile. Only organiz
+        # @param x_profile_id [String] Header param: An organization can select one of its profiles. The caller's own U
         #
         # @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}, nil]
         #

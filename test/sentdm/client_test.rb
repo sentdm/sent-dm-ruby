@@ -40,7 +40,7 @@ class SentdmTest < Minitest::Test
     sent = Sentdm::Client.new(base_url: "http://localhost", api_key: "My API Key")
 
     assert_raises(Sentdm::Errors::InternalServerError) do
-      sent.messages.send_
+      sent.messages.send_(body: {template: {id: "7ba7b820-9dad-11d1-80b4-00c04fd430c8"}})
     end
 
     assert_requested(:any, /./, times: 3)
@@ -52,7 +52,7 @@ class SentdmTest < Minitest::Test
     sent = Sentdm::Client.new(base_url: "http://localhost", api_key: "My API Key", max_retries: 3)
 
     assert_raises(Sentdm::Errors::InternalServerError) do
-      sent.messages.send_
+      sent.messages.send_(body: {template: {id: "7ba7b820-9dad-11d1-80b4-00c04fd430c8"}})
     end
 
     assert_requested(:any, /./, times: 4)
@@ -64,7 +64,10 @@ class SentdmTest < Minitest::Test
     sent = Sentdm::Client.new(base_url: "http://localhost", api_key: "My API Key")
 
     assert_raises(Sentdm::Errors::InternalServerError) do
-      sent.messages.send_(request_options: {max_retries: 3})
+      sent.messages.send_(
+        body: {template: {id: "7ba7b820-9dad-11d1-80b4-00c04fd430c8"}},
+        request_options: {max_retries: 3}
+      )
     end
 
     assert_requested(:any, /./, times: 4)
@@ -76,7 +79,10 @@ class SentdmTest < Minitest::Test
     sent = Sentdm::Client.new(base_url: "http://localhost", api_key: "My API Key", max_retries: 3)
 
     assert_raises(Sentdm::Errors::InternalServerError) do
-      sent.messages.send_(request_options: {max_retries: 4})
+      sent.messages.send_(
+        body: {template: {id: "7ba7b820-9dad-11d1-80b4-00c04fd430c8"}},
+        request_options: {max_retries: 4}
+      )
     end
 
     assert_requested(:any, /./, times: 5)
@@ -92,7 +98,7 @@ class SentdmTest < Minitest::Test
     sent = Sentdm::Client.new(base_url: "http://localhost", api_key: "My API Key", max_retries: 1)
 
     assert_raises(Sentdm::Errors::InternalServerError) do
-      sent.messages.send_
+      sent.messages.send_(body: {template: {id: "7ba7b820-9dad-11d1-80b4-00c04fd430c8"}})
     end
 
     assert_requested(:any, /./, times: 2)
@@ -112,7 +118,7 @@ class SentdmTest < Minitest::Test
 
     Thread.current.thread_variable_set(:time_now, time_now)
     assert_raises(Sentdm::Errors::InternalServerError) do
-      sent.messages.send_
+      sent.messages.send_(body: {template: {id: "7ba7b820-9dad-11d1-80b4-00c04fd430c8"}})
     end
     Thread.current.thread_variable_set(:time_now, nil)
 
@@ -130,7 +136,7 @@ class SentdmTest < Minitest::Test
     sent = Sentdm::Client.new(base_url: "http://localhost", api_key: "My API Key", max_retries: 1)
 
     assert_raises(Sentdm::Errors::InternalServerError) do
-      sent.messages.send_
+      sent.messages.send_(body: {template: {id: "7ba7b820-9dad-11d1-80b4-00c04fd430c8"}})
     end
 
     assert_requested(:any, /./, times: 2)
@@ -143,7 +149,7 @@ class SentdmTest < Minitest::Test
     sent = Sentdm::Client.new(base_url: "http://localhost", api_key: "My API Key")
 
     assert_raises(Sentdm::Errors::InternalServerError) do
-      sent.messages.send_
+      sent.messages.send_(body: {template: {id: "7ba7b820-9dad-11d1-80b4-00c04fd430c8"}})
     end
 
     3.times do
@@ -157,7 +163,10 @@ class SentdmTest < Minitest::Test
     sent = Sentdm::Client.new(base_url: "http://localhost", api_key: "My API Key")
 
     assert_raises(Sentdm::Errors::InternalServerError) do
-      sent.messages.send_(request_options: {extra_headers: {"x-stainless-retry-count" => nil}})
+      sent.messages.send_(
+        body: {template: {id: "7ba7b820-9dad-11d1-80b4-00c04fd430c8"}},
+        request_options: {extra_headers: {"x-stainless-retry-count" => nil}}
+      )
     end
 
     assert_requested(:any, /./, times: 3) do
@@ -171,7 +180,10 @@ class SentdmTest < Minitest::Test
     sent = Sentdm::Client.new(base_url: "http://localhost", api_key: "My API Key")
 
     assert_raises(Sentdm::Errors::InternalServerError) do
-      sent.messages.send_(request_options: {extra_headers: {"x-stainless-retry-count" => "42"}})
+      sent.messages.send_(
+        body: {template: {id: "7ba7b820-9dad-11d1-80b4-00c04fd430c8"}},
+        request_options: {extra_headers: {"x-stainless-retry-count" => "42"}}
+      )
     end
 
     assert_requested(:any, /./, headers: {"x-stainless-retry-count" => "42"}, times: 3)
@@ -191,7 +203,10 @@ class SentdmTest < Minitest::Test
     sent = Sentdm::Client.new(base_url: "http://localhost", api_key: "My API Key")
 
     assert_raises(Sentdm::Errors::APIConnectionError) do
-      sent.messages.send_(request_options: {extra_headers: {}})
+      sent.messages.send_(
+        body: {template: {id: "7ba7b820-9dad-11d1-80b4-00c04fd430c8"}},
+        request_options: {extra_headers: {}}
+      )
     end
 
     recorded, = WebMock::RequestRegistry.instance.requested_signatures.hash.first
@@ -220,7 +235,10 @@ class SentdmTest < Minitest::Test
     sent = Sentdm::Client.new(base_url: "http://localhost", api_key: "My API Key")
 
     assert_raises(Sentdm::Errors::APIConnectionError) do
-      sent.messages.send_(request_options: {extra_headers: {}})
+      sent.messages.send_(
+        body: {template: {id: "7ba7b820-9dad-11d1-80b4-00c04fd430c8"}},
+        request_options: {extra_headers: {}}
+      )
     end
 
     assert_requested(:get, "http://localhost/redirected", times: Sentdm::Client::MAX_REDIRECTS) do
@@ -244,7 +262,10 @@ class SentdmTest < Minitest::Test
     sent = Sentdm::Client.new(base_url: "http://localhost", api_key: "My API Key")
 
     assert_raises(Sentdm::Errors::APIConnectionError) do
-      sent.messages.send_(request_options: {extra_headers: {"authorization" => "Bearer xyz"}})
+      sent.messages.send_(
+        body: {template: {id: "7ba7b820-9dad-11d1-80b4-00c04fd430c8"}},
+        request_options: {extra_headers: {"authorization" => "Bearer xyz"}}
+      )
     end
 
     recorded, = WebMock::RequestRegistry.instance.requested_signatures.hash.first
@@ -271,7 +292,10 @@ class SentdmTest < Minitest::Test
     sent = Sentdm::Client.new(base_url: "http://localhost", api_key: "My API Key")
 
     assert_raises(Sentdm::Errors::APIConnectionError) do
-      sent.messages.send_(request_options: {extra_headers: {"authorization" => "Bearer xyz"}})
+      sent.messages.send_(
+        body: {template: {id: "7ba7b820-9dad-11d1-80b4-00c04fd430c8"}},
+        request_options: {extra_headers: {"authorization" => "Bearer xyz"}}
+      )
     end
 
     assert_requested(:any, "https://example.com/redirected", times: Sentdm::Client::MAX_REDIRECTS) do
@@ -285,7 +309,7 @@ class SentdmTest < Minitest::Test
 
     sent = Sentdm::Client.new(base_url: "http://localhost", api_key: "My API Key")
 
-    sent.messages.send_
+    sent.messages.send_(body: {template: {id: "7ba7b820-9dad-11d1-80b4-00c04fd430c8"}})
 
     assert_requested(:any, /./) do |req|
       headers = req.headers.transform_keys(&:downcase)

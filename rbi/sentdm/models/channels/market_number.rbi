@@ -16,8 +16,7 @@ module Sentdm
         sig { returns(T.nilable(String)) }
         attr_accessor :campaign_id
 
-        # The sender row's UUID, usable in agent channels.sender_ids; null while still
-        # owed.
+        # Sender UUID for agent channels.sender_ids. Omitted while assignment is pending.
         sig { returns(T.nilable(String)) }
         attr_accessor :sender_id
 
@@ -51,8 +50,7 @@ module Sentdm
           area_code: nil,
           # The campaign the number belongs to (US TEN_DLC); null otherwise.
           campaign_id: nil,
-          # The sender row's UUID, usable in agent channels.sender_ids; null while still
-          # owed.
+          # Sender UUID for agent channels.sender_ids. Omitted while assignment is pending.
           sender_id: nil,
           # The number, or the sender id; null until it is assigned.
           sender_value: nil,

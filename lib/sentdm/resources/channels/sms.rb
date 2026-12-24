@@ -152,13 +152,12 @@ module Sentdm
         # sender type in a country you already send in is fine** — `US TOLL_FREE`
         # alongside `US TEN_DLC` is the ordinary case. Two of the same type is not.
         #
-        # One exception: while a market's sender type is still unassigned, adding any type
-        # to that country is `409`, because the market you have may be about to become the
-        # one you asked for. A US market added without a type (from the dashboard) is not:
-        # asked for US `TEN_DLC`, this call opens the market in its place as for a
-        # customer with no US market. Only when the brand is already submitted for review
-        # and no campaign is held or inherited is the market recorded as `TEN_DLC` and
-        # answered `409` instead, naming the routes that complete it —
+        # An unassigned market normally blocks a second request in that country with
+        # `409`. US `TEN_DLC` can take over an unassigned US market. Supplying an
+        # inherited identity can return `400`. Otherwise this call opens the market in its
+        # place as for a customer with no US market. Only when the brand is already
+        # submitted for review and no campaign is held or inherited is the market recorded
+        # as `TEN_DLC` and answered `409` instead, naming the routes that complete it —
         # `PATCH /v3/channels/sms/US/TEN_DLC` for the brand and
         # `POST /v3/channels/sms/US/TEN_DLC/campaigns` for the campaign; a campaign in the
         # request is not read then.
@@ -173,7 +172,7 @@ module Sentdm
         # Send `x-profile-id` with an organization key to add a market to one of your
         # profiles.
         #
-        # @overload create(number_type:, area_codes: nil, compliance: nil, numbers: nil, sandbox: nil, sender_value: nil, idempotency_key: nil, x_profile_id: nil, request_options: {})
+        # @overload create(number_type:, area_codes: nil, compliance: nil, country: nil, numbers: nil, sandbox: nil, sender_value: nil, idempotency_key: nil, x_profile_id: nil, request_options: {})
         #
         # @param number_type [Symbol, Sentdm::Models::Channels::SMSCreateParams::NumberType] Body param: Sender type. Decides the provisioning flow and what compliance is as
         #
@@ -181,15 +180,17 @@ module Sentdm
         #
         # @param compliance [Sentdm::Models::Channels::MarketCompliance] Body param: The compliance values a market registers with. `brand` and `campaign
         #
+        # @param country [String] Body param: ISO 3166-1 alpha-2 country the sender operates in. Required on `POST
+        #
         # @param numbers [Array<Sentdm::Models::Channels::SMSNumberRequest>, nil] Body param: The numbers to assign, one entry per area code, e.g.
         #
-        # @param sandbox [Boolean] Body param: Sandbox flag - when true, the operation is simulated without side ef
+        # @param sandbox [Boolean] Body param: Set to true to simulate this change. Validation can read live data.
         #
         # @param sender_value [String, nil] Body param: The sender's identity where the caller chooses it. Required when num
         #
-        # @param idempotency_key [String] Header param: Unique key to ensure idempotent request processing. Must be 1-255
+        # @param idempotency_key [String] Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
         #
-        # @param x_profile_id [String] Header param: Profile UUID to scope the request to a child profile. Only organiz
+        # @param x_profile_id [String] Header param: An organization can select one of its profiles. The caller's own U
         #
         # @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}, nil]
         #

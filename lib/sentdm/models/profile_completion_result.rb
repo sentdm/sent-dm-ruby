@@ -10,8 +10,8 @@ module Sentdm
       optional :message, String
 
       # @!attribute status
-      #   Current process status of the profile (e.g., "completed", "submitted",
-      #   "in_progress").
+      #   An already onboarded profile returns 200 with status approved. New background
+      #   work returns a separate 202 response.
       #
       #   @return [String, nil]
       optional :status, String
@@ -25,7 +25,7 @@ module Sentdm
       #
       #   @param message [String] Human-readable message describing the result.
       #
-      #   @param status [String] Current process status of the profile (e.g., "completed", "submitted", "in_progr
+      #   @param status [String] An already onboarded profile returns 200 with status approved. New background wo
     end
   end
 end

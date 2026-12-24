@@ -31,44 +31,47 @@ module Sentdm
         sig { returns(T::Array[Sentdm::Profiles::CampaignUseCaseData]) }
         attr_accessor :use_cases
 
-        # Comma-separated keywords that trigger help message (e.g., "HELP, INFO, SUPPORT")
+        # Required and nonblank for TCR applications. Comma-separated keywords that
+        # trigger help message (e.g., "HELP, INFO, SUPPORT")
         sig { returns(T.nilable(String)) }
         attr_accessor :help_keywords
 
-        # Message sent when user requests help
+        # Required and nonblank for TCR applications. Message sent when user requests help
         sig { returns(T.nilable(String)) }
         attr_accessor :help_message
 
-        # Description of how messages flow in the campaign
+        # Required and nonblank for TCR applications. Description of how messages flow in
+        # the campaign
         sig { returns(T.nilable(String)) }
         attr_accessor :message_flow
 
-        # Comma-separated keywords that trigger opt-in (e.g., "YES, START, SUBSCRIBE")
+        # Required and nonblank for TCR applications. Comma-separated keywords that
+        # trigger opt-in (e.g., "YES, START, SUBSCRIBE")
         sig { returns(T.nilable(String)) }
         attr_accessor :optin_keywords
 
-        # Message sent when user opts in
+        # Required and nonblank for TCR applications. Message sent when user opts in
         sig { returns(T.nilable(String)) }
         attr_accessor :optin_message
 
-        # Comma-separated keywords that trigger opt-out (e.g., "STOP, UNSUBSCRIBE, END")
+        # Required and nonblank for TCR applications. Comma-separated keywords that
+        # trigger opt-out (e.g., "STOP, UNSUBSCRIBE, END")
         sig { returns(T.nilable(String)) }
         attr_accessor :optout_keywords
 
-        # Message sent when user opts out
+        # Required and nonblank for TCR applications. Message sent when user opts out
         sig { returns(T.nilable(String)) }
         attr_accessor :optout_message
 
-        # URL to privacy policy
+        # Required and nonblank for TCR applications. URL to privacy policy
         sig { returns(T.nilable(String)) }
         attr_accessor :privacy_policy_link
 
-        # URL to terms and conditions
+        # Required and nonblank for TCR applications. URL to terms and conditions
         sig { returns(T.nilable(String)) }
         attr_accessor :terms_and_conditions_link
 
-        # Expected messaging volume for this campaign. Numeric string (e.g. "1999",
-        # "5000"). Values below 2000 bill at the low-volume tier.
+        # Optional. If nonblank, supply a whole number from 1 through 2,147,483,647.
         sig { returns(T.nilable(String)) }
         attr_accessor :volume
 
@@ -106,26 +109,29 @@ module Sentdm
           type:,
           # List of use cases with sample messages
           use_cases:,
-          # Comma-separated keywords that trigger help message (e.g., "HELP, INFO, SUPPORT")
+          # Required and nonblank for TCR applications. Comma-separated keywords that
+          # trigger help message (e.g., "HELP, INFO, SUPPORT")
           help_keywords: nil,
-          # Message sent when user requests help
+          # Required and nonblank for TCR applications. Message sent when user requests help
           help_message: nil,
-          # Description of how messages flow in the campaign
+          # Required and nonblank for TCR applications. Description of how messages flow in
+          # the campaign
           message_flow: nil,
-          # Comma-separated keywords that trigger opt-in (e.g., "YES, START, SUBSCRIBE")
+          # Required and nonblank for TCR applications. Comma-separated keywords that
+          # trigger opt-in (e.g., "YES, START, SUBSCRIBE")
           optin_keywords: nil,
-          # Message sent when user opts in
+          # Required and nonblank for TCR applications. Message sent when user opts in
           optin_message: nil,
-          # Comma-separated keywords that trigger opt-out (e.g., "STOP, UNSUBSCRIBE, END")
+          # Required and nonblank for TCR applications. Comma-separated keywords that
+          # trigger opt-out (e.g., "STOP, UNSUBSCRIBE, END")
           optout_keywords: nil,
-          # Message sent when user opts out
+          # Required and nonblank for TCR applications. Message sent when user opts out
           optout_message: nil,
-          # URL to privacy policy
+          # Required and nonblank for TCR applications. URL to privacy policy
           privacy_policy_link: nil,
-          # URL to terms and conditions
+          # Required and nonblank for TCR applications. URL to terms and conditions
           terms_and_conditions_link: nil,
-          # Expected messaging volume for this campaign. Numeric string (e.g. "1999",
-          # "5000"). Values below 2000 bill at the low-volume tier.
+          # Optional. If nonblank, supply a whole number from 1 through 2,147,483,647.
           volume: nil
         )
         end

@@ -2,16 +2,7 @@ module Sentdm
   module Models
     type message_send_params =
       {
-        agent_id: String?,
-        channel: ::Array[String]?,
-        channels: ::Hash[Symbol, ::Array[Sentdm::MessageChannelOptions]]?,
-        media_urls: ::Array[String]?,
-        sandbox: bool,
-        scheduled_at: Time?,
-        subject: String?,
-        template: Sentdm::TemplateRef?,
-        text: String?,
-        to: ::Array[String],
+        body: Sentdm::MessageSendParams::Body,
         idempotency_key: String,
         x_profile_id: String
       }
@@ -21,29 +12,7 @@ module Sentdm
       extend Sentdm::Internal::Type::RequestParameters::Converter
       include Sentdm::Internal::Type::RequestParameters
 
-      attr_accessor agent_id: String?
-
-      attr_accessor channel: ::Array[String]?
-
-      attr_accessor channels: ::Hash[Symbol, ::Array[Sentdm::MessageChannelOptions]]?
-
-      attr_accessor media_urls: ::Array[String]?
-
-      attr_reader sandbox: bool?
-
-      def sandbox=: (bool) -> bool
-
-      attr_accessor scheduled_at: Time?
-
-      attr_accessor subject: String?
-
-      attr_accessor template: Sentdm::TemplateRef?
-
-      attr_accessor text: String?
-
-      attr_reader to: ::Array[String]?
-
-      def to=: (::Array[String]) -> ::Array[String]
+      attr_accessor body: Sentdm::MessageSendParams::Body
 
       attr_reader idempotency_key: String?
 
@@ -54,36 +23,26 @@ module Sentdm
       def x_profile_id=: (String) -> String
 
       def initialize: (
-        ?agent_id: String?,
-        ?channel: ::Array[String]?,
-        ?channels: ::Hash[Symbol, ::Array[Sentdm::MessageChannelOptions]]?,
-        ?media_urls: ::Array[String]?,
-        ?sandbox: bool,
-        ?scheduled_at: Time?,
-        ?subject: String?,
-        ?template: Sentdm::TemplateRef?,
-        ?text: String?,
-        ?to: ::Array[String],
+        body: Sentdm::MessageSendParams::Body,
         ?idempotency_key: String,
         ?x_profile_id: String,
         ?request_options: Sentdm::request_opts
       ) -> void
 
       def to_hash: -> {
-        agent_id: String?,
-        channel: ::Array[String]?,
-        channels: ::Hash[Symbol, ::Array[Sentdm::MessageChannelOptions]]?,
-        media_urls: ::Array[String]?,
-        sandbox: bool,
-        scheduled_at: Time?,
-        subject: String?,
-        template: Sentdm::TemplateRef?,
-        text: String?,
-        to: ::Array[String],
+        body: Sentdm::MessageSendParams::Body,
         idempotency_key: String,
         x_profile_id: String,
         request_options: Sentdm::RequestOptions
       }
+
+      type body = {  }
+
+      class Body < Sentdm::Models::MutationRequest
+        def initialize: -> void
+
+        def to_hash: -> {  }
+      end
     end
   end
 end

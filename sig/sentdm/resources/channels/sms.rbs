@@ -8,6 +8,7 @@ module Sentdm
           number_type: Sentdm::Models::Channels::SMSCreateParams::number_type,
           ?area_codes: ::Array[String]?,
           ?compliance: Sentdm::Channels::MarketCompliance,
+          ?country: String,
           ?numbers: ::Array[Sentdm::Channels::SMSNumberRequest]?,
           ?sandbox: bool,
           ?sender_value: String?,

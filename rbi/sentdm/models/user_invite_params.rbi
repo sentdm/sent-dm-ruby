@@ -11,7 +11,8 @@ module Sentdm
           T.any(Sentdm::UserInviteParams, Sentdm::Internal::AnyHash)
         end
 
-      # User email address (required)
+      # One email address, up to 254 characters after trimming. No display name,
+      # internal whitespace, controls, commas or semicolons.
       sig { returns(T.nilable(String)) }
       attr_reader :email
 
@@ -25,15 +26,15 @@ module Sentdm
       sig { params(name: String).void }
       attr_writer :name
 
-      # User role: admin, billing, or developer (required)
+      # Required: admin, billing or developer. Matched ignoring case.
       sig { returns(T.nilable(String)) }
       attr_reader :role
 
       sig { params(role: String).void }
       attr_writer :role
 
-      # Sandbox flag - when true, the operation is simulated without side effects Useful
-      # for testing integrations without actual execution
+      # Set to true to simulate this change. Validation can read live data. Rate limits
+      # and replay handling still apply.
       sig { returns(T.nilable(T::Boolean)) }
       attr_reader :sandbox
 
@@ -64,14 +65,15 @@ module Sentdm
         ).returns(T.attached_class)
       end
       def self.new(
-        # User email address (required)
+        # One email address, up to 254 characters after trimming. No display name,
+        # internal whitespace, controls, commas or semicolons.
         email: nil,
         # User full name (required)
         name: nil,
-        # User role: admin, billing, or developer (required)
+        # Required: admin, billing or developer. Matched ignoring case.
         role: nil,
-        # Sandbox flag - when true, the operation is simulated without side effects Useful
-        # for testing integrations without actual execution
+        # Set to true to simulate this change. Validation can read live data. Rate limits
+        # and replay handling still apply.
         sandbox: nil,
         idempotency_key: nil,
         x_profile_id: nil,

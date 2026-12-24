@@ -10,7 +10,8 @@ module Sentdm
     # integration running.
     class Users
       # Retrieves detailed information about a specific user in an organization or
-      # profile. Requires developer role or higher.
+      # profile. Any account role can read a member. The owner entry in the list uses
+      # the account ID and has no membership record here.
       sig do
         params(
           user_id: String,
@@ -21,16 +22,16 @@ module Sentdm
       def retrieve(
         # User ID from route parameter
         user_id,
-        # Profile UUID to scope the request to a child profile. Only organization API keys
-        # can use this header. The profile must belong to the calling organization.
+        # An organization can select one of its profiles. The caller's own UUID leaves
+        # scope unchanged. A profile key cannot select another account.
         x_profile_id: nil,
         request_options: {}
       )
       end
 
-      # Retrieves all users who have access to the organization or profile identified by
-      # the API key, including their roles and status. Shows invited users (pending
-      # acceptance) and active users. Requires developer role or higher.
+      # Lists users of the selected account, including pending invitations. Any account
+      # role can read the list. The first entry represents the owner and uses the
+      # account ID. It cannot be managed through the individual user routes.
       sig do
         params(
           x_profile_id: String,
@@ -38,18 +39,18 @@ module Sentdm
         ).returns(Sentdm::APIResponseOfUsersList)
       end
       def list(
-        # Profile UUID to scope the request to a child profile. Only organization API keys
-        # can use this header. The profile must belong to the calling organization.
+        # An organization can select one of its profiles. The caller's own UUID leaves
+        # scope unchanged. A profile key cannot select another account.
         x_profile_id: nil,
         request_options: {}
       )
       end
 
       # Sends an invitation to a user to join the organization or profile with a
-      # specific role. Requires admin role: a signed-in admin, or an API key issued with
-      # the admin role. The user will receive an invitation email with a token to
-      # accept. Invitation tokens expire after 7 days. Inviting someone whose invitation
-      # is still pending sends it again with the role given; an email that is already an
+      # specific role. Requires an owner, an admin or an admin API key. A successful
+      # response records the invitation; email delivery is asynchronous. Tokens expire
+      # after 7 days. Reinviting a pending member replaces the token and updates the
+      # role, keeping the original ID and creation time. An email that is already an
       # active member is refused with 409, and their role is changed with PATCH
       # /v3/users/{userId}.
       sig do
@@ -64,22 +65,23 @@ module Sentdm
         ).returns(Sentdm::APIResponseOfUser)
       end
       def invite(
-        # Body param: User email address (required)
+        # Body param: One email address, up to 254 characters after trimming. No display
+        # name, internal whitespace, controls, commas or semicolons.
         email: nil,
         # Body param: User full name (required)
         name: nil,
-        # Body param: User role: admin, billing, or developer (required)
+        # Body param: Required: admin, billing or developer. Matched ignoring case.
         role: nil,
-        # Body param: Sandbox flag - when true, the operation is simulated without side
-        # effects Useful for testing integrations without actual execution
+        # Body param: Set to true to simulate this change. Validation can read live data.
+        # Rate limits and replay handling still apply.
         sandbox: nil,
-        # Header param: Unique key to ensure idempotent request processing. Must be 1-255
-        # alphanumeric characters, hyphens, or underscores. Responses are cached for 24
-        # hours per key per customer.
+        # Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
+        # hyphens or underscores (ASCII recommended; the server also accepts Unicode
+        # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
+        # Eligible stored successes replay for 24 hours; see Idempotency.
         idempotency_key: nil,
-        # Header param: Profile UUID to scope the request to a child profile. Only
-        # organization API keys can use this header. The profile must belong to the
-        # calling organization.
+        # Header param: An organization can select one of its profiles. The caller's own
+        # UUID leaves scope unchanged. A profile key cannot select another account.
         x_profile_id: nil,
         request_options: {}
       )
@@ -99,12 +101,11 @@ module Sentdm
       def remove(
         # Path param: User ID from route parameter
         user_id,
-        # Body param: Sandbox flag - when true, the operation is simulated without side
-        # effects Useful for testing integrations without actual execution
+        # Body param: Set to true to simulate this change. Validation can read live data.
+        # Rate limits and replay handling still apply.
         sandbox: nil,
-        # Header param: Profile UUID to scope the request to a child profile. Only
-        # organization API keys can use this header. The profile must belong to the
-        # calling organization.
+        # Header param: An organization can select one of its profiles. The caller's own
+        # UUID leaves scope unchanged. A profile key cannot select another account.
         x_profile_id: nil,
         request_options: {}
       )
@@ -126,18 +127,18 @@ module Sentdm
       def update_role(
         # Path param: User ID from route parameter
         user_id,
-        # Body param: User role: admin, billing, or developer (required)
+        # Body param: Required: admin, billing or developer. Matched ignoring case.
         role: nil,
-        # Body param: Sandbox flag - when true, the operation is simulated without side
-        # effects Useful for testing integrations without actual execution
+        # Body param: Set to true to simulate this change. Validation can read live data.
+        # Rate limits and replay handling still apply.
         sandbox: nil,
-        # Header param: Unique key to ensure idempotent request processing. Must be 1-255
-        # alphanumeric characters, hyphens, or underscores. Responses are cached for 24
-        # hours per key per customer.
+        # Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
+        # hyphens or underscores (ASCII recommended; the server also accepts Unicode
+        # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
+        # Eligible stored successes replay for 24 hours; see Idempotency.
         idempotency_key: nil,
-        # Header param: Profile UUID to scope the request to a child profile. Only
-        # organization API keys can use this header. The profile must belong to the
-        # calling organization.
+        # Header param: An organization can select one of its profiles. The caller's own
+        # UUID leaves scope unchanged. A profile key cannot select another account.
         x_profile_id: nil,
         request_options: {}
       )
