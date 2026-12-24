@@ -8,19 +8,15 @@ module Sentdm
 
       attr_accessor channel: String?
 
-      attr_reader message_id: String?
+      attr_accessor message_id: String
 
-      def message_id=: (String) -> String
-
-      attr_reader to: String?
-
-      def to=: (String) -> String
+      attr_accessor to: String
 
       def initialize: (
-        ?body: String?,
-        ?channel: String?,
-        ?message_id: String,
-        ?to: String
+        body: String?,
+        channel: String?,
+        message_id: String,
+        to: String
       ) -> void
 
       def to_hash: -> {

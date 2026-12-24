@@ -50,6 +50,12 @@ module Sentdm
         #   @return [String, nil]
         optional :routes_to, String
 
+        # @!attribute sender_id
+        #   The voice sender's UUID, usable in agent channels.sender_ids.
+        #
+        #   @return [String, nil]
+        optional :sender_id, String
+
         # @!attribute status
         #   ACTIVE while the number carries calls, INACTIVE once it was turned off. Nothing
         #   provisions: a number the customer holds can carry calls the moment voice is
@@ -63,7 +69,7 @@ module Sentdm
         #   @return [Time, nil]
         optional :updated_at, Time
 
-        # @!method initialize(agent_id: nil, callback_url: nil, created_at: nil, default_for_app_calls: nil, number: nil, routes_to: nil, status: nil, updated_at: nil)
+        # @!method initialize(agent_id: nil, callback_url: nil, created_at: nil, default_for_app_calls: nil, number: nil, routes_to: nil, sender_id: nil, status: nil, updated_at: nil)
         #   Some parameter documentations has been truncated, see
         #   {Sentdm::Models::Channels::VoiceNumber} for more details.
         #
@@ -80,6 +86,8 @@ module Sentdm
         #   @param number [String] The number, in E.164.
         #
         #   @param routes_to [String] Who answers calls to this number: agent, the voice agent in agent_id;
+        #
+        #   @param sender_id [String] The voice sender's UUID, usable in agent channels.sender_ids.
         #
         #   @param status [String] ACTIVE while the number carries calls, INACTIVE once it was turned off. Nothing
         #

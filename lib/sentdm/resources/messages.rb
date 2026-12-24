@@ -255,27 +255,19 @@ module Sentdm
       # recipient, that message is moved to the next allowed time at release and a
       # second message.scheduled webhook reports the new scheduled_at. An account may
       # hold at most 1,000,000 scheduled messages at once: a message scheduled past that
-      # is reported as BLOCKED (LIMIT_001) instead of being held.
+      # is reported as BLOCKED (LIMIT_001) instead of being held. Pass an optional
+      # agent_id (UUID of one of your non-retired Sent Agents) to hand off each
+      # recipient to that agent once their message is accepted by the provider (SENT).
+      # For scheduled messages, enrollment runs after release when the message is sent;
+      # cancelled, blocked, or failed sends (including carrier failures received before
+      # enrollment runs) are not enrolled, and a carrier failure arriving after
+      # enrollment ends the newly created instance if no turn has started yet. The
+      # agent's configured mode governs routing and wakes, and the transactional send
+      # does not count against the agent's spend cap.
       #
-      # @overload send_(channel: nil, channels: nil, media_urls: nil, sandbox: nil, scheduled_at: nil, subject: nil, template: nil, text: nil, to: nil, idempotency_key: nil, x_profile_id: nil, request_options: {})
+      # @overload send_(body:, idempotency_key: nil, x_profile_id: nil, request_options: {})
       #
-      # @param channel [Array<String>, nil] Body param: Channels to broadcast on, e.g. ["whatsapp", "sms"].
-      #
-      # @param channels [Hash{Symbol=>Array<Sentdm::Models::MessageChannelOptions>}, nil] Body param: Which of your own numbers to send from, keyed by channel, each chann
-      #
-      # @param media_urls [Array<String>, nil] Body param: Attachments for this send, as publicly fetchable https URLs. Used by
-      #
-      # @param sandbox [Boolean] Body param: Sandbox flag - when true, the operation is simulated without side ef
-      #
-      # @param scheduled_at [Time, nil] Body param: Optional future send time as an ISO-8601 timestamp with an explicit
-      #
-      # @param subject [String, nil] Body param: Subject line for this send, overriding the template's. MMS only; ign
-      #
-      # @param template [Sentdm::Models::TemplateRef, nil] Body param: SDK-style template reference: resolve by id, by slug or by name (exa
-      #
-      # @param text [String, nil] Body param: Plain-text (free-form) message body. Provide either Template or this
-      #
-      # @param to [Array<String>] Body param: List of recipient phone numbers in E.164 format (multi-recipient fan
+      # @param body [Sentdm::Models::MessageSendParams::Body] Body param: Request to send a message (v3 SDK-style with multi-recipient and mul
       #
       # @param idempotency_key [String] Header param: Unique key to ensure idempotent request processing. Must be 1-255
       #
@@ -286,14 +278,16 @@ module Sentdm
       # @return [Sentdm::Models::MessageSendResponse]
       #
       # @see Sentdm::Models::MessageSendParams
-      def send_(params = {})
+      def send_(params)
         parsed, options = Sentdm::MessageSendParams.dump_request(params)
-        header_params = {idempotency_key: "idempotency-key", x_profile_id: "x-profile-id"}
         @client.request(
           method: :post,
           path: "v3/messages",
-          headers: parsed.slice(*header_params.keys).transform_keys(header_params),
-          body: parsed.except(*header_params.keys),
+          headers: parsed.except(:body).transform_keys(
+            idempotency_key: "idempotency-key",
+            x_profile_id: "x-profile-id"
+          ),
+          body: parsed[:body],
           model: Sentdm::MessageSendResponse,
           options: options
         )

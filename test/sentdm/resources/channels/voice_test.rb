@@ -3,10 +3,10 @@
 require_relative "../../test_helper"
 
 class Sentdm::Test::Resources::Channels::VoiceTest < Sentdm::Test::ResourceTest
-  def test_create
+  def test_create_required_params
     skip("Mock server tests are disabled")
 
-    response = @sent.channels.voice.create
+    response = @sent.channels.voice.create(body: {callback_url: "https://example.com/voice"})
 
     assert_pattern do
       response => Sentdm::Channels::APIResponseOfVoiceNumberCreated

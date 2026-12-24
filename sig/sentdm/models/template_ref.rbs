@@ -1,35 +1,110 @@
 module Sentdm
   module Models
     type template_ref =
-      {
-        id: String?,
-        name: String?,
-        parameters: ::Hash[Symbol, String]?,
-        slug: String?
-      }
+      Sentdm::TemplateRef::UnionMember0
+      | Sentdm::TemplateRef::UnionMember1
+      | Sentdm::TemplateRef::UnionMember2
 
-    class TemplateRef < Sentdm::Internal::Type::BaseModel
-      attr_accessor id: String?
+    module TemplateRef
+      extend Sentdm::Internal::Type::Union
 
-      attr_accessor name: String?
+      type union_member0 =
+        {
+          id: String,
+          name: String?,
+          parameters: ::Hash[Symbol, String]?,
+          slug: String?
+        }
 
-      attr_accessor parameters: ::Hash[Symbol, String]?
+      class UnionMember0 < Sentdm::Internal::Type::BaseModel
+        attr_accessor id: String
 
-      attr_accessor slug: String?
+        attr_accessor name: String?
 
-      def initialize: (
-        ?id: String?,
-        ?name: String?,
-        ?parameters: ::Hash[Symbol, String]?,
-        ?slug: String?
-      ) -> void
+        attr_accessor parameters: ::Hash[Symbol, String]?
 
-      def to_hash: -> {
-        id: String?,
-        name: String?,
-        parameters: ::Hash[Symbol, String]?,
-        slug: String?
-      }
+        attr_accessor slug: String?
+
+        def initialize: (
+          id: String,
+          ?name: String?,
+          ?parameters: ::Hash[Symbol, String]?,
+          ?slug: String?
+        ) -> void
+
+        def to_hash: -> {
+          id: String,
+          name: String?,
+          parameters: ::Hash[Symbol, String]?,
+          slug: String?
+        }
+      end
+
+      type union_member1 =
+        {
+          slug: String,
+          id: String?,
+          name: String?,
+          parameters: ::Hash[Symbol, String]?
+        }
+
+      class UnionMember1 < Sentdm::Internal::Type::BaseModel
+        attr_accessor slug: String
+
+        attr_accessor id: String?
+
+        attr_accessor name: String?
+
+        attr_accessor parameters: ::Hash[Symbol, String]?
+
+        def initialize: (
+          slug: String,
+          ?id: String?,
+          ?name: String?,
+          ?parameters: ::Hash[Symbol, String]?
+        ) -> void
+
+        def to_hash: -> {
+          slug: String,
+          id: String?,
+          name: String?,
+          parameters: ::Hash[Symbol, String]?
+        }
+      end
+
+      type union_member2 =
+        {
+          name: String,
+          id: String?,
+          parameters: ::Hash[Symbol, String]?,
+          slug: String?
+        }
+
+      class UnionMember2 < Sentdm::Internal::Type::BaseModel
+        attr_accessor name: String
+
+        attr_accessor id: String?
+
+        attr_accessor parameters: ::Hash[Symbol, String]?
+
+        attr_accessor slug: String?
+
+        def initialize: (
+          name: String,
+          ?id: String?,
+          ?parameters: ::Hash[Symbol, String]?,
+          ?slug: String?
+        ) -> void
+
+        def to_hash: -> {
+          name: String,
+          id: String?,
+          parameters: ::Hash[Symbol, String]?,
+          slug: String?
+        }
+      end
+
+      def self?.variants: -> ::Array[Sentdm::Models::template_ref]
     end
   end
 end

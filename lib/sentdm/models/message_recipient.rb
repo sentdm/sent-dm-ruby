@@ -8,27 +8,27 @@ module Sentdm
       #   auto-detected.
       #
       #   @return [String, nil]
-      optional :body, String, nil?: true
+      required :body, String, nil?: true
 
       # @!attribute channel
       #   Channel this message will be sent on — sms, whatsapp — or null to auto-detect.
       #
       #   @return [String, nil]
-      optional :channel, String, nil?: true
+      required :channel, String, nil?: true
 
       # @!attribute message_id
       #   Identifier for tracking this recipient's message.
       #
-      #   @return [String, nil]
-      optional :message_id, String
+      #   @return [String]
+      required :message_id, String
 
       # @!attribute to
       #   Phone number in E.164 format.
       #
-      #   @return [String, nil]
-      optional :to, String
+      #   @return [String]
+      required :to, String
 
-      # @!method initialize(body: nil, channel: nil, message_id: nil, to: nil)
+      # @!method initialize(body:, channel:, message_id:, to:)
       #   Some parameter documentations has been truncated, see
       #   {Sentdm::Models::MessageRecipient} for more details.
       #
