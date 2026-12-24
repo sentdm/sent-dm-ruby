@@ -25,8 +25,8 @@ module Sentdm
         sig { params(campaign: Sentdm::Profiles::CampaignData::OrHash).void }
         attr_writer :campaign
 
-        # Sandbox flag - when true, the operation is simulated without side effects Useful
-        # for testing integrations without actual execution
+        # Set to true to simulate this change. Validation can read live data. Rate limits
+        # and replay handling still apply.
         sig { returns(T.nilable(T::Boolean)) }
         attr_reader :sandbox
 
@@ -59,8 +59,8 @@ module Sentdm
           profile_id:,
           # Campaign data for create or update operation
           campaign:,
-          # Sandbox flag - when true, the operation is simulated without side effects Useful
-          # for testing integrations without actual execution
+          # Set to true to simulate this change. Validation can read live data. Rate limits
+          # and replay handling still apply.
           sandbox: nil,
           idempotency_key: nil,
           x_profile_id: nil,

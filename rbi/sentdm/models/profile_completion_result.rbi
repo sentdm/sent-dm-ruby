@@ -15,8 +15,8 @@ module Sentdm
       sig { params(message: String).void }
       attr_writer :message
 
-      # Current process status of the profile (e.g., "completed", "submitted",
-      # "in_progress").
+      # An already onboarded profile returns 200 with status approved. New background
+      # work returns a separate 202 response.
       sig { returns(T.nilable(String)) }
       attr_reader :status
 
@@ -29,8 +29,8 @@ module Sentdm
       def self.new(
         # Human-readable message describing the result.
         message: nil,
-        # Current process status of the profile (e.g., "completed", "submitted",
-        # "in_progress").
+        # An already onboarded profile returns 200 with status approved. New background
+        # work returns a separate 202 response.
         status: nil
       )
       end

@@ -3,6 +3,7 @@ module Sentdm
     type message_send_result =
       {
         recipients: ::Array[Sentdm::MessageRecipient],
+        scheduled_at: Time,
         status: String,
         template_id: String,
         template_name: String
@@ -14,6 +15,10 @@ module Sentdm
       def recipients=: (
         ::Array[Sentdm::MessageRecipient]
       ) -> ::Array[Sentdm::MessageRecipient]
+
+      attr_reader scheduled_at: Time?
+
+      def scheduled_at=: (Time) -> Time
 
       attr_reader status: String?
 
@@ -29,6 +34,7 @@ module Sentdm
 
       def initialize: (
         ?recipients: ::Array[Sentdm::MessageRecipient],
+        ?scheduled_at: Time,
         ?status: String,
         ?template_id: String,
         ?template_name: String
@@ -36,6 +42,7 @@ module Sentdm
 
       def to_hash: -> {
         recipients: ::Array[Sentdm::MessageRecipient],
+        scheduled_at: Time,
         status: String,
         template_id: String,
         template_name: String

@@ -55,9 +55,9 @@ module Sentdm
 
         # Why the call did not complete: callback_timeout, invalid_answer,
         # insufficient_balance, payment_method_missing, destination_blocked,
-        # callback_not_configured, rejected, no_answer, or for an agent call agent_busy or
-        # agent_unreachable. Null while the call is live, when it completed, and when it
-        # failed without a recorded reason
+        # callback_not_configured, concurrent_call_limit, rejected, no_answer, or for an
+        # agent call agent_busy or agent_unreachable. Null while the call is live, when it
+        # completed, and when it failed without a recorded reason.
         sig { returns(T.nilable(String)) }
         attr_accessor :failure_reason
 
@@ -181,9 +181,9 @@ module Sentdm
           ended_at: nil,
           # Why the call did not complete: callback_timeout, invalid_answer,
           # insufficient_balance, payment_method_missing, destination_blocked,
-          # callback_not_configured, rejected, no_answer, or for an agent call agent_busy or
-          # agent_unreachable. Null while the call is live, when it completed, and when it
-          # failed without a recorded reason
+          # callback_not_configured, concurrent_call_limit, rejected, no_answer, or for an
+          # agent call agent_busy or agent_unreachable. Null while the call is live, when it
+          # completed, and when it failed without a recorded reason.
           failure_reason: nil,
           # One end of a call
           from: nil,

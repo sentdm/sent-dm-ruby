@@ -54,8 +54,8 @@ module Sentdm
         sig { returns(T.nilable(String)) }
         attr_accessor :number
 
-        # Sandbox flag - when true, the operation is simulated without side effects Useful
-        # for testing integrations without actual execution
+        # Set to true to simulate this change. Validation can read live data. Rate limits
+        # and replay handling still apply.
         sig { returns(T.nilable(T::Boolean)) }
         attr_reader :sandbox
 
@@ -117,8 +117,8 @@ module Sentdm
           # /v3/channels/sms/US/TEN_DLC/numbers first and send it here once it has a
           # sender_value.
           number: nil,
-          # Sandbox flag - when true, the operation is simulated without side effects Useful
-          # for testing integrations without actual execution
+          # Set to true to simulate this change. Validation can read live data. Rate limits
+          # and replay handling still apply.
           sandbox: nil,
           idempotency_key: nil,
           x_profile_id: nil,

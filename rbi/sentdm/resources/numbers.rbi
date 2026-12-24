@@ -9,9 +9,11 @@ module Sentdm
     # import rather than on send: a landline in a contact list is a message that can
     # never be delivered.
     class Numbers
-      # Retrieves detailed information about a phone number including carrier, line
-      # type, porting status, and VoIP detection. Uses the customer's messaging provider
-      # for rich data, with fallback to the internal index.
+      # Looks up a normalized phone number. Available fields depend on the provider: a
+      # carrier name can be available without line type, porting or VoIP data. The
+      # internal fallback can create an index contact and seed channel records for a new
+      # number, returning 200 with number, validity, line type and country code when
+      # available.
       sig do
         params(
           phone_number: String,
@@ -21,8 +23,8 @@ module Sentdm
       end
       def lookup(
         phone_number,
-        # Profile UUID to scope the request to a child profile. Only organization API keys
-        # can use this header. The profile must belong to the calling organization.
+        # An organization can select one of its profiles. The caller's own UUID leaves
+        # scope unchanged. A profile key cannot select another account.
         x_profile_id: nil,
         request_options: {}
       )

@@ -85,16 +85,20 @@ class Sentdm::Test::Resources::TemplatesTest < Sentdm::Test::ResourceTest
         auto_reply_number_type: String | nil,
         auto_reply_sender: String | nil,
         category: String | nil,
+        channel_definitions: ^(Sentdm::Internal::Type::HashOf[union: Sentdm::Template::ChannelDefinition]) | nil,
         channels: ^(Sentdm::Internal::Type::ArrayOf[String]) | nil,
+        content_format: String | nil,
         created_at: Time | nil,
-        definition: Sentdm::TemplateDefinition | nil,
+        definition: Sentdm::Template::Definition | nil,
         is_published: Sentdm::Internal::Type::Boolean | nil,
         language: String | nil,
         name: String | nil,
+        pending: Sentdm::Template::Pending | nil,
         slug: String | nil,
         status: String | nil,
         updated_at: Time | nil,
-        variables: ^(Sentdm::Internal::Type::ArrayOf[String]) | nil
+        variables: ^(Sentdm::Internal::Type::ArrayOf[String]) | nil,
+        version: Integer | nil
       }
     end
   end

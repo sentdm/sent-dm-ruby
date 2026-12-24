@@ -56,7 +56,9 @@ module Sentdm
       #   {Sentdm::Models::TemplateDefinition} for more details.
       #
       #   Complete definition of a message template including header, body, footer, and
-      #   buttons
+      #   buttons (the legacy definition). Legacy definitions are deprecated and stop
+      #   being accepted on 1 March 2027; write templates as STL (an object with
+      #   `stlVersion`).
       #
       #   @param body [Sentdm::Models::TemplateBody] Body section of a message template.
       #

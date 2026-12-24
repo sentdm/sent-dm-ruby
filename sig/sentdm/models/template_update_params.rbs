@@ -4,7 +4,8 @@ module Sentdm
       {
         id: String,
         category: String?,
-        definition: Sentdm::TemplateDefinition?,
+        channel_definitions: ::Hash[Symbol, top?]?,
+        definition: Sentdm::Models::TemplateUpdateParams::definition?,
         language: String?,
         name: String?,
         sandbox: bool,
@@ -22,7 +23,9 @@ module Sentdm
 
       attr_accessor category: String?
 
-      attr_accessor definition: Sentdm::TemplateDefinition?
+      attr_accessor channel_definitions: ::Hash[Symbol, top?]?
+
+      attr_accessor definition: Sentdm::Models::TemplateUpdateParams::definition?
 
       attr_accessor language: String?
 
@@ -47,7 +50,8 @@ module Sentdm
       def initialize: (
         id: String,
         ?category: String?,
-        ?definition: Sentdm::TemplateDefinition?,
+        ?channel_definitions: ::Hash[Symbol, top?]?,
+        ?definition: Sentdm::Models::TemplateUpdateParams::definition?,
         ?language: String?,
         ?name: String?,
         ?sandbox: bool,
@@ -60,7 +64,8 @@ module Sentdm
       def to_hash: -> {
         id: String,
         category: String?,
-        definition: Sentdm::TemplateDefinition?,
+        channel_definitions: ::Hash[Symbol, top?]?,
+        definition: Sentdm::Models::TemplateUpdateParams::definition?,
         language: String?,
         name: String?,
         sandbox: bool,
@@ -69,6 +74,1597 @@ module Sentdm
         x_profile_id: String,
         request_options: Sentdm::RequestOptions
       }
+
+      type definition =
+        Sentdm::TemplateDefinition
+        | Sentdm::TemplateUpdateParams::Definition::StlMessage
+
+      module Definition
+        extend Sentdm::Internal::Type::Union
+
+        type stl_message =
+          {
+            body: String,
+            stl_version: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::stl_version,
+            auth: Sentdm::TemplateUpdateParams::Definition::StlMessage::Auth,
+            buttons: ::Array[Sentdm::TemplateUpdateParams::Definition::StlMessage::Button],
+            card: Sentdm::TemplateUpdateParams::Definition::StlMessage::Card,
+            carousel: Sentdm::TemplateUpdateParams::Definition::StlMessage::Carousel,
+            contact: Sentdm::TemplateUpdateParams::Definition::StlMessage::Contact,
+            footer: String,
+            format_: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::format_,
+            header: String,
+            link: Sentdm::TemplateUpdateParams::Definition::StlMessage::Link,
+            list: Sentdm::TemplateUpdateParams::Definition::StlMessage::List,
+            location: Sentdm::TemplateUpdateParams::Definition::StlMessage::Location,
+            media: ::Array[Sentdm::TemplateUpdateParams::Definition::StlMessage::Media],
+            offer: Sentdm::TemplateUpdateParams::Definition::StlMessage::Offer,
+            subject: String,
+            template: Sentdm::TemplateUpdateParams::Definition::StlMessage::Template
+          }
+
+        class StlMessage < Sentdm::Internal::Type::BaseModel
+          attr_accessor body: String
+
+          attr_accessor stl_version: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::stl_version
+
+          attr_reader auth: Sentdm::TemplateUpdateParams::Definition::StlMessage::Auth?
+
+          def auth=: (
+            Sentdm::TemplateUpdateParams::Definition::StlMessage::Auth
+          ) -> Sentdm::TemplateUpdateParams::Definition::StlMessage::Auth
+
+          attr_reader buttons: ::Array[Sentdm::TemplateUpdateParams::Definition::StlMessage::Button]?
+
+          def buttons=: (
+            ::Array[Sentdm::TemplateUpdateParams::Definition::StlMessage::Button]
+          ) -> ::Array[Sentdm::TemplateUpdateParams::Definition::StlMessage::Button]
+
+          attr_reader card: Sentdm::TemplateUpdateParams::Definition::StlMessage::Card?
+
+          def card=: (
+            Sentdm::TemplateUpdateParams::Definition::StlMessage::Card
+          ) -> Sentdm::TemplateUpdateParams::Definition::StlMessage::Card
+
+          attr_reader carousel: Sentdm::TemplateUpdateParams::Definition::StlMessage::Carousel?
+
+          def carousel=: (
+            Sentdm::TemplateUpdateParams::Definition::StlMessage::Carousel
+          ) -> Sentdm::TemplateUpdateParams::Definition::StlMessage::Carousel
+
+          attr_reader contact: Sentdm::TemplateUpdateParams::Definition::StlMessage::Contact?
+
+          def contact=: (
+            Sentdm::TemplateUpdateParams::Definition::StlMessage::Contact
+          ) -> Sentdm::TemplateUpdateParams::Definition::StlMessage::Contact
+
+          attr_reader footer: String?
+
+          def footer=: (String) -> String
+
+          attr_reader format_: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::format_?
+
+          def format_=: (
+            Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::format_
+          ) -> Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::format_
+
+          attr_reader header: String?
+
+          def header=: (String) -> String
+
+          attr_reader link: Sentdm::TemplateUpdateParams::Definition::StlMessage::Link?
+
+          def link=: (
+            Sentdm::TemplateUpdateParams::Definition::StlMessage::Link
+          ) -> Sentdm::TemplateUpdateParams::Definition::StlMessage::Link
+
+          attr_reader list: Sentdm::TemplateUpdateParams::Definition::StlMessage::List?
+
+          def list=: (
+            Sentdm::TemplateUpdateParams::Definition::StlMessage::List
+          ) -> Sentdm::TemplateUpdateParams::Definition::StlMessage::List
+
+          attr_reader location: Sentdm::TemplateUpdateParams::Definition::StlMessage::Location?
+
+          def location=: (
+            Sentdm::TemplateUpdateParams::Definition::StlMessage::Location
+          ) -> Sentdm::TemplateUpdateParams::Definition::StlMessage::Location
+
+          attr_reader media: ::Array[Sentdm::TemplateUpdateParams::Definition::StlMessage::Media]?
+
+          def media=: (
+            ::Array[Sentdm::TemplateUpdateParams::Definition::StlMessage::Media]
+          ) -> ::Array[Sentdm::TemplateUpdateParams::Definition::StlMessage::Media]
+
+          attr_reader offer: Sentdm::TemplateUpdateParams::Definition::StlMessage::Offer?
+
+          def offer=: (
+            Sentdm::TemplateUpdateParams::Definition::StlMessage::Offer
+          ) -> Sentdm::TemplateUpdateParams::Definition::StlMessage::Offer
+
+          attr_reader subject: String?
+
+          def subject=: (String) -> String
+
+          attr_reader template: Sentdm::TemplateUpdateParams::Definition::StlMessage::Template?
+
+          def template=: (
+            Sentdm::TemplateUpdateParams::Definition::StlMessage::Template
+          ) -> Sentdm::TemplateUpdateParams::Definition::StlMessage::Template
+
+          def initialize: (
+            body: String,
+            stl_version: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::stl_version,
+            ?auth: Sentdm::TemplateUpdateParams::Definition::StlMessage::Auth,
+            ?buttons: ::Array[Sentdm::TemplateUpdateParams::Definition::StlMessage::Button],
+            ?card: Sentdm::TemplateUpdateParams::Definition::StlMessage::Card,
+            ?carousel: Sentdm::TemplateUpdateParams::Definition::StlMessage::Carousel,
+            ?contact: Sentdm::TemplateUpdateParams::Definition::StlMessage::Contact,
+            ?footer: String,
+            ?format_: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::format_,
+            ?header: String,
+            ?link: Sentdm::TemplateUpdateParams::Definition::StlMessage::Link,
+            ?list: Sentdm::TemplateUpdateParams::Definition::StlMessage::List,
+            ?location: Sentdm::TemplateUpdateParams::Definition::StlMessage::Location,
+            ?media: ::Array[Sentdm::TemplateUpdateParams::Definition::StlMessage::Media],
+            ?offer: Sentdm::TemplateUpdateParams::Definition::StlMessage::Offer,
+            ?subject: String,
+            ?template: Sentdm::TemplateUpdateParams::Definition::StlMessage::Template
+          ) -> void
+
+          def to_hash: -> {
+            body: String,
+            stl_version: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::stl_version,
+            auth: Sentdm::TemplateUpdateParams::Definition::StlMessage::Auth,
+            buttons: ::Array[Sentdm::TemplateUpdateParams::Definition::StlMessage::Button],
+            card: Sentdm::TemplateUpdateParams::Definition::StlMessage::Card,
+            carousel: Sentdm::TemplateUpdateParams::Definition::StlMessage::Carousel,
+            contact: Sentdm::TemplateUpdateParams::Definition::StlMessage::Contact,
+            footer: String,
+            format_: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::format_,
+            header: String,
+            link: Sentdm::TemplateUpdateParams::Definition::StlMessage::Link,
+            list: Sentdm::TemplateUpdateParams::Definition::StlMessage::List,
+            location: Sentdm::TemplateUpdateParams::Definition::StlMessage::Location,
+            media: ::Array[Sentdm::TemplateUpdateParams::Definition::StlMessage::Media],
+            offer: Sentdm::TemplateUpdateParams::Definition::StlMessage::Offer,
+            subject: String,
+            template: Sentdm::TemplateUpdateParams::Definition::StlMessage::Template
+          }
+
+          type stl_version = :"1.0"
+
+          module StlVersion
+            extend Sentdm::Internal::Type::Enum
+
+            STL_VERSION_1_0: :"1.0"
+
+            def self?.values: -> ::Array[Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::stl_version]
+          end
+
+          type auth =
+            {
+              code: String,
+              method_: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Auth::method_,
+              apps: ::Array[Sentdm::TemplateUpdateParams::Definition::StlMessage::Auth::App],
+              delivery: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Auth::delivery,
+              expiry_minutes: Integer,
+              label: String,
+              security_note: bool
+            }
+
+          class Auth < Sentdm::Internal::Type::BaseModel
+            attr_accessor code: String
+
+            attr_accessor method_: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Auth::method_
+
+            attr_reader apps: ::Array[Sentdm::TemplateUpdateParams::Definition::StlMessage::Auth::App]?
+
+            def apps=: (
+              ::Array[Sentdm::TemplateUpdateParams::Definition::StlMessage::Auth::App]
+            ) -> ::Array[Sentdm::TemplateUpdateParams::Definition::StlMessage::Auth::App]
+
+            attr_reader delivery: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Auth::delivery?
+
+            def delivery=: (
+              Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Auth::delivery
+            ) -> Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Auth::delivery
+
+            attr_reader expiry_minutes: Integer?
+
+            def expiry_minutes=: (Integer) -> Integer
+
+            attr_reader label: String?
+
+            def label=: (String) -> String
+
+            attr_reader security_note: bool?
+
+            def security_note=: (bool) -> bool
+
+            def initialize: (
+              code: String,
+              method_: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Auth::method_,
+              ?apps: ::Array[Sentdm::TemplateUpdateParams::Definition::StlMessage::Auth::App],
+              ?delivery: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Auth::delivery,
+              ?expiry_minutes: Integer,
+              ?label: String,
+              ?security_note: bool
+            ) -> void
+
+            def to_hash: -> {
+              code: String,
+              method_: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Auth::method_,
+              apps: ::Array[Sentdm::TemplateUpdateParams::Definition::StlMessage::Auth::App],
+              delivery: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Auth::delivery,
+              expiry_minutes: Integer,
+              label: String,
+              security_note: bool
+            }
+
+            type method_ = :otp
+
+            module Method
+              extend Sentdm::Internal::Type::Enum
+
+              OTP: :otp
+
+              def self?.values: -> ::Array[Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Auth::method_]
+            end
+
+            type app = { package_name: String, signature_hash: String }
+
+            class App < Sentdm::Internal::Type::BaseModel
+              attr_accessor package_name: String
+
+              attr_accessor signature_hash: String
+
+              def initialize: (
+                package_name: String,
+                signature_hash: String
+              ) -> void
+
+              def to_hash: -> { package_name: String, signature_hash: String }
+            end
+
+            type delivery = :copyCode | :oneTap
+
+            module Delivery
+              extend Sentdm::Internal::Type::Enum
+
+              COPY_CODE: :copyCode
+              ONE_TAP: :oneTap
+
+              def self?.values: -> ::Array[Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Auth::delivery]
+            end
+          end
+
+          type button =
+            {
+              label: String,
+              type: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Button::type_,
+              code: String,
+              event: Sentdm::TemplateUpdateParams::Definition::StlMessage::Button::Event,
+              flow_id: String,
+              location: Sentdm::TemplateUpdateParams::Definition::StlMessage::Button::Location,
+              open_: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Button::open_,
+              payload: String,
+              phone: String,
+              size: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Button::size,
+              url: top
+            }
+
+          class Button < Sentdm::Internal::Type::BaseModel
+            attr_accessor label: String
+
+            attr_accessor type: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Button::type_
+
+            attr_reader code: String?
+
+            def code=: (String) -> String
+
+            attr_reader event: Sentdm::TemplateUpdateParams::Definition::StlMessage::Button::Event?
+
+            def event=: (
+              Sentdm::TemplateUpdateParams::Definition::StlMessage::Button::Event
+            ) -> Sentdm::TemplateUpdateParams::Definition::StlMessage::Button::Event
+
+            attr_reader flow_id: String?
+
+            def flow_id=: (String) -> String
+
+            attr_reader location: Sentdm::TemplateUpdateParams::Definition::StlMessage::Button::Location?
+
+            def location=: (
+              Sentdm::TemplateUpdateParams::Definition::StlMessage::Button::Location
+            ) -> Sentdm::TemplateUpdateParams::Definition::StlMessage::Button::Location
+
+            attr_reader open_: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Button::open_?
+
+            def open_=: (
+              Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Button::open_
+            ) -> Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Button::open_
+
+            attr_reader payload: String?
+
+            def payload=: (String) -> String
+
+            attr_reader phone: String?
+
+            def phone=: (String) -> String
+
+            attr_reader size: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Button::size?
+
+            def size=: (
+              Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Button::size
+            ) -> Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Button::size
+
+            attr_reader url: top?
+
+            def url=: (top) -> top
+
+            def initialize: (
+              label: String,
+              type: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Button::type_,
+              ?code: String,
+              ?event: Sentdm::TemplateUpdateParams::Definition::StlMessage::Button::Event,
+              ?flow_id: String,
+              ?location: Sentdm::TemplateUpdateParams::Definition::StlMessage::Button::Location,
+              ?open_: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Button::open_,
+              ?payload: String,
+              ?phone: String,
+              ?size: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Button::size,
+              ?url: top
+            ) -> void
+
+            def to_hash: -> {
+              label: String,
+              type: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Button::type_,
+              code: String,
+              event: Sentdm::TemplateUpdateParams::Definition::StlMessage::Button::Event,
+              flow_id: String,
+              location: Sentdm::TemplateUpdateParams::Definition::StlMessage::Button::Location,
+              open_: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Button::open_,
+              payload: String,
+              phone: String,
+              size: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Button::size,
+              url: top
+            }
+
+            type type_ =
+              :reply
+              | :url
+              | :call
+              | :copyCode
+              | :shareLocation
+              | :viewLocation
+              | :calendar
+              | :flow
+
+            module Type
+              extend Sentdm::Internal::Type::Enum
+
+              REPLY: :reply
+              URL: :url
+              CALL: :call
+              COPY_CODE: :copyCode
+              SHARE_LOCATION: :shareLocation
+              VIEW_LOCATION: :viewLocation
+              CALENDAR: :calendar
+              FLOW: :flow
+
+              def self?.values: -> ::Array[Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Button::type_]
+            end
+
+            type event =
+              { end_: Time, start: Time, title: String, body: String }
+
+            class Event < Sentdm::Internal::Type::BaseModel
+              attr_accessor end_: Time
+
+              attr_accessor start: Time
+
+              attr_accessor title: String
+
+              attr_reader body: String?
+
+              def body=: (String) -> String
+
+              def initialize: (
+                end_: Time,
+                start: Time,
+                title: String,
+                ?body: String
+              ) -> void
+
+              def to_hash: -> {
+                end_: Time,
+                start: Time,
+                title: String,
+                body: String
+              }
+            end
+
+            type location =
+              {
+                latitude: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Button::Location::latitude,
+                longitude: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Button::Location::longitude,
+                address: String,
+                name: String
+              }
+
+            class Location < Sentdm::Internal::Type::BaseModel
+              attr_accessor latitude: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Button::Location::latitude
+
+              attr_accessor longitude: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Button::Location::longitude
+
+              attr_reader address: String?
+
+              def address=: (String) -> String
+
+              attr_reader name: String?
+
+              def name=: (String) -> String
+
+              def initialize: (
+                latitude: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Button::Location::latitude,
+                longitude: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Button::Location::longitude,
+                ?address: String,
+                ?name: String
+              ) -> void
+
+              def to_hash: -> {
+                latitude: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Button::Location::latitude,
+                longitude: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Button::Location::longitude,
+                address: String,
+                name: String
+              }
+
+              type latitude = Float | String
+
+              module Latitude
+                extend Sentdm::Internal::Type::Union
+
+                def self?.variants: -> ::Array[Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Button::Location::latitude]
+              end
+
+              type longitude = Float | String
+
+              module Longitude
+                extend Sentdm::Internal::Type::Union
+
+                def self?.variants: -> ::Array[Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Button::Location::longitude]
+              end
+            end
+
+            type open_ = :browser | :webview
+
+            module Open
+              extend Sentdm::Internal::Type::Enum
+
+              BROWSER: :browser
+              WEBVIEW: :webview
+
+              def self?.values: -> ::Array[Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Button::open_]
+            end
+
+            type size = :full | :half | :tall
+
+            module Size
+              extend Sentdm::Internal::Type::Enum
+
+              FULL: :full
+              HALF: :half
+              TALL: :tall
+
+              def self?.values: -> ::Array[Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Button::size]
+            end
+          end
+
+          type card =
+            {
+              body: String,
+              buttons: ::Array[Sentdm::TemplateUpdateParams::Definition::StlMessage::Card::Button],
+              layout: Sentdm::TemplateUpdateParams::Definition::StlMessage::Card::Layout,
+              media: Sentdm::TemplateUpdateParams::Definition::StlMessage::Card::Media,
+              title: String
+            }
+
+          class Card < Sentdm::Internal::Type::BaseModel
+            attr_reader body: String?
+
+            def body=: (String) -> String
+
+            attr_reader buttons: ::Array[Sentdm::TemplateUpdateParams::Definition::StlMessage::Card::Button]?
+
+            def buttons=: (
+              ::Array[Sentdm::TemplateUpdateParams::Definition::StlMessage::Card::Button]
+            ) -> ::Array[Sentdm::TemplateUpdateParams::Definition::StlMessage::Card::Button]
+
+            attr_reader layout: Sentdm::TemplateUpdateParams::Definition::StlMessage::Card::Layout?
+
+            def layout=: (
+              Sentdm::TemplateUpdateParams::Definition::StlMessage::Card::Layout
+            ) -> Sentdm::TemplateUpdateParams::Definition::StlMessage::Card::Layout
+
+            attr_reader media: Sentdm::TemplateUpdateParams::Definition::StlMessage::Card::Media?
+
+            def media=: (
+              Sentdm::TemplateUpdateParams::Definition::StlMessage::Card::Media
+            ) -> Sentdm::TemplateUpdateParams::Definition::StlMessage::Card::Media
+
+            attr_reader title: String?
+
+            def title=: (String) -> String
+
+            def initialize: (
+              ?body: String,
+              ?buttons: ::Array[Sentdm::TemplateUpdateParams::Definition::StlMessage::Card::Button],
+              ?layout: Sentdm::TemplateUpdateParams::Definition::StlMessage::Card::Layout,
+              ?media: Sentdm::TemplateUpdateParams::Definition::StlMessage::Card::Media,
+              ?title: String
+            ) -> void
+
+            def to_hash: -> {
+              body: String,
+              buttons: ::Array[Sentdm::TemplateUpdateParams::Definition::StlMessage::Card::Button],
+              layout: Sentdm::TemplateUpdateParams::Definition::StlMessage::Card::Layout,
+              media: Sentdm::TemplateUpdateParams::Definition::StlMessage::Card::Media,
+              title: String
+            }
+
+            type button =
+              {
+                label: String,
+                type: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Card::Button::type_,
+                code: String,
+                event: Sentdm::TemplateUpdateParams::Definition::StlMessage::Card::Button::Event,
+                flow_id: String,
+                location: Sentdm::TemplateUpdateParams::Definition::StlMessage::Card::Button::Location,
+                open_: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Card::Button::open_,
+                payload: String,
+                phone: String,
+                size: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Card::Button::size,
+                url: top
+              }
+
+            class Button < Sentdm::Internal::Type::BaseModel
+              attr_accessor label: String
+
+              attr_accessor type: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Card::Button::type_
+
+              attr_reader code: String?
+
+              def code=: (String) -> String
+
+              attr_reader event: Sentdm::TemplateUpdateParams::Definition::StlMessage::Card::Button::Event?
+
+              def event=: (
+                Sentdm::TemplateUpdateParams::Definition::StlMessage::Card::Button::Event
+              ) -> Sentdm::TemplateUpdateParams::Definition::StlMessage::Card::Button::Event
+
+              attr_reader flow_id: String?
+
+              def flow_id=: (String) -> String
+
+              attr_reader location: Sentdm::TemplateUpdateParams::Definition::StlMessage::Card::Button::Location?
+
+              def location=: (
+                Sentdm::TemplateUpdateParams::Definition::StlMessage::Card::Button::Location
+              ) -> Sentdm::TemplateUpdateParams::Definition::StlMessage::Card::Button::Location
+
+              attr_reader open_: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Card::Button::open_?
+
+              def open_=: (
+                Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Card::Button::open_
+              ) -> Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Card::Button::open_
+
+              attr_reader payload: String?
+
+              def payload=: (String) -> String
+
+              attr_reader phone: String?
+
+              def phone=: (String) -> String
+
+              attr_reader size: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Card::Button::size?
+
+              def size=: (
+                Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Card::Button::size
+              ) -> Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Card::Button::size
+
+              attr_reader url: top?
+
+              def url=: (top) -> top
+
+              def initialize: (
+                label: String,
+                type: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Card::Button::type_,
+                ?code: String,
+                ?event: Sentdm::TemplateUpdateParams::Definition::StlMessage::Card::Button::Event,
+                ?flow_id: String,
+                ?location: Sentdm::TemplateUpdateParams::Definition::StlMessage::Card::Button::Location,
+                ?open_: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Card::Button::open_,
+                ?payload: String,
+                ?phone: String,
+                ?size: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Card::Button::size,
+                ?url: top
+              ) -> void
+
+              def to_hash: -> {
+                label: String,
+                type: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Card::Button::type_,
+                code: String,
+                event: Sentdm::TemplateUpdateParams::Definition::StlMessage::Card::Button::Event,
+                flow_id: String,
+                location: Sentdm::TemplateUpdateParams::Definition::StlMessage::Card::Button::Location,
+                open_: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Card::Button::open_,
+                payload: String,
+                phone: String,
+                size: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Card::Button::size,
+                url: top
+              }
+
+              type type_ =
+                :reply
+                | :url
+                | :call
+                | :copyCode
+                | :shareLocation
+                | :viewLocation
+                | :calendar
+                | :flow
+
+              module Type
+                extend Sentdm::Internal::Type::Enum
+
+                REPLY: :reply
+                URL: :url
+                CALL: :call
+                COPY_CODE: :copyCode
+                SHARE_LOCATION: :shareLocation
+                VIEW_LOCATION: :viewLocation
+                CALENDAR: :calendar
+                FLOW: :flow
+
+                def self?.values: -> ::Array[Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Card::Button::type_]
+              end
+
+              type event =
+                { end_: Time, start: Time, title: String, body: String }
+
+              class Event < Sentdm::Internal::Type::BaseModel
+                attr_accessor end_: Time
+
+                attr_accessor start: Time
+
+                attr_accessor title: String
+
+                attr_reader body: String?
+
+                def body=: (String) -> String
+
+                def initialize: (
+                  end_: Time,
+                  start: Time,
+                  title: String,
+                  ?body: String
+                ) -> void
+
+                def to_hash: -> {
+                  end_: Time,
+                  start: Time,
+                  title: String,
+                  body: String
+                }
+              end
+
+              type location =
+                {
+                  latitude: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Card::Button::Location::latitude,
+                  longitude: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Card::Button::Location::longitude,
+                  address: String,
+                  name: String
+                }
+
+              class Location < Sentdm::Internal::Type::BaseModel
+                attr_accessor latitude: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Card::Button::Location::latitude
+
+                attr_accessor longitude: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Card::Button::Location::longitude
+
+                attr_reader address: String?
+
+                def address=: (String) -> String
+
+                attr_reader name: String?
+
+                def name=: (String) -> String
+
+                def initialize: (
+                  latitude: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Card::Button::Location::latitude,
+                  longitude: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Card::Button::Location::longitude,
+                  ?address: String,
+                  ?name: String
+                ) -> void
+
+                def to_hash: -> {
+                  latitude: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Card::Button::Location::latitude,
+                  longitude: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Card::Button::Location::longitude,
+                  address: String,
+                  name: String
+                }
+
+                type latitude = Float | String
+
+                module Latitude
+                  extend Sentdm::Internal::Type::Union
+
+                  def self?.variants: -> ::Array[Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Card::Button::Location::latitude]
+                end
+
+                type longitude = Float | String
+
+                module Longitude
+                  extend Sentdm::Internal::Type::Union
+
+                  def self?.variants: -> ::Array[Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Card::Button::Location::longitude]
+                end
+              end
+
+              type open_ = :browser | :webview
+
+              module Open
+                extend Sentdm::Internal::Type::Enum
+
+                BROWSER: :browser
+                WEBVIEW: :webview
+
+                def self?.values: -> ::Array[Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Card::Button::open_]
+              end
+
+              type size = :full | :half | :tall
+
+              module Size
+                extend Sentdm::Internal::Type::Enum
+
+                FULL: :full
+                HALF: :half
+                TALL: :tall
+
+                def self?.values: -> ::Array[Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Card::Button::size]
+              end
+            end
+
+            type layout =
+              {
+                media_height: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Card::Layout::media_height,
+                orientation: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Card::Layout::orientation
+              }
+
+            class Layout < Sentdm::Internal::Type::BaseModel
+              attr_reader media_height: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Card::Layout::media_height?
+
+              def media_height=: (
+                Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Card::Layout::media_height
+              ) -> Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Card::Layout::media_height
+
+              attr_reader orientation: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Card::Layout::orientation?
+
+              def orientation=: (
+                Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Card::Layout::orientation
+              ) -> Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Card::Layout::orientation
+
+              def initialize: (
+                ?media_height: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Card::Layout::media_height,
+                ?orientation: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Card::Layout::orientation
+              ) -> void
+
+              def to_hash: -> {
+                media_height: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Card::Layout::media_height,
+                orientation: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Card::Layout::orientation
+              }
+
+              type media_height = :short | :medium | :tall
+
+              module MediaHeight
+                extend Sentdm::Internal::Type::Enum
+
+                SHORT: :short
+                MEDIUM: :medium
+                TALL: :tall
+
+                def self?.values: -> ::Array[Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Card::Layout::media_height]
+              end
+
+              type orientation = :vertical | :horizontal
+
+              module Orientation
+                extend Sentdm::Internal::Type::Enum
+
+                VERTICAL: :vertical
+                HORIZONTAL: :horizontal
+
+                def self?.values: -> ::Array[Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Card::Layout::orientation]
+              end
+            end
+
+            type media =
+              {
+                type: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Card::Media::type_,
+                url: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Card::Media::url,
+                thumbnail: String
+              }
+
+            class Media < Sentdm::Internal::Type::BaseModel
+              attr_accessor type: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Card::Media::type_
+
+              attr_accessor url: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Card::Media::url
+
+              attr_reader thumbnail: String?
+
+              def thumbnail=: (String) -> String
+
+              def initialize: (
+                type: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Card::Media::type_,
+                url: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Card::Media::url,
+                ?thumbnail: String
+              ) -> void
+
+              def to_hash: -> {
+                type: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Card::Media::type_,
+                url: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Card::Media::url,
+                thumbnail: String
+              }
+
+              type type_ =
+                :image
+                | :video
+                | :audio
+                | :document
+                | :animation
+                | :sticker
+                | :voice
+                | :videoNote
+                | :livePhoto
+
+              module Type
+                extend Sentdm::Internal::Type::Enum
+
+                IMAGE: :image
+                VIDEO: :video
+                AUDIO: :audio
+                DOCUMENT: :document
+                ANIMATION: :animation
+                STICKER: :sticker
+                VOICE: :voice
+                VIDEO_NOTE: :videoNote
+                LIVE_PHOTO: :livePhoto
+
+                def self?.values: -> ::Array[Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Card::Media::type_]
+              end
+
+              type url = top | String
+
+              module URL
+                extend Sentdm::Internal::Type::Union
+
+                def self?.variants: -> ::Array[Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Card::Media::url]
+              end
+            end
+          end
+
+          type carousel =
+            {
+              cards: ::Array[Sentdm::TemplateUpdateParams::Definition::StlMessage::Carousel::Card],
+              width: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Carousel::width
+            }
+
+          class Carousel < Sentdm::Internal::Type::BaseModel
+            attr_accessor cards: ::Array[Sentdm::TemplateUpdateParams::Definition::StlMessage::Carousel::Card]
+
+            attr_reader width: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Carousel::width?
+
+            def width=: (
+              Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Carousel::width
+            ) -> Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Carousel::width
+
+            def initialize: (
+              cards: ::Array[Sentdm::TemplateUpdateParams::Definition::StlMessage::Carousel::Card],
+              ?width: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Carousel::width
+            ) -> void
+
+            def to_hash: -> {
+              cards: ::Array[Sentdm::TemplateUpdateParams::Definition::StlMessage::Carousel::Card],
+              width: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Carousel::width
+            }
+
+            type card =
+              {
+                body: String,
+                buttons: ::Array[Sentdm::TemplateUpdateParams::Definition::StlMessage::Carousel::Card::Button],
+                media: Sentdm::TemplateUpdateParams::Definition::StlMessage::Carousel::Card::Media,
+                title: String
+              }
+
+            class Card < Sentdm::Internal::Type::BaseModel
+              attr_reader body: String?
+
+              def body=: (String) -> String
+
+              attr_reader buttons: ::Array[Sentdm::TemplateUpdateParams::Definition::StlMessage::Carousel::Card::Button]?
+
+              def buttons=: (
+                ::Array[Sentdm::TemplateUpdateParams::Definition::StlMessage::Carousel::Card::Button]
+              ) -> ::Array[Sentdm::TemplateUpdateParams::Definition::StlMessage::Carousel::Card::Button]
+
+              attr_reader media: Sentdm::TemplateUpdateParams::Definition::StlMessage::Carousel::Card::Media?
+
+              def media=: (
+                Sentdm::TemplateUpdateParams::Definition::StlMessage::Carousel::Card::Media
+              ) -> Sentdm::TemplateUpdateParams::Definition::StlMessage::Carousel::Card::Media
+
+              attr_reader title: String?
+
+              def title=: (String) -> String
+
+              def initialize: (
+                ?body: String,
+                ?buttons: ::Array[Sentdm::TemplateUpdateParams::Definition::StlMessage::Carousel::Card::Button],
+                ?media: Sentdm::TemplateUpdateParams::Definition::StlMessage::Carousel::Card::Media,
+                ?title: String
+              ) -> void
+
+              def to_hash: -> {
+                body: String,
+                buttons: ::Array[Sentdm::TemplateUpdateParams::Definition::StlMessage::Carousel::Card::Button],
+                media: Sentdm::TemplateUpdateParams::Definition::StlMessage::Carousel::Card::Media,
+                title: String
+              }
+
+              type button =
+                {
+                  label: String,
+                  type: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Carousel::Card::Button::type_,
+                  code: String,
+                  event: Sentdm::TemplateUpdateParams::Definition::StlMessage::Carousel::Card::Button::Event,
+                  flow_id: String,
+                  location: Sentdm::TemplateUpdateParams::Definition::StlMessage::Carousel::Card::Button::Location,
+                  open_: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Carousel::Card::Button::open_,
+                  payload: String,
+                  phone: String,
+                  size: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Carousel::Card::Button::size,
+                  url: top
+                }
+
+              class Button < Sentdm::Internal::Type::BaseModel
+                attr_accessor label: String
+
+                attr_accessor type: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Carousel::Card::Button::type_
+
+                attr_reader code: String?
+
+                def code=: (String) -> String
+
+                attr_reader event: Sentdm::TemplateUpdateParams::Definition::StlMessage::Carousel::Card::Button::Event?
+
+                def event=: (
+                  Sentdm::TemplateUpdateParams::Definition::StlMessage::Carousel::Card::Button::Event
+                ) -> Sentdm::TemplateUpdateParams::Definition::StlMessage::Carousel::Card::Button::Event
+
+                attr_reader flow_id: String?
+
+                def flow_id=: (String) -> String
+
+                attr_reader location: Sentdm::TemplateUpdateParams::Definition::StlMessage::Carousel::Card::Button::Location?
+
+                def location=: (
+                  Sentdm::TemplateUpdateParams::Definition::StlMessage::Carousel::Card::Button::Location
+                ) -> Sentdm::TemplateUpdateParams::Definition::StlMessage::Carousel::Card::Button::Location
+
+                attr_reader open_: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Carousel::Card::Button::open_?
+
+                def open_=: (
+                  Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Carousel::Card::Button::open_
+                ) -> Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Carousel::Card::Button::open_
+
+                attr_reader payload: String?
+
+                def payload=: (String) -> String
+
+                attr_reader phone: String?
+
+                def phone=: (String) -> String
+
+                attr_reader size: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Carousel::Card::Button::size?
+
+                def size=: (
+                  Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Carousel::Card::Button::size
+                ) -> Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Carousel::Card::Button::size
+
+                attr_reader url: top?
+
+                def url=: (top) -> top
+
+                def initialize: (
+                  label: String,
+                  type: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Carousel::Card::Button::type_,
+                  ?code: String,
+                  ?event: Sentdm::TemplateUpdateParams::Definition::StlMessage::Carousel::Card::Button::Event,
+                  ?flow_id: String,
+                  ?location: Sentdm::TemplateUpdateParams::Definition::StlMessage::Carousel::Card::Button::Location,
+                  ?open_: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Carousel::Card::Button::open_,
+                  ?payload: String,
+                  ?phone: String,
+                  ?size: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Carousel::Card::Button::size,
+                  ?url: top
+                ) -> void
+
+                def to_hash: -> {
+                  label: String,
+                  type: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Carousel::Card::Button::type_,
+                  code: String,
+                  event: Sentdm::TemplateUpdateParams::Definition::StlMessage::Carousel::Card::Button::Event,
+                  flow_id: String,
+                  location: Sentdm::TemplateUpdateParams::Definition::StlMessage::Carousel::Card::Button::Location,
+                  open_: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Carousel::Card::Button::open_,
+                  payload: String,
+                  phone: String,
+                  size: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Carousel::Card::Button::size,
+                  url: top
+                }
+
+                type type_ =
+                  :reply
+                  | :url
+                  | :call
+                  | :copyCode
+                  | :shareLocation
+                  | :viewLocation
+                  | :calendar
+                  | :flow
+
+                module Type
+                  extend Sentdm::Internal::Type::Enum
+
+                  REPLY: :reply
+                  URL: :url
+                  CALL: :call
+                  COPY_CODE: :copyCode
+                  SHARE_LOCATION: :shareLocation
+                  VIEW_LOCATION: :viewLocation
+                  CALENDAR: :calendar
+                  FLOW: :flow
+
+                  def self?.values: -> ::Array[Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Carousel::Card::Button::type_]
+                end
+
+                type event =
+                  { end_: Time, start: Time, title: String, body: String }
+
+                class Event < Sentdm::Internal::Type::BaseModel
+                  attr_accessor end_: Time
+
+                  attr_accessor start: Time
+
+                  attr_accessor title: String
+
+                  attr_reader body: String?
+
+                  def body=: (String) -> String
+
+                  def initialize: (
+                    end_: Time,
+                    start: Time,
+                    title: String,
+                    ?body: String
+                  ) -> void
+
+                  def to_hash: -> {
+                    end_: Time,
+                    start: Time,
+                    title: String,
+                    body: String
+                  }
+                end
+
+                type location =
+                  {
+                    latitude: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Carousel::Card::Button::Location::latitude,
+                    longitude: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Carousel::Card::Button::Location::longitude,
+                    address: String,
+                    name: String
+                  }
+
+                class Location < Sentdm::Internal::Type::BaseModel
+                  attr_accessor latitude: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Carousel::Card::Button::Location::latitude
+
+                  attr_accessor longitude: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Carousel::Card::Button::Location::longitude
+
+                  attr_reader address: String?
+
+                  def address=: (String) -> String
+
+                  attr_reader name: String?
+
+                  def name=: (String) -> String
+
+                  def initialize: (
+                    latitude: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Carousel::Card::Button::Location::latitude,
+                    longitude: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Carousel::Card::Button::Location::longitude,
+                    ?address: String,
+                    ?name: String
+                  ) -> void
+
+                  def to_hash: -> {
+                    latitude: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Carousel::Card::Button::Location::latitude,
+                    longitude: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Carousel::Card::Button::Location::longitude,
+                    address: String,
+                    name: String
+                  }
+
+                  type latitude = Float | String
+
+                  module Latitude
+                    extend Sentdm::Internal::Type::Union
+
+                    def self?.variants: -> ::Array[Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Carousel::Card::Button::Location::latitude]
+                  end
+
+                  type longitude = Float | String
+
+                  module Longitude
+                    extend Sentdm::Internal::Type::Union
+
+                    def self?.variants: -> ::Array[Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Carousel::Card::Button::Location::longitude]
+                  end
+                end
+
+                type open_ = :browser | :webview
+
+                module Open
+                  extend Sentdm::Internal::Type::Enum
+
+                  BROWSER: :browser
+                  WEBVIEW: :webview
+
+                  def self?.values: -> ::Array[Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Carousel::Card::Button::open_]
+                end
+
+                type size = :full | :half | :tall
+
+                module Size
+                  extend Sentdm::Internal::Type::Enum
+
+                  FULL: :full
+                  HALF: :half
+                  TALL: :tall
+
+                  def self?.values: -> ::Array[Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Carousel::Card::Button::size]
+                end
+              end
+
+              type media =
+                {
+                  type: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Carousel::Card::Media::type_,
+                  url: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Carousel::Card::Media::url,
+                  thumbnail: String
+                }
+
+              class Media < Sentdm::Internal::Type::BaseModel
+                attr_accessor type: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Carousel::Card::Media::type_
+
+                attr_accessor url: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Carousel::Card::Media::url
+
+                attr_reader thumbnail: String?
+
+                def thumbnail=: (String) -> String
+
+                def initialize: (
+                  type: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Carousel::Card::Media::type_,
+                  url: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Carousel::Card::Media::url,
+                  ?thumbnail: String
+                ) -> void
+
+                def to_hash: -> {
+                  type: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Carousel::Card::Media::type_,
+                  url: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Carousel::Card::Media::url,
+                  thumbnail: String
+                }
+
+                type type_ =
+                  :image
+                  | :video
+                  | :audio
+                  | :document
+                  | :animation
+                  | :sticker
+                  | :voice
+                  | :videoNote
+                  | :livePhoto
+
+                module Type
+                  extend Sentdm::Internal::Type::Enum
+
+                  IMAGE: :image
+                  VIDEO: :video
+                  AUDIO: :audio
+                  DOCUMENT: :document
+                  ANIMATION: :animation
+                  STICKER: :sticker
+                  VOICE: :voice
+                  VIDEO_NOTE: :videoNote
+                  LIVE_PHOTO: :livePhoto
+
+                  def self?.values: -> ::Array[Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Carousel::Card::Media::type_]
+                end
+
+                type url = top | String
+
+                module URL
+                  extend Sentdm::Internal::Type::Union
+
+                  def self?.variants: -> ::Array[Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Carousel::Card::Media::url]
+                end
+              end
+            end
+
+            type width = :small | :medium
+
+            module Width
+              extend Sentdm::Internal::Type::Enum
+
+              SMALL: :small
+              MEDIUM: :medium
+
+              def self?.values: -> ::Array[Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Carousel::width]
+            end
+          end
+
+          type contact = { name: String, phone: String }
+
+          class Contact < Sentdm::Internal::Type::BaseModel
+            attr_accessor name: String
+
+            attr_reader phone: String?
+
+            def phone=: (String) -> String
+
+            def initialize: (name: String, ?phone: String) -> void
+
+            def to_hash: -> { name: String, phone: String }
+          end
+
+          type format_ = :plain | :markdown
+
+          module Format
+            extend Sentdm::Internal::Type::Enum
+
+            PLAIN: :plain
+            MARKDOWN: :markdown
+
+            def self?.values: -> ::Array[Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::format_]
+          end
+
+          type link = { url: String }
+
+          class Link < Sentdm::Internal::Type::BaseModel
+            attr_accessor url: String
+
+            def initialize: (url: String) -> void
+
+            def to_hash: -> { url: String }
+          end
+
+          type list =
+            {
+              sections: ::Array[Sentdm::TemplateUpdateParams::Definition::StlMessage::List::Section]
+            }
+
+          class List < Sentdm::Internal::Type::BaseModel
+            attr_accessor sections: ::Array[Sentdm::TemplateUpdateParams::Definition::StlMessage::List::Section]
+
+            def initialize: (
+              sections: ::Array[Sentdm::TemplateUpdateParams::Definition::StlMessage::List::Section]
+            ) -> void
+
+            def to_hash: -> {
+              sections: ::Array[Sentdm::TemplateUpdateParams::Definition::StlMessage::List::Section]
+            }
+
+            type section =
+              {
+                items: ::Array[Sentdm::TemplateUpdateParams::Definition::StlMessage::List::Section::Item],
+                multiple: bool,
+                title: String
+              }
+
+            class Section < Sentdm::Internal::Type::BaseModel
+              attr_accessor items: ::Array[Sentdm::TemplateUpdateParams::Definition::StlMessage::List::Section::Item]
+
+              attr_reader multiple: bool?
+
+              def multiple=: (bool) -> bool
+
+              attr_reader title: String?
+
+              def title=: (String) -> String
+
+              def initialize: (
+                items: ::Array[Sentdm::TemplateUpdateParams::Definition::StlMessage::List::Section::Item],
+                ?multiple: bool,
+                ?title: String
+              ) -> void
+
+              def to_hash: -> {
+                items: ::Array[Sentdm::TemplateUpdateParams::Definition::StlMessage::List::Section::Item],
+                multiple: bool,
+                title: String
+              }
+
+              type item =
+                { id: String, title: String, image: String, subtitle: String }
+
+              class Item < Sentdm::Internal::Type::BaseModel
+                attr_accessor id: String
+
+                attr_accessor title: String
+
+                attr_reader image: String?
+
+                def image=: (String) -> String
+
+                attr_reader subtitle: String?
+
+                def subtitle=: (String) -> String
+
+                def initialize: (
+                  id: String,
+                  title: String,
+                  ?image: String,
+                  ?subtitle: String
+                ) -> void
+
+                def to_hash: -> {
+                  id: String,
+                  title: String,
+                  image: String,
+                  subtitle: String
+                }
+              end
+            end
+          end
+
+          type location =
+            {
+              latitude: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Location::latitude,
+              longitude: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Location::longitude,
+              address: String,
+              name: String
+            }
+
+          class Location < Sentdm::Internal::Type::BaseModel
+            attr_accessor latitude: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Location::latitude
+
+            attr_accessor longitude: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Location::longitude
+
+            attr_reader address: String?
+
+            def address=: (String) -> String
+
+            attr_reader name: String?
+
+            def name=: (String) -> String
+
+            def initialize: (
+              latitude: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Location::latitude,
+              longitude: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Location::longitude,
+              ?address: String,
+              ?name: String
+            ) -> void
+
+            def to_hash: -> {
+              latitude: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Location::latitude,
+              longitude: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Location::longitude,
+              address: String,
+              name: String
+            }
+
+            type latitude = Float | String
+
+            module Latitude
+              extend Sentdm::Internal::Type::Union
+
+              def self?.variants: -> ::Array[Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Location::latitude]
+            end
+
+            type longitude = Float | String
+
+            module Longitude
+              extend Sentdm::Internal::Type::Union
+
+              def self?.variants: -> ::Array[Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Location::longitude]
+            end
+          end
+
+          type media =
+            {
+              type: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Media::type_,
+              url: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Media::url,
+              thumbnail: String
+            }
+
+          class Media < Sentdm::Internal::Type::BaseModel
+            attr_accessor type: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Media::type_
+
+            attr_accessor url: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Media::url
+
+            attr_reader thumbnail: String?
+
+            def thumbnail=: (String) -> String
+
+            def initialize: (
+              type: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Media::type_,
+              url: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Media::url,
+              ?thumbnail: String
+            ) -> void
+
+            def to_hash: -> {
+              type: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Media::type_,
+              url: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Media::url,
+              thumbnail: String
+            }
+
+            type type_ =
+              :image
+              | :video
+              | :audio
+              | :document
+              | :animation
+              | :sticker
+              | :voice
+              | :videoNote
+              | :livePhoto
+
+            module Type
+              extend Sentdm::Internal::Type::Enum
+
+              IMAGE: :image
+              VIDEO: :video
+              AUDIO: :audio
+              DOCUMENT: :document
+              ANIMATION: :animation
+              STICKER: :sticker
+              VOICE: :voice
+              VIDEO_NOTE: :videoNote
+              LIVE_PHOTO: :livePhoto
+
+              def self?.values: -> ::Array[Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Media::type_]
+            end
+
+            type url = top | String
+
+            module URL
+              extend Sentdm::Internal::Type::Union
+
+              def self?.variants: -> ::Array[Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Media::url]
+            end
+          end
+
+          type offer =
+            {
+              countdown: bool,
+              expiry: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Offer::expiry
+            }
+
+          class Offer < Sentdm::Internal::Type::BaseModel
+            attr_reader countdown: bool?
+
+            def countdown=: (bool) -> bool
+
+            attr_reader expiry: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Offer::expiry?
+
+            def expiry=: (
+              Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Offer::expiry
+            ) -> Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Offer::expiry
+
+            def initialize: (
+              ?countdown: bool,
+              ?expiry: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Offer::expiry
+            ) -> void
+
+            def to_hash: -> {
+              countdown: bool,
+              expiry: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Offer::expiry
+            }
+
+            type expiry = top | String
+
+            module Expiry
+              extend Sentdm::Internal::Type::Union
+
+              def self?.variants: -> ::Array[Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Offer::expiry]
+            end
+          end
+
+          type template =
+            {
+              category: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Template::category,
+              name: String,
+              variables: ::Hash[Symbol, Sentdm::TemplateUpdateParams::Definition::StlMessage::Template::Variable]
+            }
+
+          class Template < Sentdm::Internal::Type::BaseModel
+            attr_reader category: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Template::category?
+
+            def category=: (
+              Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Template::category
+            ) -> Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Template::category
+
+            attr_reader name: String?
+
+            def name=: (String) -> String
+
+            attr_reader variables: ::Hash[Symbol, Sentdm::TemplateUpdateParams::Definition::StlMessage::Template::Variable]?
+
+            def variables=: (
+              ::Hash[Symbol, Sentdm::TemplateUpdateParams::Definition::StlMessage::Template::Variable]
+            ) -> ::Hash[Symbol, Sentdm::TemplateUpdateParams::Definition::StlMessage::Template::Variable]
+
+            def initialize: (
+              ?category: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Template::category,
+              ?name: String,
+              ?variables: ::Hash[Symbol, Sentdm::TemplateUpdateParams::Definition::StlMessage::Template::Variable]
+            ) -> void
+
+            def to_hash: -> {
+              category: Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Template::category,
+              name: String,
+              variables: ::Hash[Symbol, Sentdm::TemplateUpdateParams::Definition::StlMessage::Template::Variable]
+            }
+
+            type category = :marketing | :utility | :authentication
+
+            module Category
+              extend Sentdm::Internal::Type::Enum
+
+              MARKETING: :marketing
+              UTILITY: :utility
+              AUTHENTICATION: :authentication
+
+              def self?.values: -> ::Array[Sentdm::Models::TemplateUpdateParams::Definition::StlMessage::Template::category]
+            end
+
+            type variable =
+              { example: String, default: String, pattern: String }
+
+            class Variable < Sentdm::Internal::Type::BaseModel
+              attr_accessor example: String
+
+              attr_reader default: String?
+
+              def default=: (String) -> String
+
+              attr_reader pattern: String?
+
+              def pattern=: (String) -> String
+
+              def initialize: (
+                example: String,
+                ?default: String,
+                ?pattern: String
+              ) -> void
+
+              def to_hash: -> {
+                example: String,
+                default: String,
+                pattern: String
+              }
+            end
+          end
+        end
+
+        def self?.variants: -> ::Array[Sentdm::Models::TemplateUpdateParams::definition]
+      end
     end
   end
 end
