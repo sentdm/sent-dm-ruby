@@ -11,6 +11,18 @@ module Sentdm
           T.any(Sentdm::MessageSendParams, Sentdm::Internal::AnyHash)
         end
 
+      # Optional Sent Agent ID to hand this conversation off to. The agent must belong
+      # to your account and must not be stopped or archived. Each recipient is enrolled
+      # with the agent asynchronously once their message is accepted by the provider
+      # (SENT), including when a scheduled message is released, and the agent's
+      # configured mode governs routing and wakes. Cancelled, blocked, or failed sends
+      # (including carrier failures received before enrollment runs) are not enrolled,
+      # and a carrier failure arriving after enrollment ends the newly created instance
+      # if no turn has started yet. Transactional sends with agent_id do not count
+      # against the agent's spend cap or billing.
+      sig { returns(T.nilable(String)) }
+      attr_accessor :agent_id
+
       # Channels to broadcast on, e.g. ["whatsapp", "sms"]. Each channel produces a
       # separate message per recipient. "sent" = auto-detect. Defaults to ["sent"]
       # (auto-detect) if omitted.
@@ -126,6 +138,7 @@ module Sentdm
 
       sig do
         params(
+          agent_id: T.nilable(String),
           channel: T.nilable(T::Array[String]),
           channels:
             T.nilable(
@@ -144,6 +157,16 @@ module Sentdm
         ).returns(T.attached_class)
       end
       def self.new(
+        # Optional Sent Agent ID to hand this conversation off to. The agent must belong
+        # to your account and must not be stopped or archived. Each recipient is enrolled
+        # with the agent asynchronously once their message is accepted by the provider
+        # (SENT), including when a scheduled message is released, and the agent's
+        # configured mode governs routing and wakes. Cancelled, blocked, or failed sends
+        # (including carrier failures received before enrollment runs) are not enrolled,
+        # and a carrier failure arriving after enrollment ends the newly created instance
+        # if no turn has started yet. Transactional sends with agent_id do not count
+        # against the agent's spend cap or billing.
+        agent_id: nil,
         # Channels to broadcast on, e.g. ["whatsapp", "sms"]. Each channel produces a
         # separate message per recipient. "sent" = auto-detect. Defaults to ["sent"]
         # (auto-detect) if omitted.
@@ -223,6 +246,7 @@ module Sentdm
       sig do
         override.returns(
           {
+            agent_id: T.nilable(String),
             channel: T.nilable(T::Array[String]),
             channels:
               T.nilable(
