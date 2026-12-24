@@ -17,29 +17,44 @@ module Sentdm
       # template can be submitted for review immediately or saved as draft for later
       # submission. `name` is optional: when omitted or blank, a name is generated from
       # the template's content. It can be changed afterwards with
-      # `PUT /v3/templates/{id}`.
+      # `PUT /v3/templates/{id}`. `definition` is either a legacy definition or an STL
+      # document (an object with `stlVersion`, see stl.schema.json). An STL template
+      # needs `name` and `language`; its optional `channel_definitions` gives channels
+      # STL documents of their own (for example `sms`), and `submit_for_review` submits
+      # it. It answers `content_format: content` with the STL under `pending` until a
+      # version is approved. An STL document that is not valid answers 400
+      # VALIDATION_001 with `details` keyed by the path inside it (for example
+      # `definition.buttons.0.url`, or `channel_definitions.sms.body` for a channel's
+      # own).
       #
-      # @overload create(auto_create_for_sp: nil, category: nil, creation_source: nil, definition: nil, language: nil, name: nil, sandbox: nil, submit_for_review: nil, idempotency_key: nil, x_profile_id: nil, request_options: {})
+      # Legacy definitions are deprecated and stop being accepted on 1 March 2027; write
+      # templates as STL (an object with `stlVersion`). A request whose `definition` is
+      # a legacy one is answered with the headers `Deprecation: true` and
+      # `Link: <https://sent.dm/stl/1.0/stl.schema.json>; rel="successor-version"`.
+      #
+      # @overload create(auto_create_for_sp: nil, category: nil, channel_definitions: nil, creation_source: nil, definition: nil, language: nil, name: nil, sandbox: nil, submit_for_review: nil, idempotency_key: nil, x_profile_id: nil, request_options: {})
       #
       # @param auto_create_for_sp [Boolean] Body param: Create this template automatically on every sender profile of the or
       #
       # @param category [String, nil] Body param: Template category: MARKETING, UTILITY, AUTHENTICATION (optional, aut
       #
-      # @param creation_source [String, nil] Body param: Source of template creation (default: from-api)
+      # @param channel_definitions [Hash{Symbol=>Object, nil}, nil] Body param: STL documents of channels that send content of their own instead of
       #
-      # @param definition [Sentdm::Models::TemplateDefinition] Body param: Complete definition of a message template including header, body, fo
+      # @param creation_source [String, nil] Body param: Reserved after trimming, ignoring case: from-org-template, from-inhe
+      #
+      # @param definition [Sentdm::Models::TemplateDefinition, Sentdm::Models::TemplateCreateParams::Definition::StlMessage] Body param: A legacy definition, or an STL document (an object with `stlVersion`
       #
       # @param language [String, nil] Body param: Template language code (e.g., en_US) (optional, auto-detected if not
       #
       # @param name [String, nil] Body param: Template display name (optional). When omitted or blank, a name is g
       #
-      # @param sandbox [Boolean] Body param: Sandbox flag - when true, the operation is simulated without side ef
+      # @param sandbox [Boolean] Body param: Set to true to simulate this change. Validation can read live data.
       #
       # @param submit_for_review [Boolean] Body param: Whether to submit the template for review after creation (default: f
       #
-      # @param idempotency_key [String] Header param: Unique key to ensure idempotent request processing. Must be 1-255
+      # @param idempotency_key [String] Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
       #
-      # @param x_profile_id [String] Header param: Profile UUID to scope the request to a child profile. Only organiz
+      # @param x_profile_id [String] Header param: An organization can select one of its profiles. The caller's own U
       #
       # @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -63,13 +78,25 @@ module Sentdm
       # {Sentdm::Models::TemplateRetrieveParams} for more details.
       #
       # Retrieves a specific template by its ID. Returns template details including
-      # name, category, language, status, and definition.
+      # name, category, language, status, and definition. For a template written as
+      # content (STL, `content_format: content`), `definition` is the STL document the
+      # template sends (null until a version is approved), `channel_definitions` holds
+      # the documents of channels with content of their own, and an edit not sent yet is
+      # under `pending`, with its own `definition` and `channel_definitions`. The
+      # `version` query parameter returns that version's `definition` and
+      # `channel_definitions` (404 when the template has no such version, 400 for a
+      # legacy template or a number below 1); `status`, `channels` and `pending` still
+      # describe what the template sends, and `version` in the response is the number
+      # `definition` shows. Example:
+      # `"definition": { "stlVersion": "1.0", "body": "Your order shipped" }`.
       #
-      # @overload retrieve(id, x_profile_id: nil, request_options: {})
+      # @overload retrieve(id, version: nil, x_profile_id: nil, request_options: {})
       #
-      # @param id [String] Template ID from route parameter
+      # @param id [String] Path param: Template ID from route parameter
       #
-      # @param x_profile_id [String] Profile UUID to scope the request to a child profile. Only organization API keys
+      # @param version [Integer, nil] Query param: For a template written as content (STL): the version whose definiti
+      #
+      # @param x_profile_id [String] Header param: An organization can select one of its profiles. The caller's own U
       #
       # @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -77,11 +104,14 @@ module Sentdm
       #
       # @see Sentdm::Models::TemplateRetrieveParams
       def retrieve(id, params = {})
+        query_params = [:version]
         parsed, options = Sentdm::TemplateRetrieveParams.dump_request(params)
+        query = Sentdm::Internal::Util.encode_query_params(parsed.slice(*query_params))
         @client.request(
           method: :get,
           path: ["v3/templates/%1$s", id],
-          headers: parsed.transform_keys(x_profile_id: "x-profile-id"),
+          query: query,
+          headers: parsed.except(*query_params).transform_keys(x_profile_id: "x-profile-id"),
           model: Sentdm::APIResponseTemplate,
           options: options
         )
@@ -91,51 +121,75 @@ module Sentdm
       # {Sentdm::Models::TemplateUpdateParams} for more details.
       #
       # Updates an existing template's name, category, language, definition, or submits
-      # it for review. While the template is in review (status PENDING, or any channel
-      # awaiting a verdict) its definition, category and language are frozen and a
-      # resubmission is refused — those requests answer 409 CONFLICT_006. The display
+      # it for review. While a legacy template is in review (status PENDING, or any
+      # channel awaiting a verdict) its definition, category and language are frozen and
+      # a resubmission is refused — those requests answer 409 CONFLICT_006. The display
       # name stays editable throughout.
       #
-      # `definition`, `category` and `language` are editable only from status DRAFT,
-      # REJECTED or APPROVED. An edit to any of them on a template in another state
-      # (PAUSED, DISABLED or REVOKED) is refused with 400 VALIDATION_001 and the detail
-      # "Template (except display name) cannot be updated unless it is in draft or
-      # rejected status"; `name` stays editable in every state. `submit_for_review` on a
-      # PAUSED, DISABLED or REVOKED template is accepted and answers 200, but opens no
-      # review and does not move the status — only the reviewer can reinstate it.
+      # A legacy template's `definition`, `category` and `language` are editable only
+      # from status DRAFT, REJECTED or APPROVED. An edit to any of them on a legacy
+      # template in another state (PAUSED, DISABLED or REVOKED) is refused with 400
+      # VALIDATION_001 and the detail "Template (except display name) cannot be updated
+      # unless it is in draft or rejected status"; `name` stays editable in every state.
+      # `submit_for_review` on a PAUSED, DISABLED or REVOKED template is accepted and
+      # answers 200, but opens no review and does not move the status — only the
+      # reviewer can reinstate it.
       #
-      # Editing an APPROVED template is a live edit: the new content is stored
-      # immediately, and sending `submit_for_review: true` re-opens review, which
-      # returns the affected channels to PENDING so they stop sending until they are
-      # approved again. The previously approved content is never sent during re-review.
-      # Watch the per-channel `templates` webhook events rather than assuming the
-      # template-level status.
+      # For legacy templates, save edits first and request review separately.
+      # `submit_for_review: true` submits the stored version and can return 200 without
+      # applying other edits. Changes to approved content take effect immediately.
+      # Channels in re-review stop sending until approved again. A requested
+      # AUTHENTICATION category becomes UTILITY when the new or retained definition has
+      # a header.
       #
-      # Templates provisioned by Sent (light-onboarding templates, whose names carry the
-      # reserved `sent_` prefix) are read-only: every field is refused with 400
-      # VALIDATION*001 and the detail "This template is read-only. Only 'submit for
-      # review' is allowed.", and only `submit_for_review` is accepted. A `name`
-      # starting with `sent*` is refused for the same reason — the prefix is reserved.
+      # Protected onboarding templates can return 400 BUSINESS*030. Legacy display names
+      # reserve the `sent*` prefix.
       #
-      # @overload update(id, category: nil, definition: nil, language: nil, name: nil, sandbox: nil, submit_for_review: nil, idempotency_key: nil, x_profile_id: nil, request_options: {})
+      # None of those status rules applies to an STL template: its draft is editable in
+      # any state, also while a version is in review, and what it sends changes only
+      # once a submitted version is approved.
+      #
+      # An STL template (`content_format: content`) takes `definition` as an STL
+      # document (an object with `stlVersion`, see stl.schema.json), and
+      # `channel_definitions` for channels with a document of their own (for example
+      # `rcs`; a null value takes it away). Either replaces the draft;
+      # `submit_for_review` then submits it as the next version, or answers the version
+      # already submitted when nothing changed. An STL document that is not valid
+      # answers 400 VALIDATION_001 with `details` keyed by the path inside it (for
+      # example `definition.buttons.0.url`, or `channel_definitions.rcs.body`). A
+      # document that fails that schema check writes nothing; a submit refused for
+      # readiness keeps the draft just saved (and `name` and `category`; a new
+      # `language` is put back and nothing is submitted in it). An STL `definition` or
+      # `channel_definitions` on a legacy template answers 400 VALIDATION_001, and a
+      # legacy `definition` on an STL template answers 409 CONFLICT_026.
+      #
+      # Legacy definitions are deprecated and stop being accepted on 1 March 2027; write
+      # templates as STL (an object with `stlVersion`). A request whose `definition` is
+      # a legacy one is answered with the headers `Deprecation: true` and
+      # `Link: <https://sent.dm/stl/1.0/stl.schema.json>; rel="successor-version"`.
+      #
+      # @overload update(id, category: nil, channel_definitions: nil, definition: nil, language: nil, name: nil, sandbox: nil, submit_for_review: nil, idempotency_key: nil, x_profile_id: nil, request_options: {})
       #
       # @param id [String] Path param: Template ID from route parameter
       #
-      # @param category [String, nil] Body param: Template category: MARKETING, UTILITY, AUTHENTICATION
+      # @param category [String, nil] Body param: Template category: MARKETING, UTILITY, AUTHENTICATION When nonblank,
       #
-      # @param definition [Sentdm::Models::TemplateDefinition, nil] Body param: Complete definition of a message template including header, body, fo
+      # @param channel_definitions [Hash{Symbol=>Object, nil}, nil] Body param: STL documents of channels that send content of their own instead of
+      #
+      # @param definition [Sentdm::Models::TemplateDefinition, Sentdm::Models::TemplateUpdateParams::Definition::StlMessage, Object, nil] Body param: A legacy definition (header, body, footer, buttons), or an STL docum
       #
       # @param language [String, nil] Body param: Template language code (e.g., en_US)
       #
-      # @param name [String, nil] Body param: Template display name
+      # @param name [String, nil] Body param: Display name. Legacy templates reserve the sent\_ prefix, ignoring
+      # le
       #
-      # @param sandbox [Boolean] Body param: Sandbox flag - when true, the operation is simulated without side ef
+      # @param sandbox [Boolean] Body param: Set to true to simulate this change. Validation can read live data.
       #
       # @param submit_for_review [Boolean] Body param: Whether to submit the template for review after updating (default: f
       #
-      # @param idempotency_key [String] Header param: Unique key to ensure idempotent request processing. Must be 1-255
+      # @param idempotency_key [String] Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
       #
-      # @param x_profile_id [String] Header param: Profile UUID to scope the request to a child profile. Only organiz
+      # @param x_profile_id [String] Header param: An organization can select one of its profiles. The caller's own U
       #
       # @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -175,7 +229,7 @@ module Sentdm
       #
       # @param status [String, nil] Query param: Optional status filter: APPROVED, PENDING, REJECTED
       #
-      # @param x_profile_id [String] Header param: Profile UUID to scope the request to a child profile. Only organiz
+      # @param x_profile_id [String] Header param: An organization can select one of its profiles. The caller's own U
       #
       # @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -200,8 +254,14 @@ module Sentdm
       # Some parameter documentations has been truncated, see
       # {Sentdm::Models::TemplateDeleteParams} for more details.
       #
-      # Deletes a template by ID. Optionally, you can also delete the template from
-      # WhatsApp/Meta by setting delete_from_meta=true.
+      # Soft-deletes a template and can remove its automatic profile copies. Protected
+      # onboarding and required auto-reply templates return 400 BUSINESS_030.
+      # `delete_from_meta: true` requests best-effort Meta cleanup, skipped for
+      # non-imported drafts and previously deleted templates. An STL template's Meta
+      # templates (one for each version registered with Meta) are deleted only with
+      # `delete_from_meta: true`; one another template still sends with (an account
+      # sharing the WhatsApp Business Account), or one Meta fails to delete, is left at
+      # Meta. A 204 confirms local deletion only.
       #
       # @overload delete(id, delete_from_meta: nil, sandbox: nil, x_profile_id: nil, request_options: {})
       #
@@ -209,9 +269,9 @@ module Sentdm
       #
       # @param delete_from_meta [Boolean, nil] Body param: Whether to also delete the template from WhatsApp/Meta (optional, de
       #
-      # @param sandbox [Boolean] Body param: Sandbox flag - when true, the operation is simulated without side ef
+      # @param sandbox [Boolean] Body param: Set to true to simulate this change. Validation can read live data.
       #
-      # @param x_profile_id [String] Header param: Profile UUID to scope the request to a child profile. Only organiz
+      # @param x_profile_id [String] Header param: An organization can select one of its profiles. The caller's own U
       #
       # @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}, nil]
       #

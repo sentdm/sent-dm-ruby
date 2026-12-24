@@ -14,7 +14,8 @@ module Sentdm
       sig { returns(String) }
       attr_accessor :id
 
-      # Default messaging channel: "sms" or "whatsapp"
+      # Default messaging channel, such as sms, whatsapp or rcs. The channel must be
+      # available for this contact.
       sig { returns(T.nilable(String)) }
       attr_accessor :default_channel
 
@@ -23,8 +24,8 @@ module Sentdm
       sig { returns(T.nilable(T::Boolean)) }
       attr_accessor :opt_out
 
-      # Sandbox flag - when true, the operation is simulated without side effects Useful
-      # for testing integrations without actual execution
+      # Set to true to simulate this change. Validation can read live data. Rate limits
+      # and replay handling still apply.
       sig { returns(T.nilable(T::Boolean)) }
       attr_reader :sandbox
 
@@ -56,13 +57,14 @@ module Sentdm
       end
       def self.new(
         id:,
-        # Default messaging channel: "sms" or "whatsapp"
+        # Default messaging channel, such as sms, whatsapp or rcs. The channel must be
+        # available for this contact.
         default_channel: nil,
         # Whether the contact has opted out of messaging. Single source of truth — opt-out
         # is per-contact, not per-channel.
         opt_out: nil,
-        # Sandbox flag - when true, the operation is simulated without side effects Useful
-        # for testing integrations without actual execution
+        # Set to true to simulate this change. Validation can read live data. Rate limits
+        # and replay handling still apply.
         sandbox: nil,
         idempotency_key: nil,
         x_profile_id: nil,

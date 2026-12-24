@@ -20,9 +20,8 @@ module Sentdm
       sig { params(field: String).void }
       attr_writer :field
 
-      # Body of an outbound message lifecycle event. Delivered once per status change,
-      # so a single message produces several of these as it moves toward a terminal
-      # status.
+      # Outbound lifecycle event or message charge. A positive inbound charge also
+      # generates message.charged with status RECEIVED.
       sig { returns(T.nilable(Sentdm::MessageEventPayload)) }
       attr_reader :payload
 
@@ -31,7 +30,9 @@ module Sentdm
       end
       attr_writer :payload
 
-      # The event-specific body.
+      # Groups every delivery that came from one action, so a subscriber can batch
+      # without the feed having to send an aggregate event that averages several states.
+      # Omitted on families that do not set it.
       sig { returns(T.nilable(String)) }
       attr_accessor :request_id
 
@@ -63,11 +64,12 @@ module Sentdm
         # The event family, for example message, templates or contact. Route on this
         # first, then on event for the specific change.
         field: nil,
-        # Body of an outbound message lifecycle event. Delivered once per status change,
-        # so a single message produces several of these as it moves toward a terminal
-        # status.
+        # Outbound lifecycle event or message charge. A positive inbound charge also
+        # generates message.charged with status RECEIVED.
         payload: nil,
-        # The event-specific body.
+        # Groups every delivery that came from one action, so a subscriber can batch
+        # without the feed having to send an aggregate event that averages several states.
+        # Omitted on families that do not set it.
         request_id: nil,
         # When Sent emitted the event, in UTC (yyyy-MM-ddTHH:mm:ssZ). This is the emission
         # time, not the time the underlying change happened. Use the timestamp inside the

@@ -37,8 +37,8 @@ module Sentdm
         sig { returns(T.nilable(T::Boolean)) }
         attr_accessor :default_for_app_calls
 
-        # Sandbox flag - when true, the operation is simulated without side effects Useful
-        # for testing integrations without actual execution
+        # Set to true to simulate this change. Validation can read live data. Rate limits
+        # and replay handling still apply.
         sig { returns(T.nilable(T::Boolean)) }
         attr_reader :sandbox
 
@@ -96,8 +96,8 @@ module Sentdm
           # names no number. false is refused: an account with active voice numbers always
           # has exactly one default, so the default moves by giving it to another number.
           default_for_app_calls: nil,
-          # Sandbox flag - when true, the operation is simulated without side effects Useful
-          # for testing integrations without actual execution
+          # Set to true to simulate this change. Validation can read live data. Rate limits
+          # and replay handling still apply.
           sandbox: nil,
           # ACTIVE turns calls on for the number again, INACTIVE turns them off. Matched
           # ignoring case. Turning the default line off is refused while other active voice
