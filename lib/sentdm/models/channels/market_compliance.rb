@@ -5,16 +5,18 @@ module Sentdm
     module Channels
       class MarketCompliance < Sentdm::Internal::Type::BaseModel
         # @!attribute brand
-        #   Business identity. The identity the registration is filed against. Omit to have
-        #   none; { "inherit": true } to register under your organization's.
+        #   Business identity. A US 10DLC registration requires a brand. Supply the business
+        #   identity or use { "inherit": true } on a profile to inherit the organization's
+        #   brand.
         #
         #   @return [Sentdm::Models::Channels::MarketCompliance::Brand, nil]
         optional :brand, -> { Sentdm::Channels::MarketCompliance::Brand }
 
         # @!attribute campaign
-        #   Messaging campaign. What the programme sends and how recipients consented. Omit
-        #   to run on your organization's; supplying it takes one of your own. { "inherit":
-        #   true } says so outright. Required when `compliance.campaign.inherit != true`.
+        #   Messaging campaign. Describe what the campaign sends and how recipients
+        #   consented. To inherit the organization's campaign and brand on a profile, send {
+        #   "inherit": true } in both objects. Required when
+        #   `compliance.campaign.inherit != true`.
         #
         #   @return [Sentdm::Models::Channels::MarketCompliance::Campaign, nil]
         optional :campaign, -> { Sentdm::Channels::MarketCompliance::Campaign }
@@ -27,9 +29,9 @@ module Sentdm
         #   US `TEN_DLC`; other markets use keys from their own requirements for answers.
         #   Upload files separately.
         #
-        #   @param brand [Sentdm::Models::Channels::MarketCompliance::Brand] Business identity. The identity the registration is filed against. Omit to have
+        #   @param brand [Sentdm::Models::Channels::MarketCompliance::Brand] Business identity. A US 10DLC registration requires a brand. Supply the business
         #
-        #   @param campaign [Sentdm::Models::Channels::MarketCompliance::Campaign] Messaging campaign. What the programme sends and how recipients consented. Omit
+        #   @param campaign [Sentdm::Models::Channels::MarketCompliance::Campaign] Messaging campaign. Describe what the campaign sends and how recipients consente
 
         # @see Sentdm::Models::Channels::MarketCompliance#brand
         class Brand < Sentdm::Internal::Type::BaseModel
@@ -97,11 +99,8 @@ module Sentdm
           optional :entity_type, enum: -> { Sentdm::Channels::MarketCompliance::Brand::EntityType }
 
           # @!attribute inherit
-          #   Run on the organization's brand. True to register under the parent
-          #   organization's identity rather than one of this profile's own; every field below
-          #   is then neither asked for nor accepted. Omitted, the brand is the organization's
-          #   unless this block supplies identity fields, which says plainly enough that it
-          #   wants one of its own.
+          #   Run on the organization's brand. Set to true to use the parent organization's
+          #   brand. Omit the other brand fields when inheriting.
           #
           #   @return [Boolean, nil]
           optional :inherit, Sentdm::Internal::Type::Boolean
@@ -164,8 +163,9 @@ module Sentdm
           #   Some parameter documentations has been truncated, see
           #   {Sentdm::Models::Channels::MarketCompliance::Brand} for more details.
           #
-          #   Business identity. The identity the registration is filed against. Omit to have
-          #   none; { "inherit": true } to register under your organization's.
+          #   Business identity. A US 10DLC registration requires a brand. Supply the business
+          #   identity or use { "inherit": true } on a profile to inherit the organization's
+          #   brand.
           #
           #   @param business_name [String] Public-facing name. TCR displayName — the name recipients would recognise. Named
           #
@@ -183,7 +183,7 @@ module Sentdm
           #
           #   @param entity_type [Symbol, Sentdm::Models::Channels::MarketCompliance::Brand::EntityType] Entity type. TCR entityType. Decides which vetting TCR applies and, for SOLE_PRO
           #
-          #   @param inherit [Boolean] Run on the organization's brand. True to register under the parent organization'
+          #   @param inherit [Boolean] Run on the organization's brand. Set to true to use the parent organization's br
           #
           #   @param legal_name [String] Registered legal name. TCR companyName — the name on the incorporation documents
           #
@@ -244,11 +244,8 @@ module Sentdm
           optional :help_message, String
 
           # @!attribute inherit
-          #   Run on the organization's campaign. True to register under the parent
-          #   organization's programme rather than one of this profile's own; every field
-          #   below is then neither asked for nor accepted. Owning the identity and inheriting
-          #   the campaign is refused — a campaign is filed against an identity registration,
-          #   and chk_tcr_inheritance forbids that pairing outright.
+          #   Run on the organization's campaign. Set to true to use the parent organization's
+          #   campaign. Inherit the brand as well and omit the other campaign fields.
           #
           #   @return [Boolean, nil]
           optional :inherit, Sentdm::Internal::Type::Boolean
@@ -316,12 +313,12 @@ module Sentdm
                    -> { Sentdm::Internal::Type::ArrayOf[Sentdm::Channels::MarketCompliance::Campaign::UseCase] }
 
           # @!attribute volume
-          #   Expected monthly volume. Required when submitting a campaign. Omit on a partial
-          #   update to keep the stored value. A whole number of messages, e.g. 1000 or 10000.
-          #   Decides how the campaign registers and which fee tier applies: below the
-          #   low-volume threshold it registers as LOW_VOLUME with sub-use-cases, above it as
-          #   a single use case or MIXED. Required when `compliance.campaign.inherit != true`,
-          #   whenever its block is written.
+          #   Expected daily volume. Required for a new campaign. Send the expected messages
+          #   per day as a positive whole number in a string, e.g. "1000". Omit on a partial
+          #   update to keep the stored value. Below 2000 messages per day the campaign
+          #   registers as LOW_VOLUME. At or above that threshold the standard tier applies: a
+          #   single use case or MIXED. Submission to TCR locks the volume tier. Required when
+          #   `compliance.campaign.inherit != true`, whenever its block is written.
           #
           #   @return [String, nil]
           optional :volume, String
@@ -330,9 +327,10 @@ module Sentdm
           #   Some parameter documentations has been truncated, see
           #   {Sentdm::Models::Channels::MarketCompliance::Campaign} for more details.
           #
-          #   Messaging campaign. What the programme sends and how recipients consented. Omit
-          #   to run on your organization's; supplying it takes one of your own. { "inherit":
-          #   true } says so outright. Required when `compliance.campaign.inherit != true`.
+          #   Messaging campaign. Describe what the campaign sends and how recipients
+          #   consented. To inherit the organization's campaign and brand on a profile, send {
+          #   "inherit": true } in both objects. Required when
+          #   `compliance.campaign.inherit != true`.
           #
           #   @param description [String] What this programme sends. TCR description: what recipients will get and why, in
           #
@@ -340,7 +338,7 @@ module Sentdm
           #
           #   @param help_message [String] Help reply. TCR helpMessage. Its presence is what sets subscriberHelp. Required
           #
-          #   @param inherit [Boolean] Run on the organization's campaign. True to register under the parent organizati
+          #   @param inherit [Boolean] Run on the organization's campaign. Set to true to use the parent organization's
           #
           #   @param message_flow [String] Consent narrative. TCR messageFlow: how recipients opt in, in prose. Under 40 ch
           #
@@ -358,7 +356,7 @@ module Sentdm
           #
           #   @param use_cases [Array<Sentdm::Models::Channels::MarketCompliance::Campaign::UseCase>] Use cases. What the campaign sends, and an example of each. One to five entries;
           #
-          #   @param volume [String] Expected monthly volume. Required when submitting a campaign. Omit on a partial
+          #   @param volume [String] Expected daily volume. Required for a new campaign. Send the expected messages p
 
           class UseCase < Sentdm::Internal::Type::BaseModel
             # @!attribute sample_messages
