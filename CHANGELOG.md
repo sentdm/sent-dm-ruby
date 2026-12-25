@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.51.0](https://github.com/sentdm/sent-dm-ruby/compare/v0.50.0...v0.51.0) (2026-12-25)
+
+
+### Features
+
+* **api:** messages return scheduled_at and take agent_id, and numbers return sender_id ([d24b8dc](https://github.com/sentdm/sent-dm-ruby/commit/d24b8dced0af94a50d6a9f043046552d4e511dcd))
+
 ## [0.50.0](https://github.com/sentdm/sent-dm-ruby/compare/v0.49.0...v0.50.0) (2026-12-11)
 
 
