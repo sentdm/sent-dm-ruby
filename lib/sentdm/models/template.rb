@@ -117,8 +117,9 @@ module Sentdm
       optional :slug, String, nil?: true
 
       # @!attribute status
-      #   Template status: DRAFT, PENDING, APPROVED, REJECTED. A template created with
-      #   submit_for_review: false starts as DRAFT and stays there until it is submitted.
+      #   Template status: DRAFT, PENDING, APPROVED, REJECTED, PAUSED, DISABLED or
+      #   REVOKED. A template created with submit_for_review: false starts as DRAFT and
+      #   stays there until it is submitted.
       #
       #   @return [String, nil]
       optional :status, String
@@ -169,7 +170,7 @@ module Sentdm
       #
       #   @param slug [String, nil] The template's slug: a stable, URL-safe name a send can use in place of the id (
       #
-      #   @param status [String] Template status: DRAFT, PENDING, APPROVED, REJECTED. A template created with
+      #   @param status [String] Template status: DRAFT, PENDING, APPROVED, REJECTED, PAUSED, DISABLED or REVOKED
       #
       #   @param updated_at [Time, nil] When the template was last updated
       #

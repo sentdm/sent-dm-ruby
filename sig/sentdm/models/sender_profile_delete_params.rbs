@@ -3,11 +3,13 @@ module Sentdm
     type sender_profile_delete_params =
       { id: String } & Sentdm::Internal::Type::request_parameters
 
-    class SenderProfileDeleteParams < Sentdm::Internal::Type::BaseModel
+    class SenderProfileDeleteParams < Sentdm::Models::MutationRequest
       extend Sentdm::Internal::Type::RequestParameters::Converter
       include Sentdm::Internal::Type::RequestParameters
 
-      attr_accessor id: String
+      def id: -> String
+
+      def id=: (String _) -> String
 
       def initialize: (
         id: String,

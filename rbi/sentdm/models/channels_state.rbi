@@ -16,8 +16,7 @@ module Sentdm
       sig { returns(T.nilable(String)) }
       attr_accessor :customer_id
 
-      # The markets this profile can send MMS in, one entry per country, or empty when
-      # none.
+      # One entry per MMS sender. Several senders can share a country. Empty when none.
       #
       # Appears alongside sms rather than replacing an entry in it: the two are separate
       # senders on the same number and a caller needs to see both — a market can be live
@@ -68,7 +67,8 @@ module Sentdm
       end
       attr_writer :voice
 
-      # The profile's WhatsApp account. Its status is Meta's verification state.
+      # Local WhatsApp status. An active row is ACTIVE. Otherwise, a missing account or
+      # phone number ID means ACTION_NEEDED, and having both means PROVISIONING.
       sig { returns(T.nilable(Sentdm::Channels::WhatsappChannel)) }
       attr_reader :whatsapp
 
@@ -101,8 +101,7 @@ module Sentdm
         # resolved to rather than the caller. Absent when nested inside a sender profile,
         # whose own id already says whose they are.
         customer_id: nil,
-        # The markets this profile can send MMS in, one entry per country, or empty when
-        # none.
+        # One entry per MMS sender. Several senders can share a country. Empty when none.
         #
         # Appears alongside sms rather than replacing an entry in it: the two are separate
         # senders on the same number and a caller needs to see both — a market can be live
@@ -129,7 +128,8 @@ module Sentdm
         # its own channel row, turned on and off on its own, and one of them is the line
         # app-originated calls fall back to.
         voice: nil,
-        # The profile's WhatsApp account. Its status is Meta's verification state.
+        # Local WhatsApp status. An active row is ACTIVE. Otherwise, a missing account or
+        # phone number ID means ACTION_NEEDED, and having both means PROVISIONING.
         whatsapp: nil
       )
       end

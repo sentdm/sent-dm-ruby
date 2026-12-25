@@ -60,8 +60,9 @@ module Sentdm
           # give it some. **The campaign you already have, and its numbers, are not
           # touched** — including a campaign you run on from your organization.
           #
-          # **Each call files a new campaign**, which is charged when it is submitted. Send
-          # an `Idempotency-Key` so a retried request does not file a second one.
+          # **Each accepted creation adds a new campaign**, charged on submission. Reuse an
+          # `Idempotency-Key` to replay a stored success. If the outcome is unclear, check
+          # the market before retrying.
           #
           # To change a campaign, use
           # `PATCH /v3/channels/sms/US/TEN_DLC/campaigns/{campaignId}`;
@@ -75,7 +76,7 @@ module Sentdm
           #
           # @param description [String] Body param: What this programme sends. TCR description: what recipients will get
           #
-          # @param help_keywords [String] Body param: Help keywords. TCR helpKeywords, comma separated, e.g. HELP,INFO. Re
+          # @param help_keywords [String] Body param: Help keywords. TCR helpKeywords, comma separated, e.g. HELP,INFO.
           #
           # @param help_message [String] Body param: Help reply. TCR helpMessage. Its presence is what sets subscriberHel
           #
@@ -89,19 +90,19 @@ module Sentdm
           #
           # @param opt_out_message [String] Body param: Opt-out confirmation. TCR optoutMessage. Its presence is what sets s
           #
-          # @param privacy_policy_link [String] Body param: Privacy policy URL. TCR privacyPolicyLink. Required when `compliance
+          # @param privacy_policy_link [String] Body param: Privacy policy URL. TCR privacyPolicyLink.
           #
-          # @param terms_and_conditions_link [String] Body param: Terms and conditions URL. TCR termsAndConditionsLink. Required when
+          # @param terms_and_conditions_link [String] Body param: Terms and conditions URL. TCR termsAndConditionsLink.
           #
           # @param use_cases [Array<Sentdm::Models::Channels::SMS::TenDlcCampaignUseCase>] Body param: Use cases. What the campaign sends, and an example of each. One to f
           #
-          # @param volume [String] Body param: Expected monthly volume. Required whenever the campaign's fields are
+          # @param volume [String] Body param: Expected monthly volume. Required when submitting a campaign. Omit o
           #
-          # @param idempotency_key [String] Header param: Unique key to ensure idempotent request processing. Must be 1-255
+          # @param idempotency_key [String] Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
           #
-          # @param sandbox [Boolean] Body param: Sandbox flag - when true, the operation is simulated without side ef
+          # @param sandbox [Boolean] Body param: Set to true to simulate this change. Validation can read live data.
           #
-          # @param x_profile_id [String] Header param: Profile UUID to scope the request to a child profile. Only organiz
+          # @param x_profile_id [String] Header param: An organization can select one of its profiles. The caller's own U
           #
           # @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -141,7 +142,7 @@ module Sentdm
           #
           # @overload list_campaigns(x_profile_id: nil, request_options: {})
           #
-          # @param x_profile_id [String] Profile UUID to scope the request to a child profile. Only organization API keys
+          # @param x_profile_id [String] An organization can select one of its profiles. The caller's own UUID leaves sco
           #
           # @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -193,7 +194,7 @@ module Sentdm
           #
           # @param description [String] Body param: What this programme sends. TCR description: what recipients will get
           #
-          # @param help_keywords [String] Body param: Help keywords. TCR helpKeywords, comma separated, e.g. HELP,INFO. Re
+          # @param help_keywords [String] Body param: Help keywords. TCR helpKeywords, comma separated, e.g. HELP,INFO.
           #
           # @param help_message [String] Body param: Help reply. TCR helpMessage. Its presence is what sets subscriberHel
           #
@@ -207,19 +208,19 @@ module Sentdm
           #
           # @param opt_out_message [String] Body param: Opt-out confirmation. TCR optoutMessage. Its presence is what sets s
           #
-          # @param privacy_policy_link [String] Body param: Privacy policy URL. TCR privacyPolicyLink. Required when `compliance
+          # @param privacy_policy_link [String] Body param: Privacy policy URL. TCR privacyPolicyLink.
           #
-          # @param sandbox [Boolean] Body param: Sandbox flag - when true, the operation is simulated without side ef
+          # @param sandbox [Boolean] Body param: Set to true to simulate this change. Validation can read live data.
           #
-          # @param terms_and_conditions_link [String] Body param: Terms and conditions URL. TCR termsAndConditionsLink. Required when
+          # @param terms_and_conditions_link [String] Body param: Terms and conditions URL. TCR termsAndConditionsLink.
           #
           # @param use_cases [Array<Sentdm::Models::Channels::SMS::TenDlcCampaignUseCase>] Body param: Use cases. What the campaign sends, and an example of each. One to f
           #
-          # @param volume [String] Body param: Expected monthly volume. Required whenever the campaign's fields are
+          # @param volume [String] Body param: Expected monthly volume. Required when submitting a campaign. Omit o
           #
-          # @param idempotency_key [String] Header param: Unique key to ensure idempotent request processing. Must be 1-255
+          # @param idempotency_key [String] Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
           #
-          # @param x_profile_id [String] Header param: Profile UUID to scope the request to a child profile. Only organiz
+          # @param x_profile_id [String] Header param: An organization can select one of its profiles. The caller's own U
           #
           # @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}, nil]
           #

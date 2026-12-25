@@ -149,9 +149,15 @@ module Sentdm
         # sender type in a country you already send in is fine** — `US TOLL_FREE`
         # alongside `US TEN_DLC` is the ordinary case. Two of the same type is not.
         #
-        # One exception: while a market's sender type is still unassigned, adding any type
-        # to that country is `409`, because the market you have may be about to become the
-        # one you asked for.
+        # An unassigned market normally blocks a second request in that country with
+        # `409`. US `TEN_DLC` can take over an unassigned US market. Supplying an
+        # inherited identity can return `400`. Otherwise this call opens the market in its
+        # place as for a customer with no US market. Only when the brand is already
+        # submitted for review and no campaign is held or inherited is the market recorded
+        # as `TEN_DLC` and answered `409` instead, naming the routes that complete it —
+        # `PATCH /v3/channels/sms/US/TEN_DLC` for the brand and
+        # `POST /v3/channels/sms/US/TEN_DLC/campaigns` for the campaign; a campaign in the
+        # request is not read then.
         #
         # Returns **the market**, in the shape `GET` and `PATCH` on
         # `/v3/channels/sms/{country}/{type}` use — so what this answers can be read back
@@ -168,6 +174,7 @@ module Sentdm
               Sentdm::Channels::SMSCreateParams::NumberType::OrSymbol,
             area_codes: T.nilable(T::Array[String]),
             compliance: Sentdm::Channels::MarketCompliance::OrHash,
+            country: String,
             numbers:
               T.nilable(T::Array[Sentdm::Channels::SMSNumberRequest::OrHash]),
             sandbox: T::Boolean,
@@ -214,9 +221,13 @@ module Sentdm
           # can delay or prevent the fill.
           area_codes: nil,
           # Body param: The compliance values a market registers with. `brand` and
-          # `campaign` apply to US `TEN_DLC`; other markets fill this map with the document
-          # keys their own requirements name.
+          # `campaign` apply to US `TEN_DLC`; other markets use keys from their own
+          # requirements for answers. Upload files separately.
           compliance: nil,
+          # Body param: ISO 3166-1 alpha-2 country the sender operates in. Required on
+          # `POST /v3/channels/sms`. On `POST /v3/channels/{channel}/{country}/{type}` the
+          # market is the path, and the path's country is used over this one.
+          country: nil,
           # Body param: The numbers to assign, one entry per area code, e.g. [{"area_code":
           # "212", "quantity": 2}, {"area_code": "415"}, {"quantity": 1}]: two numbers in
           # 212, one in 415 and one in any area code. quantity defaults to 1, and an entry
@@ -224,25 +235,25 @@ module Sentdm
           #
           # Only with LOCAL or TEN_DLC, and not together with area_codes. Each area code is
           # validated against country the same way area_codes is and may appear once, and at
-          # most one entry may leave area_code out. On a LOCAL market you already hold, this
-          # adds the numbers to it. US TEN_DLC numbers are assigned when the campaign is
-          # approved, not at request time. Not available when the profile inherits the
-          # organization's campaign.
+          # most one entry may leave area_code out. For an existing LOCAL market this call
+          # returns 409; add numbers at the market's /numbers route. US TEN_DLC numbers are
+          # assigned when the campaign is approved. Not available when the profile inherits
+          # the organization's campaign. The sum of all quantities must not exceed 49.
           numbers: nil,
-          # Body param: Sandbox flag - when true, the operation is simulated without side
-          # effects Useful for testing integrations without actual execution
+          # Body param: Set to true to simulate this change. Validation can read live data.
+          # Rate limits and replay handling still apply.
           sandbox: nil,
           # Body param: The sender's identity where the caller chooses it. Required when
           # number_type is ALPHANUMERIC; optional for carrier-assigned types, which are
           # procured afterwards.
           sender_value: nil,
-          # Header param: Unique key to ensure idempotent request processing. Must be 1-255
-          # alphanumeric characters, hyphens, or underscores. Responses are cached for 24
-          # hours per key per customer.
+          # Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
+          # hyphens or underscores (ASCII recommended; the server also accepts Unicode
+          # letters and decimal digits in a single UTF-16 unit). Other keys are ignored.
+          # Eligible stored successes replay for 24 hours; see Idempotency.
           idempotency_key: nil,
-          # Header param: Profile UUID to scope the request to a child profile. Only
-          # organization API keys can use this header. The profile must belong to the
-          # calling organization.
+          # Header param: An organization can select one of its profiles. The caller's own
+          # UUID leaves scope unchanged. A profile key cannot select another account.
           x_profile_id: nil,
           request_options: {}
         )

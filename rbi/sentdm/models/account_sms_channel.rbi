@@ -15,7 +15,7 @@ module Sentdm
       sig { params(configured: T::Boolean).void }
       attr_writer :configured
 
-      # Sending phone number in E.164 format
+      # Configured SMS number, short code or alphanumeric sender ID. Omitted when unset.
       sig { returns(T.nilable(String)) }
       attr_accessor :phone_number
 
@@ -28,7 +28,7 @@ module Sentdm
       def self.new(
         # Whether SMS is configured for this account
         configured: nil,
-        # Sending phone number in E.164 format
+        # Configured SMS number, short code or alphanumeric sender ID. Omitted when unset.
         phone_number: nil
       )
       end
