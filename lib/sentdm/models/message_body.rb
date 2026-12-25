@@ -30,8 +30,8 @@ module Sentdm
       optional :header_media, -> { Sentdm::MessageHeaderMedia }, api_name: :headerMedia, nil?: true
 
       # @!attribute media
-      #   MMS attachments, as the publicly fetchable URLs handed to the carrier. Null on
-      #   every other channel.
+      #   Media recorded with the message, including MMS attachments, RCS files and
+      #   template media, and captured inbound attachments.
       #
       #   Persisted rather than derived because a resend and a curfew release rebuild the
       #   send from the stored row — MessageReplayCommandBuilder reads templateId and
@@ -71,7 +71,7 @@ module Sentdm
       #
       #   @param header_media [Sentdm::Models::MessageHeaderMedia, nil] The media asset that rode a message's header, recorded as sent.
       #
-      #   @param media [Array<Sentdm::Models::MessageMedia>, nil] MMS attachments, as the publicly fetchable URLs handed to the carrier. Null on e
+      #   @param media [Array<Sentdm::Models::MessageMedia>, nil] Media recorded with the message, including MMS attachments, RCS files and templa
       #
       #   @param subject [String, nil] MMS subject line. Null on every other channel.
     end

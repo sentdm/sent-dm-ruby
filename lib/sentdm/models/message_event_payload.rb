@@ -167,9 +167,8 @@ module Sentdm
       #   Some parameter documentations has been truncated, see
       #   {Sentdm::Models::MessageEventPayload} for more details.
       #
-      #   Body of an outbound message lifecycle event. Delivered once per status change,
-      #   so a single message produces several of these as it moves toward a terminal
-      #   status.
+      #   Outbound lifecycle event or message charge. A positive inbound charge also
+      #   generates message.charged with status RECEIVED.
       #
       #   @param message_status [String] The status the message just reached, for example SENT, DELIVERED, or
       #

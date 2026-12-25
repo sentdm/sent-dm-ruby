@@ -33,8 +33,8 @@ module Sentdm
       sig { params(created_at: Time).void }
       attr_writer :created_at
 
-      # Which customer owns this — the key's own, or the profile named in x-profile-id.
-      # Says whose resource this is, which the resource's own id does not.
+      # Customer that owns the webhook. An inherited webhook belongs to the
+      # organization, even when a sender profile reads it.
       sig { returns(T.nilable(String)) }
       attr_reader :customer_id
 
@@ -155,8 +155,8 @@ module Sentdm
         # /v3/webhooks/{id}/events).
         consecutive_failures: nil,
         created_at: nil,
-        # Which customer owns this — the key's own, or the profile named in x-profile-id.
-        # Says whose resource this is, which the resource's own id does not.
+        # Customer that owns the webhook. An inherited webhook belongs to the
+        # organization, even when a sender profile reads it.
         customer_id: nil,
         display_name: nil,
         endpoint_url: nil,

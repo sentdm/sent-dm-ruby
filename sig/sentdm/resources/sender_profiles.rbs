@@ -37,7 +37,11 @@ module Sentdm
         ?request_options: Sentdm::request_opts
       ) -> Sentdm::Internal::SenderProfilesPage[Sentdm::SenderProfile]
 
-      def delete: (String id, ?request_options: Sentdm::request_opts) -> nil
+      def delete: (
+        String id,
+        ?sandbox: bool,
+        ?request_options: Sentdm::request_opts
+      ) -> nil
 
       def initialize: (client: Sentdm::Client) -> void
     end
