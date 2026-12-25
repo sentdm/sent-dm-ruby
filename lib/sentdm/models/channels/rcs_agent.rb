@@ -93,7 +93,8 @@ module Sentdm
         optional :help_message, String, nil?: true
 
         # @!attribute official_address
-        #   The registered address of the company behind the agent.
+        #   For a new application supply street, city, state, postal_code and country. Older
+        #   records may omit address fields.
         #
         #   @return [Sentdm::Models::Channels::RcsAddress, nil]
         optional :official_address, -> { Sentdm::Channels::RcsAddress }, nil?: true
@@ -217,7 +218,7 @@ module Sentdm
         #
         #   @param help_message [String, nil]
         #
-        #   @param official_address [Sentdm::Models::Channels::RcsAddress, nil] The registered address of the company behind the agent.
+        #   @param official_address [Sentdm::Models::Channels::RcsAddress, nil] For a new application supply street, city, state, postal_code and country. Older
         #
         #   @param opt_in_process_description [String, nil]
         #
@@ -266,7 +267,7 @@ module Sentdm
           # Can carry traffic now. A channel a sender profile runs on its organization's reads `ACTIVE` too — it sends, which is what the field is about.
           ACTIVE = :ACTIVE
 
-          # **It had a working sender and no longer does** — the number was released, or the campaign it carried lapsed. Distinct from `PROVISIONING`, which means it has never sent yet: the same absence of a sender, opposite news. Sends will fail until it returns to `ACTIVE`.
+          # Legacy value retained for compatibility.
           INACTIVE = :INACTIVE
 
           # @!method self.values

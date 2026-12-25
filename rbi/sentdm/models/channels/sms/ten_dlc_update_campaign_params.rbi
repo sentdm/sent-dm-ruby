@@ -22,23 +22,21 @@ module Sentdm
           # What this programme sends. TCR description: what recipients will get and why, in
           # a sentence. The only one of these TCR takes verbatim as a description of the
           # programme, which is why it is asked for rather than derived from the customer's
-          # name. Required when `compliance.campaign.inherit != true`.
+          # name.
           sig { returns(T.nilable(String)) }
           attr_reader :description
 
           sig { params(description: String).void }
           attr_writer :description
 
-          # Help keywords. TCR helpKeywords, comma separated, e.g. HELP,INFO. Required when
-          # `compliance.campaign.inherit != true`.
+          # Help keywords. TCR helpKeywords, comma separated, e.g. HELP,INFO.
           sig { returns(T.nilable(String)) }
           attr_reader :help_keywords
 
           sig { params(help_keywords: String).void }
           attr_writer :help_keywords
 
-          # Help reply. TCR helpMessage. Its presence is what sets subscriberHelp. Required
-          # when `compliance.campaign.inherit != true`.
+          # Help reply. TCR helpMessage. Its presence is what sets subscriberHelp.
           sig { returns(T.nilable(String)) }
           attr_reader :help_message
 
@@ -48,15 +46,14 @@ module Sentdm
           # Consent narrative. TCR messageFlow: how recipients opt in, in prose. Under 40
           # characters is refused, and carriers reject vague descriptions — say where opt-in
           # happens, that the box is unchecked by default, and that consent is not a
-          # condition of purchase. Required when `compliance.campaign.inherit != true`.
+          # condition of purchase.
           sig { returns(T.nilable(String)) }
           attr_reader :message_flow
 
           sig { params(message_flow: String).void }
           attr_writer :message_flow
 
-          # Opt-in keywords. TCR optinKeywords, comma separated, e.g. START,YES. Required
-          # when `compliance.campaign.inherit != true`.
+          # Opt-in keywords. TCR optinKeywords, comma separated, e.g. START,YES.
           sig { returns(T.nilable(String)) }
           attr_reader :opt_in_keywords
 
@@ -64,8 +61,7 @@ module Sentdm
           attr_writer :opt_in_keywords
 
           # Opt-in confirmation. TCR optinMessage. Should state message frequency and that
-          # rates may apply. Its presence is what sets subscriberOptin. Required when
-          # `compliance.campaign.inherit != true`.
+          # rates may apply. Its presence is what sets subscriberOptin.
           sig { returns(T.nilable(String)) }
           attr_reader :opt_in_message
 
@@ -73,8 +69,7 @@ module Sentdm
           attr_writer :opt_in_message
 
           # Opt-out keywords. TCR optoutKeywords, comma separated. STOP, END, CANCEL,
-          # UNSUBSCRIBE and QUIT are honoured regardless of what is declared. Required when
-          # `compliance.campaign.inherit != true`.
+          # UNSUBSCRIBE and QUIT are honoured regardless of what is declared.
           sig { returns(T.nilable(String)) }
           attr_reader :opt_out_keywords
 
@@ -82,31 +77,29 @@ module Sentdm
           attr_writer :opt_out_keywords
 
           # Opt-out confirmation. TCR optoutMessage. Its presence is what sets
-          # subscriberOptout. Required when `compliance.campaign.inherit != true`.
+          # subscriberOptout.
           sig { returns(T.nilable(String)) }
           attr_reader :opt_out_message
 
           sig { params(opt_out_message: String).void }
           attr_writer :opt_out_message
 
-          # Privacy policy URL. TCR privacyPolicyLink. Required when
-          # `compliance.campaign.inherit != true`.
+          # Privacy policy URL. TCR privacyPolicyLink.
           sig { returns(T.nilable(String)) }
           attr_reader :privacy_policy_link
 
           sig { params(privacy_policy_link: String).void }
           attr_writer :privacy_policy_link
 
-          # Sandbox flag - when true, the operation is simulated without side effects Useful
-          # for testing integrations without actual execution
+          # Set to true to simulate this change. Validation can read live data. Rate limits
+          # and replay handling still apply.
           sig { returns(T.nilable(T::Boolean)) }
           attr_reader :sandbox
 
           sig { params(sandbox: T::Boolean).void }
           attr_writer :sandbox
 
-          # Terms and conditions URL. TCR termsAndConditionsLink. Required when
-          # `compliance.campaign.inherit != true`.
+          # Terms and conditions URL. TCR termsAndConditionsLink.
           sig { returns(T.nilable(String)) }
           attr_reader :terms_and_conditions_link
 
@@ -114,8 +107,7 @@ module Sentdm
           attr_writer :terms_and_conditions_link
 
           # Use cases. What the campaign sends, and an example of each. One to five entries;
-          # how they register is decided by volume, never declared. Required when
-          # `compliance.campaign.inherit != true`.
+          # how they register is decided by volume, never declared.
           sig do
             returns(
               T.nilable(T::Array[Sentdm::Channels::SMS::TenDlcCampaignUseCase])
@@ -131,12 +123,11 @@ module Sentdm
           end
           attr_writer :use_cases
 
-          # Expected monthly volume. Required whenever the campaign's fields are written. A
-          # whole number of messages, e.g. 1000 or 10000. Decides how the campaign registers
-          # and which fee tier applies: below the low-volume threshold it registers as
-          # LOW_VOLUME with sub-use-cases, above it as a single use case or MIXED. Omitting
-          # it registers the campaign at the higher-fee standard tier. Required when
-          # `compliance.campaign.inherit != true`, whenever its block is written.
+          # Expected monthly volume. Required when submitting a campaign. Omit on a partial
+          # update to keep the stored value. A whole number of messages, e.g. 1000 or 10000.
+          # Decides how the campaign registers and which fee tier applies: below the
+          # low-volume threshold it registers as LOW_VOLUME with sub-use-cases, above it as
+          # a single use case or MIXED.
           sig { returns(T.nilable(String)) }
           attr_reader :volume
 
@@ -182,52 +173,43 @@ module Sentdm
             # What this programme sends. TCR description: what recipients will get and why, in
             # a sentence. The only one of these TCR takes verbatim as a description of the
             # programme, which is why it is asked for rather than derived from the customer's
-            # name. Required when `compliance.campaign.inherit != true`.
+            # name.
             description: nil,
-            # Help keywords. TCR helpKeywords, comma separated, e.g. HELP,INFO. Required when
-            # `compliance.campaign.inherit != true`.
+            # Help keywords. TCR helpKeywords, comma separated, e.g. HELP,INFO.
             help_keywords: nil,
-            # Help reply. TCR helpMessage. Its presence is what sets subscriberHelp. Required
-            # when `compliance.campaign.inherit != true`.
+            # Help reply. TCR helpMessage. Its presence is what sets subscriberHelp.
             help_message: nil,
             # Consent narrative. TCR messageFlow: how recipients opt in, in prose. Under 40
             # characters is refused, and carriers reject vague descriptions — say where opt-in
             # happens, that the box is unchecked by default, and that consent is not a
-            # condition of purchase. Required when `compliance.campaign.inherit != true`.
+            # condition of purchase.
             message_flow: nil,
-            # Opt-in keywords. TCR optinKeywords, comma separated, e.g. START,YES. Required
-            # when `compliance.campaign.inherit != true`.
+            # Opt-in keywords. TCR optinKeywords, comma separated, e.g. START,YES.
             opt_in_keywords: nil,
             # Opt-in confirmation. TCR optinMessage. Should state message frequency and that
-            # rates may apply. Its presence is what sets subscriberOptin. Required when
-            # `compliance.campaign.inherit != true`.
+            # rates may apply. Its presence is what sets subscriberOptin.
             opt_in_message: nil,
             # Opt-out keywords. TCR optoutKeywords, comma separated. STOP, END, CANCEL,
-            # UNSUBSCRIBE and QUIT are honoured regardless of what is declared. Required when
-            # `compliance.campaign.inherit != true`.
+            # UNSUBSCRIBE and QUIT are honoured regardless of what is declared.
             opt_out_keywords: nil,
             # Opt-out confirmation. TCR optoutMessage. Its presence is what sets
-            # subscriberOptout. Required when `compliance.campaign.inherit != true`.
+            # subscriberOptout.
             opt_out_message: nil,
-            # Privacy policy URL. TCR privacyPolicyLink. Required when
-            # `compliance.campaign.inherit != true`.
+            # Privacy policy URL. TCR privacyPolicyLink.
             privacy_policy_link: nil,
-            # Sandbox flag - when true, the operation is simulated without side effects Useful
-            # for testing integrations without actual execution
+            # Set to true to simulate this change. Validation can read live data. Rate limits
+            # and replay handling still apply.
             sandbox: nil,
-            # Terms and conditions URL. TCR termsAndConditionsLink. Required when
-            # `compliance.campaign.inherit != true`.
+            # Terms and conditions URL. TCR termsAndConditionsLink.
             terms_and_conditions_link: nil,
             # Use cases. What the campaign sends, and an example of each. One to five entries;
-            # how they register is decided by volume, never declared. Required when
-            # `compliance.campaign.inherit != true`.
+            # how they register is decided by volume, never declared.
             use_cases: nil,
-            # Expected monthly volume. Required whenever the campaign's fields are written. A
-            # whole number of messages, e.g. 1000 or 10000. Decides how the campaign registers
-            # and which fee tier applies: below the low-volume threshold it registers as
-            # LOW_VOLUME with sub-use-cases, above it as a single use case or MIXED. Omitting
-            # it registers the campaign at the higher-fee standard tier. Required when
-            # `compliance.campaign.inherit != true`, whenever its block is written.
+            # Expected monthly volume. Required when submitting a campaign. Omit on a partial
+            # update to keep the stored value. A whole number of messages, e.g. 1000 or 10000.
+            # Decides how the campaign registers and which fee tier applies: below the
+            # low-volume threshold it registers as LOW_VOLUME with sub-use-cases, above it as
+            # a single use case or MIXED.
             volume: nil,
             idempotency_key: nil,
             x_profile_id: nil,

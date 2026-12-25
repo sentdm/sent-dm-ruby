@@ -20,8 +20,7 @@ module Sentdm
       sig { params(field: String).void }
       attr_writer :field
 
-      # Body of a template status event. Delivered when a template's review outcome
-      # changes, so you can react without polling.
+      # Template review, category change, quality change or deletion.
       sig { returns(T.nilable(Sentdm::TemplateEventPayload)) }
       attr_reader :payload
 
@@ -30,7 +29,9 @@ module Sentdm
       end
       attr_writer :payload
 
-      # The event-specific body.
+      # Groups every delivery that came from one action, so a subscriber can batch
+      # without the feed having to send an aggregate event that averages several states.
+      # Omitted on families that do not set it.
       sig { returns(T.nilable(String)) }
       attr_accessor :request_id
 
@@ -62,10 +63,11 @@ module Sentdm
         # The event family, for example message, templates or contact. Route on this
         # first, then on event for the specific change.
         field: nil,
-        # Body of a template status event. Delivered when a template's review outcome
-        # changes, so you can react without polling.
+        # Template review, category change, quality change or deletion.
         payload: nil,
-        # The event-specific body.
+        # Groups every delivery that came from one action, so a subscriber can batch
+        # without the feed having to send an aggregate event that averages several states.
+        # Omitted on families that do not set it.
         request_id: nil,
         # When Sent emitted the event, in UTC (yyyy-MM-ddTHH:mm:ssZ). This is the emission
         # time, not the time the underlying change happened. Use the timestamp inside the

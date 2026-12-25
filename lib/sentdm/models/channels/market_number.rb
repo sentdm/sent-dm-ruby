@@ -15,6 +15,12 @@ module Sentdm
         #   @return [String, nil]
         optional :campaign_id, String, nil?: true
 
+        # @!attribute sender_id
+        #   Sender UUID for agent channels.sender_ids. Omitted while assignment is pending.
+        #
+        #   @return [String, nil]
+        optional :sender_id, String, nil?: true
+
         # @!attribute sender_value
         #   The number, or the sender id; null until it is assigned.
         #
@@ -33,12 +39,14 @@ module Sentdm
         #   @return [String, nil]
         optional :type, String
 
-        # @!method initialize(area_code: nil, campaign_id: nil, sender_value: nil, status: nil, type: nil)
+        # @!method initialize(area_code: nil, campaign_id: nil, sender_id: nil, sender_value: nil, status: nil, type: nil)
         #   One number the customer holds, or is still owed.
         #
         #   @param area_code [String, nil]
         #
         #   @param campaign_id [String, nil] The campaign the number belongs to (US TEN_DLC); null otherwise.
+        #
+        #   @param sender_id [String, nil] Sender UUID for agent channels.sender_ids. Omitted while assignment is pending.
         #
         #   @param sender_value [String, nil] The number, or the sender id; null until it is assigned.
         #

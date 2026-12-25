@@ -55,8 +55,8 @@ module Sentdm
       sig { returns(T.nilable(String)) }
       attr_accessor :contact_phone_number
 
-      # The event's own fields (outcome, reason, ...), exactly as the agent service
-      # recorded them.
+      # Event fields. For a pending plan decision with an ID, Sent can add the
+      # decision's reasoning.
       sig { returns(T.nilable(T.anything)) }
       attr_reader :data
 
@@ -117,8 +117,8 @@ module Sentdm
         # is built: the agent service's own record names a contact by id only. Absent on
         # agent-level events, and for a contact the account no longer holds.
         contact_phone_number: nil,
-        # The event's own fields (outcome, reason, ...), exactly as the agent service
-        # recorded them.
+        # Event fields. For a pending plan decision with an ID, Sent can add the
+        # decision's reasoning.
         data: nil,
         # The conversation (agent × contact) the event belongs to; absent on agent-level
         # events.
