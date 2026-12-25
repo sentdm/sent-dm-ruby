@@ -3,50 +3,50 @@ module Sentdm
     type message_send_result =
       {
         recipients: ::Array[Sentdm::MessageRecipient],
-        status: Sentdm::Models::MessageSendResult::status,
+        scheduled_at: Time,
+        status: String,
         template_id: String,
-        template_name: String,
-        scheduled_at: Time
+        template_name: String
       }
 
     class MessageSendResult < Sentdm::Internal::Type::BaseModel
-      attr_accessor recipients: ::Array[Sentdm::MessageRecipient]
+      attr_reader recipients: ::Array[Sentdm::MessageRecipient]?
 
-      attr_accessor status: Sentdm::Models::MessageSendResult::status
-
-      attr_accessor template_id: String
-
-      attr_accessor template_name: String
+      def recipients=: (
+        ::Array[Sentdm::MessageRecipient]
+      ) -> ::Array[Sentdm::MessageRecipient]
 
       attr_reader scheduled_at: Time?
 
       def scheduled_at=: (Time) -> Time
 
+      attr_reader status: String?
+
+      def status=: (String) -> String
+
+      attr_reader template_id: String?
+
+      def template_id=: (String) -> String
+
+      attr_reader template_name: String?
+
+      def template_name=: (String) -> String
+
       def initialize: (
-        recipients: ::Array[Sentdm::MessageRecipient],
-        status: Sentdm::Models::MessageSendResult::status,
-        template_id: String,
-        template_name: String,
-        ?scheduled_at: Time
+        ?recipients: ::Array[Sentdm::MessageRecipient],
+        ?scheduled_at: Time,
+        ?status: String,
+        ?template_id: String,
+        ?template_name: String
       ) -> void
 
       def to_hash: -> {
         recipients: ::Array[Sentdm::MessageRecipient],
-        status: Sentdm::Models::MessageSendResult::status,
+        scheduled_at: Time,
+        status: String,
         template_id: String,
-        template_name: String,
-        scheduled_at: Time
+        template_name: String
       }
-
-      type status = :QUEUED
-
-      module Status
-        extend Sentdm::Internal::Type::Enum
-
-        QUEUED: :QUEUED
-
-        def self?.values: -> ::Array[Sentdm::Models::MessageSendResult::status]
-      end
     end
   end
 end

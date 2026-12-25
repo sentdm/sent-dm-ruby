@@ -311,7 +311,7 @@ module Sentdm
 
   class TemplateMmsBodyContent = Sentdm::Models::TemplateMmsBodyContent
 
-  module TemplateRef = Sentdm::Models::TemplateRef
+  class TemplateRef = Sentdm::Models::TemplateRef
 
   class TemplateRetrieveParams = Sentdm::Models::TemplateRetrieveParams
 

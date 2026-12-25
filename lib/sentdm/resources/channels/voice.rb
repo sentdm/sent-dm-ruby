@@ -74,9 +74,19 @@ module Sentdm
         # With `sandbox: true` the request is validated and a simulated number reported
         # with `202`; nothing is written and no number is bought.
         #
-        # @overload create(body:, idempotency_key: nil, x_profile_id: nil, request_options: {})
+        # @overload create(agent_id: nil, area_code: nil, callback_url: nil, default_for_app_calls: nil, number: nil, sandbox: nil, idempotency_key: nil, x_profile_id: nil, request_options: {})
         #
-        # @param body [Sentdm::Models::Channels::VoiceCreateParams::Body] Body param: Turns phone calls on for a number: one you already hold, or a new on
+        # @param agent_id [String, nil] Body param: One of your voice agents (GET /v3/voice/agents), such as
+        #
+        # @param area_code [String, nil] Body param: The US area code a new number should be in, as 212. Only for a reque
+        #
+        # @param callback_url [String, nil] Body param: Where Sent asks what to do with each call on this number: an absolut
+        #
+        # @param default_for_app_calls [Boolean, nil] Body param: Make this the line app-originated calls are placed from when a voice
+        #
+        # @param number [String, nil] Body param: One of your phone numbers, in E.164 format. Leave the field out enti
+        #
+        # @param sandbox [Boolean] Body param: Set to true to simulate this change. Validation can read live data.
         #
         # @param idempotency_key [String] Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
         #
@@ -87,16 +97,14 @@ module Sentdm
         # @return [Sentdm::Models::Channels::APIResponseOfVoiceNumberCreated]
         #
         # @see Sentdm::Models::Channels::VoiceCreateParams
-        def create(params)
+        def create(params = {})
           parsed, options = Sentdm::Channels::VoiceCreateParams.dump_request(params)
+          header_params = {idempotency_key: "idempotency-key", x_profile_id: "x-profile-id"}
           @client.request(
             method: :post,
             path: "v3/channels/voice",
-            headers: parsed.except(:body).transform_keys(
-              idempotency_key: "idempotency-key",
-              x_profile_id: "x-profile-id"
-            ),
-            body: parsed[:body],
+            headers: parsed.slice(*header_params.keys).transform_keys(header_params),
+            body: parsed.except(*header_params.keys),
             model: Sentdm::Channels::APIResponseOfVoiceNumberCreated,
             options: options
           )

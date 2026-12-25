@@ -18,20 +18,8 @@ module Sentdm
       #   carried scheduled_at is a ScheduledSendMessageResponse, and the endpoint decides
       #   which of the two to answer with. From always returns this type.
       #
-      #   @return [Sentdm::Models::MessageSendResult]
-      required :data, -> { Sentdm::MessageSendResult }
-
-      # @!attribute meta
-      #   Request and response metadata
-      #
-      #   @return [Sentdm::Models::APIMeta]
-      required :meta, -> { Sentdm::APIMeta }
-
-      # @!attribute success
-      #   Indicates whether the request was successful
-      #
-      #   @return [Boolean, Sentdm::Models::MessageSendResponse::Success]
-      required :success, enum: -> { Sentdm::MessageSendResponse::Success }
+      #   @return [Sentdm::Models::MessageSendResult, nil]
+      optional :data, -> { Sentdm::MessageSendResult }, nil?: true
 
       # @!attribute error
       #   Error information
@@ -39,31 +27,31 @@ module Sentdm
       #   @return [Sentdm::Models::ErrorDetail, nil]
       optional :error, -> { Sentdm::ErrorDetail }, nil?: true
 
-      # @!method initialize(data:, meta:, success:, error: nil)
+      # @!attribute meta
+      #   Request and response metadata
+      #
+      #   @return [Sentdm::Models::APIMeta, nil]
+      optional :meta, -> { Sentdm::APIMeta }
+
+      # @!attribute success
+      #   Indicates whether the request was successful
+      #
+      #   @return [Boolean, nil]
+      optional :success, Sentdm::Internal::Type::Boolean
+
+      # @!method initialize(data: nil, error: nil, meta: nil, success: nil)
       #   Some parameter documentations has been truncated, see
       #   {Sentdm::Models::MessageSendResponse} for more details.
       #
       #   Standard API response envelope for all v3 endpoints
       #
-      #   @param data [Sentdm::Models::MessageSendResult] The result of a multi-recipient send.
+      #   @param data [Sentdm::Models::MessageSendResult, nil] The result of a multi-recipient send.
+      #
+      #   @param error [Sentdm::Models::ErrorDetail, nil] Error information
       #
       #   @param meta [Sentdm::Models::APIMeta] Request and response metadata
       #
-      #   @param success [Boolean, Sentdm::Models::MessageSendResponse::Success] Indicates whether the request was successful
-      #
-      #   @param error [Sentdm::Models::ErrorDetail, nil] Error information
-
-      # Indicates whether the request was successful
-      #
-      # @see Sentdm::Models::MessageSendResponse#success
-      module Success
-        extend Sentdm::Internal::Type::Enum
-
-        TRUE = true
-
-        # @!method self.values
-        #   @return [Array<Boolean>]
-      end
+      #   @param success [Boolean] Indicates whether the request was successful
     end
   end
 end

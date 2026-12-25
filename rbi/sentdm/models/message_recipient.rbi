@@ -19,12 +19,18 @@ module Sentdm
       attr_accessor :channel
 
       # Identifier for tracking this recipient's message.
-      sig { returns(String) }
-      attr_accessor :message_id
+      sig { returns(T.nilable(String)) }
+      attr_reader :message_id
+
+      sig { params(message_id: String).void }
+      attr_writer :message_id
 
       # Recipient as supplied, which can omit the leading plus.
-      sig { returns(String) }
-      attr_accessor :to
+      sig { returns(T.nilable(String)) }
+      attr_reader :to
+
+      sig { params(to: String).void }
+      attr_writer :to
 
       # What one recipient of a send got, as the API reports it.
       sig do
@@ -38,14 +44,14 @@ module Sentdm
       def self.new(
         # Body preview when available. Automatic routing can show an SMS preview before
         # the final channel is selected. Simulated recipients can omit it.
-        body:,
+        body: nil,
         # Requested channel: sms, whatsapp, rcs or mms. Automatic routing returns sent on
         # live requests and can be null in sandbox.
-        channel:,
+        channel: nil,
         # Identifier for tracking this recipient's message.
-        message_id:,
+        message_id: nil,
         # Recipient as supplied, which can omit the leading plus.
-        to:
+        to: nil
       )
       end
 

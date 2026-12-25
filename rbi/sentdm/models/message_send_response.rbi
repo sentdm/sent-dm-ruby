@@ -20,22 +20,11 @@ module Sentdm
       # The shape of an immediate send: it never has a scheduled_at key. A send that
       # carried scheduled_at is a ScheduledSendMessageResponse, and the endpoint decides
       # which of the two to answer with. From always returns this type.
-      sig { returns(Sentdm::MessageSendResult) }
+      sig { returns(T.nilable(Sentdm::MessageSendResult)) }
       attr_reader :data
 
-      sig { params(data: Sentdm::MessageSendResult::OrHash).void }
+      sig { params(data: T.nilable(Sentdm::MessageSendResult::OrHash)).void }
       attr_writer :data
-
-      # Request and response metadata
-      sig { returns(Sentdm::APIMeta) }
-      attr_reader :meta
-
-      sig { params(meta: Sentdm::APIMeta::OrHash).void }
-      attr_writer :meta
-
-      # Indicates whether the request was successful
-      sig { returns(Sentdm::MessageSendResponse::Success::TaggedBoolean) }
-      attr_accessor :success
 
       # Error information
       sig { returns(T.nilable(Sentdm::ErrorDetail)) }
@@ -44,13 +33,27 @@ module Sentdm
       sig { params(error: T.nilable(Sentdm::ErrorDetail::OrHash)).void }
       attr_writer :error
 
+      # Request and response metadata
+      sig { returns(T.nilable(Sentdm::APIMeta)) }
+      attr_reader :meta
+
+      sig { params(meta: Sentdm::APIMeta::OrHash).void }
+      attr_writer :meta
+
+      # Indicates whether the request was successful
+      sig { returns(T.nilable(T::Boolean)) }
+      attr_reader :success
+
+      sig { params(success: T::Boolean).void }
+      attr_writer :success
+
       # Standard API response envelope for all v3 endpoints
       sig do
         params(
-          data: Sentdm::MessageSendResult::OrHash,
+          data: T.nilable(Sentdm::MessageSendResult::OrHash),
+          error: T.nilable(Sentdm::ErrorDetail::OrHash),
           meta: Sentdm::APIMeta::OrHash,
-          success: Sentdm::MessageSendResponse::Success::OrBoolean,
-          error: T.nilable(Sentdm::ErrorDetail::OrHash)
+          success: T::Boolean
         ).returns(T.attached_class)
       end
       def self.new(
@@ -66,48 +69,27 @@ module Sentdm
         # The shape of an immediate send: it never has a scheduled_at key. A send that
         # carried scheduled_at is a ScheduledSendMessageResponse, and the endpoint decides
         # which of the two to answer with. From always returns this type.
-        data:,
-        # Request and response metadata
-        meta:,
-        # Indicates whether the request was successful
-        success:,
+        data: nil,
         # Error information
-        error: nil
+        error: nil,
+        # Request and response metadata
+        meta: nil,
+        # Indicates whether the request was successful
+        success: nil
       )
       end
 
       sig do
         override.returns(
           {
-            data: Sentdm::MessageSendResult,
+            data: T.nilable(Sentdm::MessageSendResult),
+            error: T.nilable(Sentdm::ErrorDetail),
             meta: Sentdm::APIMeta,
-            success: Sentdm::MessageSendResponse::Success::TaggedBoolean,
-            error: T.nilable(Sentdm::ErrorDetail)
+            success: T::Boolean
           }
         )
       end
       def to_hash
-      end
-
-      # Indicates whether the request was successful
-      module Success
-        extend Sentdm::Internal::Type::Enum
-
-        TaggedBoolean =
-          T.type_alias do
-            T.all(T::Boolean, Sentdm::MessageSendResponse::Success)
-          end
-        OrBoolean = T.type_alias { T::Boolean }
-
-        TRUE = T.let(true, Sentdm::MessageSendResponse::Success::TaggedBoolean)
-
-        sig do
-          override.returns(
-            T::Array[Sentdm::MessageSendResponse::Success::TaggedBoolean]
-          )
-        end
-        def self.values
-        end
       end
     end
   end

@@ -8,28 +8,28 @@ module Sentdm
       #   the final channel is selected. Simulated recipients can omit it.
       #
       #   @return [String, nil]
-      required :body, String, nil?: true
+      optional :body, String, nil?: true
 
       # @!attribute channel
       #   Requested channel: sms, whatsapp, rcs or mms. Automatic routing returns sent on
       #   live requests and can be null in sandbox.
       #
       #   @return [String, nil]
-      required :channel, String, nil?: true
+      optional :channel, String, nil?: true
 
       # @!attribute message_id
       #   Identifier for tracking this recipient's message.
       #
-      #   @return [String]
-      required :message_id, String
+      #   @return [String, nil]
+      optional :message_id, String
 
       # @!attribute to
       #   Recipient as supplied, which can omit the leading plus.
       #
-      #   @return [String]
-      required :to, String
+      #   @return [String, nil]
+      optional :to, String
 
-      # @!method initialize(body:, channel:, message_id:, to:)
+      # @!method initialize(body: nil, channel: nil, message_id: nil, to: nil)
       #   Some parameter documentations has been truncated, see
       #   {Sentdm::Models::MessageRecipient} for more details.
       #

@@ -8,20 +8,13 @@ module Sentdm
           T.any(Sentdm::MessageSendResult, Sentdm::Internal::AnyHash)
         end
 
-      sig { returns(T::Array[Sentdm::MessageRecipient]) }
-      attr_accessor :recipients
+      sig { returns(T.nilable(T::Array[Sentdm::MessageRecipient])) }
+      attr_reader :recipients
 
-      # QUEUED: the batch is accepted. A request that carried scheduled_at is QUEUED
-      # here too; each message moves to SCHEDULED once it is held, as GET
-      # /v3/messages/{id} and the message.scheduled webhook report.
-      sig { returns(Sentdm::MessageSendResult::Status::TaggedSymbol) }
-      attr_accessor :status
-
-      sig { returns(String) }
-      attr_accessor :template_id
-
-      sig { returns(String) }
-      attr_accessor :template_name
+      sig do
+        params(recipients: T::Array[Sentdm::MessageRecipient::OrHash]).void
+      end
+      attr_writer :recipients
 
       # UTC release time when the message was scheduled. Omitted for immediate sends.
       sig { returns(T.nilable(Time)) }
@@ -29,6 +22,27 @@ module Sentdm
 
       sig { params(scheduled_at: Time).void }
       attr_writer :scheduled_at
+
+      # QUEUED: the batch is accepted. A request that carried scheduled_at is QUEUED
+      # here too; each message moves to SCHEDULED once it is held, as GET
+      # /v3/messages/{id} and the message.scheduled webhook report.
+      sig { returns(T.nilable(String)) }
+      attr_reader :status
+
+      sig { params(status: String).void }
+      attr_writer :status
+
+      sig { returns(T.nilable(String)) }
+      attr_reader :template_id
+
+      sig { params(template_id: String).void }
+      attr_writer :template_id
+
+      sig { returns(T.nilable(String)) }
+      attr_reader :template_name
+
+      sig { params(template_name: String).void }
+      attr_writer :template_name
 
       # The result of a multi-recipient send.
       #
@@ -45,22 +59,22 @@ module Sentdm
       sig do
         params(
           recipients: T::Array[Sentdm::MessageRecipient::OrHash],
-          status: Sentdm::MessageSendResult::Status::OrSymbol,
+          scheduled_at: Time,
+          status: String,
           template_id: String,
-          template_name: String,
-          scheduled_at: Time
+          template_name: String
         ).returns(T.attached_class)
       end
       def self.new(
-        recipients:,
+        recipients: nil,
+        # UTC release time when the message was scheduled. Omitted for immediate sends.
+        scheduled_at: nil,
         # QUEUED: the batch is accepted. A request that carried scheduled_at is QUEUED
         # here too; each message moves to SCHEDULED once it is held, as GET
         # /v3/messages/{id} and the message.scheduled webhook report.
-        status:,
-        template_id:,
-        template_name:,
-        # UTC release time when the message was scheduled. Omitted for immediate sends.
-        scheduled_at: nil
+        status: nil,
+        template_id: nil,
+        template_name: nil
       )
       end
 
@@ -68,35 +82,14 @@ module Sentdm
         override.returns(
           {
             recipients: T::Array[Sentdm::MessageRecipient],
-            status: Sentdm::MessageSendResult::Status::TaggedSymbol,
+            scheduled_at: Time,
+            status: String,
             template_id: String,
-            template_name: String,
-            scheduled_at: Time
+            template_name: String
           }
         )
       end
       def to_hash
-      end
-
-      # QUEUED: the batch is accepted. A request that carried scheduled_at is QUEUED
-      # here too; each message moves to SCHEDULED once it is held, as GET
-      # /v3/messages/{id} and the message.scheduled webhook report.
-      module Status
-        extend Sentdm::Internal::Type::Enum
-
-        TaggedSymbol =
-          T.type_alias { T.all(Symbol, Sentdm::MessageSendResult::Status) }
-        OrSymbol = T.type_alias { T.any(Symbol, String) }
-
-        QUEUED = T.let(:QUEUED, Sentdm::MessageSendResult::Status::TaggedSymbol)
-
-        sig do
-          override.returns(
-            T::Array[Sentdm::MessageSendResult::Status::TaggedSymbol]
-          )
-        end
-        def self.values
-        end
       end
     end
   end

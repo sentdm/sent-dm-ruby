@@ -4,19 +4,6 @@ module Sentdm
   module Internal
     module Type
       # @api private
-      #
-      # @example
-      #   # `template_ref` is a `Sentdm::TemplateRef`
-      #   case template_ref
-      #   when Sentdm::TemplateRef::UnionMember0
-      #     puts(template_ref.id)
-      #   when Sentdm::TemplateRef::UnionMember1
-      #     puts(template_ref.slug)
-      #   when Sentdm::TemplateRef::UnionMember2
-      #     puts(template_ref.name)
-      #   else
-      #     puts(template_ref)
-      #   end
       module Union
         include Sentdm::Internal::Type::Converter
         include Sentdm::Internal::Util::SorbetRuntimeSupport

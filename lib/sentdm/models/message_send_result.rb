@@ -5,26 +5,8 @@ module Sentdm
     class MessageSendResult < Sentdm::Internal::Type::BaseModel
       # @!attribute recipients
       #
-      #   @return [Array<Sentdm::Models::MessageRecipient>]
-      required :recipients, -> { Sentdm::Internal::Type::ArrayOf[Sentdm::MessageRecipient] }
-
-      # @!attribute status
-      #   QUEUED: the batch is accepted. A request that carried scheduled_at is QUEUED
-      #   here too; each message moves to SCHEDULED once it is held, as GET
-      #   /v3/messages/{id} and the message.scheduled webhook report.
-      #
-      #   @return [Symbol, Sentdm::Models::MessageSendResult::Status]
-      required :status, enum: -> { Sentdm::MessageSendResult::Status }
-
-      # @!attribute template_id
-      #
-      #   @return [String]
-      required :template_id, String
-
-      # @!attribute template_name
-      #
-      #   @return [String]
-      required :template_name, String
+      #   @return [Array<Sentdm::Models::MessageRecipient>, nil]
+      optional :recipients, -> { Sentdm::Internal::Type::ArrayOf[Sentdm::MessageRecipient] }
 
       # @!attribute scheduled_at
       #   UTC release time when the message was scheduled. Omitted for immediate sends.
@@ -32,7 +14,25 @@ module Sentdm
       #   @return [Time, nil]
       optional :scheduled_at, Time
 
-      # @!method initialize(recipients:, status:, template_id:, template_name:, scheduled_at: nil)
+      # @!attribute status
+      #   QUEUED: the batch is accepted. A request that carried scheduled_at is QUEUED
+      #   here too; each message moves to SCHEDULED once it is held, as GET
+      #   /v3/messages/{id} and the message.scheduled webhook report.
+      #
+      #   @return [String, nil]
+      optional :status, String
+
+      # @!attribute template_id
+      #
+      #   @return [String, nil]
+      optional :template_id, String
+
+      # @!attribute template_name
+      #
+      #   @return [String, nil]
+      optional :template_name, String
+
+      # @!method initialize(recipients: nil, scheduled_at: nil, status: nil, template_id: nil, template_name: nil)
       #   Some parameter documentations has been truncated, see
       #   {Sentdm::Models::MessageSendResult} for more details.
       #
@@ -51,27 +51,13 @@ module Sentdm
       #
       #   @param recipients [Array<Sentdm::Models::MessageRecipient>]
       #
-      #   @param status [Symbol, Sentdm::Models::MessageSendResult::Status] QUEUED: the batch is accepted. A request that carried scheduled_at is QUEUED
+      #   @param scheduled_at [Time] UTC release time when the message was scheduled. Omitted for immediate sends.
+      #
+      #   @param status [String] QUEUED: the batch is accepted. A request that carried scheduled_at is QUEUED
       #
       #   @param template_id [String]
       #
       #   @param template_name [String]
-      #
-      #   @param scheduled_at [Time] UTC release time when the message was scheduled. Omitted for immediate sends.
-
-      # QUEUED: the batch is accepted. A request that carried scheduled_at is QUEUED
-      # here too; each message moves to SCHEDULED once it is held, as GET
-      # /v3/messages/{id} and the message.scheduled webhook report.
-      #
-      # @see Sentdm::Models::MessageSendResult#status
-      module Status
-        extend Sentdm::Internal::Type::Enum
-
-        QUEUED = :QUEUED
-
-        # @!method self.values
-        #   @return [Array<Symbol>]
-      end
     end
   end
 end
