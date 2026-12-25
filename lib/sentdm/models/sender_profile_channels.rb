@@ -4,15 +4,10 @@ module Sentdm
   module Models
     class SenderProfileChannels < Sentdm::Internal::Type::BaseModel
       # @!attribute rcs
-      #   Asks for an RCS agent of the profile's own, optionally with the full order form
-      #   inline.
-      #
-      #   Two modes, distinguished by whether any field is populated: "rcs": {} — intent
-      #   only. Records that the profile wants its own agent; the order form is submitted
-      #   separately through POST /v3/channels/rcs once the fields are ready. "rcs": {
-      #   ...fields... } — full form. All required fields must be present; the agent is
-      #   created alongside the profile in one call. Omitting opt_in_screenshot_url is
-      #   allowed.
+      #   An empty object or an object with only null values defers setup. For a full
+      #   application supply every field except hosting_region, billing_category and
+      #   opt_in_screenshot_url. Supply nonblank text, a complete official address, HTTP
+      #   or HTTPS URLs and at least one sample message.
       #
       #   @return [Sentdm::Models::SenderProfileRcs, nil]
       optional :rcs, -> { Sentdm::SenderProfileRcs }, nil?: true
@@ -80,7 +75,7 @@ module Sentdm
       #   permanently rather than being a list that accepts one entry: the constraint is
       #   in the type, and there is no later widening to break the contract.
       #
-      #   @param rcs [Sentdm::Models::SenderProfileRcs, nil] Asks for an RCS agent of the profile's own, optionally with the full order form
+      #   @param rcs [Sentdm::Models::SenderProfileRcs, nil] An empty object or an object with only null values defers setup. For a full appl
       #
       #   @param sms [Sentdm::Models::SenderProfileSMS, nil] One SMS market a profile sends in — a country and a sender type.
       #

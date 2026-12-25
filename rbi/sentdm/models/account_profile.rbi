@@ -37,8 +37,7 @@ module Sentdm
       sig { params(name: String).void }
       attr_writer :name
 
-      # User's role in this profile: admin, billing, developer (inherited from
-      # organization if not explicitly set)
+      # Reserved. The account summary leaves the role null.
       sig { returns(T.nilable(String)) }
       attr_accessor :role
 
@@ -53,7 +52,7 @@ module Sentdm
       sig { returns(T.nilable(String)) }
       attr_accessor :short_name
 
-      # Profile setup status: incomplete, pending_review, approved, rejected
+      # Profile setup status: incomplete, processing, pending_review or approved.
       sig { returns(T.nilable(String)) }
       attr_accessor :status
 
@@ -82,14 +81,13 @@ module Sentdm
         icon: nil,
         # Profile name
         name: nil,
-        # User's role in this profile: admin, billing, developer (inherited from
-        # organization if not explicitly set)
+        # Reserved. The account summary leaves the role null.
         role: nil,
         # Profile configuration settings
         settings: nil,
         # Profile short name (abbreviation)
         short_name: nil,
-        # Profile setup status: incomplete, pending_review, approved, rejected
+        # Profile setup status: incomplete, processing, pending_review or approved.
         status: nil
       )
       end

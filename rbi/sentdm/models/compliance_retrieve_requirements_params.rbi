@@ -14,9 +14,8 @@ module Sentdm
           )
         end
 
-      # Channel the sender is for: sms, whatsapp or rcs. Defaults to sms, which is the
-      # only one answered today — the other two are 501 until their requirements are
-      # declared.
+      # Defaults to sms. Other recognized channels, including mms, whatsapp and rcs,
+      # return 501.
       sig { returns(T.nilable(String)) }
       attr_accessor :channel
 
@@ -46,9 +45,8 @@ module Sentdm
         ).returns(T.attached_class)
       end
       def self.new(
-        # Channel the sender is for: sms, whatsapp or rcs. Defaults to sms, which is the
-        # only one answered today — the other two are 501 until their requirements are
-        # declared.
+        # Defaults to sms. Other recognized channels, including mms, whatsapp and rcs,
+        # return 501.
         channel: nil,
         # ISO 3166-1 alpha-2 country code, e.g. US, XK, IN
         country: nil,

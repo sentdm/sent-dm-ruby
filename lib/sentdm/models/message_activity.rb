@@ -4,8 +4,8 @@ module Sentdm
   module Models
     class MessageActivity < Sentdm::Internal::Type::BaseModel
       # @!attribute active_contact_price
-      #   Active contact markup applied on top of the channel cost, formatted to 4 decimal
-      #   places.
+      #   Total active contact markup for the message, repeated on each activity to four
+      #   decimal places.
       #
       #   @return [String, nil]
       optional :active_contact_price, String, nil?: true
@@ -25,8 +25,8 @@ module Sentdm
       optional :from, String, nil?: true
 
       # @!attribute price
-      #   Channel cost for this activity (e.g., SMS/WhatsApp provider cost), formatted to
-      #   4 decimal places.
+      #   Total channel cost for the message, repeated on each activity to four decimal
+      #   places.
       #
       #   @return [String, nil]
       optional :price, String, nil?: true
@@ -49,19 +49,16 @@ module Sentdm
       optional :reason_code, String, nil?: true
 
       # @!attribute scheduled_at
-      #   SCHEDULED and CANCELLED activities only, in UTC: on a SCHEDULED entry, when the
-      #   held message will be released for delivery; on a CANCELLED entry, the instant
-      #   that was called off. Same wire name as on the send response, the message and the
-      #   webhook. Omitted on every other activity. A message that quiet hours moved at
-      #   release has two SCHEDULED entries, each carrying the instant as it stood at that
-      #   moment.
+      #   Due time in UTC on SCHEDULED or the time called off on CANCELLED. If quiet hours
+      #   move the hold, the timeline returns only the later SCHEDULED entry.
       #
       #   @return [Time, nil]
       optional :scheduled_at, Time, nil?: true
 
       # @!attribute status
       #   Activity status. Outbound: QUEUED, PROCESSED, ROUTED, SCHEDULED, SENT,
-      #   DELIVERED, READ, FAILED. Inbound (from contact): RECEIVED (terminal).
+      #   DELIVERED, READ, FAILED, CANCELLED, FILTERED, BLOCKED. Inbound (from contact):
+      #   RECEIVED (terminal).
       #
       #   @return [String, nil]
       optional :status, String
@@ -78,24 +75,22 @@ module Sentdm
       #
       #   A single message activity event for v3 API.
       #
-      #   The activity list mixes statuses, so unlike a message it is one shape rather
-      #   than two: a SCHEDULED entry carries scheduled_at, and every other entry has no
-      #   such key.
+      #   SCHEDULED and CANCELLED can carry scheduled_at.
       #
-      #   @param active_contact_price [String, nil] Active contact markup applied on top of the channel cost, formatted to 4 decimal
+      #   @param active_contact_price [String, nil] Total active contact markup for the message, repeated on each activity to four d
       #
       #   @param description [String] Human-readable description of the activity
       #
       #   @param from [String, nil] Sender phone number for this activity (the customer's sending number for outboun
       #
-      #   @param price [String, nil] Channel cost for this activity (e.g., SMS/WhatsApp provider cost), formatted to
+      #   @param price [String, nil] Total channel cost for the message, repeated on each activity to four decimal pl
       #
       #   @param reason [String, nil] A human-readable sentence for reason_code, for example "The recipient is not reg
       #
       #   @param reason_code [String, nil] Why the message reached this status, as a stable platform code such as
       #   DELIVERY\_
       #
-      #   @param scheduled_at [Time, nil] SCHEDULED and CANCELLED activities only, in UTC: on a SCHEDULED entry, when the
+      #   @param scheduled_at [Time, nil] Due time in UTC on SCHEDULED or the time called off on CANCELLED. If quiet hours
       #
       #   @param status [String] Activity status. Outbound: QUEUED, PROCESSED, ROUTED, SCHEDULED, SENT, DELIVERED
       #

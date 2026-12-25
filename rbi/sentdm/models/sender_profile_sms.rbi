@@ -8,13 +8,13 @@ module Sentdm
           T.any(Sentdm::SenderProfileSMS, Sentdm::Internal::AnyHash)
         end
 
-      # ISO 3166-1 alpha-2 country the sender operates in, e.g. US.
+      # Two-letter country code after trimming.
       sig { returns(String) }
       attr_accessor :country
 
       # The area codes to put this sender in, in your own order of preference, e.g.
-      # ["415", "628"] for the US or ["20"] for London. Omit it and a number is claimed
-      # anywhere in the country.
+      # ["415", "628"] for the US or ["20"] for London. An empty list is treated as
+      # absent. Blank entries are dropped.
       #
       # Ordered, and the order is the request. The claim tries each code in turn and
       # stops at the first that yields a number. Nothing sorts the list and a code
@@ -40,8 +40,8 @@ module Sentdm
       sig { returns(T.nilable(T::Array[String])) }
       attr_accessor :area_codes
 
-      # Sender type: LOCAL, MOBILE, TEN_DLC, TOLL_FREE, SHORT_CODE or ALPHANUMERIC.
-      # 10DLC is accepted as a synonym of TEN_DLC. Availability varies by country.
+      # Sender type, case-insensitive: TEN_DLC, 10DLC, LOCAL or ALPHANUMERIC.
+      # Availability depends on the market.
       sig { returns(T.nilable(String)) }
       attr_accessor :number_type
 
@@ -54,7 +54,8 @@ module Sentdm
       # validated against country the same way area_codes is and may appear once, and at
       # most one entry may leave area_code out. US TEN_DLC numbers are assigned when the
       # campaign is approved, not at request time. Not available when the profile
-      # inherits the organization's campaign.
+      # inherits the organization's campaign. The sum of all quantities must not
+      # exceed 49.
       sig { returns(T.nilable(T::Array[Sentdm::Channels::SMSNumberRequest])) }
       attr_accessor :numbers
 
@@ -89,11 +90,11 @@ module Sentdm
         ).returns(T.attached_class)
       end
       def self.new(
-        # ISO 3166-1 alpha-2 country the sender operates in, e.g. US.
+        # Two-letter country code after trimming.
         country:,
         # The area codes to put this sender in, in your own order of preference, e.g.
-        # ["415", "628"] for the US or ["20"] for London. Omit it and a number is claimed
-        # anywhere in the country.
+        # ["415", "628"] for the US or ["20"] for London. An empty list is treated as
+        # absent. Blank entries are dropped.
         #
         # Ordered, and the order is the request. The claim tries each code in turn and
         # stops at the first that yields a number. Nothing sorts the list and a code
@@ -117,8 +118,8 @@ module Sentdm
         # require address or business documents before a local number can be bought, which
         # can delay or prevent the fill.
         area_codes: nil,
-        # Sender type: LOCAL, MOBILE, TEN_DLC, TOLL_FREE, SHORT_CODE or ALPHANUMERIC.
-        # 10DLC is accepted as a synonym of TEN_DLC. Availability varies by country.
+        # Sender type, case-insensitive: TEN_DLC, 10DLC, LOCAL or ALPHANUMERIC.
+        # Availability depends on the market.
         number_type: nil,
         # The numbers to assign, one entry per area code, e.g. [{"area_code": "212",
         # "quantity": 2}, {"area_code": "415"}, {"quantity": 1}]: two numbers in 212, one
@@ -129,7 +130,8 @@ module Sentdm
         # validated against country the same way area_codes is and may appear once, and at
         # most one entry may leave area_code out. US TEN_DLC numbers are assigned when the
         # campaign is approved, not at request time. Not available when the profile
-        # inherits the organization's campaign.
+        # inherits the organization's campaign. The sum of all quantities must not
+        # exceed 49.
         numbers: nil,
         # The sender's identity, where the caller chooses it rather than the carrier
         # assigning it. Required when number_type is ALPHANUMERIC; omit for

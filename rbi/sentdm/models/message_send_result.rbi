@@ -16,6 +16,13 @@ module Sentdm
       end
       attr_writer :recipients
 
+      # UTC release time when the message was scheduled. Omitted for immediate sends.
+      sig { returns(T.nilable(Time)) }
+      attr_reader :scheduled_at
+
+      sig { params(scheduled_at: Time).void }
+      attr_writer :scheduled_at
+
       # QUEUED: the batch is accepted. A request that carried scheduled_at is QUEUED
       # here too; each message moves to SCHEDULED once it is held, as GET
       # /v3/messages/{id} and the message.scheduled webhook report.
@@ -52,6 +59,7 @@ module Sentdm
       sig do
         params(
           recipients: T::Array[Sentdm::MessageRecipient::OrHash],
+          scheduled_at: Time,
           status: String,
           template_id: String,
           template_name: String
@@ -59,6 +67,8 @@ module Sentdm
       end
       def self.new(
         recipients: nil,
+        # UTC release time when the message was scheduled. Omitted for immediate sends.
+        scheduled_at: nil,
         # QUEUED: the batch is accepted. A request that carried scheduled_at is QUEUED
         # here too; each message moves to SCHEDULED once it is held, as GET
         # /v3/messages/{id} and the message.scheduled webhook report.
@@ -72,6 +82,7 @@ module Sentdm
         override.returns(
           {
             recipients: T::Array[Sentdm::MessageRecipient],
+            scheduled_at: Time,
             status: String,
             template_id: String,
             template_name: String
