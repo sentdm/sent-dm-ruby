@@ -98,11 +98,11 @@ module Sentdm
           optional :use_cases, -> { Sentdm::Internal::Type::ArrayOf[Sentdm::Channels::SMS::TenDlcCampaignUseCase] }
 
           # @!attribute volume
-          #   Expected monthly volume. Required when submitting a campaign. Omit on a partial
-          #   update to keep the stored value. A whole number of messages, e.g. 1000 or 10000.
-          #   Decides how the campaign registers and which fee tier applies: below the
-          #   low-volume threshold it registers as LOW_VOLUME with sub-use-cases, above it as
-          #   a single use case or MIXED.
+          #   Expected daily volume. Required for a new campaign. Send the expected messages
+          #   per day as a positive whole number in a string, e.g. "1000". Omit on a partial
+          #   update to keep the stored value. Below 2000 messages per day the campaign
+          #   registers as LOW_VOLUME. At or above that threshold the standard tier applies: a
+          #   single use case or MIXED. Submission to TCR locks the volume tier.
           #
           #   @return [String, nil]
           optional :volume, String
@@ -147,7 +147,7 @@ module Sentdm
           #
           #   @param use_cases [Array<Sentdm::Models::Channels::SMS::TenDlcCampaignUseCase>] Use cases. What the campaign sends, and an example of each. One to five entries;
           #
-          #   @param volume [String] Expected monthly volume. Required when submitting a campaign. Omit on a partial
+          #   @param volume [String] Expected daily volume. Required for a new campaign. Send the expected messages p
           #
           #   @param idempotency_key [String]
           #
