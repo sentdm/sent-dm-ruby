@@ -4,13 +4,17 @@ module Sentdm
   module Models
     class TemplateButton < Sentdm::Internal::Type::BaseModel
       # @!attribute props
-      #   Properties specific to the button type
+      #   Except for OTP, include text. QUICK_REPLY needs quickReplyType, PHONE_NUMBER
+      #   needs countryCode and phoneNumber, COPY_CODE needs offerCode, VOICE_CALL needs
+      #   activeFor, and URL needs urlType and url. A dynamic URL needs one trailing
+      #   variable.
       #
       #   @return [Sentdm::Models::TemplateButtonProps]
       required :props, -> { Sentdm::TemplateButtonProps }
 
       # @!attribute type
-      #   The type of button (e.g., QUICK_REPLY, URL, PHONE_NUMBER, VOICE_CALL, COPY_CODE)
+      #   Use QUICK_REPLY, URL, VOICE_CALL, PHONE_NUMBER, COPY_CODE or OTP. Button types
+      #   are case-sensitive.
       #
       #   @return [String]
       required :type, String
@@ -33,9 +37,9 @@ module Sentdm
       #
       #   Interactive button in a message template
       #
-      #   @param props [Sentdm::Models::TemplateButtonProps] Properties specific to the button type
+      #   @param props [Sentdm::Models::TemplateButtonProps] Except for OTP, include text. QUICK_REPLY needs quickReplyType, PHONE_NUMBER nee
       #
-      #   @param type [String] The type of button (e.g., QUICK_REPLY, URL, PHONE_NUMBER, VOICE_CALL, COPY_CODE)
+      #   @param type [String] Use QUICK_REPLY, URL, VOICE_CALL, PHONE_NUMBER, COPY_CODE or OTP. Button types a
       #
       #   @param id [Integer] The button's identifier (1-based index), unique within the template.
     end

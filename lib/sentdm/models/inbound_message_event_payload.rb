@@ -35,7 +35,8 @@ module Sentdm
 
       # @!attribute media
       #   Attachments the contact sent, present only on channels that carry them (mms
-      #   today) and omitted entirely otherwise.
+      #   today) and omitted otherwise. Some inbound MMS routes forward text only: their
+      #   attachments are unavailable both here and on the stored message.
       #
       #   Each url points at the carrier's own copy of the file — sent.dm records where
       #   the attachment is, not the attachment itself. The link is unauthenticated and

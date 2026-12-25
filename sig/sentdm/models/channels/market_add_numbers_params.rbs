@@ -6,7 +6,7 @@ module Sentdm
           channel: String,
           country: String,
           type: String,
-          numbers: ::Array[Sentdm::Channels::SMSNumberRequest?],
+          numbers: ::Array[Sentdm::Channels::SMSNumberRequest],
           idempotency_key: String,
           campaign_id: String?,
           sandbox: bool,
@@ -24,7 +24,7 @@ module Sentdm
 
         attr_accessor type: String
 
-        attr_accessor numbers: ::Array[Sentdm::Channels::SMSNumberRequest?]
+        attr_accessor numbers: ::Array[Sentdm::Channels::SMSNumberRequest]
 
         attr_accessor idempotency_key: String
 
@@ -42,7 +42,7 @@ module Sentdm
           channel: String,
           country: String,
           type: String,
-          numbers: ::Array[Sentdm::Channels::SMSNumberRequest?],
+          numbers: ::Array[Sentdm::Channels::SMSNumberRequest],
           idempotency_key: String,
           ?campaign_id: String?,
           ?sandbox: bool,
@@ -54,7 +54,7 @@ module Sentdm
           channel: String,
           country: String,
           type: String,
-          numbers: ::Array[Sentdm::Channels::SMSNumberRequest?],
+          numbers: ::Array[Sentdm::Channels::SMSNumberRequest],
           idempotency_key: String,
           campaign_id: String?,
           sandbox: bool,

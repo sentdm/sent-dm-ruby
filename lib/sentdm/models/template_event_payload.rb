@@ -4,7 +4,8 @@ module Sentdm
   module Models
     class TemplateEventPayload < Sentdm::Internal::Type::BaseModel
       # @!attribute status
-      #   The review status the template just reached, for example APPROVED or REJECTED.
+      #   Review outcome such as APPROVED or REJECTED, or CATEGORY_UPDATED,
+      #   QUALITY_UPDATED or DELETED.
       #
       #   @return [String]
       required :status, String
@@ -27,9 +28,9 @@ module Sentdm
       #   auto-replies: OPT_IN, OPT_OUT, HELP, or OTHER for a customer-defined keyword.
       #
       #   Omitted for an ordinary template, so its presence is the answer to "is this an
-      #   auto-reply". Sent creates the three compliance auto-replies at signup and they
-      #   go through review like any other template, so their events arrive mixed in with
-      #   the customer's own with nothing else to tell them apart.
+      #   auto-reply". Sent creates the three compliance auto-replies at onboarding and
+      #   they go through review like any other template, so their events arrive mixed in
+      #   with the customer's own with nothing else to tell them apart.
       #
       #   Named for the reader rather than after Template.OptAction, which it is mapped
       #   from. The MCP tool result deliberately keeps OptAction, OptKeywords and IsOpt:
@@ -66,8 +67,8 @@ module Sentdm
       optional :language, String
 
       # @!attribute reason
-      #   Why the template reached Status, when a reason was given. Populated on a
-      #   rejection.
+      #   Explanation when available, including rejection reasons and category or quality
+      #   changes.
       #
       #   @return [String, nil]
       optional :reason, String, nil?: true
@@ -88,10 +89,9 @@ module Sentdm
       #   Some parameter documentations has been truncated, see
       #   {Sentdm::Models::TemplateEventPayload} for more details.
       #
-      #   Body of a template status event. Delivered when a template's review outcome
-      #   changes, so you can react without polling.
+      #   Template review, category change, quality change or deletion.
       #
-      #   @param status [String] The review status the template just reached, for example APPROVED or
+      #   @param status [String] Review outcome such as APPROVED or REJECTED, or CATEGORY_UPDATED, QUALITY_UPDATE
       #
       #   @param whatsapp_template_id [String] The template's identifier with Meta, assigned when the template is submitted for
       #
@@ -105,7 +105,7 @@ module Sentdm
       #
       #   @param language [String] The template's language code, for example en_US.
       #
-      #   @param reason [String, nil] Why the template reached Status, when a reason was given. Populated on a
+      #   @param reason [String, nil] Explanation when available, including rejection reasons and category or quality
       #
       #   @param template_id [String] The template in Sent.
       #

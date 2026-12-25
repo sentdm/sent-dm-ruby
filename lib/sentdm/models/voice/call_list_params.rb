@@ -16,8 +16,7 @@ module Sentdm
         optional :agent_id, String, nil?: true
 
         # @!attribute direction
-        #   Optional direction filter: outbound for calls placed from your app, inbound for
-        #   calls to one of your numbers
+        #   Filter by direction: outbound, inbound. Trimmed and matched ignoring case.
         #
         #   @return [String, nil]
         optional :direction, String, nil?: true
@@ -29,8 +28,7 @@ module Sentdm
         optional :from, Time, nil?: true
 
         # @!attribute mode
-        #   Optional mode filter: inapp for calls routed by your number's callback URL,
-        #   agent for calls one of your voice agents answered
+        #   Filter by mode: inapp, agent. Trimmed and matched ignoring case.
         #
         #   @return [String, nil]
         optional :mode, String, nil?: true
@@ -55,8 +53,8 @@ module Sentdm
         optional :page_size, Integer
 
         # @!attribute status
-        #   Optional status filter: initiated, ringing, answered, completed, failed,
-        #   no_answer or rejected
+        #   Filter by status: INITIATED, RINGING, ANSWERED, COMPLETED, FAILED, NO_ANSWER,
+        #   REJECTED. Trimmed and matched ignoring case.
         #
         #   @return [String, nil]
         optional :status, String, nil?: true
@@ -78,11 +76,11 @@ module Sentdm
         #
         #   @param agent_id [String, nil] Optional filter on the voice agent that answered the call, such as agent_9f2ab00
         #
-        #   @param direction [String, nil] Optional direction filter: outbound for calls placed from your app, inbound for
+        #   @param direction [String, nil] Filter by direction: outbound, inbound. Trimmed and matched ignoring case.
         #
         #   @param from [Time, nil] Only calls started at or after this time (ISO 8601)
         #
-        #   @param mode [String, nil] Optional mode filter: inapp for calls routed by your number's callback URL, agen
+        #   @param mode [String, nil] Filter by mode: inapp, agent. Trimmed and matched ignoring case.
         #
         #   @param number [String, nil] Optional filter on the number that owns the call, one of your voice-enabled numb
         #
@@ -90,7 +88,7 @@ module Sentdm
         #
         #   @param page_size [Integer] Number of items per page
         #
-        #   @param status [String, nil] Optional status filter: initiated, ringing, answered, completed, failed, no_answ
+        #   @param status [String, nil] Filter by status: INITIATED, RINGING, ANSWERED, COMPLETED, FAILED, NO_ANSWER, RE
         #
         #   @param to [Time, nil] Only calls started at or before this time (ISO 8601)
         #

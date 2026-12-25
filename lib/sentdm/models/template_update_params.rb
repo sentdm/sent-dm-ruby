@@ -13,7 +13,8 @@ module Sentdm
       required :id, String
 
       # @!attribute category
-      #   Template category: MARKETING, UTILITY, AUTHENTICATION
+      #   Template category: MARKETING, UTILITY, AUTHENTICATION When nonblank, use
+      #   MARKETING, UTILITY or AUTHENTICATION.
       #
       #   @return [String, nil]
       optional :category, String, nil?: true
@@ -32,14 +33,15 @@ module Sentdm
       optional :language, String, nil?: true
 
       # @!attribute name
-      #   Template display name
+      #   Display name. Legacy templates reserve the sent\_ prefix, ignoring leading
+      #   whitespace and case.
       #
       #   @return [String, nil]
       optional :name, String, nil?: true
 
       # @!attribute sandbox
-      #   Sandbox flag - when true, the operation is simulated without side effects Useful
-      #   for testing integrations without actual execution
+      #   Set to true to simulate this change. Validation can read live data. Rate limits
+      #   and replay handling still apply.
       #
       #   @return [Boolean, nil]
       optional :sandbox, Sentdm::Internal::Type::Boolean
@@ -66,15 +68,16 @@ module Sentdm
       #
       #   @param id [String]
       #
-      #   @param category [String, nil] Template category: MARKETING, UTILITY, AUTHENTICATION
+      #   @param category [String, nil] Template category: MARKETING, UTILITY, AUTHENTICATION When nonblank, use MARKETI
       #
       #   @param definition [Sentdm::Models::TemplateDefinition, nil] Complete definition of a message template including header, body, footer, and bu
       #
       #   @param language [String, nil] Template language code (e.g., en_US)
       #
-      #   @param name [String, nil] Template display name
+      #   @param name [String, nil] Display name. Legacy templates reserve the sent\_ prefix, ignoring leading
+      #   whites
       #
-      #   @param sandbox [Boolean] Sandbox flag - when true, the operation is simulated without side effects
+      #   @param sandbox [Boolean] Set to true to simulate this change. Validation can read live data. Rate limits
       #
       #   @param submit_for_review [Boolean] Whether to submit the template for review after updating (default: false)
       #

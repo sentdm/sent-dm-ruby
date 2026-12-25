@@ -12,8 +12,8 @@ module Sentdm
         end
 
       # Response acknowledging that profile completion has been accepted and started in
-      # the background. The provided webhook URL will be called when processing
-      # finishes.
+      # the background. Live setup attempts to report its outcome to the supplied
+      # webhook URL. Sandbox sends no callback.
       sig { returns(T.nilable(Sentdm::ProfileCompletionAccepted)) }
       attr_reader :data
 
@@ -54,8 +54,8 @@ module Sentdm
       end
       def self.new(
         # Response acknowledging that profile completion has been accepted and started in
-        # the background. The provided webhook URL will be called when processing
-        # finishes.
+        # the background. Live setup attempts to report its outcome to the supplied
+        # webhook URL. Sandbox sends no callback.
         data: nil,
         # Error information
         error: nil,

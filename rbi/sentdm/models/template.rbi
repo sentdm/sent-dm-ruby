@@ -113,8 +113,9 @@ module Sentdm
       sig { returns(T.nilable(String)) }
       attr_accessor :slug
 
-      # Template status: DRAFT, PENDING, APPROVED, REJECTED. A template created with
-      # submit_for_review: false starts as DRAFT and stays there until it is submitted.
+      # Template status: DRAFT, PENDING, APPROVED, REJECTED, PAUSED, DISABLED or
+      # REVOKED. A template created with submit_for_review: false starts as DRAFT and
+      # stays there until it is submitted.
       sig { returns(T.nilable(String)) }
       attr_reader :status
 
@@ -208,8 +209,9 @@ module Sentdm
         # (template.slug on POST /v3/messages). Given at creation from the name and never
         # changed.
         slug: nil,
-        # Template status: DRAFT, PENDING, APPROVED, REJECTED. A template created with
-        # submit_for_review: false starts as DRAFT and stays there until it is submitted.
+        # Template status: DRAFT, PENDING, APPROVED, REJECTED, PAUSED, DISABLED or
+        # REVOKED. A template created with submit_for_review: false starts as DRAFT and
+        # stays there until it is submitted.
         status: nil,
         # When the template was last updated
         updated_at: nil,
