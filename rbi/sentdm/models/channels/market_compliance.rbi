@@ -9,8 +9,9 @@ module Sentdm
             T.any(Sentdm::Channels::MarketCompliance, Sentdm::Internal::AnyHash)
           end
 
-        # Business identity. The identity the registration is filed against. Omit to have
-        # none; { "inherit": true } to register under your organization's.
+        # Business identity. A US 10DLC registration requires a brand. Supply the business
+        # identity or use { "inherit": true } on a profile to inherit the organization's
+        # brand.
         sig { returns(T.nilable(Sentdm::Channels::MarketCompliance::Brand)) }
         attr_reader :brand
 
@@ -19,9 +20,10 @@ module Sentdm
         end
         attr_writer :brand
 
-        # Messaging campaign. What the programme sends and how recipients consented. Omit
-        # to run on your organization's; supplying it takes one of your own. { "inherit":
-        # true } says so outright. Required when `compliance.campaign.inherit != true`.
+        # Messaging campaign. Describe what the campaign sends and how recipients
+        # consented. To inherit the organization's campaign and brand on a profile, send {
+        # "inherit": true } in both objects. Required when
+        # `compliance.campaign.inherit != true`.
         sig { returns(T.nilable(Sentdm::Channels::MarketCompliance::Campaign)) }
         attr_reader :campaign
 
@@ -42,12 +44,14 @@ module Sentdm
           ).returns(T.attached_class)
         end
         def self.new(
-          # Business identity. The identity the registration is filed against. Omit to have
-          # none; { "inherit": true } to register under your organization's.
+          # Business identity. A US 10DLC registration requires a brand. Supply the business
+          # identity or use { "inherit": true } on a profile to inherit the organization's
+          # brand.
           brand: nil,
-          # Messaging campaign. What the programme sends and how recipients consented. Omit
-          # to run on your organization's; supplying it takes one of your own. { "inherit":
-          # true } says so outright. Required when `compliance.campaign.inherit != true`.
+          # Messaging campaign. Describe what the campaign sends and how recipients
+          # consented. To inherit the organization's campaign and brand on a profile, send {
+          # "inherit": true } in both objects. Required when
+          # `compliance.campaign.inherit != true`.
           campaign: nil
         )
         end
@@ -154,11 +158,8 @@ module Sentdm
           end
           attr_writer :entity_type
 
-          # Run on the organization's brand. True to register under the parent
-          # organization's identity rather than one of this profile's own; every field below
-          # is then neither asked for nor accepted. Omitted, the brand is the organization's
-          # unless this block supplies identity fields, which says plainly enough that it
-          # wants one of its own.
+          # Run on the organization's brand. Set to true to use the parent organization's
+          # brand. Omit the other brand fields when inheriting.
           sig { returns(T.nilable(T::Boolean)) }
           attr_reader :inherit
 
@@ -226,8 +227,9 @@ module Sentdm
           sig { params(website: String).void }
           attr_writer :website
 
-          # Business identity. The identity the registration is filed against. Omit to have
-          # none; { "inherit": true } to register under your organization's.
+          # Business identity. A US 10DLC registration requires a brand. Supply the business
+          # identity or use { "inherit": true } on a profile to inherit the organization's
+          # brand.
           sig do
             params(
               business_name: String,
@@ -281,11 +283,8 @@ module Sentdm
             # SOLE_PROPRIETOR, fixes the campaign fee regardless of volume. Also refused at
             # submission if absent. Required when `compliance.brand.inherit != true`.
             entity_type: nil,
-            # Run on the organization's brand. True to register under the parent
-            # organization's identity rather than one of this profile's own; every field below
-            # is then neither asked for nor accepted. Omitted, the brand is the organization's
-            # unless this block supplies identity fields, which says plainly enough that it
-            # wants one of its own.
+            # Run on the organization's brand. Set to true to use the parent organization's
+            # brand. Omit the other brand fields when inheriting.
             inherit: nil,
             # Registered legal name. TCR companyName — the name on the incorporation
             # documents, which is often not the name recipients would recognise. Required when
@@ -430,11 +429,8 @@ module Sentdm
           sig { params(help_message: String).void }
           attr_writer :help_message
 
-          # Run on the organization's campaign. True to register under the parent
-          # organization's programme rather than one of this profile's own; every field
-          # below is then neither asked for nor accepted. Owning the identity and inheriting
-          # the campaign is refused — a campaign is filed against an identity registration,
-          # and chk_tcr_inheritance forbids that pairing outright.
+          # Run on the organization's campaign. Set to true to use the parent organization's
+          # campaign. Inherit the brand as well and omit the other campaign fields.
           sig { returns(T.nilable(T::Boolean)) }
           attr_reader :inherit
 
@@ -523,21 +519,22 @@ module Sentdm
           end
           attr_writer :use_cases
 
-          # Expected monthly volume. Required when submitting a campaign. Omit on a partial
-          # update to keep the stored value. A whole number of messages, e.g. 1000 or 10000.
-          # Decides how the campaign registers and which fee tier applies: below the
-          # low-volume threshold it registers as LOW_VOLUME with sub-use-cases, above it as
-          # a single use case or MIXED. Required when `compliance.campaign.inherit != true`,
-          # whenever its block is written.
+          # Expected daily volume. Required for a new campaign. Send the expected messages
+          # per day as a positive whole number in a string, e.g. "1000". Omit on a partial
+          # update to keep the stored value. Below 2000 messages per day the campaign
+          # registers as LOW_VOLUME. At or above that threshold the standard tier applies: a
+          # single use case or MIXED. Submission to TCR locks the volume tier. Required when
+          # `compliance.campaign.inherit != true`, whenever its block is written.
           sig { returns(T.nilable(String)) }
           attr_reader :volume
 
           sig { params(volume: String).void }
           attr_writer :volume
 
-          # Messaging campaign. What the programme sends and how recipients consented. Omit
-          # to run on your organization's; supplying it takes one of your own. { "inherit":
-          # true } says so outright. Required when `compliance.campaign.inherit != true`.
+          # Messaging campaign. Describe what the campaign sends and how recipients
+          # consented. To inherit the organization's campaign and brand on a profile, send {
+          # "inherit": true } in both objects. Required when
+          # `compliance.campaign.inherit != true`.
           sig do
             params(
               description: String,
@@ -570,11 +567,8 @@ module Sentdm
             # Help reply. TCR helpMessage. Its presence is what sets subscriberHelp. Required
             # when `compliance.campaign.inherit != true`.
             help_message: nil,
-            # Run on the organization's campaign. True to register under the parent
-            # organization's programme rather than one of this profile's own; every field
-            # below is then neither asked for nor accepted. Owning the identity and inheriting
-            # the campaign is refused — a campaign is filed against an identity registration,
-            # and chk_tcr_inheritance forbids that pairing outright.
+            # Run on the organization's campaign. Set to true to use the parent organization's
+            # campaign. Inherit the brand as well and omit the other campaign fields.
             inherit: nil,
             # Consent narrative. TCR messageFlow: how recipients opt in, in prose. Under 40
             # characters is refused, and carriers reject vague descriptions — say where opt-in
@@ -605,12 +599,12 @@ module Sentdm
             # how they register is decided by volume, never declared. Required when
             # `compliance.campaign.inherit != true`.
             use_cases: nil,
-            # Expected monthly volume. Required when submitting a campaign. Omit on a partial
-            # update to keep the stored value. A whole number of messages, e.g. 1000 or 10000.
-            # Decides how the campaign registers and which fee tier applies: below the
-            # low-volume threshold it registers as LOW_VOLUME with sub-use-cases, above it as
-            # a single use case or MIXED. Required when `compliance.campaign.inherit != true`,
-            # whenever its block is written.
+            # Expected daily volume. Required for a new campaign. Send the expected messages
+            # per day as a positive whole number in a string, e.g. "1000". Omit on a partial
+            # update to keep the stored value. Below 2000 messages per day the campaign
+            # registers as LOW_VOLUME. At or above that threshold the standard tier applies: a
+            # single use case or MIXED. Submission to TCR locks the volume tier. Required when
+            # `compliance.campaign.inherit != true`, whenever its block is written.
             volume: nil
           )
           end
