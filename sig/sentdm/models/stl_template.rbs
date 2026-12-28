@@ -1,0 +1,74 @@
+module Sentdm
+  module Models
+    type stl_template =
+      {
+        category: Sentdm::Models::StlTemplate::category,
+        name: String,
+        variables: ::Hash[Symbol, Sentdm::StlTemplate::Variable]
+      }
+
+    class StlTemplate < Sentdm::Internal::Type::BaseModel
+      attr_reader category: Sentdm::Models::StlTemplate::category?
+
+      def category=: (
+        Sentdm::Models::StlTemplate::category
+      ) -> Sentdm::Models::StlTemplate::category
+
+      attr_reader name: String?
+
+      def name=: (String) -> String
+
+      attr_reader variables: ::Hash[Symbol, Sentdm::StlTemplate::Variable]?
+
+      def variables=: (
+        ::Hash[Symbol, Sentdm::StlTemplate::Variable]
+      ) -> ::Hash[Symbol, Sentdm::StlTemplate::Variable]
+
+      def initialize: (
+        ?category: Sentdm::Models::StlTemplate::category,
+        ?name: String,
+        ?variables: ::Hash[Symbol, Sentdm::StlTemplate::Variable]
+      ) -> void
+
+      def to_hash: -> {
+        category: Sentdm::Models::StlTemplate::category,
+        name: String,
+        variables: ::Hash[Symbol, Sentdm::StlTemplate::Variable]
+      }
+
+      type category = :marketing | :utility | :authentication
+
+      module Category
+        extend Sentdm::Internal::Type::Enum
+
+        MARKETING: :marketing
+        UTILITY: :utility
+        AUTHENTICATION: :authentication
+
+        def self?.values: -> ::Array[Sentdm::Models::StlTemplate::category]
+      end
+
+      type variable = { example: String, default: String, pattern: String }
+
+      class Variable < Sentdm::Internal::Type::BaseModel
+        attr_accessor example: String
+
+        attr_reader default: String?
+
+        def default=: (String) -> String
+
+        attr_reader pattern: String?
+
+        def pattern=: (String) -> String
+
+        def initialize: (
+          example: String,
+          ?default: String,
+          ?pattern: String
+        ) -> void
+
+        def to_hash: -> { example: String, default: String, pattern: String }
+      end
+    end
+  end
+end

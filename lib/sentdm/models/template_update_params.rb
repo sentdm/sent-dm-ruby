@@ -19,12 +19,22 @@ module Sentdm
       #   @return [String, nil]
       optional :category, String, nil?: true
 
-      # @!attribute definition
-      #   Complete definition of a message template including header, body, footer, and
-      #   buttons
+      # @!attribute channel_definitions
+      #   STL documents of channels that send content of their own instead of definition,
+      #   by channel name (for example sms). STL templates only; a null value takes that
+      #   channel's own document away.
       #
-      #   @return [Sentdm::Models::TemplateDefinition, nil]
-      optional :definition, -> { Sentdm::TemplateDefinition }, nil?: true
+      #   @return [Hash{Symbol=>Object, nil}, nil]
+      optional :channel_definitions,
+               Sentdm::Internal::Type::HashOf[Sentdm::Internal::Type::Unknown, nil?: true],
+               nil?: true
+
+      # @!attribute definition
+      #   What a template sends: a legacy definition, or an STL document (an object with
+      #   `stlVersion`).
+      #
+      #   @return [Sentdm::Models::TemplateDefinition, Sentdm::Models::StlDocument, nil]
+      optional :definition, union: -> { Sentdm::AnyTemplateDefinition }, nil?: true
 
       # @!attribute language
       #   Template language code (e.g., en_US)
@@ -62,7 +72,7 @@ module Sentdm
       #   @return [String, nil]
       optional :x_profile_id, String
 
-      # @!method initialize(id:, category: nil, definition: nil, language: nil, name: nil, sandbox: nil, submit_for_review: nil, idempotency_key: nil, x_profile_id: nil, request_options: {})
+      # @!method initialize(id:, category: nil, channel_definitions: nil, definition: nil, language: nil, name: nil, sandbox: nil, submit_for_review: nil, idempotency_key: nil, x_profile_id: nil, request_options: {})
       #   Some parameter documentations has been truncated, see
       #   {Sentdm::Models::TemplateUpdateParams} for more details.
       #
@@ -70,7 +80,9 @@ module Sentdm
       #
       #   @param category [String, nil] Template category: MARKETING, UTILITY, AUTHENTICATION When nonblank, use MARKETI
       #
-      #   @param definition [Sentdm::Models::TemplateDefinition, nil] Complete definition of a message template including header, body, footer, and bu
+      #   @param channel_definitions [Hash{Symbol=>Object, nil}, nil] STL documents of channels that send content of their own instead of definition,
+      #
+      #   @param definition [Sentdm::Models::TemplateDefinition, Sentdm::Models::StlDocument, nil] What a template sends: a legacy definition, or an STL document (an object with `
       #
       #   @param language [String, nil] Template language code (e.g., en_US)
       #

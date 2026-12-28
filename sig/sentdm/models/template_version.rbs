@@ -1,0 +1,53 @@
+module Sentdm
+  module Models
+    type template_version =
+      {
+        channel_definitions: ::Hash[Symbol, Sentdm::Models::any_template_definition]?,
+        channels: ::Array[Sentdm::TemplateVersionChannel],
+        definition: Sentdm::Models::any_template_definition?,
+        status: String,
+        submitted_at: Time?,
+        version: Integer
+      }
+
+    class TemplateVersion < Sentdm::Internal::Type::BaseModel
+      attr_accessor channel_definitions: ::Hash[Symbol, Sentdm::Models::any_template_definition]?
+
+      attr_reader channels: ::Array[Sentdm::TemplateVersionChannel]?
+
+      def channels=: (
+        ::Array[Sentdm::TemplateVersionChannel]
+      ) -> ::Array[Sentdm::TemplateVersionChannel]
+
+      attr_accessor definition: Sentdm::Models::any_template_definition?
+
+      attr_reader status: String?
+
+      def status=: (String) -> String
+
+      attr_accessor submitted_at: Time?
+
+      attr_reader version: Integer?
+
+      def version=: (Integer) -> Integer
+
+      def initialize: (
+        ?channel_definitions: ::Hash[Symbol, Sentdm::Models::any_template_definition]?,
+        ?channels: ::Array[Sentdm::TemplateVersionChannel],
+        ?definition: Sentdm::Models::any_template_definition?,
+        ?status: String,
+        ?submitted_at: Time?,
+        ?version: Integer
+      ) -> void
+
+      def to_hash: -> {
+        channel_definitions: ::Hash[Symbol, Sentdm::Models::any_template_definition]?,
+        channels: ::Array[Sentdm::TemplateVersionChannel],
+        definition: Sentdm::Models::any_template_definition?,
+        status: String,
+        submitted_at: Time?,
+        version: Integer
+      }
+    end
+  end
+end

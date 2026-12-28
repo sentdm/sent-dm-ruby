@@ -3,7 +3,7 @@ module Sentdm
     type templates_list =
       {
         pagination: Sentdm::PaginationMeta,
-        templates: ::Array[Sentdm::Template]
+        templates: ::Array[Sentdm::TemplateListItem]
       }
 
     class TemplatesList < Sentdm::Internal::Type::BaseModel
@@ -11,18 +11,20 @@ module Sentdm
 
       def pagination=: (Sentdm::PaginationMeta) -> Sentdm::PaginationMeta
 
-      attr_reader templates: ::Array[Sentdm::Template]?
+      attr_reader templates: ::Array[Sentdm::TemplateListItem]?
 
-      def templates=: (::Array[Sentdm::Template]) -> ::Array[Sentdm::Template]
+      def templates=: (
+        ::Array[Sentdm::TemplateListItem]
+      ) -> ::Array[Sentdm::TemplateListItem]
 
       def initialize: (
         ?pagination: Sentdm::PaginationMeta,
-        ?templates: ::Array[Sentdm::Template]
+        ?templates: ::Array[Sentdm::TemplateListItem]
       ) -> void
 
       def to_hash: -> {
         pagination: Sentdm::PaginationMeta,
-        templates: ::Array[Sentdm::Template]
+        templates: ::Array[Sentdm::TemplateListItem]
       }
     end
   end

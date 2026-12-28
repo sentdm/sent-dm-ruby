@@ -1,0 +1,75 @@
+module Sentdm
+  module Models
+    type stl_list = { sections: ::Array[Sentdm::StlList::Section] }
+
+    class StlList < Sentdm::Internal::Type::BaseModel
+      attr_accessor sections: ::Array[Sentdm::StlList::Section]
+
+      def initialize: (sections: ::Array[Sentdm::StlList::Section]) -> void
+
+      def to_hash: -> { sections: ::Array[Sentdm::StlList::Section] }
+
+      type section =
+        {
+          items: ::Array[Sentdm::StlList::Section::Item],
+          multiple: bool,
+          title: String
+        }
+
+      class Section < Sentdm::Internal::Type::BaseModel
+        attr_accessor items: ::Array[Sentdm::StlList::Section::Item]
+
+        attr_reader multiple: bool?
+
+        def multiple=: (bool) -> bool
+
+        attr_reader title: String?
+
+        def title=: (String) -> String
+
+        def initialize: (
+          items: ::Array[Sentdm::StlList::Section::Item],
+          ?multiple: bool,
+          ?title: String
+        ) -> void
+
+        def to_hash: -> {
+          items: ::Array[Sentdm::StlList::Section::Item],
+          multiple: bool,
+          title: String
+        }
+
+        type item =
+          { id: String, title: String, image: String, subtitle: String }
+
+        class Item < Sentdm::Internal::Type::BaseModel
+          attr_accessor id: String
+
+          attr_accessor title: String
+
+          attr_reader image: String?
+
+          def image=: (String) -> String
+
+          attr_reader subtitle: String?
+
+          def subtitle=: (String) -> String
+
+          def initialize: (
+            id: String,
+            title: String,
+            ?image: String,
+            ?subtitle: String
+          ) -> void
+
+          def to_hash: -> {
+            id: String,
+            title: String,
+            image: String,
+            subtitle: String
+          }
+        end
+      end
+    end
+  end
+end
