@@ -269,6 +269,10 @@ module Sentdm
 
   class SenderProfileWhatsapp = Sentdm::Models::SenderProfileWhatsapp
 
+  class StlDocument = Sentdm::Models::StlDocument
+
+  class StlList = Sentdm::Models::StlList
+
   module TcrBrandIdentityStatus = Sentdm::Models::TcrBrandIdentityStatus
 
   module TcrBrandRelationship = Sentdm::Models::TcrBrandRelationship
@@ -289,6 +293,8 @@ module Sentdm
 
   class TemplateButtonProps = Sentdm::Models::TemplateButtonProps
 
+  class TemplateChannelStatus = Sentdm::Models::TemplateChannelStatus
+
   class TemplateCreateParams = Sentdm::Models::TemplateCreateParams
 
   class TemplateDefinition = Sentdm::Models::TemplateDefinition
@@ -304,6 +310,8 @@ module Sentdm
   class TemplateHeader = Sentdm::Models::TemplateHeader
 
   class TemplateHeaderLocation = Sentdm::Models::TemplateHeaderLocation
+
+  class TemplateListItem = Sentdm::Models::TemplateListItem
 
   class TemplateListParams = Sentdm::Models::TemplateListParams
 
@@ -322,6 +330,10 @@ module Sentdm
   class TemplateVariable = Sentdm::Models::TemplateVariable
 
   class TemplateVariableProps = Sentdm::Models::TemplateVariableProps
+
+  class TemplateVersion = Sentdm::Models::TemplateVersion
+
+  class TemplateVersionChannel = Sentdm::Models::TemplateVersionChannel
 
   class UserInviteParams = Sentdm::Models::UserInviteParams
 

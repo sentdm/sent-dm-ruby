@@ -12,15 +12,15 @@ module Sentdm
       # @!attribute templates
       #   The templates on this page.
       #
-      #   @return [Array<Sentdm::Models::Template>, nil]
-      optional :templates, -> { Sentdm::Internal::Type::ArrayOf[Sentdm::Template] }
+      #   @return [Array<Sentdm::Models::TemplateListItem>, nil]
+      optional :templates, -> { Sentdm::Internal::Type::ArrayOf[Sentdm::TemplateListItem] }
 
       # @!method initialize(pagination: nil, templates: nil)
       #   A paginated list of templates.
       #
       #   @param pagination [Sentdm::Models::PaginationMeta] Pagination metadata for list responses
       #
-      #   @param templates [Array<Sentdm::Models::Template>] The templates on this page.
+      #   @param templates [Array<Sentdm::Models::TemplateListItem>] The templates on this page.
     end
   end
 end

@@ -25,17 +25,36 @@ module Sentdm
       sig { returns(T.nilable(String)) }
       attr_accessor :category
 
+      # STL documents of channels that send content of their own instead of definition,
+      # by channel name (for example sms). Only with an STL definition; a null value
+      # gives that channel nothing of its own.
+      sig { returns(T.nilable(T::Hash[Symbol, T.nilable(T.anything)])) }
+      attr_accessor :channel_definitions
+
       # Reserved after trimming, ignoring case: from-org-template,
       # from-inherited-template, from-agent and from-mcp.
       sig { returns(T.nilable(String)) }
       attr_accessor :creation_source
 
-      # Complete definition of a message template including header, body, footer, and
-      # buttons
-      sig { returns(T.nilable(Sentdm::TemplateDefinition)) }
+      # A legacy definition, or an STL document (an object with `stlVersion`, see
+      # stl.schema.json). Legacy definitions are deprecated and stop being accepted on 1
+      # March 2027; write templates as STL (an object with `stlVersion`).
+      sig do
+        returns(
+          T.nilable(T.any(Sentdm::TemplateDefinition, Sentdm::StlDocument))
+        )
+      end
       attr_reader :definition
 
-      sig { params(definition: Sentdm::TemplateDefinition::OrHash).void }
+      sig do
+        params(
+          definition:
+            T.any(
+              Sentdm::TemplateDefinition::OrHash,
+              Sentdm::StlDocument::OrHash
+            )
+        ).void
+      end
       attr_writer :definition
 
       # Template language code (e.g., en_US) (optional, auto-detected if not provided)
@@ -79,8 +98,14 @@ module Sentdm
         params(
           auto_create_for_sp: T::Boolean,
           category: T.nilable(String),
+          channel_definitions:
+            T.nilable(T::Hash[Symbol, T.nilable(T.anything)]),
           creation_source: T.nilable(String),
-          definition: Sentdm::TemplateDefinition::OrHash,
+          definition:
+            T.any(
+              Sentdm::TemplateDefinition::OrHash,
+              Sentdm::StlDocument::OrHash
+            ),
           language: T.nilable(String),
           name: T.nilable(String),
           sandbox: T::Boolean,
@@ -98,11 +123,16 @@ module Sentdm
         # Template category: MARKETING, UTILITY, AUTHENTICATION (optional, auto-detected
         # if not provided) When nonblank, use MARKETING, UTILITY or AUTHENTICATION.
         category: nil,
+        # STL documents of channels that send content of their own instead of definition,
+        # by channel name (for example sms). Only with an STL definition; a null value
+        # gives that channel nothing of its own.
+        channel_definitions: nil,
         # Reserved after trimming, ignoring case: from-org-template,
         # from-inherited-template, from-agent and from-mcp.
         creation_source: nil,
-        # Complete definition of a message template including header, body, footer, and
-        # buttons
+        # A legacy definition, or an STL document (an object with `stlVersion`, see
+        # stl.schema.json). Legacy definitions are deprecated and stop being accepted on 1
+        # March 2027; write templates as STL (an object with `stlVersion`).
         definition: nil,
         # Template language code (e.g., en_US) (optional, auto-detected if not provided)
         language: nil,
@@ -126,8 +156,10 @@ module Sentdm
           {
             auto_create_for_sp: T::Boolean,
             category: T.nilable(String),
+            channel_definitions:
+              T.nilable(T::Hash[Symbol, T.nilable(T.anything)]),
             creation_source: T.nilable(String),
-            definition: Sentdm::TemplateDefinition,
+            definition: T.any(Sentdm::TemplateDefinition, Sentdm::StlDocument),
             language: T.nilable(String),
             name: T.nilable(String),
             sandbox: T::Boolean,
@@ -139,6 +171,26 @@ module Sentdm
         )
       end
       def to_hash
+      end
+
+      # A legacy definition, or an STL document (an object with `stlVersion`, see
+      # stl.schema.json). Legacy definitions are deprecated and stop being accepted on 1
+      # March 2027; write templates as STL (an object with `stlVersion`).
+      module Definition
+        extend Sentdm::Internal::Type::Union
+
+        Variants =
+          T.type_alias do
+            T.any(Sentdm::TemplateDefinition, Sentdm::StlDocument)
+          end
+
+        sig do
+          override.returns(
+            T::Array[Sentdm::TemplateCreateParams::Definition::Variants]
+          )
+        end
+        def self.variants
+        end
       end
     end
   end

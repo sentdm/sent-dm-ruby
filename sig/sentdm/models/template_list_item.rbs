@@ -1,0 +1,138 @@
+module Sentdm
+  module Models
+    type template_list_item =
+      {
+        customer_id: String,
+        id: String,
+        auto_reply_action: String?,
+        auto_reply_channel: String?,
+        auto_reply_number_type: String?,
+        auto_reply_sender: String?,
+        category: String,
+        channel_statuses: ::Array[Sentdm::TemplateChannelStatus],
+        channels: ::Array[String]?,
+        content_format: String,
+        created_at: Time,
+        definition: Sentdm::Models::TemplateListItem::definition?,
+        is_published: bool,
+        language: String,
+        name: String,
+        slug: String?,
+        status: String,
+        updated_at: Time?,
+        variables: ::Array[String]?
+      }
+
+    class TemplateListItem < Sentdm::Internal::Type::BaseModel
+      attr_accessor customer_id: String
+
+      attr_reader id: String?
+
+      def id=: (String) -> String
+
+      attr_accessor auto_reply_action: String?
+
+      attr_accessor auto_reply_channel: String?
+
+      attr_accessor auto_reply_number_type: String?
+
+      attr_accessor auto_reply_sender: String?
+
+      attr_reader category: String?
+
+      def category=: (String) -> String
+
+      attr_reader channel_statuses: ::Array[Sentdm::TemplateChannelStatus]?
+
+      def channel_statuses=: (
+        ::Array[Sentdm::TemplateChannelStatus]
+      ) -> ::Array[Sentdm::TemplateChannelStatus]
+
+      attr_accessor channels: ::Array[String]?
+
+      attr_reader content_format: String?
+
+      def content_format=: (String) -> String
+
+      attr_reader created_at: Time?
+
+      def created_at=: (Time) -> Time
+
+      attr_accessor definition: Sentdm::Models::TemplateListItem::definition?
+
+      attr_reader is_published: bool?
+
+      def is_published=: (bool) -> bool
+
+      attr_reader language: String?
+
+      def language=: (String) -> String
+
+      attr_reader name: String?
+
+      def name=: (String) -> String
+
+      attr_accessor slug: String?
+
+      attr_reader status: String?
+
+      def status=: (String) -> String
+
+      attr_accessor updated_at: Time?
+
+      attr_accessor variables: ::Array[String]?
+
+      def initialize: (
+        customer_id: String,
+        ?id: String,
+        ?auto_reply_action: String?,
+        ?auto_reply_channel: String?,
+        ?auto_reply_number_type: String?,
+        ?auto_reply_sender: String?,
+        ?category: String,
+        ?channel_statuses: ::Array[Sentdm::TemplateChannelStatus],
+        ?channels: ::Array[String]?,
+        ?content_format: String,
+        ?created_at: Time,
+        ?definition: Sentdm::Models::TemplateListItem::definition?,
+        ?is_published: bool,
+        ?language: String,
+        ?name: String,
+        ?slug: String?,
+        ?status: String,
+        ?updated_at: Time?,
+        ?variables: ::Array[String]?
+      ) -> void
+
+      def to_hash: -> {
+        customer_id: String,
+        id: String,
+        auto_reply_action: String?,
+        auto_reply_channel: String?,
+        auto_reply_number_type: String?,
+        auto_reply_sender: String?,
+        category: String,
+        channel_statuses: ::Array[Sentdm::TemplateChannelStatus],
+        channels: ::Array[String]?,
+        content_format: String,
+        created_at: Time,
+        definition: Sentdm::Models::TemplateListItem::definition?,
+        is_published: bool,
+        language: String,
+        name: String,
+        slug: String?,
+        status: String,
+        updated_at: Time?,
+        variables: ::Array[String]?
+      }
+
+      type definition = Sentdm::TemplateDefinition | Sentdm::StlDocument
+
+      module Definition
+        extend Sentdm::Internal::Type::Union
+
+        def self?.variants: -> ::Array[Sentdm::Models::TemplateListItem::definition]
+      end
+    end
+  end
+end
