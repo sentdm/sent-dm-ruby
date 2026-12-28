@@ -30,13 +30,11 @@ module Sentdm
                nil?: true
 
       # @!attribute definition
-      #   A legacy definition (header, body, footer, buttons), or an STL document (an
-      #   object with `stlVersion`, see stl.schema.json). An STL document is accepted on
-      #   an STL template only. Legacy definitions are deprecated and stop being accepted
-      #   on 1 March 2027; write templates as STL (an object with `stlVersion`).
+      #   What a template sends: a legacy definition, or an STL document (an object with
+      #   `stlVersion`).
       #
       #   @return [Sentdm::Models::TemplateDefinition, Sentdm::Models::StlDocument, nil]
-      optional :definition, union: -> { Sentdm::TemplateUpdateParams::Definition }, nil?: true
+      optional :definition, union: -> { Sentdm::AnyTemplateDefinition }, nil?: true
 
       # @!attribute language
       #   Template language code (e.g., en_US)
@@ -84,7 +82,7 @@ module Sentdm
       #
       #   @param channel_definitions [Hash{Symbol=>Object, nil}, nil] STL documents of channels that send content of their own instead of definition,
       #
-      #   @param definition [Sentdm::Models::TemplateDefinition, Sentdm::Models::StlDocument, nil] A legacy definition (header, body, footer, buttons), or an STL document (an obje
+      #   @param definition [Sentdm::Models::TemplateDefinition, Sentdm::Models::StlDocument, nil] What a template sends: a legacy definition, or an STL document (an object with `
       #
       #   @param language [String, nil] Template language code (e.g., en_US)
       #
@@ -100,24 +98,6 @@ module Sentdm
       #   @param x_profile_id [String]
       #
       #   @param request_options [Sentdm::RequestOptions, Hash{Symbol=>Object}]
-
-      # A legacy definition (header, body, footer, buttons), or an STL document (an
-      # object with `stlVersion`, see stl.schema.json). An STL document is accepted on
-      # an STL template only. Legacy definitions are deprecated and stop being accepted
-      # on 1 March 2027; write templates as STL (an object with `stlVersion`).
-      module Definition
-        extend Sentdm::Internal::Type::Union
-
-        # Complete definition of a message template including header, body, footer, and buttons (the legacy definition).
-        # Legacy definitions are deprecated and stop being accepted on 1 March 2027; write templates as STL (an object with `stlVersion`).
-        variant -> { Sentdm::TemplateDefinition }
-
-        # One message written in STL. Shared properties work on every channel that has the feature; x_<channel> blocks hold features only one channel has. Channel limits live in the descriptions, not in the shared properties, because they differ per channel. Extension blocks do encode their channel's limits.
-        variant -> { Sentdm::StlDocument }
-
-        # @!method self.variants
-        #   @return [Array(Sentdm::Models::TemplateDefinition, Sentdm::Models::StlDocument)]
-      end
     end
   end
 end

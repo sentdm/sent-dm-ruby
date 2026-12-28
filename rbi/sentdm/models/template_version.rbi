@@ -13,12 +13,7 @@ module Sentdm
       # is none.
       sig do
         returns(
-          T.nilable(
-            T::Hash[
-              Symbol,
-              Sentdm::TemplateVersion::ChannelDefinition::Variants
-            ]
-          )
+          T.nilable(T::Hash[Symbol, Sentdm::AnyTemplateDefinition::Variants])
         )
       end
       attr_accessor :channel_definitions
@@ -34,8 +29,9 @@ module Sentdm
       end
       attr_writer :channels
 
-      # The version's content
-      sig { returns(T.nilable(Sentdm::TemplateVersion::Definition::Variants)) }
+      # What a template sends: a legacy definition, or an STL document (an object with
+      # `stlVersion`).
+      sig { returns(T.nilable(Sentdm::AnyTemplateDefinition::Variants)) }
       attr_accessor :definition
 
       # DRAFT for an edit not submitted yet, PENDING while it is in review, APPROVED
@@ -95,7 +91,8 @@ module Sentdm
         # channel whose content did not change is not reviewed again and stays on its
         # older version, which is listed too.
         channels: nil,
-        # The version's content
+        # What a template sends: a legacy definition, or an STL document (an object with
+        # `stlVersion`).
         definition: nil,
         # DRAFT for an edit not submitted yet, PENDING while it is in review, APPROVED
         # once at least one channel approved it, REJECTED when no channel approved it or
@@ -115,14 +112,10 @@ module Sentdm
           {
             channel_definitions:
               T.nilable(
-                T::Hash[
-                  Symbol,
-                  Sentdm::TemplateVersion::ChannelDefinition::Variants
-                ]
+                T::Hash[Symbol, Sentdm::AnyTemplateDefinition::Variants]
               ),
             channels: T::Array[Sentdm::TemplateVersionChannel],
-            definition:
-              T.nilable(Sentdm::TemplateVersion::Definition::Variants),
+            definition: T.nilable(Sentdm::AnyTemplateDefinition::Variants),
             status: String,
             submitted_at: T.nilable(Time),
             version: Integer
@@ -130,45 +123,6 @@ module Sentdm
         )
       end
       def to_hash
-      end
-
-      # Complete definition of a message template including header, body, footer, and
-      # buttons (the legacy definition). Legacy definitions are deprecated and stop
-      # being accepted on 1 March 2027; write templates as STL (an object with
-      # `stlVersion`).
-      module ChannelDefinition
-        extend Sentdm::Internal::Type::Union
-
-        Variants =
-          T.type_alias do
-            T.any(Sentdm::TemplateDefinition, Sentdm::StlDocument)
-          end
-
-        sig do
-          override.returns(
-            T::Array[Sentdm::TemplateVersion::ChannelDefinition::Variants]
-          )
-        end
-        def self.variants
-        end
-      end
-
-      # The version's content
-      module Definition
-        extend Sentdm::Internal::Type::Union
-
-        Variants =
-          T.type_alias do
-            T.any(Sentdm::TemplateDefinition, Sentdm::StlDocument)
-          end
-
-        sig do
-          override.returns(
-            T::Array[Sentdm::TemplateVersion::Definition::Variants]
-          )
-        end
-        def self.variants
-        end
       end
     end
   end

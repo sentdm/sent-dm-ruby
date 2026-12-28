@@ -5,7 +5,7 @@ module Sentdm
         id: String,
         category: String?,
         channel_definitions: ::Hash[Symbol, top?]?,
-        definition: Sentdm::Models::TemplateUpdateParams::definition?,
+        definition: Sentdm::Models::any_template_definition?,
         language: String?,
         name: String?,
         sandbox: bool,
@@ -25,7 +25,7 @@ module Sentdm
 
       attr_accessor channel_definitions: ::Hash[Symbol, top?]?
 
-      attr_accessor definition: Sentdm::Models::TemplateUpdateParams::definition?
+      attr_accessor definition: Sentdm::Models::any_template_definition?
 
       attr_accessor language: String?
 
@@ -51,7 +51,7 @@ module Sentdm
         id: String,
         ?category: String?,
         ?channel_definitions: ::Hash[Symbol, top?]?,
-        ?definition: Sentdm::Models::TemplateUpdateParams::definition?,
+        ?definition: Sentdm::Models::any_template_definition?,
         ?language: String?,
         ?name: String?,
         ?sandbox: bool,
@@ -65,7 +65,7 @@ module Sentdm
         id: String,
         category: String?,
         channel_definitions: ::Hash[Symbol, top?]?,
-        definition: Sentdm::Models::TemplateUpdateParams::definition?,
+        definition: Sentdm::Models::any_template_definition?,
         language: String?,
         name: String?,
         sandbox: bool,
@@ -74,14 +74,6 @@ module Sentdm
         x_profile_id: String,
         request_options: Sentdm::RequestOptions
       }
-
-      type definition = Sentdm::TemplateDefinition | Sentdm::StlDocument
-
-      module Definition
-        extend Sentdm::Internal::Type::Union
-
-        def self?.variants: -> ::Array[Sentdm::Models::TemplateUpdateParams::definition]
-      end
     end
   end
 end

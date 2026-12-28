@@ -13,7 +13,7 @@ module Sentdm
         channels: ::Array[String]?,
         content_format: String,
         created_at: Time,
-        definition: Sentdm::Models::TemplateListItem::definition?,
+        definition: Sentdm::Models::any_template_definition?,
         is_published: bool,
         language: String,
         name: String,
@@ -58,7 +58,7 @@ module Sentdm
 
       def created_at=: (Time) -> Time
 
-      attr_accessor definition: Sentdm::Models::TemplateListItem::definition?
+      attr_accessor definition: Sentdm::Models::any_template_definition?
 
       attr_reader is_published: bool?
 
@@ -94,7 +94,7 @@ module Sentdm
         ?channels: ::Array[String]?,
         ?content_format: String,
         ?created_at: Time,
-        ?definition: Sentdm::Models::TemplateListItem::definition?,
+        ?definition: Sentdm::Models::any_template_definition?,
         ?is_published: bool,
         ?language: String,
         ?name: String,
@@ -116,7 +116,7 @@ module Sentdm
         channels: ::Array[String]?,
         content_format: String,
         created_at: Time,
-        definition: Sentdm::Models::TemplateListItem::definition?,
+        definition: Sentdm::Models::any_template_definition?,
         is_published: bool,
         language: String,
         name: String,
@@ -125,14 +125,6 @@ module Sentdm
         updated_at: Time?,
         variables: ::Array[String]?
       }
-
-      type definition = Sentdm::TemplateDefinition | Sentdm::StlDocument
-
-      module Definition
-        extend Sentdm::Internal::Type::Union
-
-        def self?.variants: -> ::Array[Sentdm::Models::TemplateListItem::definition]
-      end
     end
   end
 end

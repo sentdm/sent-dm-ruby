@@ -36,9 +36,8 @@ module Sentdm
       sig { returns(T.nilable(String)) }
       attr_accessor :creation_source
 
-      # A legacy definition, or an STL document (an object with `stlVersion`, see
-      # stl.schema.json). Legacy definitions are deprecated and stop being accepted on 1
-      # March 2027; write templates as STL (an object with `stlVersion`).
+      # What a template sends: a legacy definition, or an STL document (an object with
+      # `stlVersion`).
       sig do
         returns(
           T.nilable(T.any(Sentdm::TemplateDefinition, Sentdm::StlDocument))
@@ -130,9 +129,8 @@ module Sentdm
         # Reserved after trimming, ignoring case: from-org-template,
         # from-inherited-template, from-agent and from-mcp.
         creation_source: nil,
-        # A legacy definition, or an STL document (an object with `stlVersion`, see
-        # stl.schema.json). Legacy definitions are deprecated and stop being accepted on 1
-        # March 2027; write templates as STL (an object with `stlVersion`).
+        # What a template sends: a legacy definition, or an STL document (an object with
+        # `stlVersion`).
         definition: nil,
         # Template language code (e.g., en_US) (optional, auto-detected if not provided)
         language: nil,
@@ -171,26 +169,6 @@ module Sentdm
         )
       end
       def to_hash
-      end
-
-      # A legacy definition, or an STL document (an object with `stlVersion`, see
-      # stl.schema.json). Legacy definitions are deprecated and stop being accepted on 1
-      # March 2027; write templates as STL (an object with `stlVersion`).
-      module Definition
-        extend Sentdm::Internal::Type::Union
-
-        Variants =
-          T.type_alias do
-            T.any(Sentdm::TemplateDefinition, Sentdm::StlDocument)
-          end
-
-        sig do
-          override.returns(
-            T::Array[Sentdm::TemplateCreateParams::Definition::Variants]
-          )
-        end
-        def self.variants
-        end
       end
     end
   end

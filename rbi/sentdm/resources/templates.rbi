@@ -69,10 +69,8 @@ module Sentdm
         # Body param: Reserved after trimming, ignoring case: from-org-template,
         # from-inherited-template, from-agent and from-mcp.
         creation_source: nil,
-        # Body param: A legacy definition, or an STL document (an object with
-        # `stlVersion`, see stl.schema.json). Legacy definitions are deprecated and stop
-        # being accepted on 1 March 2027; write templates as STL (an object with
-        # `stlVersion`).
+        # Body param: What a template sends: a legacy definition, or an STL document (an
+        # object with `stlVersion`).
         definition: nil,
         # Body param: Template language code (e.g., en_US) (optional, auto-detected if not
         # provided)
@@ -214,11 +212,8 @@ module Sentdm
         # definition, by channel name (for example sms). STL templates only; a null value
         # takes that channel's own document away.
         channel_definitions: nil,
-        # Body param: A legacy definition (header, body, footer, buttons), or an STL
-        # document (an object with `stlVersion`, see stl.schema.json). An STL document is
-        # accepted on an STL template only. Legacy definitions are deprecated and stop
-        # being accepted on 1 March 2027; write templates as STL (an object with
-        # `stlVersion`).
+        # Body param: What a template sends: a legacy definition, or an STL document (an
+        # object with `stlVersion`).
         definition: nil,
         # Body param: Template language code (e.g., en_US)
         language: nil,

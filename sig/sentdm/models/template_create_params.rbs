@@ -6,7 +6,7 @@ module Sentdm
         category: String?,
         channel_definitions: ::Hash[Symbol, top?]?,
         creation_source: String?,
-        definition: Sentdm::Models::TemplateCreateParams::definition,
+        definition: Sentdm::Models::any_template_definition,
         language: String?,
         name: String?,
         sandbox: bool,
@@ -30,11 +30,11 @@ module Sentdm
 
       attr_accessor creation_source: String?
 
-      attr_reader definition: Sentdm::Models::TemplateCreateParams::definition?
+      attr_reader definition: Sentdm::Models::any_template_definition?
 
       def definition=: (
-        Sentdm::Models::TemplateCreateParams::definition
-      ) -> Sentdm::Models::TemplateCreateParams::definition
+        Sentdm::Models::any_template_definition
+      ) -> Sentdm::Models::any_template_definition
 
       attr_accessor language: String?
 
@@ -61,7 +61,7 @@ module Sentdm
         ?category: String?,
         ?channel_definitions: ::Hash[Symbol, top?]?,
         ?creation_source: String?,
-        ?definition: Sentdm::Models::TemplateCreateParams::definition,
+        ?definition: Sentdm::Models::any_template_definition,
         ?language: String?,
         ?name: String?,
         ?sandbox: bool,
@@ -76,7 +76,7 @@ module Sentdm
         category: String?,
         channel_definitions: ::Hash[Symbol, top?]?,
         creation_source: String?,
-        definition: Sentdm::Models::TemplateCreateParams::definition,
+        definition: Sentdm::Models::any_template_definition,
         language: String?,
         name: String?,
         sandbox: bool,
@@ -85,14 +85,6 @@ module Sentdm
         x_profile_id: String,
         request_options: Sentdm::RequestOptions
       }
-
-      type definition = Sentdm::TemplateDefinition | Sentdm::StlDocument
-
-      module Definition
-        extend Sentdm::Internal::Type::Union
-
-        def self?.variants: -> ::Array[Sentdm::Models::TemplateCreateParams::definition]
-      end
     end
   end
 end

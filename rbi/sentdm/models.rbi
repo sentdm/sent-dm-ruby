@@ -17,6 +17,8 @@ module Sentdm
 
   AgentEventPayload = Sentdm::Models::AgentEventPayload
 
+  AnyTemplateDefinition = Sentdm::Models::AnyTemplateDefinition
+
   APIMeta = Sentdm::Models::APIMeta
 
   APIResponseOfAccount = Sentdm::Models::APIResponseOfAccount

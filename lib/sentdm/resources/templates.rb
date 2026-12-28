@@ -45,7 +45,7 @@ module Sentdm
       #
       # @param creation_source [String, nil] Body param: Reserved after trimming, ignoring case: from-org-template, from-inhe
       #
-      # @param definition [Sentdm::Models::TemplateDefinition, Sentdm::Models::StlDocument] Body param: A legacy definition, or an STL document (an object with `stlVersion`
+      # @param definition [Sentdm::Models::TemplateDefinition, Sentdm::Models::StlDocument] Body param: What a template sends: a legacy definition, or an STL document (an o
       #
       # @param language [String, nil] Body param: Template language code (e.g., en_US) (optional, auto-detected if not
       #
@@ -181,7 +181,7 @@ module Sentdm
       #
       # @param channel_definitions [Hash{Symbol=>Object, nil}, nil] Body param: STL documents of channels that send content of their own instead of
       #
-      # @param definition [Sentdm::Models::TemplateDefinition, Sentdm::Models::StlDocument, nil] Body param: A legacy definition (header, body, footer, buttons), or an STL docum
+      # @param definition [Sentdm::Models::TemplateDefinition, Sentdm::Models::StlDocument, nil] Body param: What a template sends: a legacy definition, or an STL document (an o
       #
       # @param language [String, nil] Body param: Template language code (e.g., en_US)
       #

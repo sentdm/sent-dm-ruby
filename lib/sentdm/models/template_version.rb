@@ -10,7 +10,7 @@ module Sentdm
       #
       #   @return [Hash{Symbol=>Sentdm::Models::TemplateDefinition, Sentdm::Models::StlDocument}, nil]
       optional :channel_definitions,
-               -> { Sentdm::Internal::Type::HashOf[union: Sentdm::TemplateVersion::ChannelDefinition] },
+               -> { Sentdm::Internal::Type::HashOf[union: Sentdm::AnyTemplateDefinition] },
                nil?: true
 
       # @!attribute channels
@@ -22,10 +22,11 @@ module Sentdm
       optional :channels, -> { Sentdm::Internal::Type::ArrayOf[Sentdm::TemplateVersionChannel] }
 
       # @!attribute definition
-      #   The version's content
+      #   What a template sends: a legacy definition, or an STL document (an object with
+      #   `stlVersion`).
       #
       #   @return [Sentdm::Models::TemplateDefinition, Sentdm::Models::StlDocument, nil]
-      optional :definition, union: -> { Sentdm::TemplateVersion::Definition }, nil?: true
+      optional :definition, union: -> { Sentdm::AnyTemplateDefinition }, nil?: true
 
       # @!attribute status
       #   DRAFT for an edit not submitted yet, PENDING while it is in review, APPROVED
@@ -59,48 +60,13 @@ module Sentdm
       #
       #   @param channels [Array<Sentdm::Models::TemplateVersionChannel>] The review on each channel, in canonical order: sms, whatsapp, rcs, mms. A chann
       #
-      #   @param definition [Sentdm::Models::TemplateDefinition, Sentdm::Models::StlDocument, nil] The version's content
+      #   @param definition [Sentdm::Models::TemplateDefinition, Sentdm::Models::StlDocument, nil] What a template sends: a legacy definition, or an STL document (an object with `
       #
       #   @param status [String] DRAFT for an edit not submitted yet, PENDING while it is in review, APPROVED onc
       #
       #   @param submitted_at [Time, nil] When it was submitted for review. Null for a draft, and for a legacy template, w
       #
       #   @param version [Integer] 1 for the first version, counting up
-
-      # Complete definition of a message template including header, body, footer, and
-      # buttons (the legacy definition). Legacy definitions are deprecated and stop
-      # being accepted on 1 March 2027; write templates as STL (an object with
-      # `stlVersion`).
-      module ChannelDefinition
-        extend Sentdm::Internal::Type::Union
-
-        # Complete definition of a message template including header, body, footer, and buttons (the legacy definition).
-        # Legacy definitions are deprecated and stop being accepted on 1 March 2027; write templates as STL (an object with `stlVersion`).
-        variant -> { Sentdm::TemplateDefinition }
-
-        # One message written in STL. Shared properties work on every channel that has the feature; x_<channel> blocks hold features only one channel has. Channel limits live in the descriptions, not in the shared properties, because they differ per channel. Extension blocks do encode their channel's limits.
-        variant -> { Sentdm::StlDocument }
-
-        # @!method self.variants
-        #   @return [Array(Sentdm::Models::TemplateDefinition, Sentdm::Models::StlDocument)]
-      end
-
-      # The version's content
-      #
-      # @see Sentdm::Models::TemplateVersion#definition
-      module Definition
-        extend Sentdm::Internal::Type::Union
-
-        # Complete definition of a message template including header, body, footer, and buttons (the legacy definition).
-        # Legacy definitions are deprecated and stop being accepted on 1 March 2027; write templates as STL (an object with `stlVersion`).
-        variant -> { Sentdm::TemplateDefinition }
-
-        # One message written in STL. Shared properties work on every channel that has the feature; x_<channel> blocks hold features only one channel has. Channel limits live in the descriptions, not in the shared properties, because they differ per channel. Extension blocks do encode their channel's limits.
-        variant -> { Sentdm::StlDocument }
-
-        # @!method self.variants
-        #   @return [Array(Sentdm::Models::TemplateDefinition, Sentdm::Models::StlDocument)]
-      end
     end
   end
 end

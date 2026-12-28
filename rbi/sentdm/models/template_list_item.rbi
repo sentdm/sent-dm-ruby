@@ -101,12 +101,9 @@ module Sentdm
       sig { params(created_at: Time).void }
       attr_writer :created_at
 
-      # What the template sends, in the shape a create or an update takes, so a caller
-      # can read what the template says before it sends it. For a template written as
-      # content (STL), the document of the newest version some channel sends, null while
-      # none does. versions on GET /v3/templates/{id} has each version's, and says which
-      # one a channel sends.
-      sig { returns(T.nilable(Sentdm::TemplateListItem::Definition::Variants)) }
+      # What a template sends: a legacy definition, or an STL document (an object with
+      # `stlVersion`).
+      sig { returns(T.nilable(Sentdm::AnyTemplateDefinition::Variants)) }
       attr_accessor :definition
 
       # Whether the template is published and active
@@ -242,11 +239,8 @@ module Sentdm
         content_format: nil,
         # When the template was created
         created_at: nil,
-        # What the template sends, in the shape a create or an update takes, so a caller
-        # can read what the template says before it sends it. For a template written as
-        # content (STL), the document of the newest version some channel sends, null while
-        # none does. versions on GET /v3/templates/{id} has each version's, and says which
-        # one a channel sends.
+        # What a template sends: a legacy definition, or an STL document (an object with
+        # `stlVersion`).
         definition: nil,
         # Whether the template is published and active
         is_published: nil,
@@ -288,8 +282,7 @@ module Sentdm
             channels: T.nilable(T::Array[String]),
             content_format: String,
             created_at: Time,
-            definition:
-              T.nilable(Sentdm::TemplateListItem::Definition::Variants),
+            definition: T.nilable(Sentdm::AnyTemplateDefinition::Variants),
             is_published: T::Boolean,
             language: String,
             name: String,
@@ -301,28 +294,6 @@ module Sentdm
         )
       end
       def to_hash
-      end
-
-      # What the template sends, in the shape a create or an update takes, so a caller
-      # can read what the template says before it sends it. For a template written as
-      # content (STL), the document of the newest version some channel sends, null while
-      # none does. versions on GET /v3/templates/{id} has each version's, and says which
-      # one a channel sends.
-      module Definition
-        extend Sentdm::Internal::Type::Union
-
-        Variants =
-          T.type_alias do
-            T.any(Sentdm::TemplateDefinition, Sentdm::StlDocument)
-          end
-
-        sig do
-          override.returns(
-            T::Array[Sentdm::TemplateListItem::Definition::Variants]
-          )
-        end
-        def self.variants
-        end
       end
     end
   end

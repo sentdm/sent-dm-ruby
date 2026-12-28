@@ -89,7 +89,7 @@ class Sentdm::Test::Resources::TemplatesTest < Sentdm::Test::ResourceTest
         channels: ^(Sentdm::Internal::Type::ArrayOf[String]) | nil,
         content_format: String | nil,
         created_at: Time | nil,
-        definition: Sentdm::TemplateListItem::Definition | nil,
+        definition: Sentdm::AnyTemplateDefinition | nil,
         is_published: Sentdm::Internal::Type::Boolean | nil,
         language: String | nil,
         name: String | nil,

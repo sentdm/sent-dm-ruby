@@ -25,10 +25,8 @@ module Sentdm
       sig { returns(T.nilable(T::Hash[Symbol, T.nilable(T.anything)])) }
       attr_accessor :channel_definitions
 
-      # A legacy definition (header, body, footer, buttons), or an STL document (an
-      # object with `stlVersion`, see stl.schema.json). An STL document is accepted on
-      # an STL template only. Legacy definitions are deprecated and stop being accepted
-      # on 1 March 2027; write templates as STL (an object with `stlVersion`).
+      # What a template sends: a legacy definition, or an STL document (an object with
+      # `stlVersion`).
       sig do
         returns(
           T.nilable(T.any(Sentdm::TemplateDefinition, Sentdm::StlDocument))
@@ -103,10 +101,8 @@ module Sentdm
         # by channel name (for example sms). STL templates only; a null value takes that
         # channel's own document away.
         channel_definitions: nil,
-        # A legacy definition (header, body, footer, buttons), or an STL document (an
-        # object with `stlVersion`, see stl.schema.json). An STL document is accepted on
-        # an STL template only. Legacy definitions are deprecated and stop being accepted
-        # on 1 March 2027; write templates as STL (an object with `stlVersion`).
+        # What a template sends: a legacy definition, or an STL document (an object with
+        # `stlVersion`).
         definition: nil,
         # Template language code (e.g., en_US)
         language: nil,
@@ -144,27 +140,6 @@ module Sentdm
         )
       end
       def to_hash
-      end
-
-      # A legacy definition (header, body, footer, buttons), or an STL document (an
-      # object with `stlVersion`, see stl.schema.json). An STL document is accepted on
-      # an STL template only. Legacy definitions are deprecated and stop being accepted
-      # on 1 March 2027; write templates as STL (an object with `stlVersion`).
-      module Definition
-        extend Sentdm::Internal::Type::Union
-
-        Variants =
-          T.type_alias do
-            T.any(Sentdm::TemplateDefinition, Sentdm::StlDocument)
-          end
-
-        sig do
-          override.returns(
-            T::Array[Sentdm::TemplateUpdateParams::Definition::Variants]
-          )
-        end
-        def self.variants
-        end
       end
     end
   end

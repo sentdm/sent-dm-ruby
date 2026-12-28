@@ -101,14 +101,11 @@ module Sentdm
       optional :created_at, Time
 
       # @!attribute definition
-      #   What the template sends, in the shape a create or an update takes, so a caller
-      #   can read what the template says before it sends it. For a template written as
-      #   content (STL), the document of the newest version some channel sends, null while
-      #   none does. versions on GET /v3/templates/{id} has each version's, and says which
-      #   one a channel sends.
+      #   What a template sends: a legacy definition, or an STL document (an object with
+      #   `stlVersion`).
       #
       #   @return [Sentdm::Models::TemplateDefinition, Sentdm::Models::StlDocument, nil]
-      optional :definition, union: -> { Sentdm::TemplateListItem::Definition }, nil?: true
+      optional :definition, union: -> { Sentdm::AnyTemplateDefinition }, nil?: true
 
       # @!attribute is_published
       #   Whether the template is published and active
@@ -190,7 +187,7 @@ module Sentdm
       #
       #   @param created_at [Time] When the template was created
       #
-      #   @param definition [Sentdm::Models::TemplateDefinition, Sentdm::Models::StlDocument, nil] What the template sends, in the shape a create or an update takes, so a caller c
+      #   @param definition [Sentdm::Models::TemplateDefinition, Sentdm::Models::StlDocument, nil] What a template sends: a legacy definition, or an STL document (an object with `
       #
       #   @param is_published [Boolean] Whether the template is published and active
       #
@@ -205,27 +202,6 @@ module Sentdm
       #   @param updated_at [Time, nil] When the template was last updated
       #
       #   @param variables [Array<String>, nil] Template variables for personalization
-
-      # What the template sends, in the shape a create or an update takes, so a caller
-      # can read what the template says before it sends it. For a template written as
-      # content (STL), the document of the newest version some channel sends, null while
-      # none does. versions on GET /v3/templates/{id} has each version's, and says which
-      # one a channel sends.
-      #
-      # @see Sentdm::Models::TemplateListItem#definition
-      module Definition
-        extend Sentdm::Internal::Type::Union
-
-        # Complete definition of a message template including header, body, footer, and buttons (the legacy definition).
-        # Legacy definitions are deprecated and stop being accepted on 1 March 2027; write templates as STL (an object with `stlVersion`).
-        variant -> { Sentdm::TemplateDefinition }
-
-        # One message written in STL. Shared properties work on every channel that has the feature; x_<channel> blocks hold features only one channel has. Channel limits live in the descriptions, not in the shared properties, because they differ per channel. Extension blocks do encode their channel's limits.
-        variant -> { Sentdm::StlDocument }
-
-        # @!method self.variants
-        #   @return [Array(Sentdm::Models::TemplateDefinition, Sentdm::Models::StlDocument)]
-      end
     end
   end
 end
