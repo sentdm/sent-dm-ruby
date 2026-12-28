@@ -18,7 +18,7 @@ module Sentdm
         media: ::Array[Sentdm::StlDocument::Media],
         offer: Sentdm::StlDocument::Offer,
         subject: String,
-        template: Sentdm::StlDocument::Template
+        template: Sentdm::StlTemplate
       }
 
     class StlDocument < Sentdm::Internal::Type::BaseModel
@@ -94,11 +94,9 @@ module Sentdm
 
       def subject=: (String) -> String
 
-      attr_reader template: Sentdm::StlDocument::Template?
+      attr_reader template: Sentdm::StlTemplate?
 
-      def template=: (
-        Sentdm::StlDocument::Template
-      ) -> Sentdm::StlDocument::Template
+      def template=: (Sentdm::StlTemplate) -> Sentdm::StlTemplate
 
       def initialize: (
         body: String,
@@ -117,7 +115,7 @@ module Sentdm
         ?media: ::Array[Sentdm::StlDocument::Media],
         ?offer: Sentdm::StlDocument::Offer,
         ?subject: String,
-        ?template: Sentdm::StlDocument::Template
+        ?template: Sentdm::StlTemplate
       ) -> void
 
       def to_hash: -> {
@@ -137,7 +135,7 @@ module Sentdm
         media: ::Array[Sentdm::StlDocument::Media],
         offer: Sentdm::StlDocument::Offer,
         subject: String,
-        template: Sentdm::StlDocument::Template
+        template: Sentdm::StlTemplate
       }
 
       type stl_version = :"1.0"
@@ -1404,77 +1402,6 @@ module Sentdm
           extend Sentdm::Internal::Type::Union
 
           def self?.variants: -> ::Array[Sentdm::Models::StlDocument::Offer::expiry]
-        end
-      end
-
-      type template =
-        {
-          category: Sentdm::Models::StlDocument::Template::category,
-          name: String,
-          variables: ::Hash[Symbol, Sentdm::StlDocument::Template::Variable]
-        }
-
-      class Template < Sentdm::Internal::Type::BaseModel
-        attr_reader category: Sentdm::Models::StlDocument::Template::category?
-
-        def category=: (
-          Sentdm::Models::StlDocument::Template::category
-        ) -> Sentdm::Models::StlDocument::Template::category
-
-        attr_reader name: String?
-
-        def name=: (String) -> String
-
-        attr_reader variables: ::Hash[Symbol, Sentdm::StlDocument::Template::Variable]?
-
-        def variables=: (
-          ::Hash[Symbol, Sentdm::StlDocument::Template::Variable]
-        ) -> ::Hash[Symbol, Sentdm::StlDocument::Template::Variable]
-
-        def initialize: (
-          ?category: Sentdm::Models::StlDocument::Template::category,
-          ?name: String,
-          ?variables: ::Hash[Symbol, Sentdm::StlDocument::Template::Variable]
-        ) -> void
-
-        def to_hash: -> {
-          category: Sentdm::Models::StlDocument::Template::category,
-          name: String,
-          variables: ::Hash[Symbol, Sentdm::StlDocument::Template::Variable]
-        }
-
-        type category = :marketing | :utility | :authentication
-
-        module Category
-          extend Sentdm::Internal::Type::Enum
-
-          MARKETING: :marketing
-          UTILITY: :utility
-          AUTHENTICATION: :authentication
-
-          def self?.values: -> ::Array[Sentdm::Models::StlDocument::Template::category]
-        end
-
-        type variable = { example: String, default: String, pattern: String }
-
-        class Variable < Sentdm::Internal::Type::BaseModel
-          attr_accessor example: String
-
-          attr_reader default: String?
-
-          def default=: (String) -> String
-
-          attr_reader pattern: String?
-
-          def pattern=: (String) -> String
-
-          def initialize: (
-            example: String,
-            ?default: String,
-            ?pattern: String
-          ) -> void
-
-          def to_hash: -> { example: String, default: String, pattern: String }
         end
       end
     end

@@ -273,6 +273,8 @@ module Sentdm
 
   class StlList = Sentdm::Models::StlList
 
+  class StlTemplate = Sentdm::Models::StlTemplate
+
   module TcrBrandIdentityStatus = Sentdm::Models::TcrBrandIdentityStatus
 
   module TcrBrandRelationship = Sentdm::Models::TcrBrandRelationship
