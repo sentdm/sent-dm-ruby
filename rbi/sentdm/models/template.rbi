@@ -69,6 +69,14 @@ module Sentdm
       sig { returns(T.nilable(T::Array[String])) }
       attr_accessor :channels
 
+      # legacy for a template with a definition, or content for one written as content
+      # (STL)
+      sig { returns(T.nilable(String)) }
+      attr_reader :content_format
+
+      sig { params(content_format: String).void }
+      attr_writer :content_format
+
       # When the template was created
       sig { returns(T.nilable(Time)) }
       attr_reader :created_at
@@ -76,15 +84,13 @@ module Sentdm
       sig { params(created_at: Time).void }
       attr_writer :created_at
 
-      # Complete definition of a message template including header, body, footer, and
-      # buttons
-      sig { returns(T.nilable(Sentdm::TemplateDefinition)) }
-      attr_reader :definition
-
-      sig do
-        params(definition: T.nilable(Sentdm::TemplateDefinition::OrHash)).void
-      end
-      attr_writer :definition
+      # What the template sends, in the shape a create or an update takes, so a caller
+      # can read what the template says before it sends it. For a template written as
+      # content (STL), the document of the newest version some channel sends, null while
+      # none does. versions on GET /v3/templates/{id} has each version's, and says which
+      # one a channel sends.
+      sig { returns(T.nilable(Sentdm::Template::Definition::Variants)) }
+      attr_accessor :definition
 
       # Whether the template is published and active
       sig { returns(T.nilable(T::Boolean)) }
@@ -116,6 +122,11 @@ module Sentdm
       # Template status: DRAFT, PENDING, APPROVED, REJECTED, PAUSED, DISABLED or
       # REVOKED. A template created with submit_for_review: false starts as DRAFT and
       # stays there until it is submitted.
+      #
+      # Describes what the template sends, as do channels and variables: while an edit
+      # of an approved template is in review, or after it was rejected, the template
+      # stays APPROVED and keeps sending its approved content, and GET
+      # /v3/templates/{id} lists the edit in versions.
       sig { returns(T.nilable(String)) }
       attr_reader :status
 
@@ -130,6 +141,18 @@ module Sentdm
       sig { returns(T.nilable(T::Array[String])) }
       attr_accessor :variables
 
+      # The template's versions, newest first, with the content of each and its review
+      # on each channel: the latest version, each older one a channel still needs (it
+      # sends it, or its newest review is there) with only those channels, and the draft
+      # when it was not submitted or was edited since. GET /v3/templates/{id}?version=
+      # lists that version alone. A legacy template keeps no earlier versions, so it
+      # lists one, number 1: the template as it is now.
+      sig { returns(T.nilable(T::Array[Sentdm::TemplateVersion])) }
+      attr_reader :versions
+
+      sig { params(versions: T::Array[Sentdm::TemplateVersion::OrHash]).void }
+      attr_writer :versions
+
       # Template response for v3 API
       sig do
         params(
@@ -141,15 +164,23 @@ module Sentdm
           auto_reply_sender: T.nilable(String),
           category: String,
           channels: T.nilable(T::Array[String]),
+          content_format: String,
           created_at: Time,
-          definition: T.nilable(Sentdm::TemplateDefinition::OrHash),
+          definition:
+            T.nilable(
+              T.any(
+                Sentdm::TemplateDefinition::OrHash,
+                Sentdm::StlDocument::OrHash
+              )
+            ),
           is_published: T::Boolean,
           language: String,
           name: String,
           slug: T.nilable(String),
           status: String,
           updated_at: T.nilable(Time),
-          variables: T.nilable(T::Array[String])
+          variables: T.nilable(T::Array[String]),
+          versions: T::Array[Sentdm::TemplateVersion::OrHash]
         ).returns(T.attached_class)
       end
       def self.new(
@@ -194,10 +225,16 @@ module Sentdm
         # needs the template approved for that channel, and MMS needs an attachment, from
         # media_urls or the template's mms body.
         channels: nil,
+        # legacy for a template with a definition, or content for one written as content
+        # (STL)
+        content_format: nil,
         # When the template was created
         created_at: nil,
-        # Complete definition of a message template including header, body, footer, and
-        # buttons
+        # What the template sends, in the shape a create or an update takes, so a caller
+        # can read what the template says before it sends it. For a template written as
+        # content (STL), the document of the newest version some channel sends, null while
+        # none does. versions on GET /v3/templates/{id} has each version's, and says which
+        # one a channel sends.
         definition: nil,
         # Whether the template is published and active
         is_published: nil,
@@ -212,11 +249,23 @@ module Sentdm
         # Template status: DRAFT, PENDING, APPROVED, REJECTED, PAUSED, DISABLED or
         # REVOKED. A template created with submit_for_review: false starts as DRAFT and
         # stays there until it is submitted.
+        #
+        # Describes what the template sends, as do channels and variables: while an edit
+        # of an approved template is in review, or after it was rejected, the template
+        # stays APPROVED and keeps sending its approved content, and GET
+        # /v3/templates/{id} lists the edit in versions.
         status: nil,
         # When the template was last updated
         updated_at: nil,
         # Template variables for personalization
-        variables: nil
+        variables: nil,
+        # The template's versions, newest first, with the content of each and its review
+        # on each channel: the latest version, each older one a channel still needs (it
+        # sends it, or its newest review is there) with only those channels, and the draft
+        # when it was not submitted or was edited since. GET /v3/templates/{id}?version=
+        # lists that version alone. A legacy template keeps no earlier versions, so it
+        # lists one, number 1: the template as it is now.
+        versions: nil
       )
       end
 
@@ -231,19 +280,41 @@ module Sentdm
             auto_reply_sender: T.nilable(String),
             category: String,
             channels: T.nilable(T::Array[String]),
+            content_format: String,
             created_at: Time,
-            definition: T.nilable(Sentdm::TemplateDefinition),
+            definition: T.nilable(Sentdm::Template::Definition::Variants),
             is_published: T::Boolean,
             language: String,
             name: String,
             slug: T.nilable(String),
             status: String,
             updated_at: T.nilable(Time),
-            variables: T.nilable(T::Array[String])
+            variables: T.nilable(T::Array[String]),
+            versions: T::Array[Sentdm::TemplateVersion]
           }
         )
       end
       def to_hash
+      end
+
+      # What the template sends, in the shape a create or an update takes, so a caller
+      # can read what the template says before it sends it. For a template written as
+      # content (STL), the document of the newest version some channel sends, null while
+      # none does. versions on GET /v3/templates/{id} has each version's, and says which
+      # one a channel sends.
+      module Definition
+        extend Sentdm::Internal::Type::Union
+
+        Variants =
+          T.type_alias do
+            T.any(Sentdm::TemplateDefinition, Sentdm::StlDocument)
+          end
+
+        sig do
+          override.returns(T::Array[Sentdm::Template::Definition::Variants])
+        end
+        def self.variants
+        end
       end
     end
   end

@@ -19,15 +19,22 @@ module Sentdm
       sig { returns(T.nilable(String)) }
       attr_accessor :category
 
-      # Complete definition of a message template including header, body, footer, and
-      # buttons
-      sig { returns(T.nilable(Sentdm::TemplateDefinition)) }
-      attr_reader :definition
+      # STL documents of channels that send content of their own instead of definition,
+      # by channel name (for example sms). STL templates only; a null value takes that
+      # channel's own document away.
+      sig { returns(T.nilable(T::Hash[Symbol, T.nilable(T.anything)])) }
+      attr_accessor :channel_definitions
 
+      # A legacy definition (header, body, footer, buttons), or an STL document (an
+      # object with `stlVersion`, see stl.schema.json). An STL document is accepted on
+      # an STL template only. Legacy definitions are deprecated and stop being accepted
+      # on 1 March 2027; write templates as STL (an object with `stlVersion`).
       sig do
-        params(definition: T.nilable(Sentdm::TemplateDefinition::OrHash)).void
+        returns(
+          T.nilable(T.any(Sentdm::TemplateDefinition, Sentdm::StlDocument))
+        )
       end
-      attr_writer :definition
+      attr_accessor :definition
 
       # Template language code (e.g., en_US)
       sig { returns(T.nilable(String)) }
@@ -69,7 +76,15 @@ module Sentdm
         params(
           id: String,
           category: T.nilable(String),
-          definition: T.nilable(Sentdm::TemplateDefinition::OrHash),
+          channel_definitions:
+            T.nilable(T::Hash[Symbol, T.nilable(T.anything)]),
+          definition:
+            T.nilable(
+              T.any(
+                Sentdm::TemplateDefinition::OrHash,
+                Sentdm::StlDocument::OrHash
+              )
+            ),
           language: T.nilable(String),
           name: T.nilable(String),
           sandbox: T::Boolean,
@@ -84,8 +99,14 @@ module Sentdm
         # Template category: MARKETING, UTILITY, AUTHENTICATION When nonblank, use
         # MARKETING, UTILITY or AUTHENTICATION.
         category: nil,
-        # Complete definition of a message template including header, body, footer, and
-        # buttons
+        # STL documents of channels that send content of their own instead of definition,
+        # by channel name (for example sms). STL templates only; a null value takes that
+        # channel's own document away.
+        channel_definitions: nil,
+        # A legacy definition (header, body, footer, buttons), or an STL document (an
+        # object with `stlVersion`, see stl.schema.json). An STL document is accepted on
+        # an STL template only. Legacy definitions are deprecated and stop being accepted
+        # on 1 March 2027; write templates as STL (an object with `stlVersion`).
         definition: nil,
         # Template language code (e.g., en_US)
         language: nil,
@@ -108,7 +129,10 @@ module Sentdm
           {
             id: String,
             category: T.nilable(String),
-            definition: T.nilable(Sentdm::TemplateDefinition),
+            channel_definitions:
+              T.nilable(T::Hash[Symbol, T.nilable(T.anything)]),
+            definition:
+              T.nilable(T.any(Sentdm::TemplateDefinition, Sentdm::StlDocument)),
             language: T.nilable(String),
             name: T.nilable(String),
             sandbox: T::Boolean,
@@ -120,6 +144,27 @@ module Sentdm
         )
       end
       def to_hash
+      end
+
+      # A legacy definition (header, body, footer, buttons), or an STL document (an
+      # object with `stlVersion`, see stl.schema.json). An STL document is accepted on
+      # an STL template only. Legacy definitions are deprecated and stop being accepted
+      # on 1 March 2027; write templates as STL (an object with `stlVersion`).
+      module Definition
+        extend Sentdm::Internal::Type::Union
+
+        Variants =
+          T.type_alias do
+            T.any(Sentdm::TemplateDefinition, Sentdm::StlDocument)
+          end
+
+        sig do
+          override.returns(
+            T::Array[Sentdm::TemplateUpdateParams::Definition::Variants]
+          )
+        end
+        def self.variants
+        end
       end
     end
   end

@@ -122,8 +122,9 @@ module Sentdm
       optional :scheduled_at, String, nil?: true
 
       # @!attribute segments
-      #   The SMS segments Price was charged for; 1 on every other channel. Sent with
-      #   price and omitted with it or when not known.
+      #   The units Price was charged for: SMS segments, the units of every content type
+      #   of an outbound RCS message, 1 on every other channel. Sent with price and
+      #   omitted with it or when not known.
       #
       #   @return [Integer, nil]
       optional :segments, Integer, nil?: true
@@ -200,7 +201,7 @@ module Sentdm
       #
       #   @param scheduled_at [String, nil] message.scheduled and message.cancelled only, in UTC (yyyy-MM-ddTHH:mm:ssZ): on
       #
-      #   @param segments [Integer, nil] The SMS segments Price was charged for; 1 on every other channel. Sent with
+      #   @param segments [Integer, nil] The units Price was charged for: SMS segments, the units of every content type o
       #
       #   @param sent_agent_id [String, nil] The Sent agent (Sent Agents) that sent this message, when one did. Not the RCS a
       #
