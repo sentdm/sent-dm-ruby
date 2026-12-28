@@ -85,6 +85,12 @@ module Sentdm
       sig { params(template_name: String).void }
       attr_writer :template_name
 
+      # The template version the event is about: the edit a review decided, while an
+      # approved version keeps sending until each channel approves the edit. Omitted
+      # when the event is not about a version.
+      sig { returns(T.nilable(Integer)) }
+      attr_accessor :version
+
       # Template review, category change, quality change or deletion.
       sig do
         params(
@@ -97,7 +103,8 @@ module Sentdm
           language: String,
           reason: T.nilable(String),
           template_id: String,
-          template_name: String
+          template_name: String,
+          version: T.nilable(Integer)
         ).returns(T.attached_class)
       end
       def self.new(
@@ -142,7 +149,11 @@ module Sentdm
         # The template in Sent.
         template_id: nil,
         # The template's display name.
-        template_name: nil
+        template_name: nil,
+        # The template version the event is about: the edit a review decided, while an
+        # approved version keeps sending until each channel approves the edit. Omitted
+        # when the event is not about a version.
+        version: nil
       )
       end
 
@@ -158,7 +169,8 @@ module Sentdm
             language: String,
             reason: T.nilable(String),
             template_id: String,
-            template_name: String
+            template_name: String,
+            version: T.nilable(Integer)
           }
         )
       end

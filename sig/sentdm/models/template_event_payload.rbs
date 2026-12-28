@@ -11,7 +11,8 @@ module Sentdm
         language: String,
         reason: String?,
         template_id: String,
-        template_name: String
+        template_name: String,
+        version: Integer?
       }
 
     class TemplateEventPayload < Sentdm::Internal::Type::BaseModel
@@ -45,6 +46,8 @@ module Sentdm
 
       def template_name=: (String) -> String
 
+      attr_accessor version: Integer?
+
       def initialize: (
         status: String,
         whatsapp_template_id: String,
@@ -55,7 +58,8 @@ module Sentdm
         ?language: String,
         ?reason: String?,
         ?template_id: String,
-        ?template_name: String
+        ?template_name: String,
+        ?version: Integer?
       ) -> void
 
       def to_hash: -> {
@@ -68,7 +72,8 @@ module Sentdm
         language: String,
         reason: String?,
         template_id: String,
-        template_name: String
+        template_name: String,
+        version: Integer?
       }
     end
   end
