@@ -2,7 +2,6 @@
 
 module Sentdm
   module Models
-    # @see Sentdm::Resources::Templates#list
     class Template < Sentdm::Internal::Type::BaseModel
       # @!attribute customer_id
       #   Which customer owns this — the key's own, or the profile named in x-profile-id.
@@ -77,6 +76,13 @@ module Sentdm
       #   @return [Array<String>, nil]
       optional :channels, Sentdm::Internal::Type::ArrayOf[String], nil?: true
 
+      # @!attribute content_format
+      #   legacy for a template with a definition, or content for one written as content
+      #   (STL)
+      #
+      #   @return [String, nil]
+      optional :content_format, String
+
       # @!attribute created_at
       #   When the template was created
       #
@@ -84,11 +90,14 @@ module Sentdm
       optional :created_at, Time
 
       # @!attribute definition
-      #   Complete definition of a message template including header, body, footer, and
-      #   buttons
+      #   What the template sends, in the shape a create or an update takes, so a caller
+      #   can read what the template says before it sends it. For a template written as
+      #   content (STL), the document of the newest version some channel sends, null while
+      #   none does. versions on GET /v3/templates/{id} has each version's, and says which
+      #   one a channel sends.
       #
-      #   @return [Sentdm::Models::TemplateDefinition, nil]
-      optional :definition, -> { Sentdm::TemplateDefinition }, nil?: true
+      #   @return [Sentdm::Models::TemplateDefinition, Sentdm::Models::StlDocument, nil]
+      optional :definition, union: -> { Sentdm::Template::Definition }, nil?: true
 
       # @!attribute is_published
       #   Whether the template is published and active
@@ -121,6 +130,11 @@ module Sentdm
       #   REVOKED. A template created with submit_for_review: false starts as DRAFT and
       #   stays there until it is submitted.
       #
+      #   Describes what the template sends, as do channels and variables: while an edit
+      #   of an approved template is in review, or after it was rejected, the template
+      #   stays APPROVED and keeps sending its approved content, and GET
+      #   /v3/templates/{id} lists the edit in versions.
+      #
       #   @return [String, nil]
       optional :status, String
 
@@ -136,7 +150,18 @@ module Sentdm
       #   @return [Array<String>, nil]
       optional :variables, Sentdm::Internal::Type::ArrayOf[String], nil?: true
 
-      # @!method initialize(customer_id:, id: nil, auto_reply_action: nil, auto_reply_channel: nil, auto_reply_number_type: nil, auto_reply_sender: nil, category: nil, channels: nil, created_at: nil, definition: nil, is_published: nil, language: nil, name: nil, slug: nil, status: nil, updated_at: nil, variables: nil)
+      # @!attribute versions
+      #   The template's versions, newest first, with the content of each and its review
+      #   on each channel: the latest version, each older one a channel still needs (it
+      #   sends it, or its newest review is there) with only those channels, and the draft
+      #   when it was not submitted or was edited since. GET /v3/templates/{id}?version=
+      #   lists that version alone. A legacy template keeps no earlier versions, so it
+      #   lists one, number 1: the template as it is now.
+      #
+      #   @return [Array<Sentdm::Models::TemplateVersion>, nil]
+      optional :versions, -> { Sentdm::Internal::Type::ArrayOf[Sentdm::TemplateVersion] }
+
+      # @!method initialize(customer_id:, id: nil, auto_reply_action: nil, auto_reply_channel: nil, auto_reply_number_type: nil, auto_reply_sender: nil, category: nil, channels: nil, content_format: nil, created_at: nil, definition: nil, is_published: nil, language: nil, name: nil, slug: nil, status: nil, updated_at: nil, variables: nil, versions: nil)
       #   Some parameter documentations has been truncated, see {Sentdm::Models::Template}
       #   for more details.
       #
@@ -158,9 +183,11 @@ module Sentdm
       #
       #   @param channels [Array<String>, nil] The channels this template's definition can render on, in canonical order: sms,
       #
+      #   @param content_format [String] legacy for a template with a definition, or content for one written as content (
+      #
       #   @param created_at [Time] When the template was created
       #
-      #   @param definition [Sentdm::Models::TemplateDefinition, nil] Complete definition of a message template including header, body, footer, and bu
+      #   @param definition [Sentdm::Models::TemplateDefinition, Sentdm::Models::StlDocument, nil] What the template sends, in the shape a create or an update takes, so a caller c
       #
       #   @param is_published [Boolean] Whether the template is published and active
       #
@@ -175,6 +202,29 @@ module Sentdm
       #   @param updated_at [Time, nil] When the template was last updated
       #
       #   @param variables [Array<String>, nil] Template variables for personalization
+      #
+      #   @param versions [Array<Sentdm::Models::TemplateVersion>] The template's versions, newest first, with the content of each and its review o
+
+      # What the template sends, in the shape a create or an update takes, so a caller
+      # can read what the template says before it sends it. For a template written as
+      # content (STL), the document of the newest version some channel sends, null while
+      # none does. versions on GET /v3/templates/{id} has each version's, and says which
+      # one a channel sends.
+      #
+      # @see Sentdm::Models::Template#definition
+      module Definition
+        extend Sentdm::Internal::Type::Union
+
+        # Complete definition of a message template including header, body, footer, and buttons (the legacy definition).
+        # Legacy definitions are deprecated and stop being accepted on 1 March 2027; write templates as STL (an object with `stlVersion`).
+        variant -> { Sentdm::TemplateDefinition }
+
+        # One message written in STL. Shared properties work on every channel that has the feature; x_<channel> blocks hold features only one channel has. Channel limits live in the descriptions, not in the shared properties, because they differ per channel. Extension blocks do encode their channel's limits.
+        variant -> { Sentdm::StlDocument }
+
+        # @!method self.variants
+        #   @return [Array(Sentdm::Models::TemplateDefinition, Sentdm::Models::StlDocument)]
+      end
     end
   end
 end

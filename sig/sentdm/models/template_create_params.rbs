@@ -4,8 +4,9 @@ module Sentdm
       {
         auto_create_for_sp: bool,
         category: String?,
+        channel_definitions: ::Hash[Symbol, top?]?,
         creation_source: String?,
-        definition: Sentdm::TemplateDefinition,
+        definition: Sentdm::Models::TemplateCreateParams::definition,
         language: String?,
         name: String?,
         sandbox: bool,
@@ -25,13 +26,15 @@ module Sentdm
 
       attr_accessor category: String?
 
+      attr_accessor channel_definitions: ::Hash[Symbol, top?]?
+
       attr_accessor creation_source: String?
 
-      attr_reader definition: Sentdm::TemplateDefinition?
+      attr_reader definition: Sentdm::Models::TemplateCreateParams::definition?
 
       def definition=: (
-        Sentdm::TemplateDefinition
-      ) -> Sentdm::TemplateDefinition
+        Sentdm::Models::TemplateCreateParams::definition
+      ) -> Sentdm::Models::TemplateCreateParams::definition
 
       attr_accessor language: String?
 
@@ -56,8 +59,9 @@ module Sentdm
       def initialize: (
         ?auto_create_for_sp: bool,
         ?category: String?,
+        ?channel_definitions: ::Hash[Symbol, top?]?,
         ?creation_source: String?,
-        ?definition: Sentdm::TemplateDefinition,
+        ?definition: Sentdm::Models::TemplateCreateParams::definition,
         ?language: String?,
         ?name: String?,
         ?sandbox: bool,
@@ -70,8 +74,9 @@ module Sentdm
       def to_hash: -> {
         auto_create_for_sp: bool,
         category: String?,
+        channel_definitions: ::Hash[Symbol, top?]?,
         creation_source: String?,
-        definition: Sentdm::TemplateDefinition,
+        definition: Sentdm::Models::TemplateCreateParams::definition,
         language: String?,
         name: String?,
         sandbox: bool,
@@ -80,6 +85,14 @@ module Sentdm
         x_profile_id: String,
         request_options: Sentdm::RequestOptions
       }
+
+      type definition = Sentdm::TemplateDefinition | Sentdm::StlDocument
+
+      module Definition
+        extend Sentdm::Internal::Type::Union
+
+        def self?.variants: -> ::Array[Sentdm::Models::TemplateCreateParams::definition]
+      end
     end
   end
 end
