@@ -14,17 +14,17 @@ module Sentdm
       attr_writer :pagination
 
       # The templates on this page.
-      sig { returns(T.nilable(T::Array[Sentdm::Template])) }
+      sig { returns(T.nilable(T::Array[Sentdm::TemplateListItem])) }
       attr_reader :templates
 
-      sig { params(templates: T::Array[Sentdm::Template::OrHash]).void }
+      sig { params(templates: T::Array[Sentdm::TemplateListItem::OrHash]).void }
       attr_writer :templates
 
       # A paginated list of templates.
       sig do
         params(
           pagination: Sentdm::PaginationMeta::OrHash,
-          templates: T::Array[Sentdm::Template::OrHash]
+          templates: T::Array[Sentdm::TemplateListItem::OrHash]
         ).returns(T.attached_class)
       end
       def self.new(
@@ -39,7 +39,7 @@ module Sentdm
         override.returns(
           {
             pagination: Sentdm::PaginationMeta,
-            templates: T::Array[Sentdm::Template]
+            templates: T::Array[Sentdm::TemplateListItem]
           }
         )
       end

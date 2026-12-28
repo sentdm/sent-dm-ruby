@@ -1,0 +1,36 @@
+module Sentdm
+  module Models
+    type template_channel_status =
+      { channel: String, reason: String?, status: String, updated_at: Time }
+
+    class TemplateChannelStatus < Sentdm::Internal::Type::BaseModel
+      attr_reader channel: String?
+
+      def channel=: (String) -> String
+
+      attr_accessor reason: String?
+
+      attr_reader status: String?
+
+      def status=: (String) -> String
+
+      attr_reader updated_at: Time?
+
+      def updated_at=: (Time) -> Time
+
+      def initialize: (
+        ?channel: String,
+        ?reason: String?,
+        ?status: String,
+        ?updated_at: Time
+      ) -> void
+
+      def to_hash: -> {
+        channel: String,
+        reason: String?,
+        status: String,
+        updated_at: Time
+      }
+    end
+  end
+end

@@ -27,6 +27,11 @@ module Sentdm
       sig { returns(T.nilable(String)) }
       attr_accessor :source_hash_sha256
 
+      # Outbound RCS only: the picture the phone shows while the file loads. Null when
+      # none was given.
+      sig { returns(T.nilable(String)) }
+      attr_accessor :thumbnail_url
+
       # Where the file lives. Outbound: the URL the customer gave us and the carrier
       # fetched. Inbound: the URL the carrier hosts it at, relayed unchanged.
       sig { returns(T.nilable(String)) }
@@ -54,6 +59,7 @@ module Sentdm
           mime_type: T.nilable(String),
           size_bytes: T.nilable(Integer),
           source_hash_sha256: T.nilable(String),
+          thumbnail_url: T.nilable(String),
           url: T.nilable(String)
         ).returns(T.attached_class)
       end
@@ -71,6 +77,9 @@ module Sentdm
         # matches what the carrier said it sent. It is the only integrity signal available
         # on an attachment nobody here has read.
         source_hash_sha256: nil,
+        # Outbound RCS only: the picture the phone shows while the file loads. Null when
+        # none was given.
+        thumbnail_url: nil,
         # Where the file lives. Outbound: the URL the customer gave us and the carrier
         # fetched. Inbound: the URL the carrier hosts it at, relayed unchanged.
         url: nil
@@ -84,6 +93,7 @@ module Sentdm
             mime_type: T.nilable(String),
             size_bytes: T.nilable(Integer),
             source_hash_sha256: T.nilable(String),
+            thumbnail_url: T.nilable(String),
             url: T.nilable(String)
           }
         )

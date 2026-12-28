@@ -1,0 +1,12 @@
+module Sentdm
+  module Models
+    type any_template_definition =
+      Sentdm::TemplateDefinition | Sentdm::StlDocument
+
+    module AnyTemplateDefinition
+      extend Sentdm::Internal::Type::Union
+
+      def self?.variants: -> ::Array[Sentdm::Models::any_template_definition]
+    end
+  end
+end

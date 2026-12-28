@@ -10,15 +10,17 @@ module Sentdm
         auto_reply_sender: String?,
         category: String,
         channels: ::Array[String]?,
+        content_format: String,
         created_at: Time,
-        definition: Sentdm::TemplateDefinition?,
+        definition: Sentdm::Models::any_template_definition?,
         is_published: bool,
         language: String,
         name: String,
         slug: String?,
         status: String,
         updated_at: Time?,
-        variables: ::Array[String]?
+        variables: ::Array[String]?,
+        versions: ::Array[Sentdm::TemplateVersion]
       }
 
     class Template < Sentdm::Internal::Type::BaseModel
@@ -42,11 +44,15 @@ module Sentdm
 
       attr_accessor channels: ::Array[String]?
 
+      attr_reader content_format: String?
+
+      def content_format=: (String) -> String
+
       attr_reader created_at: Time?
 
       def created_at=: (Time) -> Time
 
-      attr_accessor definition: Sentdm::TemplateDefinition?
+      attr_accessor definition: Sentdm::Models::any_template_definition?
 
       attr_reader is_published: bool?
 
@@ -70,6 +76,12 @@ module Sentdm
 
       attr_accessor variables: ::Array[String]?
 
+      attr_reader versions: ::Array[Sentdm::TemplateVersion]?
+
+      def versions=: (
+        ::Array[Sentdm::TemplateVersion]
+      ) -> ::Array[Sentdm::TemplateVersion]
+
       def initialize: (
         customer_id: String,
         ?id: String,
@@ -79,15 +91,17 @@ module Sentdm
         ?auto_reply_sender: String?,
         ?category: String,
         ?channels: ::Array[String]?,
+        ?content_format: String,
         ?created_at: Time,
-        ?definition: Sentdm::TemplateDefinition?,
+        ?definition: Sentdm::Models::any_template_definition?,
         ?is_published: bool,
         ?language: String,
         ?name: String,
         ?slug: String?,
         ?status: String,
         ?updated_at: Time?,
-        ?variables: ::Array[String]?
+        ?variables: ::Array[String]?,
+        ?versions: ::Array[Sentdm::TemplateVersion]
       ) -> void
 
       def to_hash: -> {
@@ -99,15 +113,17 @@ module Sentdm
         auto_reply_sender: String?,
         category: String,
         channels: ::Array[String]?,
+        content_format: String,
         created_at: Time,
-        definition: Sentdm::TemplateDefinition?,
+        definition: Sentdm::Models::any_template_definition?,
         is_published: bool,
         language: String,
         name: String,
         slug: String?,
         status: String,
         updated_at: Time?,
-        variables: ::Array[String]?
+        variables: ::Array[String]?,
+        versions: ::Array[Sentdm::TemplateVersion]
       }
     end
   end

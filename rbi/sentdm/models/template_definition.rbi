@@ -58,7 +58,9 @@ module Sentdm
       attr_writer :header
 
       # Complete definition of a message template including header, body, footer, and
-      # buttons
+      # buttons (the legacy definition). Legacy definitions are deprecated and stop
+      # being accepted on 1 March 2027; write templates as STL (an object with
+      # `stlVersion`).
       sig do
         params(
           body: Sentdm::TemplateBody::OrHash,

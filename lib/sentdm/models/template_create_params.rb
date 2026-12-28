@@ -22,6 +22,16 @@ module Sentdm
       #   @return [String, nil]
       optional :category, String, nil?: true
 
+      # @!attribute channel_definitions
+      #   STL documents of channels that send content of their own instead of definition,
+      #   by channel name (for example sms). Only with an STL definition; a null value
+      #   gives that channel nothing of its own.
+      #
+      #   @return [Hash{Symbol=>Object, nil}, nil]
+      optional :channel_definitions,
+               Sentdm::Internal::Type::HashOf[Sentdm::Internal::Type::Unknown, nil?: true],
+               nil?: true
+
       # @!attribute creation_source
       #   Reserved after trimming, ignoring case: from-org-template,
       #   from-inherited-template, from-agent and from-mcp.
@@ -30,11 +40,11 @@ module Sentdm
       optional :creation_source, String, nil?: true
 
       # @!attribute definition
-      #   Complete definition of a message template including header, body, footer, and
-      #   buttons
+      #   What a template sends: a legacy definition, or an STL document (an object with
+      #   `stlVersion`).
       #
-      #   @return [Sentdm::Models::TemplateDefinition, nil]
-      optional :definition, -> { Sentdm::TemplateDefinition }
+      #   @return [Sentdm::Models::TemplateDefinition, Sentdm::Models::StlDocument, nil]
+      optional :definition, union: -> { Sentdm::AnyTemplateDefinition }
 
       # @!attribute language
       #   Template language code (e.g., en_US) (optional, auto-detected if not provided)
@@ -73,7 +83,7 @@ module Sentdm
       #   @return [String, nil]
       optional :x_profile_id, String
 
-      # @!method initialize(auto_create_for_sp: nil, category: nil, creation_source: nil, definition: nil, language: nil, name: nil, sandbox: nil, submit_for_review: nil, idempotency_key: nil, x_profile_id: nil, request_options: {})
+      # @!method initialize(auto_create_for_sp: nil, category: nil, channel_definitions: nil, creation_source: nil, definition: nil, language: nil, name: nil, sandbox: nil, submit_for_review: nil, idempotency_key: nil, x_profile_id: nil, request_options: {})
       #   Some parameter documentations has been truncated, see
       #   {Sentdm::Models::TemplateCreateParams} for more details.
       #
@@ -81,9 +91,11 @@ module Sentdm
       #
       #   @param category [String, nil] Template category: MARKETING, UTILITY, AUTHENTICATION (optional, auto-detected i
       #
+      #   @param channel_definitions [Hash{Symbol=>Object, nil}, nil] STL documents of channels that send content of their own instead of definition,
+      #
       #   @param creation_source [String, nil] Reserved after trimming, ignoring case: from-org-template, from-inherited-templa
       #
-      #   @param definition [Sentdm::Models::TemplateDefinition] Complete definition of a message template including header, body, footer, and bu
+      #   @param definition [Sentdm::Models::TemplateDefinition, Sentdm::Models::StlDocument] What a template sends: a legacy definition, or an STL document (an object with `
       #
       #   @param language [String, nil] Template language code (e.g., en_US) (optional, auto-detected if not provided)
       #
