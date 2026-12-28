@@ -85,7 +85,15 @@ module Sentdm
       #   @return [String, nil]
       optional :template_name, String
 
-      # @!method initialize(status:, whatsapp_template_id:, account_id: nil, auto_reply_action: nil, category: nil, channel: nil, language: nil, reason: nil, template_id: nil, template_name: nil)
+      # @!attribute version
+      #   The template version the event is about: the edit a review decided, while an
+      #   approved version keeps sending until each channel approves the edit. Omitted
+      #   when the event is not about a version.
+      #
+      #   @return [Integer, nil]
+      optional :version, Integer, nil?: true
+
+      # @!method initialize(status:, whatsapp_template_id:, account_id: nil, auto_reply_action: nil, category: nil, channel: nil, language: nil, reason: nil, template_id: nil, template_name: nil, version: nil)
       #   Some parameter documentations has been truncated, see
       #   {Sentdm::Models::TemplateEventPayload} for more details.
       #
@@ -110,6 +118,8 @@ module Sentdm
       #   @param template_id [String] The template in Sent.
       #
       #   @param template_name [String] The template's display name.
+      #
+      #   @param version [Integer, nil] The template version the event is about: the edit a review decided, while an app
     end
   end
 end

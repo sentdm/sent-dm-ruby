@@ -32,6 +32,13 @@ module Sentdm
       #   @return [String, nil]
       optional :source_hash_sha256, String, api_name: :sourceHashSha256, nil?: true
 
+      # @!attribute thumbnail_url
+      #   Outbound RCS only: the picture the phone shows while the file loads. Null when
+      #   none was given.
+      #
+      #   @return [String, nil]
+      optional :thumbnail_url, String, api_name: :thumbnailUrl, nil?: true
+
       # @!attribute url
       #   Where the file lives. Outbound: the URL the customer gave us and the carrier
       #   fetched. Inbound: the URL the carrier hosts it at, relayed unchanged.
@@ -39,7 +46,7 @@ module Sentdm
       #   @return [String, nil]
       optional :url, String, nil?: true
 
-      # @!method initialize(media_type: nil, mime_type: nil, size_bytes: nil, source_hash_sha256: nil, url: nil)
+      # @!method initialize(media_type: nil, mime_type: nil, size_bytes: nil, source_hash_sha256: nil, thumbnail_url: nil, url: nil)
       #   Some parameter documentations has been truncated, see
       #   {Sentdm::Models::MessageMedia} for more details.
       #
@@ -67,6 +74,8 @@ module Sentdm
       #   @param size_bytes [Integer, nil] Size as the provider declared it. Never measured here — nothing downloads the fi
       #
       #   @param source_hash_sha256 [String, nil] Inbound only: the SHA-256 the provider declared alongside the attachment, when i
+      #
+      #   @param thumbnail_url [String, nil] Outbound RCS only: the picture the phone shows while the file loads. Null when n
       #
       #   @param url [String, nil] Where the file lives. Outbound: the URL the customer gave us and the carrier fet
     end

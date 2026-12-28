@@ -1,0 +1,1409 @@
+module Sentdm
+  module Models
+    type stl_document =
+      {
+        body: String,
+        stl_version: Sentdm::Models::StlDocument::stl_version,
+        auth: Sentdm::StlDocument::Auth,
+        buttons: ::Array[Sentdm::StlDocument::Button],
+        card: Sentdm::StlDocument::Card,
+        carousel: Sentdm::StlDocument::Carousel,
+        contact: Sentdm::StlDocument::Contact,
+        footer: String,
+        format_: Sentdm::Models::StlDocument::format_,
+        header: String,
+        link: Sentdm::StlDocument::Link,
+        list: Sentdm::StlList,
+        location: Sentdm::StlDocument::Location,
+        media: ::Array[Sentdm::StlDocument::Media],
+        offer: Sentdm::StlDocument::Offer,
+        subject: String,
+        template: Sentdm::StlTemplate
+      }
+
+    class StlDocument < Sentdm::Internal::Type::BaseModel
+      attr_accessor body: String
+
+      attr_accessor stl_version: Sentdm::Models::StlDocument::stl_version
+
+      attr_reader auth: Sentdm::StlDocument::Auth?
+
+      def auth=: (Sentdm::StlDocument::Auth) -> Sentdm::StlDocument::Auth
+
+      attr_reader buttons: ::Array[Sentdm::StlDocument::Button]?
+
+      def buttons=: (
+        ::Array[Sentdm::StlDocument::Button]
+      ) -> ::Array[Sentdm::StlDocument::Button]
+
+      attr_reader card: Sentdm::StlDocument::Card?
+
+      def card=: (Sentdm::StlDocument::Card) -> Sentdm::StlDocument::Card
+
+      attr_reader carousel: Sentdm::StlDocument::Carousel?
+
+      def carousel=: (
+        Sentdm::StlDocument::Carousel
+      ) -> Sentdm::StlDocument::Carousel
+
+      attr_reader contact: Sentdm::StlDocument::Contact?
+
+      def contact=: (
+        Sentdm::StlDocument::Contact
+      ) -> Sentdm::StlDocument::Contact
+
+      attr_reader footer: String?
+
+      def footer=: (String) -> String
+
+      attr_reader format_: Sentdm::Models::StlDocument::format_?
+
+      def format_=: (
+        Sentdm::Models::StlDocument::format_
+      ) -> Sentdm::Models::StlDocument::format_
+
+      attr_reader header: String?
+
+      def header=: (String) -> String
+
+      attr_reader link: Sentdm::StlDocument::Link?
+
+      def link=: (Sentdm::StlDocument::Link) -> Sentdm::StlDocument::Link
+
+      attr_reader list: Sentdm::StlList?
+
+      def list=: (Sentdm::StlList) -> Sentdm::StlList
+
+      attr_reader location: Sentdm::StlDocument::Location?
+
+      def location=: (
+        Sentdm::StlDocument::Location
+      ) -> Sentdm::StlDocument::Location
+
+      attr_reader media: ::Array[Sentdm::StlDocument::Media]?
+
+      def media=: (
+        ::Array[Sentdm::StlDocument::Media]
+      ) -> ::Array[Sentdm::StlDocument::Media]
+
+      attr_reader offer: Sentdm::StlDocument::Offer?
+
+      def offer=: (Sentdm::StlDocument::Offer) -> Sentdm::StlDocument::Offer
+
+      attr_reader subject: String?
+
+      def subject=: (String) -> String
+
+      attr_reader template: Sentdm::StlTemplate?
+
+      def template=: (Sentdm::StlTemplate) -> Sentdm::StlTemplate
+
+      def initialize: (
+        body: String,
+        stl_version: Sentdm::Models::StlDocument::stl_version,
+        ?auth: Sentdm::StlDocument::Auth,
+        ?buttons: ::Array[Sentdm::StlDocument::Button],
+        ?card: Sentdm::StlDocument::Card,
+        ?carousel: Sentdm::StlDocument::Carousel,
+        ?contact: Sentdm::StlDocument::Contact,
+        ?footer: String,
+        ?format_: Sentdm::Models::StlDocument::format_,
+        ?header: String,
+        ?link: Sentdm::StlDocument::Link,
+        ?list: Sentdm::StlList,
+        ?location: Sentdm::StlDocument::Location,
+        ?media: ::Array[Sentdm::StlDocument::Media],
+        ?offer: Sentdm::StlDocument::Offer,
+        ?subject: String,
+        ?template: Sentdm::StlTemplate
+      ) -> void
+
+      def to_hash: -> {
+        body: String,
+        stl_version: Sentdm::Models::StlDocument::stl_version,
+        auth: Sentdm::StlDocument::Auth,
+        buttons: ::Array[Sentdm::StlDocument::Button],
+        card: Sentdm::StlDocument::Card,
+        carousel: Sentdm::StlDocument::Carousel,
+        contact: Sentdm::StlDocument::Contact,
+        footer: String,
+        format_: Sentdm::Models::StlDocument::format_,
+        header: String,
+        link: Sentdm::StlDocument::Link,
+        list: Sentdm::StlList,
+        location: Sentdm::StlDocument::Location,
+        media: ::Array[Sentdm::StlDocument::Media],
+        offer: Sentdm::StlDocument::Offer,
+        subject: String,
+        template: Sentdm::StlTemplate
+      }
+
+      type stl_version = :"1.0"
+
+      module StlVersion
+        extend Sentdm::Internal::Type::Enum
+
+        STL_VERSION_1_0: :"1.0"
+
+        def self?.values: -> ::Array[Sentdm::Models::StlDocument::stl_version]
+      end
+
+      type auth =
+        {
+          code: String,
+          method_: Sentdm::Models::StlDocument::Auth::method_,
+          apps: ::Array[Sentdm::StlDocument::Auth::App],
+          delivery: Sentdm::Models::StlDocument::Auth::delivery,
+          expiry_minutes: Integer,
+          label: String,
+          security_note: bool
+        }
+
+      class Auth < Sentdm::Internal::Type::BaseModel
+        attr_accessor code: String
+
+        attr_accessor method_: Sentdm::Models::StlDocument::Auth::method_
+
+        attr_reader apps: ::Array[Sentdm::StlDocument::Auth::App]?
+
+        def apps=: (
+          ::Array[Sentdm::StlDocument::Auth::App]
+        ) -> ::Array[Sentdm::StlDocument::Auth::App]
+
+        attr_reader delivery: Sentdm::Models::StlDocument::Auth::delivery?
+
+        def delivery=: (
+          Sentdm::Models::StlDocument::Auth::delivery
+        ) -> Sentdm::Models::StlDocument::Auth::delivery
+
+        attr_reader expiry_minutes: Integer?
+
+        def expiry_minutes=: (Integer) -> Integer
+
+        attr_reader label: String?
+
+        def label=: (String) -> String
+
+        attr_reader security_note: bool?
+
+        def security_note=: (bool) -> bool
+
+        def initialize: (
+          code: String,
+          method_: Sentdm::Models::StlDocument::Auth::method_,
+          ?apps: ::Array[Sentdm::StlDocument::Auth::App],
+          ?delivery: Sentdm::Models::StlDocument::Auth::delivery,
+          ?expiry_minutes: Integer,
+          ?label: String,
+          ?security_note: bool
+        ) -> void
+
+        def to_hash: -> {
+          code: String,
+          method_: Sentdm::Models::StlDocument::Auth::method_,
+          apps: ::Array[Sentdm::StlDocument::Auth::App],
+          delivery: Sentdm::Models::StlDocument::Auth::delivery,
+          expiry_minutes: Integer,
+          label: String,
+          security_note: bool
+        }
+
+        type method_ = :otp
+
+        module Method
+          extend Sentdm::Internal::Type::Enum
+
+          OTP: :otp
+
+          def self?.values: -> ::Array[Sentdm::Models::StlDocument::Auth::method_]
+        end
+
+        type app = { package_name: String, signature_hash: String }
+
+        class App < Sentdm::Internal::Type::BaseModel
+          attr_accessor package_name: String
+
+          attr_accessor signature_hash: String
+
+          def initialize: (package_name: String, signature_hash: String) -> void
+
+          def to_hash: -> { package_name: String, signature_hash: String }
+        end
+
+        type delivery = :copyCode | :oneTap
+
+        module Delivery
+          extend Sentdm::Internal::Type::Enum
+
+          COPY_CODE: :copyCode
+          ONE_TAP: :oneTap
+
+          def self?.values: -> ::Array[Sentdm::Models::StlDocument::Auth::delivery]
+        end
+      end
+
+      type button =
+        {
+          label: String,
+          type: Sentdm::Models::StlDocument::Button::type_,
+          code: String,
+          event: Sentdm::StlDocument::Button::Event,
+          flow_id: String,
+          location: Sentdm::StlDocument::Button::Location,
+          open_: Sentdm::Models::StlDocument::Button::open_,
+          payload: String,
+          phone: String,
+          size: Sentdm::Models::StlDocument::Button::size,
+          url: top
+        }
+
+      class Button < Sentdm::Internal::Type::BaseModel
+        attr_accessor label: String
+
+        attr_accessor type: Sentdm::Models::StlDocument::Button::type_
+
+        attr_reader code: String?
+
+        def code=: (String) -> String
+
+        attr_reader event: Sentdm::StlDocument::Button::Event?
+
+        def event=: (
+          Sentdm::StlDocument::Button::Event
+        ) -> Sentdm::StlDocument::Button::Event
+
+        attr_reader flow_id: String?
+
+        def flow_id=: (String) -> String
+
+        attr_reader location: Sentdm::StlDocument::Button::Location?
+
+        def location=: (
+          Sentdm::StlDocument::Button::Location
+        ) -> Sentdm::StlDocument::Button::Location
+
+        attr_reader open_: Sentdm::Models::StlDocument::Button::open_?
+
+        def open_=: (
+          Sentdm::Models::StlDocument::Button::open_
+        ) -> Sentdm::Models::StlDocument::Button::open_
+
+        attr_reader payload: String?
+
+        def payload=: (String) -> String
+
+        attr_reader phone: String?
+
+        def phone=: (String) -> String
+
+        attr_reader size: Sentdm::Models::StlDocument::Button::size?
+
+        def size=: (
+          Sentdm::Models::StlDocument::Button::size
+        ) -> Sentdm::Models::StlDocument::Button::size
+
+        attr_reader url: top?
+
+        def url=: (top) -> top
+
+        def initialize: (
+          label: String,
+          type: Sentdm::Models::StlDocument::Button::type_,
+          ?code: String,
+          ?event: Sentdm::StlDocument::Button::Event,
+          ?flow_id: String,
+          ?location: Sentdm::StlDocument::Button::Location,
+          ?open_: Sentdm::Models::StlDocument::Button::open_,
+          ?payload: String,
+          ?phone: String,
+          ?size: Sentdm::Models::StlDocument::Button::size,
+          ?url: top
+        ) -> void
+
+        def to_hash: -> {
+          label: String,
+          type: Sentdm::Models::StlDocument::Button::type_,
+          code: String,
+          event: Sentdm::StlDocument::Button::Event,
+          flow_id: String,
+          location: Sentdm::StlDocument::Button::Location,
+          open_: Sentdm::Models::StlDocument::Button::open_,
+          payload: String,
+          phone: String,
+          size: Sentdm::Models::StlDocument::Button::size,
+          url: top
+        }
+
+        type type_ =
+          :reply
+          | :url
+          | :call
+          | :copyCode
+          | :shareLocation
+          | :viewLocation
+          | :calendar
+          | :flow
+
+        module Type
+          extend Sentdm::Internal::Type::Enum
+
+          REPLY: :reply
+          URL: :url
+          CALL: :call
+          COPY_CODE: :copyCode
+          SHARE_LOCATION: :shareLocation
+          VIEW_LOCATION: :viewLocation
+          CALENDAR: :calendar
+          FLOW: :flow
+
+          def self?.values: -> ::Array[Sentdm::Models::StlDocument::Button::type_]
+        end
+
+        type event = { end_: Time, start: Time, title: String, body: String }
+
+        class Event < Sentdm::Internal::Type::BaseModel
+          attr_accessor end_: Time
+
+          attr_accessor start: Time
+
+          attr_accessor title: String
+
+          attr_reader body: String?
+
+          def body=: (String) -> String
+
+          def initialize: (
+            end_: Time,
+            start: Time,
+            title: String,
+            ?body: String
+          ) -> void
+
+          def to_hash: -> {
+            end_: Time,
+            start: Time,
+            title: String,
+            body: String
+          }
+        end
+
+        type location =
+          {
+            latitude: Sentdm::Models::StlDocument::Button::Location::latitude,
+            longitude: Sentdm::Models::StlDocument::Button::Location::longitude,
+            address: String,
+            name: String
+          }
+
+        class Location < Sentdm::Internal::Type::BaseModel
+          attr_accessor latitude: Sentdm::Models::StlDocument::Button::Location::latitude
+
+          attr_accessor longitude: Sentdm::Models::StlDocument::Button::Location::longitude
+
+          attr_reader address: String?
+
+          def address=: (String) -> String
+
+          attr_reader name: String?
+
+          def name=: (String) -> String
+
+          def initialize: (
+            latitude: Sentdm::Models::StlDocument::Button::Location::latitude,
+            longitude: Sentdm::Models::StlDocument::Button::Location::longitude,
+            ?address: String,
+            ?name: String
+          ) -> void
+
+          def to_hash: -> {
+            latitude: Sentdm::Models::StlDocument::Button::Location::latitude,
+            longitude: Sentdm::Models::StlDocument::Button::Location::longitude,
+            address: String,
+            name: String
+          }
+
+          type latitude = Float | String
+
+          module Latitude
+            extend Sentdm::Internal::Type::Union
+
+            def self?.variants: -> ::Array[Sentdm::Models::StlDocument::Button::Location::latitude]
+          end
+
+          type longitude = Float | String
+
+          module Longitude
+            extend Sentdm::Internal::Type::Union
+
+            def self?.variants: -> ::Array[Sentdm::Models::StlDocument::Button::Location::longitude]
+          end
+        end
+
+        type open_ = :browser | :webview
+
+        module Open
+          extend Sentdm::Internal::Type::Enum
+
+          BROWSER: :browser
+          WEBVIEW: :webview
+
+          def self?.values: -> ::Array[Sentdm::Models::StlDocument::Button::open_]
+        end
+
+        type size = :full | :half | :tall
+
+        module Size
+          extend Sentdm::Internal::Type::Enum
+
+          FULL: :full
+          HALF: :half
+          TALL: :tall
+
+          def self?.values: -> ::Array[Sentdm::Models::StlDocument::Button::size]
+        end
+      end
+
+      type card =
+        {
+          body: String,
+          buttons: ::Array[Sentdm::StlDocument::Card::Button],
+          layout: Sentdm::StlDocument::Card::Layout,
+          media: Sentdm::StlDocument::Card::Media,
+          title: String
+        }
+
+      class Card < Sentdm::Internal::Type::BaseModel
+        attr_reader body: String?
+
+        def body=: (String) -> String
+
+        attr_reader buttons: ::Array[Sentdm::StlDocument::Card::Button]?
+
+        def buttons=: (
+          ::Array[Sentdm::StlDocument::Card::Button]
+        ) -> ::Array[Sentdm::StlDocument::Card::Button]
+
+        attr_reader layout: Sentdm::StlDocument::Card::Layout?
+
+        def layout=: (
+          Sentdm::StlDocument::Card::Layout
+        ) -> Sentdm::StlDocument::Card::Layout
+
+        attr_reader media: Sentdm::StlDocument::Card::Media?
+
+        def media=: (
+          Sentdm::StlDocument::Card::Media
+        ) -> Sentdm::StlDocument::Card::Media
+
+        attr_reader title: String?
+
+        def title=: (String) -> String
+
+        def initialize: (
+          ?body: String,
+          ?buttons: ::Array[Sentdm::StlDocument::Card::Button],
+          ?layout: Sentdm::StlDocument::Card::Layout,
+          ?media: Sentdm::StlDocument::Card::Media,
+          ?title: String
+        ) -> void
+
+        def to_hash: -> {
+          body: String,
+          buttons: ::Array[Sentdm::StlDocument::Card::Button],
+          layout: Sentdm::StlDocument::Card::Layout,
+          media: Sentdm::StlDocument::Card::Media,
+          title: String
+        }
+
+        type button =
+          {
+            label: String,
+            type: Sentdm::Models::StlDocument::Card::Button::type_,
+            code: String,
+            event: Sentdm::StlDocument::Card::Button::Event,
+            flow_id: String,
+            location: Sentdm::StlDocument::Card::Button::Location,
+            open_: Sentdm::Models::StlDocument::Card::Button::open_,
+            payload: String,
+            phone: String,
+            size: Sentdm::Models::StlDocument::Card::Button::size,
+            url: top
+          }
+
+        class Button < Sentdm::Internal::Type::BaseModel
+          attr_accessor label: String
+
+          attr_accessor type: Sentdm::Models::StlDocument::Card::Button::type_
+
+          attr_reader code: String?
+
+          def code=: (String) -> String
+
+          attr_reader event: Sentdm::StlDocument::Card::Button::Event?
+
+          def event=: (
+            Sentdm::StlDocument::Card::Button::Event
+          ) -> Sentdm::StlDocument::Card::Button::Event
+
+          attr_reader flow_id: String?
+
+          def flow_id=: (String) -> String
+
+          attr_reader location: Sentdm::StlDocument::Card::Button::Location?
+
+          def location=: (
+            Sentdm::StlDocument::Card::Button::Location
+          ) -> Sentdm::StlDocument::Card::Button::Location
+
+          attr_reader open_: Sentdm::Models::StlDocument::Card::Button::open_?
+
+          def open_=: (
+            Sentdm::Models::StlDocument::Card::Button::open_
+          ) -> Sentdm::Models::StlDocument::Card::Button::open_
+
+          attr_reader payload: String?
+
+          def payload=: (String) -> String
+
+          attr_reader phone: String?
+
+          def phone=: (String) -> String
+
+          attr_reader size: Sentdm::Models::StlDocument::Card::Button::size?
+
+          def size=: (
+            Sentdm::Models::StlDocument::Card::Button::size
+          ) -> Sentdm::Models::StlDocument::Card::Button::size
+
+          attr_reader url: top?
+
+          def url=: (top) -> top
+
+          def initialize: (
+            label: String,
+            type: Sentdm::Models::StlDocument::Card::Button::type_,
+            ?code: String,
+            ?event: Sentdm::StlDocument::Card::Button::Event,
+            ?flow_id: String,
+            ?location: Sentdm::StlDocument::Card::Button::Location,
+            ?open_: Sentdm::Models::StlDocument::Card::Button::open_,
+            ?payload: String,
+            ?phone: String,
+            ?size: Sentdm::Models::StlDocument::Card::Button::size,
+            ?url: top
+          ) -> void
+
+          def to_hash: -> {
+            label: String,
+            type: Sentdm::Models::StlDocument::Card::Button::type_,
+            code: String,
+            event: Sentdm::StlDocument::Card::Button::Event,
+            flow_id: String,
+            location: Sentdm::StlDocument::Card::Button::Location,
+            open_: Sentdm::Models::StlDocument::Card::Button::open_,
+            payload: String,
+            phone: String,
+            size: Sentdm::Models::StlDocument::Card::Button::size,
+            url: top
+          }
+
+          type type_ =
+            :reply
+            | :url
+            | :call
+            | :copyCode
+            | :shareLocation
+            | :viewLocation
+            | :calendar
+            | :flow
+
+          module Type
+            extend Sentdm::Internal::Type::Enum
+
+            REPLY: :reply
+            URL: :url
+            CALL: :call
+            COPY_CODE: :copyCode
+            SHARE_LOCATION: :shareLocation
+            VIEW_LOCATION: :viewLocation
+            CALENDAR: :calendar
+            FLOW: :flow
+
+            def self?.values: -> ::Array[Sentdm::Models::StlDocument::Card::Button::type_]
+          end
+
+          type event = { end_: Time, start: Time, title: String, body: String }
+
+          class Event < Sentdm::Internal::Type::BaseModel
+            attr_accessor end_: Time
+
+            attr_accessor start: Time
+
+            attr_accessor title: String
+
+            attr_reader body: String?
+
+            def body=: (String) -> String
+
+            def initialize: (
+              end_: Time,
+              start: Time,
+              title: String,
+              ?body: String
+            ) -> void
+
+            def to_hash: -> {
+              end_: Time,
+              start: Time,
+              title: String,
+              body: String
+            }
+          end
+
+          type location =
+            {
+              latitude: Sentdm::Models::StlDocument::Card::Button::Location::latitude,
+              longitude: Sentdm::Models::StlDocument::Card::Button::Location::longitude,
+              address: String,
+              name: String
+            }
+
+          class Location < Sentdm::Internal::Type::BaseModel
+            attr_accessor latitude: Sentdm::Models::StlDocument::Card::Button::Location::latitude
+
+            attr_accessor longitude: Sentdm::Models::StlDocument::Card::Button::Location::longitude
+
+            attr_reader address: String?
+
+            def address=: (String) -> String
+
+            attr_reader name: String?
+
+            def name=: (String) -> String
+
+            def initialize: (
+              latitude: Sentdm::Models::StlDocument::Card::Button::Location::latitude,
+              longitude: Sentdm::Models::StlDocument::Card::Button::Location::longitude,
+              ?address: String,
+              ?name: String
+            ) -> void
+
+            def to_hash: -> {
+              latitude: Sentdm::Models::StlDocument::Card::Button::Location::latitude,
+              longitude: Sentdm::Models::StlDocument::Card::Button::Location::longitude,
+              address: String,
+              name: String
+            }
+
+            type latitude = Float | String
+
+            module Latitude
+              extend Sentdm::Internal::Type::Union
+
+              def self?.variants: -> ::Array[Sentdm::Models::StlDocument::Card::Button::Location::latitude]
+            end
+
+            type longitude = Float | String
+
+            module Longitude
+              extend Sentdm::Internal::Type::Union
+
+              def self?.variants: -> ::Array[Sentdm::Models::StlDocument::Card::Button::Location::longitude]
+            end
+          end
+
+          type open_ = :browser | :webview
+
+          module Open
+            extend Sentdm::Internal::Type::Enum
+
+            BROWSER: :browser
+            WEBVIEW: :webview
+
+            def self?.values: -> ::Array[Sentdm::Models::StlDocument::Card::Button::open_]
+          end
+
+          type size = :full | :half | :tall
+
+          module Size
+            extend Sentdm::Internal::Type::Enum
+
+            FULL: :full
+            HALF: :half
+            TALL: :tall
+
+            def self?.values: -> ::Array[Sentdm::Models::StlDocument::Card::Button::size]
+          end
+        end
+
+        type layout =
+          {
+            media_height: Sentdm::Models::StlDocument::Card::Layout::media_height,
+            orientation: Sentdm::Models::StlDocument::Card::Layout::orientation
+          }
+
+        class Layout < Sentdm::Internal::Type::BaseModel
+          attr_reader media_height: Sentdm::Models::StlDocument::Card::Layout::media_height?
+
+          def media_height=: (
+            Sentdm::Models::StlDocument::Card::Layout::media_height
+          ) -> Sentdm::Models::StlDocument::Card::Layout::media_height
+
+          attr_reader orientation: Sentdm::Models::StlDocument::Card::Layout::orientation?
+
+          def orientation=: (
+            Sentdm::Models::StlDocument::Card::Layout::orientation
+          ) -> Sentdm::Models::StlDocument::Card::Layout::orientation
+
+          def initialize: (
+            ?media_height: Sentdm::Models::StlDocument::Card::Layout::media_height,
+            ?orientation: Sentdm::Models::StlDocument::Card::Layout::orientation
+          ) -> void
+
+          def to_hash: -> {
+            media_height: Sentdm::Models::StlDocument::Card::Layout::media_height,
+            orientation: Sentdm::Models::StlDocument::Card::Layout::orientation
+          }
+
+          type media_height = :short | :medium | :tall
+
+          module MediaHeight
+            extend Sentdm::Internal::Type::Enum
+
+            SHORT: :short
+            MEDIUM: :medium
+            TALL: :tall
+
+            def self?.values: -> ::Array[Sentdm::Models::StlDocument::Card::Layout::media_height]
+          end
+
+          type orientation = :vertical | :horizontal
+
+          module Orientation
+            extend Sentdm::Internal::Type::Enum
+
+            VERTICAL: :vertical
+            HORIZONTAL: :horizontal
+
+            def self?.values: -> ::Array[Sentdm::Models::StlDocument::Card::Layout::orientation]
+          end
+        end
+
+        type media =
+          {
+            type: Sentdm::Models::StlDocument::Card::Media::type_,
+            url: Sentdm::Models::StlDocument::Card::Media::url,
+            thumbnail: String
+          }
+
+        class Media < Sentdm::Internal::Type::BaseModel
+          attr_accessor type: Sentdm::Models::StlDocument::Card::Media::type_
+
+          attr_accessor url: Sentdm::Models::StlDocument::Card::Media::url
+
+          attr_reader thumbnail: String?
+
+          def thumbnail=: (String) -> String
+
+          def initialize: (
+            type: Sentdm::Models::StlDocument::Card::Media::type_,
+            url: Sentdm::Models::StlDocument::Card::Media::url,
+            ?thumbnail: String
+          ) -> void
+
+          def to_hash: -> {
+            type: Sentdm::Models::StlDocument::Card::Media::type_,
+            url: Sentdm::Models::StlDocument::Card::Media::url,
+            thumbnail: String
+          }
+
+          type type_ =
+            :image
+            | :video
+            | :audio
+            | :document
+            | :animation
+            | :sticker
+            | :voice
+            | :videoNote
+            | :livePhoto
+
+          module Type
+            extend Sentdm::Internal::Type::Enum
+
+            IMAGE: :image
+            VIDEO: :video
+            AUDIO: :audio
+            DOCUMENT: :document
+            ANIMATION: :animation
+            STICKER: :sticker
+            VOICE: :voice
+            VIDEO_NOTE: :videoNote
+            LIVE_PHOTO: :livePhoto
+
+            def self?.values: -> ::Array[Sentdm::Models::StlDocument::Card::Media::type_]
+          end
+
+          type url = top | String
+
+          module URL
+            extend Sentdm::Internal::Type::Union
+
+            def self?.variants: -> ::Array[Sentdm::Models::StlDocument::Card::Media::url]
+          end
+        end
+      end
+
+      type carousel =
+        {
+          cards: ::Array[Sentdm::StlDocument::Carousel::Card],
+          width: Sentdm::Models::StlDocument::Carousel::width
+        }
+
+      class Carousel < Sentdm::Internal::Type::BaseModel
+        attr_accessor cards: ::Array[Sentdm::StlDocument::Carousel::Card]
+
+        attr_reader width: Sentdm::Models::StlDocument::Carousel::width?
+
+        def width=: (
+          Sentdm::Models::StlDocument::Carousel::width
+        ) -> Sentdm::Models::StlDocument::Carousel::width
+
+        def initialize: (
+          cards: ::Array[Sentdm::StlDocument::Carousel::Card],
+          ?width: Sentdm::Models::StlDocument::Carousel::width
+        ) -> void
+
+        def to_hash: -> {
+          cards: ::Array[Sentdm::StlDocument::Carousel::Card],
+          width: Sentdm::Models::StlDocument::Carousel::width
+        }
+
+        type card =
+          {
+            body: String,
+            buttons: ::Array[Sentdm::StlDocument::Carousel::Card::Button],
+            media: Sentdm::StlDocument::Carousel::Card::Media,
+            title: String
+          }
+
+        class Card < Sentdm::Internal::Type::BaseModel
+          attr_reader body: String?
+
+          def body=: (String) -> String
+
+          attr_reader buttons: ::Array[Sentdm::StlDocument::Carousel::Card::Button]?
+
+          def buttons=: (
+            ::Array[Sentdm::StlDocument::Carousel::Card::Button]
+          ) -> ::Array[Sentdm::StlDocument::Carousel::Card::Button]
+
+          attr_reader media: Sentdm::StlDocument::Carousel::Card::Media?
+
+          def media=: (
+            Sentdm::StlDocument::Carousel::Card::Media
+          ) -> Sentdm::StlDocument::Carousel::Card::Media
+
+          attr_reader title: String?
+
+          def title=: (String) -> String
+
+          def initialize: (
+            ?body: String,
+            ?buttons: ::Array[Sentdm::StlDocument::Carousel::Card::Button],
+            ?media: Sentdm::StlDocument::Carousel::Card::Media,
+            ?title: String
+          ) -> void
+
+          def to_hash: -> {
+            body: String,
+            buttons: ::Array[Sentdm::StlDocument::Carousel::Card::Button],
+            media: Sentdm::StlDocument::Carousel::Card::Media,
+            title: String
+          }
+
+          type button =
+            {
+              label: String,
+              type: Sentdm::Models::StlDocument::Carousel::Card::Button::type_,
+              code: String,
+              event: Sentdm::StlDocument::Carousel::Card::Button::Event,
+              flow_id: String,
+              location: Sentdm::StlDocument::Carousel::Card::Button::Location,
+              open_: Sentdm::Models::StlDocument::Carousel::Card::Button::open_,
+              payload: String,
+              phone: String,
+              size: Sentdm::Models::StlDocument::Carousel::Card::Button::size,
+              url: top
+            }
+
+          class Button < Sentdm::Internal::Type::BaseModel
+            attr_accessor label: String
+
+            attr_accessor type: Sentdm::Models::StlDocument::Carousel::Card::Button::type_
+
+            attr_reader code: String?
+
+            def code=: (String) -> String
+
+            attr_reader event: Sentdm::StlDocument::Carousel::Card::Button::Event?
+
+            def event=: (
+              Sentdm::StlDocument::Carousel::Card::Button::Event
+            ) -> Sentdm::StlDocument::Carousel::Card::Button::Event
+
+            attr_reader flow_id: String?
+
+            def flow_id=: (String) -> String
+
+            attr_reader location: Sentdm::StlDocument::Carousel::Card::Button::Location?
+
+            def location=: (
+              Sentdm::StlDocument::Carousel::Card::Button::Location
+            ) -> Sentdm::StlDocument::Carousel::Card::Button::Location
+
+            attr_reader open_: Sentdm::Models::StlDocument::Carousel::Card::Button::open_?
+
+            def open_=: (
+              Sentdm::Models::StlDocument::Carousel::Card::Button::open_
+            ) -> Sentdm::Models::StlDocument::Carousel::Card::Button::open_
+
+            attr_reader payload: String?
+
+            def payload=: (String) -> String
+
+            attr_reader phone: String?
+
+            def phone=: (String) -> String
+
+            attr_reader size: Sentdm::Models::StlDocument::Carousel::Card::Button::size?
+
+            def size=: (
+              Sentdm::Models::StlDocument::Carousel::Card::Button::size
+            ) -> Sentdm::Models::StlDocument::Carousel::Card::Button::size
+
+            attr_reader url: top?
+
+            def url=: (top) -> top
+
+            def initialize: (
+              label: String,
+              type: Sentdm::Models::StlDocument::Carousel::Card::Button::type_,
+              ?code: String,
+              ?event: Sentdm::StlDocument::Carousel::Card::Button::Event,
+              ?flow_id: String,
+              ?location: Sentdm::StlDocument::Carousel::Card::Button::Location,
+              ?open_: Sentdm::Models::StlDocument::Carousel::Card::Button::open_,
+              ?payload: String,
+              ?phone: String,
+              ?size: Sentdm::Models::StlDocument::Carousel::Card::Button::size,
+              ?url: top
+            ) -> void
+
+            def to_hash: -> {
+              label: String,
+              type: Sentdm::Models::StlDocument::Carousel::Card::Button::type_,
+              code: String,
+              event: Sentdm::StlDocument::Carousel::Card::Button::Event,
+              flow_id: String,
+              location: Sentdm::StlDocument::Carousel::Card::Button::Location,
+              open_: Sentdm::Models::StlDocument::Carousel::Card::Button::open_,
+              payload: String,
+              phone: String,
+              size: Sentdm::Models::StlDocument::Carousel::Card::Button::size,
+              url: top
+            }
+
+            type type_ =
+              :reply
+              | :url
+              | :call
+              | :copyCode
+              | :shareLocation
+              | :viewLocation
+              | :calendar
+              | :flow
+
+            module Type
+              extend Sentdm::Internal::Type::Enum
+
+              REPLY: :reply
+              URL: :url
+              CALL: :call
+              COPY_CODE: :copyCode
+              SHARE_LOCATION: :shareLocation
+              VIEW_LOCATION: :viewLocation
+              CALENDAR: :calendar
+              FLOW: :flow
+
+              def self?.values: -> ::Array[Sentdm::Models::StlDocument::Carousel::Card::Button::type_]
+            end
+
+            type event =
+              { end_: Time, start: Time, title: String, body: String }
+
+            class Event < Sentdm::Internal::Type::BaseModel
+              attr_accessor end_: Time
+
+              attr_accessor start: Time
+
+              attr_accessor title: String
+
+              attr_reader body: String?
+
+              def body=: (String) -> String
+
+              def initialize: (
+                end_: Time,
+                start: Time,
+                title: String,
+                ?body: String
+              ) -> void
+
+              def to_hash: -> {
+                end_: Time,
+                start: Time,
+                title: String,
+                body: String
+              }
+            end
+
+            type location =
+              {
+                latitude: Sentdm::Models::StlDocument::Carousel::Card::Button::Location::latitude,
+                longitude: Sentdm::Models::StlDocument::Carousel::Card::Button::Location::longitude,
+                address: String,
+                name: String
+              }
+
+            class Location < Sentdm::Internal::Type::BaseModel
+              attr_accessor latitude: Sentdm::Models::StlDocument::Carousel::Card::Button::Location::latitude
+
+              attr_accessor longitude: Sentdm::Models::StlDocument::Carousel::Card::Button::Location::longitude
+
+              attr_reader address: String?
+
+              def address=: (String) -> String
+
+              attr_reader name: String?
+
+              def name=: (String) -> String
+
+              def initialize: (
+                latitude: Sentdm::Models::StlDocument::Carousel::Card::Button::Location::latitude,
+                longitude: Sentdm::Models::StlDocument::Carousel::Card::Button::Location::longitude,
+                ?address: String,
+                ?name: String
+              ) -> void
+
+              def to_hash: -> {
+                latitude: Sentdm::Models::StlDocument::Carousel::Card::Button::Location::latitude,
+                longitude: Sentdm::Models::StlDocument::Carousel::Card::Button::Location::longitude,
+                address: String,
+                name: String
+              }
+
+              type latitude = Float | String
+
+              module Latitude
+                extend Sentdm::Internal::Type::Union
+
+                def self?.variants: -> ::Array[Sentdm::Models::StlDocument::Carousel::Card::Button::Location::latitude]
+              end
+
+              type longitude = Float | String
+
+              module Longitude
+                extend Sentdm::Internal::Type::Union
+
+                def self?.variants: -> ::Array[Sentdm::Models::StlDocument::Carousel::Card::Button::Location::longitude]
+              end
+            end
+
+            type open_ = :browser | :webview
+
+            module Open
+              extend Sentdm::Internal::Type::Enum
+
+              BROWSER: :browser
+              WEBVIEW: :webview
+
+              def self?.values: -> ::Array[Sentdm::Models::StlDocument::Carousel::Card::Button::open_]
+            end
+
+            type size = :full | :half | :tall
+
+            module Size
+              extend Sentdm::Internal::Type::Enum
+
+              FULL: :full
+              HALF: :half
+              TALL: :tall
+
+              def self?.values: -> ::Array[Sentdm::Models::StlDocument::Carousel::Card::Button::size]
+            end
+          end
+
+          type media =
+            {
+              type: Sentdm::Models::StlDocument::Carousel::Card::Media::type_,
+              url: Sentdm::Models::StlDocument::Carousel::Card::Media::url,
+              thumbnail: String
+            }
+
+          class Media < Sentdm::Internal::Type::BaseModel
+            attr_accessor type: Sentdm::Models::StlDocument::Carousel::Card::Media::type_
+
+            attr_accessor url: Sentdm::Models::StlDocument::Carousel::Card::Media::url
+
+            attr_reader thumbnail: String?
+
+            def thumbnail=: (String) -> String
+
+            def initialize: (
+              type: Sentdm::Models::StlDocument::Carousel::Card::Media::type_,
+              url: Sentdm::Models::StlDocument::Carousel::Card::Media::url,
+              ?thumbnail: String
+            ) -> void
+
+            def to_hash: -> {
+              type: Sentdm::Models::StlDocument::Carousel::Card::Media::type_,
+              url: Sentdm::Models::StlDocument::Carousel::Card::Media::url,
+              thumbnail: String
+            }
+
+            type type_ =
+              :image
+              | :video
+              | :audio
+              | :document
+              | :animation
+              | :sticker
+              | :voice
+              | :videoNote
+              | :livePhoto
+
+            module Type
+              extend Sentdm::Internal::Type::Enum
+
+              IMAGE: :image
+              VIDEO: :video
+              AUDIO: :audio
+              DOCUMENT: :document
+              ANIMATION: :animation
+              STICKER: :sticker
+              VOICE: :voice
+              VIDEO_NOTE: :videoNote
+              LIVE_PHOTO: :livePhoto
+
+              def self?.values: -> ::Array[Sentdm::Models::StlDocument::Carousel::Card::Media::type_]
+            end
+
+            type url = top | String
+
+            module URL
+              extend Sentdm::Internal::Type::Union
+
+              def self?.variants: -> ::Array[Sentdm::Models::StlDocument::Carousel::Card::Media::url]
+            end
+          end
+        end
+
+        type width = :small | :medium
+
+        module Width
+          extend Sentdm::Internal::Type::Enum
+
+          SMALL: :small
+          MEDIUM: :medium
+
+          def self?.values: -> ::Array[Sentdm::Models::StlDocument::Carousel::width]
+        end
+      end
+
+      type contact = { name: String, phone: String }
+
+      class Contact < Sentdm::Internal::Type::BaseModel
+        attr_accessor name: String
+
+        attr_reader phone: String?
+
+        def phone=: (String) -> String
+
+        def initialize: (name: String, ?phone: String) -> void
+
+        def to_hash: -> { name: String, phone: String }
+      end
+
+      type format_ = :plain | :markdown
+
+      module Format
+        extend Sentdm::Internal::Type::Enum
+
+        PLAIN: :plain
+        MARKDOWN: :markdown
+
+        def self?.values: -> ::Array[Sentdm::Models::StlDocument::format_]
+      end
+
+      type link = { url: String }
+
+      class Link < Sentdm::Internal::Type::BaseModel
+        attr_accessor url: String
+
+        def initialize: (url: String) -> void
+
+        def to_hash: -> { url: String }
+      end
+
+      type location =
+        {
+          latitude: Sentdm::Models::StlDocument::Location::latitude,
+          longitude: Sentdm::Models::StlDocument::Location::longitude,
+          address: String,
+          name: String
+        }
+
+      class Location < Sentdm::Internal::Type::BaseModel
+        attr_accessor latitude: Sentdm::Models::StlDocument::Location::latitude
+
+        attr_accessor longitude: Sentdm::Models::StlDocument::Location::longitude
+
+        attr_reader address: String?
+
+        def address=: (String) -> String
+
+        attr_reader name: String?
+
+        def name=: (String) -> String
+
+        def initialize: (
+          latitude: Sentdm::Models::StlDocument::Location::latitude,
+          longitude: Sentdm::Models::StlDocument::Location::longitude,
+          ?address: String,
+          ?name: String
+        ) -> void
+
+        def to_hash: -> {
+          latitude: Sentdm::Models::StlDocument::Location::latitude,
+          longitude: Sentdm::Models::StlDocument::Location::longitude,
+          address: String,
+          name: String
+        }
+
+        type latitude = Float | String
+
+        module Latitude
+          extend Sentdm::Internal::Type::Union
+
+          def self?.variants: -> ::Array[Sentdm::Models::StlDocument::Location::latitude]
+        end
+
+        type longitude = Float | String
+
+        module Longitude
+          extend Sentdm::Internal::Type::Union
+
+          def self?.variants: -> ::Array[Sentdm::Models::StlDocument::Location::longitude]
+        end
+      end
+
+      type media =
+        {
+          type: Sentdm::Models::StlDocument::Media::type_,
+          url: Sentdm::Models::StlDocument::Media::url,
+          thumbnail: String
+        }
+
+      class Media < Sentdm::Internal::Type::BaseModel
+        attr_accessor type: Sentdm::Models::StlDocument::Media::type_
+
+        attr_accessor url: Sentdm::Models::StlDocument::Media::url
+
+        attr_reader thumbnail: String?
+
+        def thumbnail=: (String) -> String
+
+        def initialize: (
+          type: Sentdm::Models::StlDocument::Media::type_,
+          url: Sentdm::Models::StlDocument::Media::url,
+          ?thumbnail: String
+        ) -> void
+
+        def to_hash: -> {
+          type: Sentdm::Models::StlDocument::Media::type_,
+          url: Sentdm::Models::StlDocument::Media::url,
+          thumbnail: String
+        }
+
+        type type_ =
+          :image
+          | :video
+          | :audio
+          | :document
+          | :animation
+          | :sticker
+          | :voice
+          | :videoNote
+          | :livePhoto
+
+        module Type
+          extend Sentdm::Internal::Type::Enum
+
+          IMAGE: :image
+          VIDEO: :video
+          AUDIO: :audio
+          DOCUMENT: :document
+          ANIMATION: :animation
+          STICKER: :sticker
+          VOICE: :voice
+          VIDEO_NOTE: :videoNote
+          LIVE_PHOTO: :livePhoto
+
+          def self?.values: -> ::Array[Sentdm::Models::StlDocument::Media::type_]
+        end
+
+        type url = top | String
+
+        module URL
+          extend Sentdm::Internal::Type::Union
+
+          def self?.variants: -> ::Array[Sentdm::Models::StlDocument::Media::url]
+        end
+      end
+
+      type offer =
+        { countdown: bool, expiry: Sentdm::Models::StlDocument::Offer::expiry }
+
+      class Offer < Sentdm::Internal::Type::BaseModel
+        attr_reader countdown: bool?
+
+        def countdown=: (bool) -> bool
+
+        attr_reader expiry: Sentdm::Models::StlDocument::Offer::expiry?
+
+        def expiry=: (
+          Sentdm::Models::StlDocument::Offer::expiry
+        ) -> Sentdm::Models::StlDocument::Offer::expiry
+
+        def initialize: (
+          ?countdown: bool,
+          ?expiry: Sentdm::Models::StlDocument::Offer::expiry
+        ) -> void
+
+        def to_hash: -> {
+          countdown: bool,
+          expiry: Sentdm::Models::StlDocument::Offer::expiry
+        }
+
+        type expiry = top | String
+
+        module Expiry
+          extend Sentdm::Internal::Type::Union
+
+          def self?.variants: -> ::Array[Sentdm::Models::StlDocument::Offer::expiry]
+        end
+      end
+    end
+  end
+end

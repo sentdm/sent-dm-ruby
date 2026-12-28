@@ -1,0 +1,48 @@
+module Sentdm
+  module Models
+    type template_version_channel =
+      {
+        channel: String,
+        live: bool,
+        reason: String?,
+        status: String,
+        updated_at: Time
+      }
+
+    class TemplateVersionChannel < Sentdm::Internal::Type::BaseModel
+      attr_reader channel: String?
+
+      def channel=: (String) -> String
+
+      attr_reader live: bool?
+
+      def live=: (bool) -> bool
+
+      attr_accessor reason: String?
+
+      attr_reader status: String?
+
+      def status=: (String) -> String
+
+      attr_reader updated_at: Time?
+
+      def updated_at=: (Time) -> Time
+
+      def initialize: (
+        ?channel: String,
+        ?live: bool,
+        ?reason: String?,
+        ?status: String,
+        ?updated_at: Time
+      ) -> void
+
+      def to_hash: -> {
+        channel: String,
+        live: bool,
+        reason: String?,
+        status: String,
+        updated_at: Time
+      }
+    end
+  end
+end

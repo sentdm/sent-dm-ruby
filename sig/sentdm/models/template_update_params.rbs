@@ -4,7 +4,8 @@ module Sentdm
       {
         id: String,
         category: String?,
-        definition: Sentdm::TemplateDefinition?,
+        channel_definitions: ::Hash[Symbol, top?]?,
+        definition: Sentdm::Models::any_template_definition?,
         language: String?,
         name: String?,
         sandbox: bool,
@@ -22,7 +23,9 @@ module Sentdm
 
       attr_accessor category: String?
 
-      attr_accessor definition: Sentdm::TemplateDefinition?
+      attr_accessor channel_definitions: ::Hash[Symbol, top?]?
+
+      attr_accessor definition: Sentdm::Models::any_template_definition?
 
       attr_accessor language: String?
 
@@ -47,7 +50,8 @@ module Sentdm
       def initialize: (
         id: String,
         ?category: String?,
-        ?definition: Sentdm::TemplateDefinition?,
+        ?channel_definitions: ::Hash[Symbol, top?]?,
+        ?definition: Sentdm::Models::any_template_definition?,
         ?language: String?,
         ?name: String?,
         ?sandbox: bool,
@@ -60,7 +64,8 @@ module Sentdm
       def to_hash: -> {
         id: String,
         category: String?,
-        definition: Sentdm::TemplateDefinition?,
+        channel_definitions: ::Hash[Symbol, top?]?,
+        definition: Sentdm::Models::any_template_definition?,
         language: String?,
         name: String?,
         sandbox: bool,

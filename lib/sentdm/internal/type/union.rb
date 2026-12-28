@@ -4,6 +4,17 @@ module Sentdm
   module Internal
     module Type
       # @api private
+      #
+      # @example
+      #   # `any_template_definition` is a `Sentdm::AnyTemplateDefinition`
+      #   case any_template_definition
+      #   when Sentdm::TemplateDefinition
+      #     puts(any_template_definition.body)
+      #   when Sentdm::StlDocument
+      #     puts(any_template_definition.stl_version)
+      #   else
+      #     puts(any_template_definition)
+      #   end
       module Union
         include Sentdm::Internal::Type::Converter
         include Sentdm::Internal::Util::SorbetRuntimeSupport
