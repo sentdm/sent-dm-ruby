@@ -73,7 +73,7 @@ class Sentdm::Test::Resources::TemplatesTest < Sentdm::Test::ResourceTest
     return if row.nil?
 
     assert_pattern do
-      row => Sentdm::TemplatesList::Template
+      row => Sentdm::TemplateListItem
     end
 
     assert_pattern do
@@ -82,14 +82,16 @@ class Sentdm::Test::Resources::TemplatesTest < Sentdm::Test::ResourceTest
         id: String | nil,
         auto_reply_action: String | nil,
         auto_reply_channel: String | nil,
+        auto_reply_keywords: ^(Sentdm::Internal::Type::ArrayOf[String]) | nil,
         auto_reply_number_type: String | nil,
         auto_reply_sender: String | nil,
         category: String | nil,
-        channel_statuses: ^(Sentdm::Internal::Type::ArrayOf[Sentdm::TemplatesList::Template::ChannelStatus]) | nil,
+        channel_statuses: ^(Sentdm::Internal::Type::ArrayOf[Sentdm::TemplateChannelStatus]) | nil,
         channels: ^(Sentdm::Internal::Type::ArrayOf[String]) | nil,
         content_format: String | nil,
         created_at: Time | nil,
-        definition: Sentdm::TemplatesList::Template::Definition | nil,
+        created_by_agent_id: String | nil,
+        definition: Sentdm::AnyTemplateDefinition | nil,
         is_published: Sentdm::Internal::Type::Boolean | nil,
         language: String | nil,
         name: String | nil,

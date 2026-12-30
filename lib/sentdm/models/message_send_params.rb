@@ -23,8 +23,9 @@ module Sentdm
 
       # @!attribute channel
       #   Channels to broadcast on, e.g. ["whatsapp", "sms"]. Each channel produces a
-      #   separate message per recipient. "sent" = auto-detect. Defaults to ["sent"]
-      #   (auto-detect) if omitted.
+      #   separate message per recipient. A channel listed more than once is sent on once,
+      #   so each recipient gets at most one message per distinct channel. "sent" =
+      #   auto-detect. Defaults to ["sent"] (auto-detect) if omitted.
       #
       #   @return [Array<String>, nil]
       optional :channel, Sentdm::Internal::Type::ArrayOf[String], nil?: true
@@ -120,15 +121,16 @@ module Sentdm
       optional :template, -> { Sentdm::TemplateRef }, nil?: true
 
       # @!attribute text
-      #   Plain-text (free-form) message body. Provide either Template or this.
+      #   Plain-text (free-form) message body, at most 4,096 characters. Provide either
+      #   Template or this.
       #
       #   @return [String, nil]
       optional :text, String, nil?: true
 
       # @!attribute to
       #   Recipient numbers that can be normalized to E.164. Responses can echo the input
-      #   without a leading plus. The deployment's recipient limit applies (default 1,000
-      #   per request).
+      #   without a leading plus. A number listed more than once, in any format, is sent
+      #   to once. The deployment's recipient limit applies (default 1,000 per request).
       #
       #   @return [Array<String>, nil]
       optional :to, Sentdm::Internal::Type::ArrayOf[String]
@@ -163,7 +165,7 @@ module Sentdm
       #
       #   @param template [Sentdm::Models::TemplateRef, nil] SDK-style template reference: resolve by id, by slug or by name (exactly one), w
       #
-      #   @param text [String, nil] Plain-text (free-form) message body. Provide either Template or this.
+      #   @param text [String, nil] Plain-text (free-form) message body, at most 4,096 characters. Provide either Te
       #
       #   @param to [Array<String>] Recipient numbers that can be normalized to E.164. Responses can echo the input
       #

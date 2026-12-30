@@ -28,6 +28,14 @@ module Sentdm
       #   @return [Time, nil]
       optional :created_at, Time
 
+      # @!attribute created_by_agent_id
+      #   The agent that created this webhook, or null when no agent did, which includes
+      #   every webhook from before this was recorded. Read-only, and only a label: it
+      #   does not limit the events the webhook receives.
+      #
+      #   @return [String, nil]
+      optional :created_by_agent_id, String, nil?: true
+
       # @!attribute customer_id
       #   Customer that owns the webhook. An inherited webhook belongs to the
       #   organization, even when a sender profile reads it.
@@ -118,7 +126,7 @@ module Sentdm
       #   @return [Integer, nil]
       optional :webhook_version, Integer
 
-      # @!method initialize(id: nil, agent_id: nil, consecutive_failures: nil, created_at: nil, customer_id: nil, display_name: nil, endpoint_url: nil, event_filters: nil, event_types: nil, is_active: nil, is_inheritable: nil, last_delivery_attempt_at: nil, last_successful_delivery_at: nil, retry_count: nil, sender_profile: nil, signing_secret: nil, timeout_seconds: nil, updated_at: nil, webhook_version: nil)
+      # @!method initialize(id: nil, agent_id: nil, consecutive_failures: nil, created_at: nil, created_by_agent_id: nil, customer_id: nil, display_name: nil, endpoint_url: nil, event_filters: nil, event_types: nil, is_active: nil, is_inheritable: nil, last_delivery_attempt_at: nil, last_successful_delivery_at: nil, retry_count: nil, sender_profile: nil, signing_secret: nil, timeout_seconds: nil, updated_at: nil, webhook_version: nil)
       #   Some parameter documentations has been truncated, see
       #   {Sentdm::Models::WebhookResponse} for more details.
       #
@@ -129,6 +137,8 @@ module Sentdm
       #   @param consecutive_failures [Integer] Always 0: a webhook's deliveries are in its events (GET /v3/webhooks/{id}/events
       #
       #   @param created_at [Time]
+      #
+      #   @param created_by_agent_id [String, nil] The agent that created this webhook, or null when no agent did, which includes e
       #
       #   @param customer_id [String] Customer that owns the webhook. An inherited webhook belongs to the organization
       #

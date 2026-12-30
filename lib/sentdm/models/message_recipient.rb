@@ -5,7 +5,8 @@ module Sentdm
     class MessageRecipient < Sentdm::Internal::Type::BaseModel
       # @!attribute body
       #   Body preview when available. Automatic routing can show an SMS preview before
-      #   the final channel is selected. Simulated recipients can omit it.
+      #   the final channel is selected. A preview longer than 4,096 characters is cut
+      #   there. Simulated recipients can omit it.
       #
       #   @return [String, nil]
       optional :body, String, nil?: true

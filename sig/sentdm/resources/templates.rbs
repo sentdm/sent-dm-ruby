@@ -3,10 +3,15 @@ module Sentdm
     class Templates
       def create: (
         ?auto_create_for_sp: bool,
+        ?auto_reply_action: String?,
+        ?auto_reply_channel: String?,
+        ?auto_reply_keywords: ::Array[String]?,
+        ?auto_reply_number_type: String?,
+        ?auto_reply_sender: String?,
         ?category: String?,
         ?channel_definitions: ::Hash[Symbol, top?]?,
         ?creation_source: String?,
-        ?definition: Sentdm::Models::TemplateCreateParams::definition,
+        ?definition: Sentdm::Models::any_template_definition,
         ?language: String?,
         ?name: String?,
         ?sandbox: bool,
@@ -27,7 +32,7 @@ module Sentdm
         String id,
         ?category: String?,
         ?channel_definitions: ::Hash[Symbol, top?]?,
-        ?definition: Sentdm::Models::TemplateUpdateParams::definition?,
+        ?definition: Sentdm::Models::any_template_definition?,
         ?language: String?,
         ?name: String?,
         ?sandbox: bool,
@@ -39,6 +44,7 @@ module Sentdm
 
       def list: (
         ?category: String?,
+        ?created_by_agent_id: String?,
         ?is_welcome_playground: bool?,
         ?page: Integer,
         ?page_size: Integer,
@@ -46,7 +52,7 @@ module Sentdm
         ?status: String?,
         ?x_profile_id: String,
         ?request_options: Sentdm::request_opts
-      ) -> Sentdm::Internal::TemplatesPage[Sentdm::TemplatesList::Template]
+      ) -> Sentdm::Internal::TemplatesPage[Sentdm::TemplateListItem]
 
       def delete: (
         String id,

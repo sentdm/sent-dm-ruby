@@ -33,6 +33,11 @@ module Sentdm
         sig { returns(T.nilable(String)) }
         attr_accessor :reason_code
 
+        # The WhatsApp sender's UUID, usable in agent channels.sender_ids. Omitted where
+        # nothing is stored yet, as in a sandbox answer.
+        sig { returns(T.nilable(String)) }
+        attr_accessor :sender_id
+
         # The organization's recorded solution for a shared account. Null for its own
         # account.
         sig { returns(T.nilable(String)) }
@@ -59,6 +64,7 @@ module Sentdm
             phone_number_id: T.nilable(String),
             reason: T.nilable(String),
             reason_code: T.nilable(String),
+            sender_id: T.nilable(String),
             solution_id: T.nilable(String),
             status:
               T.nilable(Sentdm::Channels::WhatsappChannel::Status::OrSymbol),
@@ -80,6 +86,9 @@ module Sentdm
           # this rather than on reason. Omitted while ACTIVE. Read-only; when nothing more
           # specific is known it is the generic reason for the status.
           reason_code: nil,
+          # The WhatsApp sender's UUID, usable in agent channels.sender_ids. Omitted where
+          # nothing is stored yet, as in a sandbox answer.
+          sender_id: nil,
           # The organization's recorded solution for a shared account. Null for its own
           # account.
           solution_id: nil,
@@ -98,6 +107,7 @@ module Sentdm
               phone_number_id: T.nilable(String),
               reason: T.nilable(String),
               reason_code: T.nilable(String),
+              sender_id: T.nilable(String),
               solution_id: T.nilable(String),
               status:
                 T.nilable(

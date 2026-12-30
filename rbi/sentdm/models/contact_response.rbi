@@ -36,6 +36,11 @@ module Sentdm
       sig { params(created_at: Time).void }
       attr_writer :created_at
 
+      # The agent that created this contact, or null when no agent is recorded, which
+      # includes every contact from before this was recorded. Read-only.
+      sig { returns(T.nilable(String)) }
+      attr_accessor :created_by_agent_id
+
       # Which customer owns this — the key's own, or the profile named in x-profile-id.
       # Says whose resource this is, which the resource's own id does not.
       sig { returns(T.nilable(String)) }
@@ -123,6 +128,7 @@ module Sentdm
           available_channels: String,
           country_code: String,
           created_at: Time,
+          created_by_agent_id: T.nilable(String),
           customer_id: String,
           default_channel: String,
           format_e164: String,
@@ -145,6 +151,9 @@ module Sentdm
         country_code: nil,
         # When the contact was created
         created_at: nil,
+        # The agent that created this contact, or null when no agent is recorded, which
+        # includes every contact from before this was recorded. Read-only.
+        created_by_agent_id: nil,
         # Which customer owns this — the key's own, or the profile named in x-profile-id.
         # Says whose resource this is, which the resource's own id does not.
         customer_id: nil,
@@ -183,6 +192,7 @@ module Sentdm
             available_channels: String,
             country_code: String,
             created_at: Time,
+            created_by_agent_id: T.nilable(String),
             customer_id: String,
             default_channel: String,
             format_e164: String,

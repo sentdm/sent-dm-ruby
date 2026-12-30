@@ -161,6 +161,7 @@ module Sentdm
       sig do
         params(
           agent_id: T.nilable(String),
+          created_by_agent_id: T.nilable(String),
           is_active: T.nilable(T::Boolean),
           page: Integer,
           page_size: Integer,
@@ -172,6 +173,9 @@ module Sentdm
       def list(
         # Query param: Only the webhooks of this Sent agent.
         agent_id: nil,
+        # Query param: Only webhooks this agent created. Use `none` for webhooks no agent
+        # created.
+        created_by_agent_id: nil,
         # Query param
         is_active: nil,
         # Query param

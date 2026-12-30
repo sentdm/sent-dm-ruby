@@ -42,6 +42,7 @@ module Sentdm
 
       def list: (
         ?agent_id: String?,
+        ?created_by_agent_id: String?,
         ?is_active: bool?,
         ?page: Integer,
         ?page_size: Integer,

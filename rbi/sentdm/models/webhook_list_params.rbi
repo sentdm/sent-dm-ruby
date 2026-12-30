@@ -15,6 +15,10 @@ module Sentdm
       sig { returns(T.nilable(String)) }
       attr_accessor :agent_id
 
+      # Only webhooks this agent created. Use `none` for webhooks no agent created.
+      sig { returns(T.nilable(String)) }
+      attr_accessor :created_by_agent_id
+
       sig { returns(T.nilable(T::Boolean)) }
       attr_accessor :is_active
 
@@ -42,6 +46,7 @@ module Sentdm
       sig do
         params(
           agent_id: T.nilable(String),
+          created_by_agent_id: T.nilable(String),
           is_active: T.nilable(T::Boolean),
           page: Integer,
           page_size: Integer,
@@ -53,6 +58,8 @@ module Sentdm
       def self.new(
         # Only the webhooks of this Sent agent.
         agent_id: nil,
+        # Only webhooks this agent created. Use `none` for webhooks no agent created.
+        created_by_agent_id: nil,
         is_active: nil,
         page: nil,
         page_size: nil,
@@ -66,6 +73,7 @@ module Sentdm
         override.returns(
           {
             agent_id: T.nilable(String),
+            created_by_agent_id: T.nilable(String),
             is_active: T.nilable(T::Boolean),
             page: Integer,
             page_size: Integer,

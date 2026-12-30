@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.52.0](https://github.com/sentdm/sent-dm-ruby/compare/v0.51.0...v0.52.0) (2026-12-28)
+
+
+### ⚠ BREAKING CHANGES
+
+* **api:** templates take and return STL documents and list their versions
+
+### Features
+
+* **api:** sync OpenAPI spec from production ([ff84446](https://github.com/sentdm/sent-dm-ruby/commit/ff84446eed841b620a1befde32cc31aab4944a73))
+* **api:** templates take and return STL documents and list their versions ([a99c64f](https://github.com/sentdm/sent-dm-ruby/commit/a99c64f4a61fc87ef32704e425390a51f704b997))
+
 ## [0.51.0](https://github.com/sentdm/sent-dm-ruby/compare/v0.50.0...v0.51.0) (2026-12-25)
 
 

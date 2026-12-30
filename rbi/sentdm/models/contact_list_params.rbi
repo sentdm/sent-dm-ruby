@@ -15,6 +15,11 @@ module Sentdm
       sig { returns(T.nilable(String)) }
       attr_accessor :channel
 
+      # Only contacts this agent created. Use `none` for contacts with no agent
+      # recorded.
+      sig { returns(T.nilable(String)) }
+      attr_accessor :created_by_agent_id
+
       # Page number (1-indexed)
       sig { returns(T.nilable(Integer)) }
       attr_reader :page
@@ -46,6 +51,7 @@ module Sentdm
       sig do
         params(
           channel: T.nilable(String),
+          created_by_agent_id: T.nilable(String),
           page: Integer,
           page_size: Integer,
           phone: T.nilable(String),
@@ -57,6 +63,9 @@ module Sentdm
       def self.new(
         # Optional channel filter (sms, whatsapp)
         channel: nil,
+        # Only contacts this agent created. Use `none` for contacts with no agent
+        # recorded.
+        created_by_agent_id: nil,
         # Page number (1-indexed)
         page: nil,
         # Number of items per page
@@ -74,6 +83,7 @@ module Sentdm
         override.returns(
           {
             channel: T.nilable(String),
+            created_by_agent_id: T.nilable(String),
             page: Integer,
             page_size: Integer,
             phone: T.nilable(String),
