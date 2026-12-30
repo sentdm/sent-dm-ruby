@@ -37,10 +37,15 @@ module Sentdm
 
       # Where the auto-reply applies, with auto_reply_number_type and auto_reply_sender:
       # the channel (sms, whatsapp, rcs), on sms narrowed to one number type or one of
-      # the account's own numbers. All absent: the whole account. Read-only here; set in
-      # the dashboard.
+      # the account's own numbers. All absent: the whole account. Set when the
+      # auto-reply is created, and fixed after.
       sig { returns(T.nilable(String)) }
       attr_accessor :auto_reply_channel
+
+      # The words that trigger the auto-reply, in upper case. Omitted for an ordinary
+      # template, like auto_reply_action.
+      sig { returns(T.nilable(T::Array[String])) }
+      attr_accessor :auto_reply_keywords
 
       sig { returns(T.nilable(String)) }
       attr_accessor :auto_reply_number_type
@@ -100,6 +105,12 @@ module Sentdm
 
       sig { params(created_at: Time).void }
       attr_writer :created_at
+
+      # The agent that created this template, or null when every agent of the account
+      # can use it. Read-only: set by Sent when a deployed agent, or the Composer for
+      # the agent it builds, creates the template, and never changed afterwards.
+      sig { returns(T.nilable(String)) }
+      attr_accessor :created_by_agent_id
 
       # What a template sends: a legacy definition, or an STL document (an object with
       # `stlVersion`).
@@ -163,6 +174,7 @@ module Sentdm
           id: String,
           auto_reply_action: T.nilable(String),
           auto_reply_channel: T.nilable(String),
+          auto_reply_keywords: T.nilable(T::Array[String]),
           auto_reply_number_type: T.nilable(String),
           auto_reply_sender: T.nilable(String),
           category: String,
@@ -170,6 +182,7 @@ module Sentdm
           channels: T.nilable(T::Array[String]),
           content_format: String,
           created_at: Time,
+          created_by_agent_id: T.nilable(String),
           definition:
             T.nilable(
               T.any(
@@ -207,9 +220,12 @@ module Sentdm
         auto_reply_action: nil,
         # Where the auto-reply applies, with auto_reply_number_type and auto_reply_sender:
         # the channel (sms, whatsapp, rcs), on sms narrowed to one number type or one of
-        # the account's own numbers. All absent: the whole account. Read-only here; set in
-        # the dashboard.
+        # the account's own numbers. All absent: the whole account. Set when the
+        # auto-reply is created, and fixed after.
         auto_reply_channel: nil,
+        # The words that trigger the auto-reply, in upper case. Omitted for an ordinary
+        # template, like auto_reply_action.
+        auto_reply_keywords: nil,
         auto_reply_number_type: nil,
         auto_reply_sender: nil,
         # Template category: MARKETING, UTILITY, AUTHENTICATION
@@ -239,6 +255,10 @@ module Sentdm
         content_format: nil,
         # When the template was created
         created_at: nil,
+        # The agent that created this template, or null when every agent of the account
+        # can use it. Read-only: set by Sent when a deployed agent, or the Composer for
+        # the agent it builds, creates the template, and never changed afterwards.
+        created_by_agent_id: nil,
         # What a template sends: a legacy definition, or an STL document (an object with
         # `stlVersion`).
         definition: nil,
@@ -275,6 +295,7 @@ module Sentdm
             id: String,
             auto_reply_action: T.nilable(String),
             auto_reply_channel: T.nilable(String),
+            auto_reply_keywords: T.nilable(T::Array[String]),
             auto_reply_number_type: T.nilable(String),
             auto_reply_sender: T.nilable(String),
             category: String,
@@ -282,6 +303,7 @@ module Sentdm
             channels: T.nilable(T::Array[String]),
             content_format: String,
             created_at: Time,
+            created_by_agent_id: T.nilable(String),
             definition: T.nilable(Sentdm::AnyTemplateDefinition::Variants),
             is_published: T::Boolean,
             language: String,

@@ -18,6 +18,9 @@ module Sentdm
       # @!attribute parameters
       #   Values by variable name. Omit or leave blank to use a configured default.
       #   Missing media slots are required only when all resolved channels are WhatsApp.
+      #   At most 100 values of up to 4,096 characters each, and 32,768 characters over
+      #   all names and values. A value is inserted as it is: a placeholder written inside
+      #   one is sent as text.
       #
       #   @return [Hash{Symbol=>String}, nil]
       optional :parameters, Sentdm::Internal::Type::HashOf[String], nil?: true

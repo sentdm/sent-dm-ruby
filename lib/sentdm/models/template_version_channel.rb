@@ -23,6 +23,14 @@ module Sentdm
       #   @return [String, nil]
       optional :reason, String, nil?: true
 
+      # @!attribute reviewer
+      #   Who a channel in review is waiting on: meta once it was submitted to Meta, or
+      #   sent for Sent's own review. Null for a channel not in review, and for WhatsApp
+      #   while it was not submitted to Meta
+      #
+      #   @return [String, nil]
+      optional :reviewer, String, nil?: true
+
       # @!attribute status
       #   PENDING, APPROVED, REJECTED, REVOKED when an approval was withdrawn, SUPERSEDED
       #   when a newer version replaced it before a decision, or the state WhatsApp
@@ -37,7 +45,7 @@ module Sentdm
       #   @return [Time, nil]
       optional :updated_at, Time
 
-      # @!method initialize(channel: nil, live: nil, reason: nil, status: nil, updated_at: nil)
+      # @!method initialize(channel: nil, live: nil, reason: nil, reviewer: nil, status: nil, updated_at: nil)
       #   Some parameter documentations has been truncated, see
       #   {Sentdm::Models::TemplateVersionChannel} for more details.
       #
@@ -48,6 +56,8 @@ module Sentdm
       #   @param live [Boolean] Whether this is the version the channel sends, when it sends: approved there and
       #
       #   @param reason [String, nil] Why the channel is not approved, when a reason was given
+      #
+      #   @param reviewer [String, nil] Who a channel in review is waiting on: meta once it was submitted to Meta, or se
       #
       #   @param status [String] PENDING, APPROVED, REJECTED, REVOKED when an approval was withdrawn, SUPERSEDED
       #

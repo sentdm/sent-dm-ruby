@@ -3,6 +3,7 @@ module Sentdm
     type webhook_list_params =
       {
         agent_id: String?,
+        created_by_agent_id: String?,
         is_active: bool?,
         page: Integer,
         page_size: Integer,
@@ -16,6 +17,8 @@ module Sentdm
       include Sentdm::Internal::Type::RequestParameters
 
       attr_accessor agent_id: String?
+
+      attr_accessor created_by_agent_id: String?
 
       attr_accessor is_active: bool?
 
@@ -35,6 +38,7 @@ module Sentdm
 
       def initialize: (
         ?agent_id: String?,
+        ?created_by_agent_id: String?,
         ?is_active: bool?,
         ?page: Integer,
         ?page_size: Integer,
@@ -45,6 +49,7 @@ module Sentdm
 
       def to_hash: -> {
         agent_id: String?,
+        created_by_agent_id: String?,
         is_active: bool?,
         page: Integer,
         page_size: Integer,

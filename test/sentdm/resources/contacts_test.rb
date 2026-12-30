@@ -82,6 +82,7 @@ class Sentdm::Test::Resources::ContactsTest < Sentdm::Test::ResourceTest
         available_channels: String | nil,
         country_code: String | nil,
         created_at: Time | nil,
+        created_by_agent_id: String | nil,
         customer_id: String | nil,
         default_channel: String | nil,
         format_e164: String | nil,

@@ -115,13 +115,15 @@ module Sentdm
       # Some parameter documentations has been truncated, see
       # {Sentdm::Models::ContactListParams} for more details.
       #
-      # Lists contacts by search term and channel. A nonblank `phone` selects a single
-      # contact instead, bypassing those filters and paging. An unmatched phone
-      # returns 404.
+      # Lists contacts by search term, channel and the agent that created them. A
+      # nonblank `phone` selects a single contact instead, bypassing those filters and
+      # paging. An unmatched phone returns 404.
       #
-      # @overload list(channel: nil, page: nil, page_size: nil, phone: nil, search: nil, x_profile_id: nil, request_options: {})
+      # @overload list(channel: nil, created_by_agent_id: nil, page: nil, page_size: nil, phone: nil, search: nil, x_profile_id: nil, request_options: {})
       #
       # @param channel [String, nil] Query param: Optional channel filter (sms, whatsapp)
+      #
+      # @param created_by_agent_id [String, nil] Query param: Only contacts this agent created. Use `none` for contacts with no a
       #
       # @param page [Integer] Query param: Page number (1-indexed)
       #
@@ -139,7 +141,7 @@ module Sentdm
       #
       # @see Sentdm::Models::ContactListParams
       def list(params = {})
-        query_params = [:channel, :page, :page_size, :phone, :search]
+        query_params = [:channel, :created_by_agent_id, :page, :page_size, :phone, :search]
         parsed, options = Sentdm::ContactListParams.dump_request(params)
         query = Sentdm::Internal::Util.encode_query_params(parsed.slice(*query_params))
         @client.request(

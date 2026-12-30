@@ -28,16 +28,41 @@ module Sentdm
       # the next version submitted. An STL document that is not valid answers 400
       # VALIDATION_001 with `details` keyed by the path inside it (for example
       # `definition.buttons.0.url`, or `channel_definitions.sms.body` for a channel's
-      # own).
+      # own). `created_by_agent_id` in the answer is read-only and not a request field:
+      # Sent sets it to the deployed agent whose conversation creates the template (or
+      # to the agent the Composer is building), and to null for anyone else. It is a
+      # label, not a limit: every agent of the account can see and use every template.
+      #
+      # To create an auto-reply, the fixed answer to a keyword a contact sends, set
+      # `auto_reply_action` and give `auto_reply_keywords`. A template created without
+      # `auto_reply_action` is an ordinary one: it never answers a keyword, whatever its
+      # name or text says, and cannot be turned into an auto-reply afterwards. An
+      # auto-reply takes a legacy `definition` only (for example
+      # `{"body": {"multiChannel": {"type": "text", "template": "We are open 9 to 5."}}}`),
+      # its text cannot use variables, and it is reviewed by Sent on every channel once
+      # submitted and answers only when approved. Left without `name` it is called
+      # `Auto-Reply (ACTION)`, for example `Auto-Reply (HELP)`, and left without
+      # `category` it is `UTILITY`. The advice below to write templates as STL is not
+      # for auto-replies yet.
       #
       # Legacy definitions are deprecated and stop being accepted on 1 March 2027; write
       # templates as STL (an object with `stlVersion`). A request whose `definition` is
       # a legacy one is answered with the headers `Deprecation: true` and
       # `Link: <https://sent.dm/stl/1.0/stl.schema.json>; rel="successor-version"`.
       #
-      # @overload create(auto_create_for_sp: nil, category: nil, channel_definitions: nil, creation_source: nil, definition: nil, language: nil, name: nil, sandbox: nil, submit_for_review: nil, idempotency_key: nil, x_profile_id: nil, request_options: {})
+      # @overload create(auto_create_for_sp: nil, auto_reply_action: nil, auto_reply_channel: nil, auto_reply_keywords: nil, auto_reply_number_type: nil, auto_reply_sender: nil, category: nil, channel_definitions: nil, creation_source: nil, definition: nil, language: nil, name: nil, sandbox: nil, submit_for_review: nil, idempotency_key: nil, x_profile_id: nil, request_options: {})
       #
       # @param auto_create_for_sp [Boolean] Body param: Create this template automatically on every sender profile of the or
+      #
+      # @param auto_reply_action [String, nil] Body param: Makes this template an auto-reply: the category of keyword it answer
+      #
+      # @param auto_reply_channel [String, nil] Body param: Where the auto-reply applies: `sms`, `whatsapp` or `rcs`. Left out,
+      #
+      # @param auto_reply_keywords [Array<String>, nil] Body param: The words that trigger the auto-reply (for example `["HOURS", "OPEN"
+      #
+      # @param auto_reply_number_type [String, nil] Body param: Narrows an `sms` auto-reply to one type of number: `SHORT_CODE`, `SH
+      #
+      # @param auto_reply_sender [String, nil] Body param: Narrows an `sms` auto-reply to one number or short code the account
       #
       # @param category [String, nil] Body param: Template category: MARKETING, UTILITY, AUTHENTICATION (optional, aut
       #
@@ -85,8 +110,9 @@ module Sentdm
       # `content_format: content`), `definition` is the STL document, null until a
       # version is approved. `versions` lists the latest version and each older one a
       # channel still needs, newest first, with its content and its review on each
-      # channel: `live` says which version a channel sends. An edit not submitted yet is
-      # listed as `DRAFT`. The `version` query parameter returns that version alone in
+      # channel: `live` says which version a channel sends, and `reviewer` who a channel
+      # in review is waiting on (`meta` or `sent`). An edit not submitted yet is listed
+      # as `DRAFT`. The `version` query parameter returns that version alone in
       # `versions` (404 when the template has no such version, 400 for a number below
       # 1). A legacy template keeps no earlier versions and lists the current one as
       # version 1. Example:
@@ -123,10 +149,11 @@ module Sentdm
       # {Sentdm::Models::TemplateUpdateParams} for more details.
       #
       # Updates an existing template's name, category, language, definition, or submits
-      # it for review. While a legacy template is in review (status PENDING, or any
-      # channel awaiting a verdict) its definition, category and language are frozen and
-      # a resubmission is refused — those requests answer 409 CONFLICT_006. The display
-      # name stays editable throughout.
+      # it for review. `created_by_agent_id` is read-only: no update changes it. While a
+      # legacy template is in review (status PENDING, or any channel awaiting a verdict)
+      # its definition, category and language are frozen and a resubmission is refused —
+      # those requests answer 409 CONFLICT_006. The display name stays editable
+      # throughout.
       #
       # A legacy template's `definition`, `category` and `language` are editable only
       # from status DRAFT, REJECTED or APPROVED. An edit to any of them on a legacy
@@ -137,12 +164,14 @@ module Sentdm
       # answers 200, but opens no review and does not move the status — only the
       # reviewer can reinstate it.
       #
-      # For legacy templates, save edits first and request review separately.
-      # `submit_for_review: true` submits the stored version and can return 200 without
-      # applying other edits. Changes to approved content take effect immediately.
-      # Channels in re-review stop sending until approved again. A requested
-      # AUTHENTICATION category becomes UTILITY when the new or retained definition has
-      # a header.
+      # For DRAFT and REJECTED legacy templates, save edits first and request review
+      # separately. `submit_for_review: true` submits the stored version and can return
+      # 200 without applying other edits. A change to the `definition`, `category` or
+      # `language` of an APPROVED legacy template is always submitted for review, also
+      # without `submit_for_review`: the template stops sending until it is approved
+      # again. An edit that cannot be submitted is refused, and the template keeps
+      # sending what was approved. A requested AUTHENTICATION category becomes UTILITY
+      # when the new or retained definition has a header.
       #
       # Protected onboarding templates can return 400 BUSINESS*030. Legacy display names
       # reserve the `sent*` prefix.
@@ -222,11 +251,16 @@ module Sentdm
       # `channel_statuses` says where it stands on each channel it was submitted for;
       # `definition` is what the template sends now, null for a template written as
       # content (STL) until a version is approved. `GET /v3/templates/{id}` has its
-      # versions and their content.
+      # versions and their content. `created_by_agent_id` lists the templates one agent
+      # created; `created_by_agent_id=none` lists the templates no agent created. Every
+      # caller, a deployed agent included, lists and can use every template of its
+      # account; the filter only narrows the list.
       #
-      # @overload list(category: nil, is_welcome_playground: nil, page: nil, page_size: nil, search: nil, status: nil, x_profile_id: nil, request_options: {})
+      # @overload list(category: nil, created_by_agent_id: nil, is_welcome_playground: nil, page: nil, page_size: nil, search: nil, status: nil, x_profile_id: nil, request_options: {})
       #
       # @param category [String, nil] Query param: Optional category filter: MARKETING, UTILITY, AUTHENTICATION
+      #
+      # @param created_by_agent_id [String, nil] Query param: Optional creator filter: an agent id lists the templates that agent
       #
       # @param is_welcome_playground [Boolean, nil] Query param: Accepted and ignored. It used to filter on the welcome-playground m
       #
@@ -246,7 +280,8 @@ module Sentdm
       #
       # @see Sentdm::Models::TemplateListParams
       def list(params = {})
-        query_params = [:category, :is_welcome_playground, :page, :page_size, :search, :status]
+        query_params =
+          [:category, :created_by_agent_id, :is_welcome_playground, :page, :page_size, :search, :status]
         parsed, options = Sentdm::TemplateListParams.dump_request(params)
         query = Sentdm::Internal::Util.encode_query_params(parsed.slice(*query_params))
         @client.request(

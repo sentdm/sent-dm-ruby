@@ -5,6 +5,7 @@ module Sentdm
         channel: String,
         live: bool,
         reason: String?,
+        reviewer: String?,
         status: String,
         updated_at: Time
       }
@@ -20,6 +21,8 @@ module Sentdm
 
       attr_accessor reason: String?
 
+      attr_accessor reviewer: String?
+
       attr_reader status: String?
 
       def status=: (String) -> String
@@ -32,6 +35,7 @@ module Sentdm
         ?channel: String,
         ?live: bool,
         ?reason: String?,
+        ?reviewer: String?,
         ?status: String,
         ?updated_at: Time
       ) -> void
@@ -40,6 +44,7 @@ module Sentdm
         channel: String,
         live: bool,
         reason: String?,
+        reviewer: String?,
         status: String,
         updated_at: Time
       }
