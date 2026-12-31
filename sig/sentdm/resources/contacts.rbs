@@ -27,6 +27,7 @@ module Sentdm
 
       def list: (
         ?channel: String?,
+        ?created_by_agent_id: String?,
         ?page: Integer,
         ?page_size: Integer,
         ?phone: String?,

@@ -30,8 +30,8 @@ module Sentdm
         sig { params(currency: String).void }
         attr_writer :currency
 
-        # inbound for the caller's leg to your number, outbound for a leg placed on your
-        # behalf
+        # inbound for the caller's leg (to your number, or from your app user on a call to
+        # a phone), outbound for a leg placed on your behalf
         sig { returns(T.nilable(String)) }
         attr_reader :direction
 
@@ -39,8 +39,8 @@ module Sentdm
         attr_writer :direction
 
         # The phone number the leg reached, in E.164 format: your number for the inbound
-        # leg, the number dialed for an outbound one. Null for a leg to one of your app
-        # users or a room
+        # leg, the number dialed for an outbound one. Null for a leg to or from one of
+        # your app users, or to a room
         sig { returns(T.nilable(String)) }
         attr_accessor :number
 
@@ -61,12 +61,12 @@ module Sentdm
           cost: nil,
           # The currency of the cost: USD
           currency: nil,
-          # inbound for the caller's leg to your number, outbound for a leg placed on your
-          # behalf
+          # inbound for the caller's leg (to your number, or from your app user on a call to
+          # a phone), outbound for a leg placed on your behalf
           direction: nil,
           # The phone number the leg reached, in E.164 format: your number for the inbound
-          # leg, the number dialed for an outbound one. Null for a leg to one of your app
-          # users or a room
+          # leg, the number dialed for an outbound one. Null for a leg to or from one of
+          # your app users, or to a room
           number: nil
         )
         end

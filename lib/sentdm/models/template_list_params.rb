@@ -13,6 +13,14 @@ module Sentdm
       #   @return [String, nil]
       optional :category, String, nil?: true
 
+      # @!attribute created_by_agent_id
+      #   Optional creator filter: an agent id lists the templates that agent created;
+      #   `none` lists the templates no agent created, which every agent of the account
+      #   can use.
+      #
+      #   @return [String, nil]
+      optional :created_by_agent_id, String, nil?: true
+
       # @!attribute is_welcome_playground
       #   Accepted and ignored. It used to filter on the welcome-playground marker inside
       #   a template's LOB details; that filter is gone and nothing reads this value, so
@@ -52,11 +60,13 @@ module Sentdm
       #   @return [String, nil]
       optional :x_profile_id, String
 
-      # @!method initialize(category: nil, is_welcome_playground: nil, page: nil, page_size: nil, search: nil, status: nil, x_profile_id: nil, request_options: {})
+      # @!method initialize(category: nil, created_by_agent_id: nil, is_welcome_playground: nil, page: nil, page_size: nil, search: nil, status: nil, x_profile_id: nil, request_options: {})
       #   Some parameter documentations has been truncated, see
       #   {Sentdm::Models::TemplateListParams} for more details.
       #
       #   @param category [String, nil] Optional category filter: MARKETING, UTILITY, AUTHENTICATION
+      #
+      #   @param created_by_agent_id [String, nil] Optional creator filter: an agent id lists the templates that agent created; `no
       #
       #   @param is_welcome_playground [Boolean, nil] Accepted and ignored. It used to filter on the welcome-playground marker inside
       #

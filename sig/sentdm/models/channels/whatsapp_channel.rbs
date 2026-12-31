@@ -9,6 +9,7 @@ module Sentdm
           phone_number_id: String?,
           reason: String?,
           reason_code: String?,
+          sender_id: String?,
           solution_id: String?,
           status: Sentdm::Models::Channels::WhatsappChannel::status?,
           waba_id: String?
@@ -23,6 +24,8 @@ module Sentdm
 
         attr_accessor reason_code: String?
 
+        attr_accessor sender_id: String?
+
         attr_accessor solution_id: String?
 
         attr_accessor status: Sentdm::Models::Channels::WhatsappChannel::status?
@@ -34,6 +37,7 @@ module Sentdm
           ?phone_number_id: String?,
           ?reason: String?,
           ?reason_code: String?,
+          ?sender_id: String?,
           ?solution_id: String?,
           ?status: Sentdm::Models::Channels::WhatsappChannel::status?,
           ?waba_id: String?
@@ -44,6 +48,7 @@ module Sentdm
           phone_number_id: String?,
           reason: String?,
           reason_code: String?,
+          sender_id: String?,
           solution_id: String?,
           status: Sentdm::Models::Channels::WhatsappChannel::status?,
           waba_id: String?

@@ -244,8 +244,9 @@ module Sentdm
           # Rate limits and replay handling still apply.
           sandbox: nil,
           # Body param: The sender's identity where the caller chooses it. Required when
-          # number_type is ALPHANUMERIC; optional for carrier-assigned types, which are
-          # procured afterwards.
+          # number_type is ALPHANUMERIC, with at least one letter; optional for
+          # carrier-assigned types, which are procured afterwards. A number is accepted only
+          # when this account already holds it.
           sender_value: nil,
           # Header param: Use a fresh key per operation. Use 1–255 letters, decimal digits,
           # hyphens or underscores (ASCII recommended; the server also accepts Unicode

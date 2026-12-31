@@ -34,6 +34,13 @@ module Sentdm
         #   @return [String, nil]
         optional :reason_code, String, nil?: true
 
+        # @!attribute sender_id
+        #   The WhatsApp sender's UUID, usable in agent channels.sender_ids. Omitted where
+        #   nothing is stored yet, as in a sandbox answer.
+        #
+        #   @return [String, nil]
+        optional :sender_id, String, nil?: true
+
         # @!attribute solution_id
         #   The organization's recorded solution for a shared account. Null for its own
         #   account.
@@ -54,7 +61,7 @@ module Sentdm
         #   @return [String, nil]
         optional :waba_id, String, nil?: true
 
-        # @!method initialize(owner_business_id: nil, phone_number_id: nil, reason: nil, reason_code: nil, solution_id: nil, status: nil, waba_id: nil)
+        # @!method initialize(owner_business_id: nil, phone_number_id: nil, reason: nil, reason_code: nil, sender_id: nil, solution_id: nil, status: nil, waba_id: nil)
         #   Some parameter documentations has been truncated, see
         #   {Sentdm::Models::Channels::WhatsappChannel} for more details.
         #
@@ -68,6 +75,8 @@ module Sentdm
         #   @param reason [String, nil] A sentence for reason_code, saying what to do where it is yours. Omitted while A
         #
         #   @param reason_code [String, nil] Why the account is not ACTIVE, as a stable code: an ErrorCodes CHANNEL_xxx value
+        #
+        #   @param sender_id [String, nil] The WhatsApp sender's UUID, usable in agent channels.sender_ids. Omitted where n
         #
         #   @param solution_id [String, nil] The organization's recorded solution for a shared account. Null for its own acco
         #

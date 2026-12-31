@@ -6,6 +6,7 @@ module Sentdm
         available_channels: String,
         country_code: String,
         created_at: Time,
+        created_by_agent_id: String?,
         customer_id: String,
         default_channel: String,
         :format_e164 => String,
@@ -35,6 +36,8 @@ module Sentdm
       attr_reader created_at: Time?
 
       def created_at=: (Time) -> Time
+
+      attr_accessor created_by_agent_id: String?
 
       attr_reader customer_id: String?
 
@@ -83,6 +86,7 @@ module Sentdm
         ?available_channels: String,
         ?country_code: String,
         ?created_at: Time,
+        ?created_by_agent_id: String?,
         ?customer_id: String,
         ?default_channel: String,
         ?format_e164: String,
@@ -101,6 +105,7 @@ module Sentdm
         available_channels: String,
         country_code: String,
         created_at: Time,
+        created_by_agent_id: String?,
         customer_id: String,
         default_channel: String,
         :format_e164 => String,

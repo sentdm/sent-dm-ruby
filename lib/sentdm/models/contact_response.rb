@@ -28,6 +28,13 @@ module Sentdm
       #   @return [Time, nil]
       optional :created_at, Time
 
+      # @!attribute created_by_agent_id
+      #   The agent that created this contact, or null when no agent is recorded, which
+      #   includes every contact from before this was recorded. Read-only.
+      #
+      #   @return [String, nil]
+      optional :created_by_agent_id, String, nil?: true
+
       # @!attribute customer_id
       #   Which customer owns this — the key's own, or the profile named in x-profile-id.
       #   Says whose resource this is, which the resource's own id does not.
@@ -102,7 +109,7 @@ module Sentdm
       #   @return [Time, nil]
       optional :updated_at, Time, nil?: true
 
-      # @!method initialize(id: nil, available_channels: nil, country_code: nil, created_at: nil, customer_id: nil, default_channel: nil, format_e164: nil, format_international: nil, format_national: nil, format_rfc: nil, is_inherited: nil, opt_out: nil, phone_number: nil, region_code: nil, updated_at: nil)
+      # @!method initialize(id: nil, available_channels: nil, country_code: nil, created_at: nil, created_by_agent_id: nil, customer_id: nil, default_channel: nil, format_e164: nil, format_international: nil, format_national: nil, format_rfc: nil, is_inherited: nil, opt_out: nil, phone_number: nil, region_code: nil, updated_at: nil)
       #   Some parameter documentations has been truncated, see
       #   {Sentdm::Models::ContactResponse} for more details.
       #
@@ -115,6 +122,8 @@ module Sentdm
       #   @param country_code [String] Country calling code (e.g., 1 for US/Canada)
       #
       #   @param created_at [Time] When the contact was created
+      #
+      #   @param created_by_agent_id [String, nil] The agent that created this contact, or null when no agent is recorded, which in
       #
       #   @param customer_id [String] Which customer owns this — the key's own, or the profile named in x-profile-id.
       #

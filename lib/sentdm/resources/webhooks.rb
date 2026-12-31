@@ -153,9 +153,11 @@ module Sentdm
       #
       # Retrieves a paginated list of webhooks for the authenticated customer.
       #
-      # @overload list(agent_id: nil, is_active: nil, page: nil, page_size: nil, search: nil, x_profile_id: nil, request_options: {})
+      # @overload list(agent_id: nil, created_by_agent_id: nil, is_active: nil, page: nil, page_size: nil, search: nil, x_profile_id: nil, request_options: {})
       #
       # @param agent_id [String, nil] Query param: Only the webhooks of this Sent agent.
+      #
+      # @param created_by_agent_id [String, nil] Query param: Only webhooks this agent created. Use `none` for webhooks no agent
       #
       # @param is_active [Boolean, nil] Query param
       #
@@ -173,7 +175,7 @@ module Sentdm
       #
       # @see Sentdm::Models::WebhookListParams
       def list(params = {})
-        query_params = [:agent_id, :is_active, :page, :page_size, :search]
+        query_params = [:agent_id, :created_by_agent_id, :is_active, :page, :page_size, :search]
         parsed, options = Sentdm::WebhookListParams.dump_request(params)
         query = Sentdm::Internal::Util.encode_query_params(parsed.slice(*query_params))
         @client.request(

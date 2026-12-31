@@ -15,6 +15,14 @@ module Sentdm
       #   @return [String, nil]
       optional :reason, String, nil?: true
 
+      # @!attribute reviewer
+      #   Who a channel in review is waiting on: meta once it was submitted to Meta, or
+      #   sent for Sent's own review. Null for a channel not in review, and for WhatsApp
+      #   while it was not submitted to Meta
+      #
+      #   @return [String, nil]
+      optional :reviewer, String, nil?: true
+
       # @!attribute status
       #   APPROVED while the channel sends the template. Otherwise where its review
       #   stands: PENDING while it is in review, REJECTED once it was rejected, REVOKED
@@ -30,7 +38,7 @@ module Sentdm
       #   @return [Time, nil]
       optional :updated_at, Time
 
-      # @!method initialize(channel: nil, reason: nil, status: nil, updated_at: nil)
+      # @!method initialize(channel: nil, reason: nil, reviewer: nil, status: nil, updated_at: nil)
       #   Some parameter documentations has been truncated, see
       #   {Sentdm::Models::TemplateChannelStatus} for more details.
       #
@@ -39,6 +47,8 @@ module Sentdm
       #   @param channel [String] The channel: sms, whatsapp, rcs or mms
       #
       #   @param reason [String, nil] Why the channel is not approved, when a reason was given
+      #
+      #   @param reviewer [String, nil] Who a channel in review is waiting on: meta once it was submitted to Meta, or se
       #
       #   @param status [String] APPROVED while the channel sends the template. Otherwise where its review stands
       #
