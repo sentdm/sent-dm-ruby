@@ -82,6 +82,7 @@ class Sentdm::Test::Resources::WebhooksTest < Sentdm::Test::ResourceTest
         agent_id: String | nil,
         consecutive_failures: Integer | nil,
         created_at: Time | nil,
+        created_by_agent_id: String | nil,
         customer_id: String | nil,
         display_name: String | nil,
         endpoint_url: String | nil,

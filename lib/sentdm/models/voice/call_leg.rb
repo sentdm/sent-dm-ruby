@@ -23,16 +23,16 @@ module Sentdm
         optional :currency, String
 
         # @!attribute direction
-        #   inbound for the caller's leg to your number, outbound for a leg placed on your
-        #   behalf
+        #   inbound for the caller's leg (to your number, or from your app user on a call to
+        #   a phone), outbound for a leg placed on your behalf
         #
         #   @return [String, nil]
         optional :direction, String
 
         # @!attribute number
         #   The phone number the leg reached, in E.164 format: your number for the inbound
-        #   leg, the number dialed for an outbound one. Null for a leg to one of your app
-        #   users or a room
+        #   leg, the number dialed for an outbound one. Null for a leg to or from one of
+        #   your app users, or to a room
         #
         #   @return [String, nil]
         optional :number, String, nil?: true
@@ -49,7 +49,7 @@ module Sentdm
         #
         #   @param currency [String] The currency of the cost: USD
         #
-        #   @param direction [String] inbound for the caller's leg to your number, outbound for a leg placed on your b
+        #   @param direction [String] inbound for the caller's leg (to your number, or from your app user on a call to
         #
         #   @param number [String, nil] The phone number the leg reached, in E.164 format: your number for the inbound l
       end

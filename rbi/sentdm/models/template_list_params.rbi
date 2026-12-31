@@ -15,6 +15,12 @@ module Sentdm
       sig { returns(T.nilable(String)) }
       attr_accessor :category
 
+      # Optional creator filter: an agent id lists the templates that agent created;
+      # `none` lists the templates no agent created, which every agent of the account
+      # can use.
+      sig { returns(T.nilable(String)) }
+      attr_accessor :created_by_agent_id
+
       # Accepted and ignored. It used to filter on the welcome-playground marker inside
       # a template's LOB details; that filter is gone and nothing reads this value, so
       # sending it neither narrows nor widens the result. Retained only so a client
@@ -54,6 +60,7 @@ module Sentdm
       sig do
         params(
           category: T.nilable(String),
+          created_by_agent_id: T.nilable(String),
           is_welcome_playground: T.nilable(T::Boolean),
           page: Integer,
           page_size: Integer,
@@ -66,6 +73,10 @@ module Sentdm
       def self.new(
         # Optional category filter: MARKETING, UTILITY, AUTHENTICATION
         category: nil,
+        # Optional creator filter: an agent id lists the templates that agent created;
+        # `none` lists the templates no agent created, which every agent of the account
+        # can use.
+        created_by_agent_id: nil,
         # Accepted and ignored. It used to filter on the welcome-playground marker inside
         # a template's LOB details; that filter is gone and nothing reads this value, so
         # sending it neither narrows nor widens the result. Retained only so a client
@@ -89,6 +100,7 @@ module Sentdm
         override.returns(
           {
             category: T.nilable(String),
+            created_by_agent_id: T.nilable(String),
             is_welcome_playground: T.nilable(T::Boolean),
             page: Integer,
             page_size: Integer,

@@ -13,6 +13,12 @@ module Sentdm
       #   @return [String, nil]
       optional :agent_id, String, nil?: true
 
+      # @!attribute created_by_agent_id
+      #   Only webhooks this agent created. Use `none` for webhooks no agent created.
+      #
+      #   @return [String, nil]
+      optional :created_by_agent_id, String, nil?: true
+
       # @!attribute is_active
       #
       #   @return [Boolean, nil]
@@ -38,8 +44,10 @@ module Sentdm
       #   @return [String, nil]
       optional :x_profile_id, String
 
-      # @!method initialize(agent_id: nil, is_active: nil, page: nil, page_size: nil, search: nil, x_profile_id: nil, request_options: {})
+      # @!method initialize(agent_id: nil, created_by_agent_id: nil, is_active: nil, page: nil, page_size: nil, search: nil, x_profile_id: nil, request_options: {})
       #   @param agent_id [String, nil] Only the webhooks of this Sent agent.
+      #
+      #   @param created_by_agent_id [String, nil] Only webhooks this agent created. Use `none` for webhooks no agent created.
       #
       #   @param is_active [Boolean, nil]
       #

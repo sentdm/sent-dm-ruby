@@ -9,7 +9,8 @@ module Sentdm
         end
 
       # Body preview when available. Automatic routing can show an SMS preview before
-      # the final channel is selected. Simulated recipients can omit it.
+      # the final channel is selected. A preview longer than 4,096 characters is cut
+      # there. Simulated recipients can omit it.
       sig { returns(T.nilable(String)) }
       attr_accessor :body
 
@@ -43,7 +44,8 @@ module Sentdm
       end
       def self.new(
         # Body preview when available. Automatic routing can show an SMS preview before
-        # the final channel is selected. Simulated recipients can omit it.
+        # the final channel is selected. A preview longer than 4,096 characters is cut
+        # there. Simulated recipients can omit it.
         body: nil,
         # Requested channel: sms, whatsapp, rcs or mms. Automatic routing returns sent on
         # live requests and can be null in sandbox.

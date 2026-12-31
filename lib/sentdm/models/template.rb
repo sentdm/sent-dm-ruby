@@ -36,11 +36,18 @@ module Sentdm
       # @!attribute auto_reply_channel
       #   Where the auto-reply applies, with auto_reply_number_type and auto_reply_sender:
       #   the channel (sms, whatsapp, rcs), on sms narrowed to one number type or one of
-      #   the account's own numbers. All absent: the whole account. Read-only here; set in
-      #   the dashboard.
+      #   the account's own numbers. All absent: the whole account. Set when the
+      #   auto-reply is created, and fixed after.
       #
       #   @return [String, nil]
       optional :auto_reply_channel, String, nil?: true
+
+      # @!attribute auto_reply_keywords
+      #   The words that trigger the auto-reply, in upper case. Omitted for an ordinary
+      #   template, like auto_reply_action.
+      #
+      #   @return [Array<String>, nil]
+      optional :auto_reply_keywords, Sentdm::Internal::Type::ArrayOf[String], nil?: true
 
       # @!attribute auto_reply_number_type
       #
@@ -88,6 +95,14 @@ module Sentdm
       #
       #   @return [Time, nil]
       optional :created_at, Time
+
+      # @!attribute created_by_agent_id
+      #   The agent that created this template, or null when every agent of the account
+      #   can use it. Read-only: set by Sent when a deployed agent, or the Composer for
+      #   the agent it builds, creates the template, and never changed afterwards.
+      #
+      #   @return [String, nil]
+      optional :created_by_agent_id, String, nil?: true
 
       # @!attribute definition
       #   What a template sends: a legacy definition, or an STL document (an object with
@@ -158,7 +173,7 @@ module Sentdm
       #   @return [Array<Sentdm::Models::TemplateVersion>, nil]
       optional :versions, -> { Sentdm::Internal::Type::ArrayOf[Sentdm::TemplateVersion] }
 
-      # @!method initialize(customer_id:, id: nil, auto_reply_action: nil, auto_reply_channel: nil, auto_reply_number_type: nil, auto_reply_sender: nil, category: nil, channels: nil, content_format: nil, created_at: nil, definition: nil, is_published: nil, language: nil, name: nil, slug: nil, status: nil, updated_at: nil, variables: nil, versions: nil)
+      # @!method initialize(customer_id:, id: nil, auto_reply_action: nil, auto_reply_channel: nil, auto_reply_keywords: nil, auto_reply_number_type: nil, auto_reply_sender: nil, category: nil, channels: nil, content_format: nil, created_at: nil, created_by_agent_id: nil, definition: nil, is_published: nil, language: nil, name: nil, slug: nil, status: nil, updated_at: nil, variables: nil, versions: nil)
       #   Some parameter documentations has been truncated, see {Sentdm::Models::Template}
       #   for more details.
       #
@@ -172,6 +187,8 @@ module Sentdm
       #
       #   @param auto_reply_channel [String, nil] Where the auto-reply applies, with auto_reply_number_type and auto_reply_sender:
       #
+      #   @param auto_reply_keywords [Array<String>, nil] The words that trigger the auto-reply, in upper case. Omitted for an ordinary te
+      #
       #   @param auto_reply_number_type [String, nil]
       #
       #   @param auto_reply_sender [String, nil]
@@ -183,6 +200,8 @@ module Sentdm
       #   @param content_format [String] legacy for a template with a definition, or content for one written as content (
       #
       #   @param created_at [Time] When the template was created
+      #
+      #   @param created_by_agent_id [String, nil] The agent that created this template, or null when every agent of the account ca
       #
       #   @param definition [Sentdm::Models::TemplateDefinition, Sentdm::Models::StlDocument, nil] What a template sends: a legacy definition, or an STL document (an object with `
       #

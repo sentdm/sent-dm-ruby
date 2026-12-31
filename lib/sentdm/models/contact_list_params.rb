@@ -13,6 +13,13 @@ module Sentdm
       #   @return [String, nil]
       optional :channel, String, nil?: true
 
+      # @!attribute created_by_agent_id
+      #   Only contacts this agent created. Use `none` for contacts with no agent
+      #   recorded.
+      #
+      #   @return [String, nil]
+      optional :created_by_agent_id, String, nil?: true
+
       # @!attribute page
       #   Page number (1-indexed)
       #
@@ -42,8 +49,13 @@ module Sentdm
       #   @return [String, nil]
       optional :x_profile_id, String
 
-      # @!method initialize(channel: nil, page: nil, page_size: nil, phone: nil, search: nil, x_profile_id: nil, request_options: {})
+      # @!method initialize(channel: nil, created_by_agent_id: nil, page: nil, page_size: nil, phone: nil, search: nil, x_profile_id: nil, request_options: {})
+      #   Some parameter documentations has been truncated, see
+      #   {Sentdm::Models::ContactListParams} for more details.
+      #
       #   @param channel [String, nil] Optional channel filter (sms, whatsapp)
+      #
+      #   @param created_by_agent_id [String, nil] Only contacts this agent created. Use `none` for contacts with no agent recorded
       #
       #   @param page [Integer] Page number (1-indexed)
       #
