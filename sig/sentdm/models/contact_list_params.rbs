@@ -3,6 +3,7 @@ module Sentdm
     type contact_list_params =
       {
         channel: String?,
+        created_by_agent_id: String?,
         page: Integer,
         page_size: Integer,
         phone: String?,
@@ -16,6 +17,8 @@ module Sentdm
       include Sentdm::Internal::Type::RequestParameters
 
       attr_accessor channel: String?
+
+      attr_accessor created_by_agent_id: String?
 
       attr_reader page: Integer?
 
@@ -35,6 +38,7 @@ module Sentdm
 
       def initialize: (
         ?channel: String?,
+        ?created_by_agent_id: String?,
         ?page: Integer,
         ?page_size: Integer,
         ?phone: String?,
@@ -45,6 +49,7 @@ module Sentdm
 
       def to_hash: -> {
         channel: String?,
+        created_by_agent_id: String?,
         page: Integer,
         page_size: Integer,
         phone: String?,

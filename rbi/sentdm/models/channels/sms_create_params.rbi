@@ -93,8 +93,9 @@ module Sentdm
         attr_writer :sandbox
 
         # The sender's identity where the caller chooses it. Required when number_type is
-        # ALPHANUMERIC; optional for carrier-assigned types, which are procured
-        # afterwards.
+        # ALPHANUMERIC, with at least one letter; optional for carrier-assigned types,
+        # which are procured afterwards. A number is accepted only when this account
+        # already holds it.
         sig { returns(T.nilable(String)) }
         attr_accessor :sender_value
 
@@ -185,8 +186,9 @@ module Sentdm
           # and replay handling still apply.
           sandbox: nil,
           # The sender's identity where the caller chooses it. Required when number_type is
-          # ALPHANUMERIC; optional for carrier-assigned types, which are procured
-          # afterwards.
+          # ALPHANUMERIC, with at least one letter; optional for carrier-assigned types,
+          # which are procured afterwards. A number is accepted only when this account
+          # already holds it.
           sender_value: nil,
           idempotency_key: nil,
           x_profile_id: nil,

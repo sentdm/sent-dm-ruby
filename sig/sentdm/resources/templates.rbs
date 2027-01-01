@@ -3,6 +3,11 @@ module Sentdm
     class Templates
       def create: (
         ?auto_create_for_sp: bool,
+        ?auto_reply_action: String?,
+        ?auto_reply_channel: String?,
+        ?auto_reply_keywords: ::Array[String]?,
+        ?auto_reply_number_type: String?,
+        ?auto_reply_sender: String?,
         ?category: String?,
         ?channel_definitions: ::Hash[Symbol, top?]?,
         ?creation_source: String?,
@@ -39,6 +44,7 @@ module Sentdm
 
       def list: (
         ?category: String?,
+        ?created_by_agent_id: String?,
         ?is_welcome_playground: bool?,
         ?page: Integer,
         ?page_size: Integer,

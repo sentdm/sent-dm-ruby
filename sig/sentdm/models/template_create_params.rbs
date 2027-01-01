@@ -3,6 +3,11 @@ module Sentdm
     type template_create_params =
       {
         auto_create_for_sp: bool,
+        auto_reply_action: String?,
+        auto_reply_channel: String?,
+        auto_reply_keywords: ::Array[String]?,
+        auto_reply_number_type: String?,
+        auto_reply_sender: String?,
         category: String?,
         channel_definitions: ::Hash[Symbol, top?]?,
         creation_source: String?,
@@ -23,6 +28,16 @@ module Sentdm
       attr_reader auto_create_for_sp: bool?
 
       def auto_create_for_sp=: (bool) -> bool
+
+      attr_accessor auto_reply_action: String?
+
+      attr_accessor auto_reply_channel: String?
+
+      attr_accessor auto_reply_keywords: ::Array[String]?
+
+      attr_accessor auto_reply_number_type: String?
+
+      attr_accessor auto_reply_sender: String?
 
       attr_accessor category: String?
 
@@ -58,6 +73,11 @@ module Sentdm
 
       def initialize: (
         ?auto_create_for_sp: bool,
+        ?auto_reply_action: String?,
+        ?auto_reply_channel: String?,
+        ?auto_reply_keywords: ::Array[String]?,
+        ?auto_reply_number_type: String?,
+        ?auto_reply_sender: String?,
         ?category: String?,
         ?channel_definitions: ::Hash[Symbol, top?]?,
         ?creation_source: String?,
@@ -73,6 +93,11 @@ module Sentdm
 
       def to_hash: -> {
         auto_create_for_sp: bool,
+        auto_reply_action: String?,
+        auto_reply_channel: String?,
+        auto_reply_keywords: ::Array[String]?,
+        auto_reply_number_type: String?,
+        auto_reply_sender: String?,
         category: String?,
         channel_definitions: ::Hash[Symbol, top?]?,
         creation_source: String?,

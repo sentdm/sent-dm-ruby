@@ -97,12 +97,13 @@ module Sentdm
       )
       end
 
-      # Lists contacts by search term and channel. A nonblank `phone` selects a single
-      # contact instead, bypassing those filters and paging. An unmatched phone
-      # returns 404.
+      # Lists contacts by search term, channel and the agent that created them. A
+      # nonblank `phone` selects a single contact instead, bypassing those filters and
+      # paging. An unmatched phone returns 404.
       sig do
         params(
           channel: T.nilable(String),
+          created_by_agent_id: T.nilable(String),
           page: Integer,
           page_size: Integer,
           phone: T.nilable(String),
@@ -114,6 +115,9 @@ module Sentdm
       def list(
         # Query param: Optional channel filter (sms, whatsapp)
         channel: nil,
+        # Query param: Only contacts this agent created. Use `none` for contacts with no
+        # agent recorded.
+        created_by_agent_id: nil,
         # Query param: Page number (1-indexed)
         page: nil,
         # Query param: Number of items per page

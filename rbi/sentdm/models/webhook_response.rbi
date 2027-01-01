@@ -33,6 +33,12 @@ module Sentdm
       sig { params(created_at: Time).void }
       attr_writer :created_at
 
+      # The agent that created this webhook, or null when no agent did, which includes
+      # every webhook from before this was recorded. Read-only, and only a label: it
+      # does not limit the events the webhook receives.
+      sig { returns(T.nilable(String)) }
+      attr_accessor :created_by_agent_id
+
       # Customer that owns the webhook. An inherited webhook belongs to the
       # organization, even when a sender profile reads it.
       sig { returns(T.nilable(String)) }
@@ -129,6 +135,7 @@ module Sentdm
           agent_id: T.nilable(String),
           consecutive_failures: Integer,
           created_at: Time,
+          created_by_agent_id: T.nilable(String),
           customer_id: String,
           display_name: String,
           endpoint_url: String,
@@ -155,6 +162,10 @@ module Sentdm
         # /v3/webhooks/{id}/events).
         consecutive_failures: nil,
         created_at: nil,
+        # The agent that created this webhook, or null when no agent did, which includes
+        # every webhook from before this was recorded. Read-only, and only a label: it
+        # does not limit the events the webhook receives.
+        created_by_agent_id: nil,
         # Customer that owns the webhook. An inherited webhook belongs to the
         # organization, even when a sender profile reads it.
         customer_id: nil,
@@ -191,6 +202,7 @@ module Sentdm
             agent_id: T.nilable(String),
             consecutive_failures: Integer,
             created_at: Time,
+            created_by_agent_id: T.nilable(String),
             customer_id: String,
             display_name: String,
             endpoint_url: String,

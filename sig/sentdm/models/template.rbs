@@ -6,12 +6,14 @@ module Sentdm
         id: String,
         auto_reply_action: String?,
         auto_reply_channel: String?,
+        auto_reply_keywords: ::Array[String]?,
         auto_reply_number_type: String?,
         auto_reply_sender: String?,
         category: String,
         channels: ::Array[String]?,
         content_format: String,
         created_at: Time,
+        created_by_agent_id: String?,
         definition: Sentdm::Models::any_template_definition?,
         is_published: bool,
         language: String,
@@ -34,6 +36,8 @@ module Sentdm
 
       attr_accessor auto_reply_channel: String?
 
+      attr_accessor auto_reply_keywords: ::Array[String]?
+
       attr_accessor auto_reply_number_type: String?
 
       attr_accessor auto_reply_sender: String?
@@ -51,6 +55,8 @@ module Sentdm
       attr_reader created_at: Time?
 
       def created_at=: (Time) -> Time
+
+      attr_accessor created_by_agent_id: String?
 
       attr_accessor definition: Sentdm::Models::any_template_definition?
 
@@ -87,12 +93,14 @@ module Sentdm
         ?id: String,
         ?auto_reply_action: String?,
         ?auto_reply_channel: String?,
+        ?auto_reply_keywords: ::Array[String]?,
         ?auto_reply_number_type: String?,
         ?auto_reply_sender: String?,
         ?category: String,
         ?channels: ::Array[String]?,
         ?content_format: String,
         ?created_at: Time,
+        ?created_by_agent_id: String?,
         ?definition: Sentdm::Models::any_template_definition?,
         ?is_published: bool,
         ?language: String,
@@ -109,12 +117,14 @@ module Sentdm
         id: String,
         auto_reply_action: String?,
         auto_reply_channel: String?,
+        auto_reply_keywords: ::Array[String]?,
         auto_reply_number_type: String?,
         auto_reply_sender: String?,
         category: String,
         channels: ::Array[String]?,
         content_format: String,
         created_at: Time,
+        created_by_agent_id: String?,
         definition: Sentdm::Models::any_template_definition?,
         is_published: bool,
         language: String,

@@ -27,7 +27,8 @@ module Sentdm
       #
       # Returned by create and by nothing else. It is shown once; a read that repeated
       # it would turn every profile list into a credential dump and put the key into any
-      # log or cache that keeps a response body.
+      # log or cache that keeps a response body. The idempotency store keeps the
+      # create's answer without it, so a replay omits it.
       #
       # Omitted rather than null on a read. A key field that is always present and
       # always empty suggests it could be populated, which is an invitation to populate
@@ -152,7 +153,8 @@ module Sentdm
         #
         # Returned by create and by nothing else. It is shown once; a read that repeated
         # it would turn every profile list into a credential dump and put the key into any
-        # log or cache that keeps a response body.
+        # log or cache that keeps a response body. The idempotency store keeps the
+        # create's answer without it, so a replay omits it.
         #
         # Omitted rather than null on a read. A key field that is always present and
         # always empty suggests it could be populated, which is an invitation to populate
